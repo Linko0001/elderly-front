@@ -3,10 +3,8 @@ import { PageHeader } from "components/page_header";
 import { useAuthContext } from "context/auth";
 import { FC } from "react";
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
-import Footer from "./footer";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
-import { GovernmentMenu } from "./menuGovernment";
 // import { Image } from "antd";
 
 type Props = {
