@@ -23,7 +23,7 @@ type Props<T> = ProTableProps<T, any, any> & {
   total?: number;
   refresh?: (value?: any) => void;
   details?: T[];
-  create: boolean;
+  create?: boolean;
   customActions?: (value: T) => React.ReactNode;
   RemoveModelConfig?: RemoveModelConfig<T>;
   DeActivateModelConfig?: RemoveModelConfig<T>;
@@ -36,6 +36,7 @@ type Props<T> = ProTableProps<T, any, any> & {
   page?: number;
   limit?: number;
   setCreate?: Function;
+  scroll?: any;
   // customListType? : (records) => void
 };
 
@@ -52,6 +53,7 @@ export const ITable = <T extends {}>({
   refresh,
   details,
   customActions,
+  scroll,
   RemoveModelConfig,
   DeActivateModelConfig,
   onPaginationChange,
@@ -88,7 +90,7 @@ export const ITable = <T extends {}>({
           density: false,
         }}
         rowKey={`id`}
-        scroll={{ x: "auto" }}
+        scroll={scroll}
         size="small"
         search={false}
         pagination={{
@@ -120,7 +122,7 @@ export const ITable = <T extends {}>({
           {
             title: "№",
             align: "center",
-            width: 30,
+            width: 50,
             fixed: "left",
             dataIndex: "index",
             valueType: "index",
@@ -203,7 +205,7 @@ export const ITable = <T extends {}>({
 
       {CreateComponent && (
         <CreateComponent
-          open={create}
+          open={create || false}
           onCancel={() => setCreate?.(false)}
           onFinish={() => {
             setCreate?.(false);

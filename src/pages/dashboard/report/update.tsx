@@ -8,14 +8,14 @@ import { FC, useEffect, useState } from "react";
 import merchantService from "service/merchantService";
 import { ServiceStatusType } from "service/merchantService/type";
 import product from "service/product";
-import offer from "service/sponsored";
+import offer from "service/report";
 import {
   Offer,
   OfferCategory,
   OfferCategoryArray,
   OfferType,
   OfferTypeArray,
-} from "service/sponsored/types";
+} from "service/report/types";
 import { ActionComponentProps } from "types";
 
 const Update: FC<ActionComponentProps<Offer>> = ({

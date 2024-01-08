@@ -46,6 +46,7 @@ export enum ProductType {
 }
 
 export interface Product extends Base {
+  discountPercentage: number;
   name: string;
   category: ProductCategoryType;
   status: ProductStatusType;

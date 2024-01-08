@@ -8,23 +8,22 @@ import { FC, useState } from "react";
 import merchantService from "service/merchantService";
 import { ServiceStatusType } from "service/merchantService/type";
 import product from "service/product";
-import offer from "service/sponsored";
+import offer from "service/report";
 import {
   Offer,
   OfferCategory,
   OfferCategoryArray,
   OfferType,
   OfferTypeArray,
-} from "service/sponsored/types";
+} from "service/report/types";
 import { ActionComponentProps } from "types";
 
-const CreateForYou: FC<ActionComponentProps<Offer>> = ({
+const Create: FC<ActionComponentProps<Offer>> = ({
   onFinish,
   open,
   onCancel,
 }) => {
   const [form] = Form.useForm();
-
   const [category, setCategory] = useState<OfferCategory>(
     OfferCategory.PRODUCT
   );
@@ -46,7 +45,7 @@ const CreateForYou: FC<ActionComponentProps<Offer>> = ({
         }}
         onSuccess={onFinish}
         initialValues={{
-          type: OfferType.FOR_YOU,
+          type: OfferType.TOP_TEN,
           category: OfferCategory.PRODUCT,
         }}
       >
@@ -143,4 +142,4 @@ const CreateForYou: FC<ActionComponentProps<Offer>> = ({
   );
 };
 
-export default CreateForYou;
+export default Create;

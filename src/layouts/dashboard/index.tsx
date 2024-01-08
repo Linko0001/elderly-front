@@ -16,14 +16,13 @@ type Props = {
 const DashboardLayout: FC<Props> = ({}) => {
   const [{ authorized }] = useAuthContext();
   const navigate = useNavigate();
-  const isGovernment = true;
   if (!authorized) return <Navigate to={"/auth/login"} />;
 
   return (
     <div id="pro-layout">
       <ProLayout
         collapsedButtonRender={false}
-        menuDataRender={() => (isGovernment ? GovernmentMenu : GroupedMenu)}
+        menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any) => {
           return (
             <Link to={item.path || "/dashboard/dashboard"}>
@@ -68,7 +67,14 @@ const DashboardLayout: FC<Props> = ({}) => {
         }}
         layout="side"
         colorWeak={false}
-        // logo={<Image src="/images/logo.jpg" alt="logo" className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-20 min-[1000px]:h-20" onClick={() => navigate("/dashboard/dashboard")} />}
+        // logo={
+        //   <Image
+        //     src="/images/logo.jpg"
+        //     alt="logo"
+        //     className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-20 min-[1000px]:h-20"
+        //     onClick={() => navigate("/dashboard/dashboard")}
+        //   />
+        // }
         logoStyle={{
           // height: "20vh",
           marginTop: "3vh",

@@ -24,6 +24,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
       case "care-information":
         result = "Асруулагчийн жагсаалт";
         break;
+      case "report":
+        result = "Тайлан";
+        break;
       case "customers":
         result = "Бүртгэлийн маягт";
         break;
@@ -57,7 +60,6 @@ export const PageHeader = ({ title, subTitle }: Props) => {
           })}
         </div>
       </div>
-      <div className="w-full bg-gray-100 h-[1px] mb-4 mt-3" />
     </div>
   );
 };

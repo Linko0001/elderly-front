@@ -22,7 +22,7 @@ const CustomerDetailPage = lazy(
 const OrdersPage = lazy(() => import("pages/dashboard/orders/index"));
 const ProductsPage = lazy(() => import("pages/dashboard/products/index"));
 const DashboardPage = lazy(() => import("pages/dashboard/dashboard/index"));
-const SponsoredPage = lazy(() => import("pages/dashboard/sponsored/index"));
+const DashboardReportPage = lazy(() => import("pages/dashboard/report/index"));
 const CareInformation = lazy(
   () => import("pages/dashboard/care-information/index")
 );
@@ -43,6 +43,11 @@ const dashboardRoutes: IRoute[] = [
     key: "care-information",
     path: "care-information",
     component: <CareInformation />,
+  },
+  {
+    key: "report",
+    path: "report",
+    component: <DashboardReportPage />,
   },
   {
     key: "merchant/service/all",
@@ -102,7 +107,7 @@ const dashboardRoutes: IRoute[] = [
   {
     key: "sponsored",
     path: "sponsored",
-    component: <SponsoredPage />,
+    component: <DashboardReportPage />,
   },
   {
     key: "government/requests",

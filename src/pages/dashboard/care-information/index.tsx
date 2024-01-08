@@ -66,8 +66,6 @@ const CareInformation: FC = () => {
         initialValues={{
           ...form,
         }}
-        hideFilter
-        hideSearch
       />
       <Card>
         <InitTableHeader
