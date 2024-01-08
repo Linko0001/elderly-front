@@ -13,6 +13,7 @@ interface TableHeaderProps {
   hideToggle?: boolean;
   hideFilter?: boolean;
   selectedToggle?: string;
+  addButtonName?: string;
   handleToggle?: Function;
   hideSearch?: boolean;
   hideCreate?: boolean;
@@ -27,6 +28,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   hideToggle,
   hideFilter,
   selectedToggle,
+  addButtonName,
   handleToggle,
   hideSearch,
   hideCreate,
@@ -110,6 +112,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
             size="large"
             className={`${hideCreateButton && "hidden"}`}
             onClick={() => setCreate?.(true)}
+            addButtonName={addButtonName}
           />
         ) : (
           ""

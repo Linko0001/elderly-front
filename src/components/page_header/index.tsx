@@ -27,8 +27,17 @@ export const PageHeader = ({ title, subTitle }: Props) => {
       case "report":
         result = "Тайлан";
         break;
+      case "training":
+        result = "Сургалт";
+        break;
       case "customers":
         result = "Бүртгэлийн маягт";
+        break;
+      case "reward":
+        result = "Шагнал";
+        break;
+      case "salary":
+        result = "Цалин хөлс";
         break;
       default:
         break;

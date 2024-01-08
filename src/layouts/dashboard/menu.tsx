@@ -60,17 +60,17 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={Certifcate} />,
         name: "Сургалт",
-        path: "/dashboard/statement",
+        path: "/dashboard/training",
       },
       {
         icon: <img src={Trophy} />,
         name: "Шагнал",
-        path: "/dashboard/notifications",
+        path: "/dashboard/reward",
       },
       {
         icon: <img src={Currency} />,
         name: "Цалин хөлс",
-        path: "/dashboard/settings",
+        path: "/dashboard/salary",
       },
     ],
   },
