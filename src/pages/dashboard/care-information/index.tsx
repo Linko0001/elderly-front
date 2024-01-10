@@ -19,7 +19,7 @@ import CustomPagination from "components/pagination";
 const CareInformation: FC = () => {
   const [form] = useAtom(atomProductForm);
   const [data, setData] = useState<any>();
-  const [selectedToggle, setSelectedToggle] = useState<string>("grid");
+  const [selectedToggle, setSelectedToggle] = useState<string>("list");
   const [create, setCreate] = useState<boolean>(false);
   console.log(create, "sda");
   const handleToggle = (value: string) => {
@@ -67,27 +67,37 @@ const CareInformation: FC = () => {
           ...form,
         }}
       />
-      <Card>
-        <InitTableHeader
-          handleToggle={handleToggle}
-          selectedToggle={selectedToggle}
-          customHeaderTitle="Асруулагчдын дэлгэрэнгүй мэдээлэл"
-          hideToggle
-          setCreate={setCreate}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
-        />
+      <Card
+        className={
+          selectedToggle === "list"
+            ? "custom-ant-card-padding-remove"
+            : "custom-ant-card-padding-top-remove"
+        }
+      >
+        <div className={selectedToggle === "list" ? "p-4 pb-0" : "py-4 pb-0"}>
+          <InitTableHeader
+            handleToggle={handleToggle}
+            selectedToggle={selectedToggle}
+            customHeaderTitle="Асруулагчдын дэлгэрэнгүй мэдээлэл"
+            hideToggle
+            setCreate={setCreate}
+            toolbarItems={
+              <div className="flex">
+                <ExportButton
+                  onClick={() => {
+                    exportFromTable(
+                      ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
+                      window.document.getElementById(
+                        "main-table"
+                      ) as HTMLElement,
+                      window
+                    );
+                  }}
+                />
+              </div>
+            }
+          />
+        </div>
         {selectedToggle === "list" ? (
           <ITable<any>
             total={data?.length}

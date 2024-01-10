@@ -61,24 +61,26 @@ const SalaryInformation: React.FC = () => {
   // }, [filter]);
 
   return (
-    <Card>
-      <InitTableHeader
-        customHeaderTitle="Цалин хөслний мэдээлэл"
-        hideCreate
-        toolbarItems={
-          <div className="flex">
-            <ExportButton
-              onClick={() => {
-                exportFromTable(
-                  ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
-                  window.document.getElementById("main-table") as HTMLElement,
-                  window
-                );
-              }}
-            />
-          </div>
-        }
-      />
+    <Card className="custom-ant-card-padding-remove">
+      <div className="p-4 pb-0">
+        <InitTableHeader
+          customHeaderTitle="Цалин хөслний мэдээлэл"
+          hideCreate
+          toolbarItems={
+            <div className="flex">
+              <ExportButton
+                onClick={() => {
+                  exportFromTable(
+                    ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
+                    window.document.getElementById("main-table") as HTMLElement,
+                    window
+                  );
+                }}
+              />
+            </div>
+          }
+        />
+      </div>
       <ITable<any>
         scroll={{ x: 2000 }}
         dataSource={data}

@@ -12,6 +12,8 @@ import { RiFilter3Fill } from "react-icons/ri";
 
 type Props = ProFormProps & {
   customHeadFilters?: React.ReactNode;
+  customIncomeFilters?: React.ReactNode;
+  customMoneyFilters?: React.ReactNode;
   customState?: React.ReactNode;
   showGroupButton?: boolean;
   hideDatePicker?: boolean;
@@ -20,7 +22,9 @@ export const FilterForm = ({
   showGroupButton = true,
   customHeadFilters,
   initialValues,
+  customMoneyFilters,
   customState,
+  customIncomeFilters,
   hideDatePicker = false,
   ...rest
 }: Props) => {
@@ -131,6 +135,8 @@ export const FilterForm = ({
             </div>
           </div>
         </div>
+        {customIncomeFilters}
+        {customMoneyFilters}
       </div>
 
       <div className="flex items-center flex-wrap gap-2">{customState}</div>

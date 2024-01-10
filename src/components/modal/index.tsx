@@ -40,7 +40,6 @@ export const IModalForm = ({
   return (
     <ModalForm
       {...rest}
-
       onFinishFailed={(err) => {
         notification.info({ message: "Please, fill the require fields." });
       }}
@@ -54,7 +53,7 @@ export const IModalForm = ({
         <div className="flex items-center justify-between px-6 py-4">
           <div className="text-base text-gray-800 font-semibold">{title}</div>
           <Button
-            type="ghost"
+            type="link"
             onClick={() =>
               rest.modalProps?.onCancel && rest.modalProps.onCancel(null as any)
             }
@@ -62,7 +61,6 @@ export const IModalForm = ({
           />
         </div>
       }
-
       layout="horizontal"
       className="p-7 pt-4 "
       labelCol={{

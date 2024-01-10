@@ -14,6 +14,7 @@ interface TableHeaderProps {
   hideFilter?: boolean;
   selectedToggle?: string;
   addButtonName?: string;
+  searchPlaceHolder?: string;
   handleToggle?: Function;
   hideSearch?: boolean;
   hideCreate?: boolean;
@@ -29,6 +30,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   hideFilter,
   selectedToggle,
   addButtonName,
+  searchPlaceHolder,
   handleToggle,
   hideSearch,
   hideCreate,
@@ -95,7 +97,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
         </Button>
         <ProFormText
           name={"text"}
-          placeholder={"Хайх"}
+          placeholder={searchPlaceHolder || "Хайх"}
           hidden={hideSearch}
           fieldProps={{
             size: "large",

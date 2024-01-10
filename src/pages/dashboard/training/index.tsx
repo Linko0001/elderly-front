@@ -15,7 +15,7 @@ import CustomPagination from "components/pagination";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
-const Training: FC = () => {
+const TrainingPage: FC = () => {
   const [form] = useAtom(atomProductForm);
   const [data, setData] = useState<any>();
   const [create, setCreate] = useState<boolean>(false);
@@ -61,25 +61,29 @@ const Training: FC = () => {
           ...form,
         }}
       />
-      <Card>
-        <InitTableHeader
-          addButtonName="Нэмэх"
-          customHeaderTitle="Ажилчдын сургалтанд хамрагдсан судалгаа"
-          setCreate={setCreate}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Ажилчдын сургалтанд хамрагдсан судалгаа"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
-        />
+      <Card className="custom-ant-card-padding-remove">
+        <div className="p-4 pb-0">
+          <InitTableHeader
+            addButtonName="Нэмэх"
+            customHeaderTitle="Ажилчдын сургалтанд хамрагдсан судалгаа"
+            setCreate={setCreate}
+            toolbarItems={
+              <div className="flex">
+                <ExportButton
+                  onClick={() => {
+                    exportFromTable(
+                      ["Ажилчдын сургалтанд хамрагдсан судалгаа"],
+                      window.document.getElementById(
+                        "main-table"
+                      ) as HTMLElement,
+                      window
+                    );
+                  }}
+                />
+              </div>
+            }
+          />
+        </div>
 
         <ITable<any>
           total={data?.length}
@@ -191,4 +195,4 @@ const Training: FC = () => {
   );
 };
 
-export default Training;
+export default TrainingPage;

@@ -77,7 +77,8 @@ export const ITable = <T extends {}>({
   return (
     <>
       <ProTable
-        className="p-0 m-0"
+        // className="remove-padding-table"
+        className="p-0 m-0 remove-padding-table "
         id="main-table"
         {...rest}
         actionRef={actionRef}
@@ -139,11 +140,10 @@ export const ITable = <T extends {}>({
             fixed: "right",
             dataIndex: "action",
             align: "right",
-
             render: (_, record) => {
               return (
                 <StopPagination>
-                  <div className="gap-2 flex  items-center">
+                  <div className="gap-2 flex items-center justify-center">
                     {customActions && customActions(record)}
                     {DetailComponent && (
                       <DetailButton

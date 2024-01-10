@@ -48,7 +48,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={Currency} />,
         name: "Орлого",
-        path: "/dashboard/orders",
+        path: "/dashboard/income",
       },
     ],
   },

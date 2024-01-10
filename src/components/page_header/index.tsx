@@ -39,6 +39,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
       case "salary":
         result = "Цалин хөлс";
         break;
+      case "income":
+        result = "Орлого";
+        break;
       default:
         break;
     }

@@ -15,7 +15,7 @@ import CustomPagination from "components/pagination";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
-const Award: FC = () => {
+const AwardPage: FC = () => {
   const [form] = useAtom(atomProductForm);
   const [data, setData] = useState<any>();
   const [create, setCreate] = useState<boolean>(false);
@@ -61,26 +61,29 @@ const Award: FC = () => {
           ...form,
         }}
       />
-      <Card>
-        <InitTableHeader
-          addButtonName="Нэмэх"
-          customHeaderTitle="Ажилчдын шагналын судалгаа"
-          setCreate={setCreate}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Ажилчдын шагналын судалгаа"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
-        />
-
+      <Card className="custom-ant-card-padding-remove">
+        <div className="p-4 pb-0">
+          <InitTableHeader
+            addButtonName="Нэмэх"
+            customHeaderTitle="Ажилчдын шагналын судалгаа"
+            setCreate={setCreate}
+            toolbarItems={
+              <div className="flex">
+                <ExportButton
+                  onClick={() => {
+                    exportFromTable(
+                      ["Ажилчдын шагналын судалгаа"],
+                      window.document.getElementById(
+                        "main-table"
+                      ) as HTMLElement,
+                      window
+                    );
+                  }}
+                />
+              </div>
+            }
+          />
+        </div>
         <ITable<any>
           total={data?.length}
           // loading={list.loading}
@@ -182,4 +185,4 @@ const Award: FC = () => {
   );
 };
 
-export default Award;
+export default AwardPage;

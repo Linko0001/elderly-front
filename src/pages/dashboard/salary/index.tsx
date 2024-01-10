@@ -16,7 +16,7 @@ import { formatNumber, moneyFormat } from "utils/index";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
-const Salary: FC = () => {
+const SalaryPage: FC = () => {
   const [form] = useAtom(atomProductForm);
   const [data, setData] = useState<any>();
   const [create, setCreate] = useState<boolean>(false);
@@ -62,26 +62,29 @@ const Salary: FC = () => {
           ...form,
         }}
       />
-      <Card>
-        <InitTableHeader
-          addButtonName="Нэмэх"
-          customHeaderTitle="Ажилчдын цалин хөлсний мэдээлэл"
-          setCreate={setCreate}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Ажилчдын цалин хөлсний мэдээлэл"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
-        />
-
+      <Card className="custom-ant-card-padding-remove">
+        <div className="p-4 pb-0">
+          <InitTableHeader
+            addButtonName="Нэмэх"
+            customHeaderTitle="Ажилчдын цалин хөлсний мэдээлэл"
+            setCreate={setCreate}
+            toolbarItems={
+              <div className="flex">
+                <ExportButton
+                  onClick={() => {
+                    exportFromTable(
+                      ["Ажилчдын цалин хөлсний мэдээлэл"],
+                      window.document.getElementById(
+                        "main-table"
+                      ) as HTMLElement,
+                      window
+                    );
+                  }}
+                />
+              </div>
+            }
+          />
+        </div>
         <ITable<any>
           total={data?.length}
           // loading={list.loading}
@@ -212,4 +215,4 @@ const Salary: FC = () => {
   );
 };
 
-export default Salary;
+export default SalaryPage;

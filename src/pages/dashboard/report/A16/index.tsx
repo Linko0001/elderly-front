@@ -71,24 +71,26 @@ const DieInformation: React.FC = () => {
   // }, [filter]);
 
   return (
-    <Card>
-      <InitTableHeader
-        customHeaderTitle="Нас барсан асруулагчын мэдээ"
-        hideCreate
-        toolbarItems={
-          <div className="flex">
-            <ExportButton
-              onClick={() => {
-                exportFromTable(
-                  ["Байгууллагаар асруулагчийн шилжилт хөдөлгөөний мэдээ"],
-                  window.document.getElementById("main-table") as HTMLElement,
-                  window
-                );
-              }}
-            />
-          </div>
-        }
-      />
+    <Card className="custom-ant-card-padding-remove">
+      <div className="p-4 pb-0">
+        <InitTableHeader
+          customHeaderTitle="Нас барсан асруулагчын мэдээ"
+          hideCreate
+          toolbarItems={
+            <div className="flex">
+              <ExportButton
+                onClick={() => {
+                  exportFromTable(
+                    ["Байгууллагаар асруулагчийн шилжилт хөдөлгөөний мэдээ"],
+                    window.document.getElementById("main-table") as HTMLElement,
+                    window
+                  );
+                }}
+              />
+            </div>
+          }
+        />
+      </div>
       <ITable<Offer>
         dataSource={data}
         scroll={{ x: 2000 }}

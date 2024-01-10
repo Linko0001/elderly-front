@@ -71,24 +71,26 @@ const ReportOfCareGivers: React.FC = () => {
   // }, [filter]);
 
   return (
-    <Card>
-      <InitTableHeader
-        customHeaderTitle="Байгууллагаар асруулагчийн жилийн мэдээ"
-        hideCreate
-        toolbarItems={
-          <div className="flex">
-            <ExportButton
-              onClick={() => {
-                exportFromTable(
-                  ["Байгууллагаар асруулагчийн жилийн мэдээ"],
-                  window.document.getElementById("main-table") as HTMLElement,
-                  window
-                );
-              }}
-            />
-          </div>
-        }
-      />
+    <Card className="custom-ant-card-padding-remove">
+      <div className="p-4 pb-0">
+        <InitTableHeader
+          customHeaderTitle="Байгууллагаар асруулагчийн жилийн мэдээ"
+          hideCreate
+          toolbarItems={
+            <div className="flex">
+              <ExportButton
+                onClick={() => {
+                  exportFromTable(
+                    ["Байгууллагаар асруулагчийн жилийн мэдээ"],
+                    window.document.getElementById("main-table") as HTMLElement,
+                    window
+                  );
+                }}
+              />
+            </div>
+          }
+        />
+      </div>
       <ITable<Offer>
         dataSource={data}
         // loading={list.loading}
