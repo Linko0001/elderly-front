@@ -5,7 +5,6 @@ import { UploadFile } from "antd/es/upload";
 import { IModalForm } from "components/modal";
 import { BUCKET_NAMES } from "config";
 import dayjs from "dayjs";
-import { Info } from "pages/dashboard/merchant/service/modals/parts/info";
 import { ServiceTab } from "pages/dashboard/merchant/service/modals/parts/tab";
 import { useRef } from "react";
 import file from "service/file";
@@ -23,6 +22,11 @@ import { Location } from "../../products/modal/parts/location";
 import { TimeTable } from "pages/dashboard/merchant/service/modals/parts/timeTable";
 import { Images } from "../../products/modal/parts/images";
 import { Settings } from "pages/dashboard/merchant/service/modals/parts/settings";
+import { Tab } from "./parts/tab";
+import { Info } from "./parts/info";
+import { HealtInfo } from "./parts/healt-info";
+import { AddInfo } from "./parts/add-info";
+import { PaidService } from "./parts/paid-service";
 // import { Contact } from "./parts/contact";
 // import { Details } from "./parts/details";
 // import { Images } from "./parts/images";
@@ -55,11 +59,12 @@ export const CreateService = ({
   return (
     <IModalForm
       open={rest.open}
-      title="Create"
+      title="Асруулагч нэмэх"
       formRef={formRef}
       onOpenChange={() => {
         formRef.current?.resetFields();
       }}
+      width={600}
       scrollToFirstError={true}
       modalProps={{
         onCancel: rest.onCancel,
@@ -133,19 +138,29 @@ export const CreateService = ({
       }}
       onSuccess={rest.onFinish}
     >
-      <ServiceTab
-        companyItems={
-          <>
-            <Info />
-            <Details />
-            <Contact />
-            <Location detail={undefined} formRef={formRef} />
-            <TimeTable />
-            <Images />
-          </>
-        }
-        settingsItems={<Settings />}
-      />
+      <div className="flex items-center justify-center">
+        <Tab
+          companyItems={
+            <>
+              <Info />
+              <HealtInfo />
+              <AddInfo />
+              {/* <Location detail={undefined} formRef={formRef} /> */}
+              {/* <TimeTable /> */}
+              {/* <Images /> */}
+            </>
+          }
+          settingsItems={
+            <>
+              {" "}
+              <PaidService />
+              <Info />
+              <HealtInfo />
+              <AddInfo />{" "}
+            </>
+          }
+        />
+      </div>
     </IModalForm>
   );
 };

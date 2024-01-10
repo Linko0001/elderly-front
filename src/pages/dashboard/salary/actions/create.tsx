@@ -136,7 +136,7 @@ export const CreateService = ({
       <ServiceTab
         companyItems={
           <>
-            <Info />
+            {/* <Info /> */}
             <Details />
             <Contact />
             <Location detail={undefined} formRef={formRef} />

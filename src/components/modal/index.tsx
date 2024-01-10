@@ -3,6 +3,7 @@ import {
   ModalForm,
   ModalFormProps,
   ProFormInstance,
+  DrawerForm,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, Typography, notification } from "antd";
@@ -48,7 +49,7 @@ export const IModalForm = ({
         block: "center",
         inline: "center",
       }}
-      children={<div className="px-7">{rest.children}</div>}
+      children={<div className="px-10">{rest.children}</div>}
       title={
         <div className="flex items-center justify-between px-6 py-4">
           <div className="text-base text-gray-800 font-semibold">{title}</div>
