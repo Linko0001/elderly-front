@@ -2,7 +2,7 @@ import { Col, Row } from "antd";
 import React from "react";
 
 type Props = {
-  label: string;
+  label?: string;
   children: React.ReactNode;
 };
 export const SectionContainer = ({ label, children }: Props) => {
