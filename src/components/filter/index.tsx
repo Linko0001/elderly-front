@@ -118,7 +118,7 @@ export const FilterForm = ({
             >
               <ProFormDateRangePicker
                 name="full_date"
-                className="text-gray-700 cursor-pointer m-0"
+                className="text-gray-700 cursor-pointer m-0  ant-layot-picker"
                 allowClear={false}
                 hidden={hideDatePicker}
                 fieldProps={{
