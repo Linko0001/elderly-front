@@ -51,31 +51,5 @@ export const Tab = ({ settingsItems, companyItems }: Props) => {
         <div className="mb-14"> {settingsItems}</div>
       )}
     </div>
-    // <Tabs
-    //   activeKey={tab}
-    //   onChange={(value) => setTab?.(value)}
-    //   items={[
-    //     {
-    //       key: "company",
-    //       label: "Company info",
-    //       children: (
-    //         <div>
-    //           <div className="mb-14" />
-    //           {companyItems}
-    //         </div>
-    //       ),
-    //     },
-    //     {
-    //       key: "settings",
-    //       label: " Settings",
-    //       children: (
-    //         <div>
-    //           <div className="mb-14" />
-    //           {settingsItems}
-    //         </div>
-    //       ),
-    //     },
-    //   ]}
-    // />
   );
 };

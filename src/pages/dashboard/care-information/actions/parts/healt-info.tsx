@@ -6,7 +6,7 @@ import {
   ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
-import { Button, Space } from "antd";
+import { Button, Space, Switch } from "antd";
 import { SectionContainer, SectionField } from "components/index";
 import { SectionInlineField } from "components/modal/section";
 import { IProFormSelect } from "components/select";
@@ -35,8 +35,8 @@ export const HealtInfo = () => {
       <SectionInlineField
         label="Хөгжлийн бэрхшээлтэй эсэх"
         children={
-          <ProFormSwitch
-            name={"ongoing-care"}
+          <Switch
+            // name={"ongoing-care"}
             // label="Байнгын асаргаа шаардлагатай эсэх"
             className=""
           />

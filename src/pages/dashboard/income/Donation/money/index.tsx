@@ -9,9 +9,10 @@ import { Avatar } from "antd";
 import { divIcon } from "leaflet";
 // import { UpdateService } from "./actions/update";
 // import { DetailService } from "./actions/detail";
-import { CreateService } from "./actions/create";
+// import { CreateService } from "./actions/create";
 import InitTableHeader from "components/table-header";
 import CustomPagination from "components/pagination";
+import { CreateService } from "../others/actions/create";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 

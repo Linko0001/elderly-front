@@ -94,6 +94,9 @@ export const Info = () => {
                 <ProFormText
                   name={"lastname"}
                   placeholder={"Үнэ"}
+                  fieldProps={{
+                    addonAfter: "₮",
+                  }}
                   //   width={250}
                   //   readonly={!foodreadonly}
                 />
@@ -120,6 +123,9 @@ export const Info = () => {
                 <ProFormText
                   name={"lastname"}
                   placeholder={"Үнэ"}
+                  fieldProps={{
+                    addonAfter: "₮",
+                  }}
                   // width={250}
                 />
               }
