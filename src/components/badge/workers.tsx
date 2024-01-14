@@ -10,32 +10,32 @@ const Badge: FC<Props> = ({ status, desc }) => {
   let colorClass = "bg-gray-100 text-gray-700";
   switch (status) {
     case 0:
-      text = "Хадгалагдсан";
+      text = "Захирал";
       colorClass = "bg-gray-100 text-gray-700";
       break;
     case 1:
-      text = "Хүлээлэгт оруулсан";
+      text = "Үйлчлэгч";
       colorClass = "bg-gray-100 text-gray-700";
       break;
     case 2:
-      text = "Бүртгүүлсэн";
-      colorClass = "bg-blue-50 text-blue-700";
+      text = "Асрагч";
+      colorClass = "bg-gray-100 text-gray-700";
       break;
     case 3:
-      text = "Асруулж байгаа";
-      colorClass = "bg-green-50 text-green-700";
+      text = "Мэргэжилтэн";
+      colorClass = "bg-gray-100 text-gray-700";
       break;
     case 4:
-      text = "Хүсэлт гаргасан";
-      colorClass = "bg-[#FFFAEB] text-[#B54708]";
+      text = "Хүний нөөц";
+      colorClass = "bg-gray-100 text-gray-700";
       break;
     case 5:
-      text = "Нас барсан";
-      colorClass = "bg-red-50 text-red-700";
+      text = "Менежер";
+      colorClass = "bg-gray-100 text-gray-700";
       break;
     case 6:
-      text = "Албадан гаргасан";
-      colorClass = "bg-red-50 text-red-700";
+      text = "Ахлах мэргэжилтэн";
+      colorClass = "bg-gray-100 text-gray-700";
       break;
     default:
       colorClass = "bg-gray-100 text-gray-700";

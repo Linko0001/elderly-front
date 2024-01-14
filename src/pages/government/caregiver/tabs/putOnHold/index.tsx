@@ -1,6 +1,6 @@
-import moment from "moment";
-import { CardData } from "service/gov-requests";
+import { CardData } from "service/workers";
 import List from "../../components/list";
+import moment from "moment";
 type PutOnHoldType = {
   data: CardData[];
 };

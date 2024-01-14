@@ -9,6 +9,7 @@ import Trophy from "assets/icons/trophy-01.svg";
 import List from "assets/icons/list.svg";
 import UserRight from "assets/icons/user-right-01.svg";
 import UserX from "assets/icons/user-x-01.svg";
+import Workers from "assets/icons/users-01.svg";
 
 export interface GroupedMenuProps {
   icon: any;
@@ -57,6 +58,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
     icon: null,
     path: "",
     children: [
+      {
+        icon: <img src={Workers} />,
+        name: "Ажилчдын жагсаалт",
+        path: "/dashboard/workers",
+      },
       {
         icon: <img src={Certifcate} />,
         name: "Сургалт",

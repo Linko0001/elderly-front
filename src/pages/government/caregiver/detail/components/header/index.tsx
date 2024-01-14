@@ -8,7 +8,7 @@ import {
   DefaultButton,
 } from "pages/government/components/button";
 import moment from "moment";
-import { CardData, DetailType } from "service/gov-requests";
+import { CardData, DetailType } from "service/workers";
 import InfoIcon from "assets/icons/info-circle.svg";
 
 import Detail from "pages/dashboard/notifications/modal/customer/detail";

@@ -1,6 +1,6 @@
 import { SetStateAction, useState } from "react";
 import Header from "./components/header";
-import { DetailType } from "service/gov-requests";
+import { DetailType } from "service/workers";
 
 const data = [
   {

@@ -1,7 +1,7 @@
 import { Radio, Tabs } from "antd";
 import Badge from "components/badge";
 import React, { useState } from "react";
-import { CaregiverType, RequestType } from "service/gov-requests";
+import { CaregiverType, RequestType } from "service/workers";
 import InfoIcon from "assets/icons/info-circle.svg";
 import { IfCondition } from "components/condition";
 import All from "./tabs/all";

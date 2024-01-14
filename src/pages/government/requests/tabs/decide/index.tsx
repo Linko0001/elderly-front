@@ -2,7 +2,7 @@ import { Card } from "antd";
 import { FilterForm } from "components/filter";
 import moment from "moment";
 import React from "react";
-import { CardData } from "service/gov-requests";
+import { CardData } from "service/workers";
 import List from "../../components/list";
 type DecideType = {
   data: CardData[];

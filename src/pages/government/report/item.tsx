@@ -2,7 +2,7 @@ import { Badge, Card } from "antd";
 import PdfIcon from "assets/government/icons/pdf.svg";
 import FileCheckIcon from "assets/government/icons/fileCheck.svg";
 import { ItemProps } from "service/gov-report";
-import GovBadge from "components/badge/government";
+import GovBadge from "components/badge/workers";
 const Item: React.FC<ItemProps> = ({
   formName,
   totalArrived,

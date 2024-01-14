@@ -3,7 +3,7 @@ import { FilterForm } from "components/filter";
 import InitTableHeader from "components/table-header";
 import moment from "moment";
 import React, { ReactNode } from "react";
-import { CardData } from "service/gov-requests";
+import { CardData } from "service/workers";
 
 type HeaderType = {
   children: ReactNode;

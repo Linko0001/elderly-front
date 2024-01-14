@@ -6,7 +6,7 @@ const CustomPagination: React.FC = () => (
     <div
       className="mt-5"
       style={{
-        position: "absolute",
+        // position: "absolute",
         right: 10,
         bottom: 5,
         marginBottom: 10,

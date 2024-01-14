@@ -5,6 +5,7 @@ import { FC } from "react";
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
+import { GovernmentMenu } from "./menuGovernment";
 // import { Image } from "antd";
 
 type Props = {
@@ -14,12 +15,14 @@ type Props = {
 const DashboardLayout: FC<Props> = ({}) => {
   const [{ authorized }] = useAuthContext();
   const navigate = useNavigate();
+  const a = false;
   if (!authorized) return <Navigate to={"/auth/login"} />;
 
   return (
     <div id="pro-layout">
       <ProLayout
         collapsedButtonRender={false}
+        // menuDataRender={() => (a ? GroupedMenu : GovernmentMenu)}
         menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any) => {
           return (

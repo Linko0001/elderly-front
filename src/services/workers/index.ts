@@ -28,7 +28,9 @@ export type ListProps = {
   id?: number;
   image?: string;
   name?: string;
+  phone?: string;
   surname?: string;
+  email?: string;
   registrationNumber?: string;
   state?: Number;
   date?: any;
@@ -42,6 +44,8 @@ export type RightContentType = {
 export interface CardData {
   id?: number;
   image?: string;
+  email?: string;
+  phone?: string;
   name?: string;
   surname?: string;
   registrationNumber?: string;

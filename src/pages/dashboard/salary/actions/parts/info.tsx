@@ -35,7 +35,15 @@ export const Info = () => {
         />
         <SectionField
           label="Үндсэн цалин"
-          children={<ProFormText name={"firstname"} placeholder={"Цалин"} />}
+          children={
+            <ProFormText
+              name={"firstname"}
+              placeholder={"Цалин"}
+              fieldProps={{
+                addonAfter: "₮",
+              }}
+            />
+          }
         />
       </div>
       <div className="flex flex-row gap-2">
@@ -139,6 +147,9 @@ export const Info = () => {
           <ProFormText
             name={"contribution"}
             placeholder={"Шимтгэлийн хэмжээг оруулна уу."}
+            fieldProps={{
+              addonAfter: "₮",
+            }}
             //   width={250}
           />
         }
@@ -149,6 +160,9 @@ export const Info = () => {
           <ProFormText
             name={"all"}
             placeholder={"Дүнг оруул"}
+            fieldProps={{
+              addonAfter: "₮",
+            }}
             //   width={250}
           />
         }

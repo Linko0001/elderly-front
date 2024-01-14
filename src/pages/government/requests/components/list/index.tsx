@@ -1,7 +1,7 @@
 import { Avatar, Badge } from "antd";
 import React from "react";
-import { ListProps } from "service/gov-requests";
-import GovBadge from "components/badge/government";
+import { ListProps } from "service/workers";
+import GovBadge from "components/badge/workers";
 import RightContent from "../right-content";
 
 const color = "#144E5A";
