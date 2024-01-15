@@ -98,7 +98,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={UserX} />,
         name: "Нас барсан иргэд",
-        path: "/dashboard/merchant/user",
+        path: "/dashboard/deceased",
       },
     ],
   },

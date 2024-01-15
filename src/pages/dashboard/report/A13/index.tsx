@@ -146,20 +146,6 @@ const SalaryInformation: React.FC = () => {
             title: "Бусад нэмэгдэл",
           },
         ]}
-        // CreateComponent={tab === OfferType.TOP_TEN ? Create : CreateForYou}
-        // UpdateComponent={Update}
-        // RemoveModelConfig={{
-        //   action: offer.deleteOffer,
-        //   config: (record) => ({
-        //     title: "Delete",
-        //     uniqueKey: record?.id,
-        //     display:
-        //       record?.category === OfferCategory.PRODUCT
-        //         ? record?.product?.name
-        //         : record?.service?.name,
-        //     body: { ...(record || []) },
-        //   }),
-        // }}
       />
     </Card>
   );

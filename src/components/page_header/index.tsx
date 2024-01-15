@@ -48,6 +48,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
       case "transictions":
         result = "Шилжилт хөдөлгөөн";
         break;
+      case "deceased":
+        result = "Нас барсан иргэд";
+        break;
       default:
         break;
     }

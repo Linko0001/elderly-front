@@ -378,7 +378,6 @@ export const NOTIFICATION_TYPES = Object.freeze([
   },
 ]);
 
-
 export const LANGUAGES = Object.freeze([
   {
     label: "Mongolia",
@@ -400,4 +399,4 @@ export const LANGUAGES = Object.freeze([
     label: "Russia",
     value: "ru",
   },
-])
+]);
