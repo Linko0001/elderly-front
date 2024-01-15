@@ -4,13 +4,14 @@ import { Pagination } from "antd";
 const CustomPagination: React.FC = () => (
   <>
     <div
-      className="mt-5"
+      className="mt-5 w-full flex justify-end items-center mr-3 pr-3"
       style={{
         // position: "absolute",
         right: 10,
         bottom: 5,
         marginBottom: 10,
         marginTop: 10,
+        width: "100%",
       }}
     >
       <Pagination

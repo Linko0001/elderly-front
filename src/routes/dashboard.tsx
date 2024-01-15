@@ -19,6 +19,7 @@ const RewardPage = lazy(() => import("pages/dashboard/award"));
 const SalaryPage = lazy(() => import("pages/dashboard/salary"));
 const IncomePage = lazy(() => import("pages/dashboard/income"));
 const WorkersPage = lazy(() => import("pages/dashboard/workers"));
+const TransictionsPage = lazy(() => import("pages/dashboard/transictions"));
 const CustomerListPage = lazy(() => import("pages/dashboard/customers"));
 const CustomerDetailPage = lazy(
   () => import("pages/dashboard/customers/detail")
@@ -80,6 +81,11 @@ const dashboardRoutes: IRoute[] = [
     key: "workers",
     path: "workers",
     component: <WorkersPage />,
+  },
+  {
+    key: "transictions",
+    path: "transictions",
+    component: <TransictionsPage />,
   },
   {
     key: "merchant/service/all",

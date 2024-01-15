@@ -55,7 +55,7 @@ export const CreateService = ({
   return (
     <IModalForm
       open={rest.open}
-      title="Шагналын мэдээлэл"
+      title="Ажилтан нэмэх"
       formRef={formRef}
       onOpenChange={() => {
         formRef.current?.resetFields();

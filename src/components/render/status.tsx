@@ -150,3 +150,30 @@ export const RenderDateStatus = ({
     />
   );
 };
+
+export const RenderCareGiverStatus = ({ status }: PropsProduct) => {
+  let className = globalClass;
+  let text = "";
+  switch (status) {
+    case ProductStatusType.inprogress:
+      className += " bg-success-50 text-success-700";
+      text = "In progress";
+      break;
+    case ProductStatusType.cancelled:
+      className += " bg-orange-50 text-orange-700";
+      text = "Cancelled";
+      break;
+    case ProductStatusType.ended:
+      className += " bg-orange-100 text-orange-700";
+      text = "Ended";
+      break;
+    case ProductStatusType.notStarted:
+      className += " bg-gray-50 text-gray-700";
+      text = "Not started";
+      break;
+
+    default:
+      break;
+  }
+  return <Tag className={className}>{text}</Tag>;
+};

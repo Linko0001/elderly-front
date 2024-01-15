@@ -45,6 +45,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
       case "workers":
         result = "Ажилчдын жагсаалт";
         break;
+      case "transictions":
+        result = "Шилжилт хөдөлгөөн";
+        break;
       default:
         break;
     }

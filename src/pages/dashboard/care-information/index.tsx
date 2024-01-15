@@ -181,8 +181,8 @@ const CareInformation: FC = () => {
                   )
                 )}
               </div>
-              <CustomPagination />
             </div>
+            <CustomPagination />
           </>
         )}
       </Card>

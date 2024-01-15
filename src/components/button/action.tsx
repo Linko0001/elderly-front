@@ -131,7 +131,13 @@ export const ConfirmButton = ({ ...rest }: ButtonProps) => {
   return (
     <Button
       {...rest}
-      icon={<CheckCircleOutlined className="text-white " size={20} />}
+      icon={
+        <CheckCircleOutlined
+          className="text-white "
+          size={20}
+          rev={undefined}
+        />
+      }
       color="green"
       type="default"
       style={{
