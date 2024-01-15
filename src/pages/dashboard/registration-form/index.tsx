@@ -24,7 +24,7 @@ const RegistrationForm: React.FC = () => {
   });
   const [tab, setTab] = useState<any>(FilterRegistrationline.AC11A);
   const [current, setCurrent] = useState(0);
-
+  console.log(current, "sdaym");
   const onChange = (value: number) => {
     console.log("onChange:", value);
     setCurrent(value);
@@ -102,67 +102,65 @@ const RegistrationForm: React.FC = () => {
             </div>
           }
         />
-        <div className="text-lg font-semibold mt-10 mb-10">
+        <div className="text-lg font-semibold mt-10 mb-10 pb-5 pt-5">
           Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын
           мэдээ
         </div>
-        <Steps
-          current={current}
-          onChange={onChange}
-          direction="vertical"
-          className={"tailCss"}
-          style={{
-            backgroundSize: 100,
-            accentColor: "#BC12E7",
-            blockSize: 300,
-            // borderImageRepeat: 300,
-
-            color: "#BC12E7",
-          }}
-          progressDot={(icon, { index, status }) => {
-            console.log(status, "sda");
-            switch (status) {
-              case "finish":
-                return (
-                  <div className="bg-[#144E5A] rounded-full w-14 h-14 p-1">
-                    <img src={checkSvg} alt="check" />
-                  </div>
-                );
-              case "wait":
-                return (
-                  <div className="bg-[#fff] rounded-full p-1 w-14 h-14">
-                    <div className="bg-[#fff] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
+        <div className="flex w-full">
+          <Steps
+            current={current}
+            onChange={onChange}
+            direction="vertical"
+            className={"tailCss pt-10"}
+            style={{
+              blockSize: 300,
+              width: "30%",
+            }}
+            progressDot={(icon, { index, status }) => {
+              console.log(status, "sda");
+              switch (status) {
+                case "finish":
+                  return (
+                    <div className="bg-[#144E5A] rounded-full w-14 h-14 p-1">
+                      <img src={checkSvg} alt="check" />
                     </div>
-                  </div>
-                );
-              case "process":
-                return (
-                  <div className="bg-gray-400 rounded-full p-1 w-14 h-14">
-                    <div className="bg-[#fff] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
+                  );
+                case "wait":
+                  return (
+                    <div className="bg-[#fff] rounded-full p-1 w-14 h-14">
+                      <div className="bg-[#fff] rounded-full w-full h-full">
+                        <img src={finishCircle} alt="finishCircle" />
+                      </div>
                     </div>
-                  </div>
-                );
-            }
-          }}
-          items={[
-            {
-              title: "Аж ахуйн нэгж, байгууллагын хаяг",
-            },
-            {
-              title: "Хариуцлагын хэлбэр",
-            },
-            {
-              title: "Холбоо барих хүний талаарх мэдээлэл",
-            },
-          ]}
-        />
+                  );
+                case "process":
+                  return (
+                    <div className="bg-gray-400 rounded-full p-1 w-14 h-14">
+                      <div className="bg-[#fff] rounded-full w-full h-full">
+                        <img src={finishCircle} alt="finishCircle" />
+                      </div>
+                    </div>
+                  );
+              }
+            }}
+            items={[
+              {
+                title: "Аж ахуйн нэгж, байгууллагын хаяг",
+              },
+              {
+                title: "Хариуцлагын хэлбэр",
+              },
+              {
+                title: "Холбоо барих хүний талаарх мэдээлэл",
+              },
+            ]}
+          />
 
-        <IfCondition
-          condition={tab === FilterRegistrationline.AC11A}
-          whenTrue={<AddressOfEnterprise />}
-        />
+          <IfCondition
+            condition={tab === FilterRegistrationline.AC11A && current === 0}
+            whenTrue={<AddressOfEnterprise />}
+          />
+        </div>
         {/* <IfCondition
         condition={tab === FilterTypeline.A14}
         whenTrue={<ReportOfCaregivers />}

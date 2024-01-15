@@ -58,7 +58,13 @@ export const IModalForm = ({
             onClick={() =>
               rest.modalProps?.onCancel && rest.modalProps.onCancel(null as any)
             }
-            icon={<CloseOutlined className="text-gray-500" size={12} />}
+            icon={
+              <CloseOutlined
+                className="text-gray-500"
+                size={12}
+                rev={undefined}
+              />
+            }
           />
         </div>
       }
