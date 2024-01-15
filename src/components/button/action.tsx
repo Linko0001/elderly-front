@@ -8,11 +8,25 @@ import { MdOutlineCheckCircleOutline, MdOutlineClose } from "react-icons/md";
 import { RiUserSettingsLine } from "react-icons/ri";
 import { TbEdit } from "react-icons/tb";
 import EditIcon from "assets/icons/edit-05.svg";
-
+import { IoSend } from "react-icons/io5";
 // type PropsCreate = ButtonProps;
 interface PropsCreate extends ButtonProps {
   addButtonName?: string;
 }
+
+export const SendButton = ({ ...rest }: ButtonProps) => {
+  return (
+    <Button
+      {...rest}
+      className={`flex items-center mt-0 font-medium gap-1 ${rest.className}`}
+      icon={<IoSend size={20} />}
+      type="primary"
+      size="large"
+    >
+      Илгээх
+    </Button>
+  );
+};
 
 export const CreateButton = ({ addButtonName, ...rest }: PropsCreate) => {
   return (

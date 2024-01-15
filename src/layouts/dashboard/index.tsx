@@ -6,6 +6,7 @@ import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
 import { GovernmentMenu } from "./menuGovernment";
+import logo from "assets/icons/adblogo.svg";
 // import { Image } from "antd";
 
 type Props = {
@@ -68,14 +69,19 @@ const DashboardLayout: FC<Props> = ({}) => {
         }}
         layout="side"
         colorWeak={false}
-        // logo={
-        //   <Image
-        //     src="/images/logo.jpg"
-        //     alt="logo"
-        //     className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-20 min-[1000px]:h-20"
-        //     onClick={() => navigate("/dashboard/dashboard")}
-        //   />
-        // }
+        logo={
+          <>
+            <img
+              src={logo}
+              alt="logo"
+              className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
+              onClick={() => navigate("/dashboard/dashboard")}
+            />
+            <div className="text-xs text-[#FFF] font-medium ml-2">
+              Хөвсгөл “Ахмадын асрамж үйлчилгээний төв”
+            </div>
+          </>
+        }
         logoStyle={{
           // height: "20vh",
           marginTop: "3vh",

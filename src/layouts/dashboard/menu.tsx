@@ -39,7 +39,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={File04} />,
         name: "Бүртгэлийн маягт",
-        path: "/dashboard/customers",
+        path: "/dashboard/registration",
       },
       {
         icon: <img src={File03} />,
