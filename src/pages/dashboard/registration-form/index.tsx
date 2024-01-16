@@ -1,5 +1,4 @@
 import { ProFormRadio } from "@ant-design/pro-form";
-import { Steps } from "antd";
 import { SendButton } from "components/button/action";
 import { FilterForm } from "components/filter";
 import { ExportButton, IfCondition } from "components/index";
@@ -10,12 +9,9 @@ import {
 } from "service/registration-form/types";
 import { exportFromTable } from "utils/export";
 import { calculateDeadlineDate } from "utils/index";
-import AddressOfEnterprise from "./AC11A";
-import styles from "./style.module.less";
-import finishCircle from "assets/icons/finish-circle.svg";
-import checkSvg from "assets/icons/check1.svg";
-import { FaCheck } from "react-icons/fa";
-import { FaCheckCircle } from "react-icons/fa";
+import AC11A from "./AC11A";
+import AC11B from "./AC11B";
+import AC12 from "./AC12";
 
 const RegistrationForm: React.FC = () => {
   const [filter, setFilter] = useState<any>({
@@ -23,13 +19,6 @@ const RegistrationForm: React.FC = () => {
     pageSize: 20,
   });
   const [tab, setTab] = useState<any>(FilterRegistrationline.AC11A);
-  const [current, setCurrent] = useState(0);
-  console.log(current, "sdaym");
-  const onChange = (value: number) => {
-    console.log("onChange:", value);
-    setCurrent(value);
-  };
-  const description = "This is a description.";
 
   const buttons: FilterRegistrationButton[] = [
     {
@@ -63,8 +52,6 @@ const RegistrationForm: React.FC = () => {
               );
             }
             if (!curr.full_date) curr.full_date = undefined;
-            // if (curr.search || !curr.search)
-            //   debounceSet.run({ ...filter, ...curr });
             else setFilter({ ...filter, ...curr });
           }}
           customHeadFilters={
@@ -103,69 +90,28 @@ const RegistrationForm: React.FC = () => {
           }
         />
         <div className="text-lg font-semibold mt-10 mb-10 pb-5 pt-5">
-          Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын
-          мэдээ
+          {tab === FilterRegistrationline.AC11A
+            ? "Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын мэдээ"
+            : tab === FilterRegistrationline.AC11B
+            ? "Барилга байгууламжийн мэдээлэл"
+            : "Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын орлого, зарлага, хөрөнгийн мэдээ"}
         </div>
-        <div className="flex w-full">
-          <Steps
-            current={current}
-            onChange={onChange}
-            direction="vertical"
-            className={"tailCss pt-10"}
-            style={{
-              blockSize: 300,
-              width: "30%",
-            }}
-            progressDot={(icon, { index, status }) => {
-              console.log(status, "sda");
-              switch (status) {
-                case "finish":
-                  return (
-                    <div className="bg-[#144E5A] rounded-full w-14 h-14 p-1">
-                      <img src={checkSvg} alt="check" />
-                    </div>
-                  );
-                case "wait":
-                  return (
-                    <div className="bg-[#fff] rounded-full p-1 w-14 h-14">
-                      <div className="bg-[#fff] rounded-full w-full h-full">
-                        <img src={finishCircle} alt="finishCircle" />
-                      </div>
-                    </div>
-                  );
-                case "process":
-                  return (
-                    <div className="bg-gray-400 rounded-full p-1 w-14 h-14">
-                      <div className="bg-[#fff] rounded-full w-full h-full">
-                        <img src={finishCircle} alt="finishCircle" />
-                      </div>
-                    </div>
-                  );
-              }
-            }}
-            items={[
-              {
-                title: "Аж ахуйн нэгж, байгууллагын хаяг",
-              },
-              {
-                title: "Хариуцлагын хэлбэр",
-              },
-              {
-                title: "Холбоо барих хүний талаарх мэдээлэл",
-              },
-            ]}
-          />
 
+        <div className="flex w-full">
           <IfCondition
-            condition={tab === FilterRegistrationline.AC11A && current === 0}
-            whenTrue={<AddressOfEnterprise />}
+            condition={tab === FilterRegistrationline.AC11A}
+            whenTrue={<AC11A />}
+          />
+          <IfCondition
+            condition={tab === FilterRegistrationline.AC11B}
+            whenTrue={<AC11B />}
+          />
+          <IfCondition
+            condition={tab === FilterRegistrationline.AC12}
+            whenTrue={<AC12 />}
           />
         </div>
         {/* <IfCondition
-        condition={tab === FilterTypeline.A14}
-        whenTrue={<ReportOfCaregivers />}
-      />
-      <IfCondition
         condition={tab === FilterTypeline.A15}
         whenTrue={<MovingInformation />}
       />
