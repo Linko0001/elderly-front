@@ -46,7 +46,7 @@ const LatestTransactions: FC = () => {
   };
 
   useEffect(() => {
-    fetch();
+    // fetch();
   }, [form, tab]);
 
   return (

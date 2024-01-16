@@ -17,13 +17,13 @@ import Title from "antd/es/skeleton/Title";
 import { Area } from "@ant-design/plots";
 
 const Graph: FC = () => {
-  const { data, run, loading } = useRequest(dashboard.stats, {
-    manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
+  // const { data, run, loading } = useRequest(dashboard.stats, {
+  //   manual: true,
+  //   onError: (err) =>
+  //     notification.error({
+  //       message: err.message,
+  //     }),
+  // });
   const [form] = useAtom(atomFormDashboard);
 
   const fetch = () => {
@@ -35,7 +35,7 @@ const Graph: FC = () => {
         pre_end_date: form.pre_full_date?.[1],
         type: form.type,
       };
-      run(filter);
+      // run(filter);
     }
   };
 
