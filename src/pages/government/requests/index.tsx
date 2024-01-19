@@ -1,7 +1,7 @@
 import { Tabs } from "antd";
 import Badge from "components/badge";
 import React, { useState } from "react";
-import { RequestType } from "service/workers";
+import { RequestType } from "service/workers/type";
 import InfoIcon from "assets/icons/info-circle.svg";
 import { IfCondition } from "components/condition";
 import Decide from "./tabs/decide";

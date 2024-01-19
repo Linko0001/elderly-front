@@ -7,10 +7,11 @@ import {
 } from "service/merchantService/type";
 import { NotificationType } from "service/notifications/types";
 import { ProductCategoryType } from "service/product/type";
+import { GenderType } from "service/workers/type";
 import { Week } from "types";
 export const deleteConfirm = "delete me";
 export const deleteConfirmReg = /^delete me$/g;
-export const FieldRequireMessage = "The field is required";
+export const FieldRequireMessage = "Заавал бөглөх шаардлагтай";
 
 export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [
   { message: FieldRequireMessage, required: true, ...value },
@@ -203,6 +204,16 @@ export const SERVICE_STATUS_ARRAY = Object.freeze([
   },
 ]);
 
+export const workersGenderArray = Object.freeze([
+  {
+    label: "Эр",
+    value: GenderType.male,
+  },
+  {
+    label: "эм",
+    value: GenderType.female,
+  },
+]);
 // Product
 
 export const PRODUCT_CATEGORY_ARRAY = Object.freeze([

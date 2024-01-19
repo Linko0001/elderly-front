@@ -1,164 +1,169 @@
 import {
   ProFormDatePicker,
-  ProFormDateTimePicker,
-  ProFormItem,
+  ProFormDigit,
   ProFormSelect,
+  ProFormSwitch,
   ProFormText,
-  ProFormTextArea,
 } from "@ant-design/pro-form";
-import { Button, Space, Switch } from "antd";
+import { Col, Row } from "antd";
 import { SectionContainer, SectionField } from "components/index";
-import { SectionInlineField } from "components/modal/section";
-import { IProFormSelect } from "components/select";
-import {
-  FORM_ITEM_RULE,
-  PRODUCT_CATEGORY_ARRAY,
-  SERVICE_STATUS_ARRAY,
-} from "config";
-import { useState } from "react";
-import merchantService from "service/merchantService";
-import { ServiceStatusType } from "service/merchantService/type";
-import { ProductType } from "service/product/type";
+import { FORM_ITEM_RULE, workersGenderArray } from "config";
 
 export const Info = () => {
-  const [foodreadonly, setReadonly] = useState(false);
-  const [addreadonly, setAddReadonly] = useState(false);
-  //   const title =
-  //     (type === ProductType.event && "Event") ||
-  //     (type === ProductType.coupon && "Coupon") ||
-  //     ProductType.product;
+  // const [foodreadonly, setReadonly] = useState(false);
+  // const [addreadonly, setAddReadonly] = useState(false);
   return (
     <SectionContainer label="Ерөнхий мэдээлэл">
-      <div className="flex flex-row gap-2">
-        <SectionField
-          label="Ургийн овог"
-          children={
-            <ProFormText name={"lastname"} placeholder={"Ургийн овог"} />
-          }
-        />
-        <SectionField
-          label="Овог"
-          children={<ProFormText name={"firstname"} placeholder={"Овог"} />}
-        />
-      </div>
-      <div className="flex flex-row gap-2">
-        <SectionField
-          label="Нэр"
-          children={<ProFormText name={"description"} placeholder={"Нэр"} />}
-        />
-        <SectionField
-          label="Регистрийн дугаар"
-          children={
-            <ProFormText name={"description"} placeholder={"Регистр"} />
-          }
-        />
-      </div>
-      <SectionField
-        label="Хүйс"
-        children={
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormText
+            name={"family_name"}
+            placeholder={"Ургийн овог"}
+            label={"Ургийн овог"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormText
+            name={"last_name"}
+            placeholder={"Овог"}
+            label={"Овог"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+      </Row>
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormText name={"first_name"} placeholder={"Нэр"} label="Нэр" />
+        </Col>
+        <Col span={12}>
+          <ProFormText
+            name={"rd"}
+            placeholder={"Регистр"}
+            label="Регистрийн дугаар"
+            rules={
+              (FORM_ITEM_RULE(),
+              [
+                {
+                  pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
+                  message: "Энэ талбар РД байх ёстой",
+                },
+              ])
+            }
+          />
+        </Col>
+      </Row>
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormDatePicker
+            name={"birth_date"}
+            rules={FORM_ITEM_RULE()}
+            placeholder={"Огноо сонгох"}
+            label={"Төрсөн огноо"}
+            width={300}
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormSelect
+            name={"gender"}
+            options={workersGenderArray.map((el) => ({ ...el }))}
+            rules={FORM_ITEM_RULE()}
+            label="Хүйс"
+          />
+        </Col>
+      </Row>
+
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormText
+            name={"email"}
+            placeholder={"sample@example.cг"}
+            label="Цахим шуудан"
+            rules={
+              (FORM_ITEM_RULE(),
+              [
+                {
+                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                },
+              ])
+            }
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormText
+            name={"phone"}
+            placeholder={"Утас"}
+            fieldProps={{
+              addonBefore: "+976",
+            }}
+            rules={
+              (FORM_ITEM_RULE(),
+              [
+                {
+                  pattern: /^[1-9]{1}[0-9]{7}$/g,
+                  message: "Энэ талбар утасны дугаар байх ёстой",
+                },
+              ])
+            }
+            label="Утас"
+          />
+        </Col>
+      </Row>
+      <ProFormSwitch
+        name="is_disability"
+        label="Хөгжлийн бэрхшээлтэй эсэх"
+        style={{
+          display: "flex",
+        }}
+      />
+      <Row gutter={[24, 24]} style={{ marginTop: 15 }}>
+        <Col span={12}>
+          <ProFormText
+            rules={FORM_ITEM_RULE()}
+            name={"position"}
+            placeholder={"Албан тушаал"}
+            label="Албан тушаал"
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormDigit
+            name={"salary"}
+            rules={FORM_ITEM_RULE()}
+            placeholder={"Цалин"}
+            fieldProps={{
+              addonAfter: "₮",
+            }}
+            label="Үндсэн цалин"
+          />
+        </Col>
+      </Row>
+      {/* <Row gutter={[24, 24]}>
+        <Col span={8}>
+          <ProFormSelect
+            name={"description"}
+            placeholder={"Сонгоно уу"}
+            label="Үндсэн ажилтан эсэх"
+          />
+        </Col>
+        <Col span={8}>
           <ProFormSelect
             name={"category"}
             options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
             rules={FORM_ITEM_RULE()}
-            width={235}
+            label="Ангилал"
           />
-        }
-      />
-      <div className="flex flex-row gap-2">
-        <SectionField
-          label="Цахим шуудан"
-          children={
-            <ProFormText
-              name={"lastname"}
-              placeholder={"sample@example.cг"}
-              width={235}
-            />
-          }
-        />
-        <SectionField
-          label="Утас"
-          children={
-            <ProFormText
-              name={"firstname"}
-              placeholder={"Утас"}
-              fieldProps={{
-                addonBefore: "+976",
-              }}
-              width={235}
-            />
-          }
-        />
-      </div>
-      <SectionInlineField
-        label="Хөгжлийн бэрхшээлтэй эсэх"
-        children={
-          <Switch
-            // name={"ongoing-care"}
-            // label="Байнгын асаргаа шаардлагатай эсэх"
-            className=""
+        </Col>
+        <Col span={8}>
+          <ProFormSelect
+            name={"category"}
+            options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
+            rules={FORM_ITEM_RULE()}
+            label="Орон тоо"
           />
-        }
-      />
-      <div className="flex flex-row gap-2 mt-3">
-        <SectionField
-          label="Албан тушаал"
-          children={
-            <ProFormText
-              name={"lastname"}
-              placeholder={"Албан тушаал"}
-              width={235}
-            />
-          }
-        />
-        <SectionField
-          label="Үндсэн цалин"
-          children={
-            <ProFormText
-              name={"firstname"}
-              placeholder={"Цалин"}
-              fieldProps={{
-                addonAfter: "₮",
-              }}
-              width={235}
-            />
-          }
-        />
-      </div>
-      <div className="flex flex-row gap-2">
-        <SectionField
-          label="Үндсэн ажилтан эсэх"
-          children={
-            <ProFormSelect
-              name={"description"}
-              placeholder={"Сонгоно уу"}
-              width={235}
-            />
-          }
-        />
-        <SectionField
-          label="Ангилал"
-          children={
-            <ProFormSelect
-              name={"category"}
-              options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-              rules={FORM_ITEM_RULE()}
-              width={115}
-            />
-          }
-        />
-        <SectionField
-          label="Орон тоо"
-          children={
-            <ProFormSelect
-              name={"category"}
-              options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-              rules={FORM_ITEM_RULE()}
-              width={115}
-            />
-          }
-        />
-      </div>
-      <div className="flex flex-row gap-2 w-full mb-3">
+        </Col>
+      </Row> */}
+      {/* <div className="flex flex-row gap-2 w-full mb-3">
         <div className="w-[50%]">
           <SectionInlineField
             label="Хоол унааны мөнгө"
@@ -210,39 +215,30 @@ export const Info = () => {
                   fieldProps={{
                     addonAfter: "₮",
                   }}
-                  // width={250}
                 />
               }
             />
           )}
         </div>
-      </div>
-      <SectionField
+      </div> */}
+      {/* 
+      <ProFormText
+        name={"contribution"}
+        placeholder={"Шимтгэлийн хэмжээг оруулна уу."}
+        fieldProps={{
+          addonAfter: "₮",
+        }}
         label="Нийгмийн даатгалын шимтгэл"
-        children={
-          <ProFormText
-            name={"contribution"}
-            placeholder={"Шимтгэлийн хэмжээг оруулна уу."}
-            fieldProps={{
-              addonAfter: "₮",
-            }}
-            //   width={250}
-          />
-        }
-      />
-      <SectionField
+      /> */}
+      {/* 
+      <ProFormText
+        name={"all"}
+        placeholder={"Дүнг оруул"}
+        fieldProps={{
+          addonAfter: "₮",
+        }}
         label="Бүгд"
-        children={
-          <ProFormText
-            name={"all"}
-            placeholder={"Дүнг оруул"}
-            fieldProps={{
-              addonAfter: "₮",
-            }}
-            //   width={250}
-          />
-        }
-      />
+      /> */}
     </SectionContainer>
   );
 };

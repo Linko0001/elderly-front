@@ -1,6 +1,6 @@
 import { Avatar, Badge } from "antd";
 import React from "react";
-import { ListProps } from "service/workers";
+import { ListProps } from "service/workers/type";
 import GovBadge from "components/badge/workers";
 import RightContent from "../rightContent/index";
 import { Link } from "react-router-dom";

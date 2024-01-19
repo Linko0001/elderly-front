@@ -8,20 +8,20 @@ import { atomFormDashboard } from "../store";
 import DashboardAccessCard from "components/access-card";
 
 const DashboardSection: FC = () => {
-  // const { data, run, loading } = useRequest(dashboard.dashboardStats, {
-  //   manual: true,
-  //   onError: (err) =>
-  //     notification.error({
-  //       message: err.message,
-  //     }),
-  // });
+  const { data, run, loading } = useRequest(dashboard.dashboardStats, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
   const [form] = useAtom(atomFormDashboard);
 
   const fetch = (values?: any) => {
-    // run({
-    //   ...form,
-    //   ...values,
-    // });
+    run({
+      ...form,
+      ...values,
+    });
   };
 
   useEffect(() => {
@@ -34,9 +34,9 @@ const DashboardSection: FC = () => {
         <DashboardCard
           description="Үйлчилгээ үзүүлсэн тоо"
           label="Давхардсан тоогоор"
-          // amount={data?.total_merchants}
-          // percent={data?.merchant_percent}
-          // loading={loading}
+          amount={data?.total_merchants}
+          percent={data?.merchant_percent}
+          loading={loading}
         />
         <DashboardAccessCard
           description="Асрамжийн газрын хүртээмж"

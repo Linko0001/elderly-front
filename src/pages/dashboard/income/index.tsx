@@ -50,9 +50,6 @@ const IncomePage = () => {
     },
   ];
 
-  console.log(tab, "sdaaa");
-  console.log(MoneyTab, "sdaaa1");
-
   return (
     <div className="space-y-3">
       <FilterForm

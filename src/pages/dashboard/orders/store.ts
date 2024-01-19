@@ -14,7 +14,6 @@ export interface FilterFormType {
   gender?: string;
   current_city?: string;
   income_price?: string;
-
   merchant_ids?: number[];
   product_ids?: number[];
 }

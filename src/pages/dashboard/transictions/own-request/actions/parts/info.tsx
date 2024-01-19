@@ -7,7 +7,11 @@ import {
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { Button, Space, Switch } from "antd";
-import { SectionContainer, SectionField } from "components/index";
+import {
+  SectionContainer,
+  SectionField,
+  UploadDraggerButton,
+} from "components/index";
 import { SectionInlineField } from "components/modal/section";
 import { IProFormSelect } from "components/select";
 import {
@@ -45,13 +49,31 @@ export const Info = () => {
       <SectionField
         label="Шилжилтийн төрөл"
         children={
-          <ProFormSelect
-            name={"category"}
-            options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-            rules={FORM_ITEM_RULE()}
-            placeholder={"Сонгоно уу."}
-            // width={235}
+          <ProFormText
+            name={"бday"}
+            // placeholder={"Өөрийн хүсэлтээр гарах"}
+            disabled
+            initialValue={"Өөрийн хүсэлтээр гарах"}
+            //   width={250}
           />
+        }
+      />
+      <SectionField
+        label={"Шалтгаан"}
+        children={
+          <>
+            <ProFormTextArea
+              name="care-reason"
+              placeholder="Гарах болсон шалтгаан."
+              //   fieldProps={inputTextAreaProps}
+            />
+          </>
+        }
+      />
+      <SectionField
+        label="Файл хавсаргах"
+        children={
+          <UploadDraggerButton name={"bannerImages"} required={false} />
         }
       />
     </div>

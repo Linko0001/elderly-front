@@ -1,5 +1,5 @@
 import React from "react";
-import { RightContentType } from "service/workers";
+import { RightContentType } from "service/workers/type";
 import { CustomButton } from "pages/government/components/button";
 import { Badge, Cascader } from "antd";
 import EditIcon from "assets/icons/edit.svg";

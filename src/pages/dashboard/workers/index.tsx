@@ -1,276 +1,198 @@
-import { Card } from "antd";
-import React, { useState } from "react";
-import { RequestType } from "service/workers";
-import InfoIcon from "assets/icons/info-circle.svg";
-import All from "./tabs/all";
+import { useRequest } from "ahooks";
+import { Card, notification } from "antd";
+import { ExportButton, FilterForm, ITable } from "components/index";
 import { useAtom } from "jotai";
-import { atomProductForm } from "../products/store";
-import InitTableHeader from "components/table-header";
-import { ExportButton, FilterForm } from "components/index";
+import { FC, useEffect, useState } from "react";
 import { exportFromTable } from "utils/export";
-import CustomPagination from "components/pagination";
+import InitTableHeader from "components/table-header";
+import { UpdateService } from "./actons/update";
+import { DetailService } from "./actons/detail";
 import { CreateService } from "./actons/create";
+import workers from "service/workers";
+import { WorkerList } from "service/workers/type";
+import { atomWorkersForm } from "./store";
+import dayjs from "dayjs";
 
-const data = [
-  {
-    image: "BE",
-    name: "Battulga",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    email: "tugsking2002@gmail.com",
-    state: 0,
-    phone: "95614460",
-    date: Date.now(),
-    id: 12,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    surname: "Enkhtur",
-    email: "tugsking2002@gmail.com",
-    registrationNumber: "МИ95091515",
-    state: 1,
-    phone: "95614460",
-    date: Date.now(),
-    id: 95,
-  },
-  {
-    image: "BE",
-    phone: "95614460",
-    name: "Battulga",
-    surname: "Enkhtur",
-    email: "tugsking2002@gmail.com",
-    registrationNumber: "МИ95091515",
-    state: 2,
-    date: Date.now(),
-    id: 92,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    phone: "95614460",
-    surname: "Enkhtur",
-    email: "tugsking2002@gmail.com",
-    registrationNumber: "МИ95091515",
-    state: 3,
-    date: Date.now(),
-    id: 90,
-  },
-  {
-    image: "BE",
-    phone: "95614460",
-    name: "Battulga",
-    surname: "Enkhtur",
-    email: "tugsking2002@gmail.com",
-    registrationNumber: "МИ95091515",
-    state: 4,
-    date: Date.now(),
-    id: 89,
-  },
-  {
-    image: "BE",
-    phone: "95614460",
-    name: "Battulga",
-    surname: "Enkhtur",
-    email: "tugsking2002@gmail.com",
-    registrationNumber: "МИ95091515",
-    state: 4,
-    date: Date.now(),
-    id: 36,
-  },
-  {
-    image: "BE",
-    phone: "95614460",
-    name: "Battulga",
-    email: "tugsking2002@gmail.com",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 0,
-    date: Date.now(),
-    id: 15,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    email: "tugsking2002@gmail.com",
-    phone: "95614460",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 0,
-    date: Date.now(),
-    id: 25,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    email: "tugsking2002@gmail.com",
-    phone: "95614460",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 1,
-    date: Date.now(),
-    id: 34,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    phone: "95614460",
-    email: "tugsking2002@gmail.com",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 2,
-    date: Date.now(),
-    id: 56,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    email: "tugsking2002@gmail.com",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 3,
-    phone: "95614460",
-    date: Date.now(),
-    id: 67,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    email: "tugsking2002@gmail.com",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 5,
-    date: Date.now(),
-    phone: "95614460",
-    id: 13,
-  },
-  {
-    image: "BE",
-    email: "tugsking2002@gmail.com",
-    name: "Battulga",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 4,
-    phone: "95614460",
-    date: Date.now(),
-    id: 54,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    email: "tugsking2002@gmail.com",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 4,
-    phone: "95614460",
-    date: Date.now(),
-    id: 34,
-  },
-  {
-    image: "BE",
-    name: "Battulga",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    email: "tugsking2002@gmail.com",
-    state: 0,
-    date: Date.now(),
-    phone: "95614460",
-    id: 22,
-  },
-  {
-    image: "BE",
-    email: "tugsking2002@gmail.com",
-    name: "Battulga",
-    surname: "Enkhtur",
-    registrationNumber: "МИ95091515",
-    state: 6,
-    phone: "95614460",
-    id: 21,
-    date: Date.now(),
-  },
-];
-const items = [
-  {
-    key: RequestType.decide,
-    label: "Шийдвэрлэх",
-    title: "20",
-  },
-  {
-    key: RequestType.saved,
-    label: "Хадгалсан",
-    title: "12",
-    icon: InfoIcon,
-  },
-  {
-    key: RequestType.putOnHold,
-    label: "Хүлээлэгт оруулсан",
-    title: "6",
-  },
-  {
-    key: RequestType.migration,
-    label: "Шилжилт хөдөлгөөн",
-    title: "2",
-  },
-  {
-    key: RequestType.decided,
-    label: "Шийдвэрлэсэн",
-  },
-];
-const WorkersPage: React.FC = () => {
-  const [form] = useAtom(atomProductForm);
+const WorkersPage: FC = () => {
+  const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
-  console.log(create, "llr");
+
+  const list = useRequest(workers.getWorkers, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  useEffect(() => {
+    console.log("formchiyawa");
+    run();
+  }, [form]);
+
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
+
+  console.log(list.data, "list");
   return (
-    <div className={`flex flex-col gap-4`}>
+    <div className="flex flex-col gap-4">
       <FilterForm
         initialValues={{
           ...form,
         }}
+        setSelectedDate={setForm}
       />
-      <div className="w-full custom-ant-card-padding-remove">
-        <Card className="custom-ant-card-padding-remove">
-          <div className="p-4 pb-0">
-            <InitTableHeader
-              addButtonName="Нэмэх"
-              customHeaderTitle="Ажилчдын жагсаалт"
-              setCreate={setCreate}
-              toolbarItems={
-                <div className="flex">
-                  <ExportButton
-                    onClick={() => {
-                      exportFromTable(
-                        ["Ажилчдын жагсаалт"],
-                        window.document.getElementById(
-                          "main-table"
-                        ) as HTMLElement,
-                        window
-                      );
-                    }}
-                  />
+      <Card className="custom-ant-card-padding-remove">
+        <div className="p-4 pb-0">
+          <InitTableHeader
+            addButtonName="Нэмэх"
+            customHeaderTitle="Ажилчдын жагсаалт"
+            searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+            setCreate={setCreate}
+            refresh={() => list.run({ ...form })}
+            toolbarItems={
+              <div className="flex">
+                <ExportButton
+                  onClick={() => {
+                    exportFromTable(
+                      ["Ажилчдын жагсаалт"],
+                      window.document.getElementById(
+                        "main-table"
+                      ) as HTMLElement,
+                      window
+                    );
+                  }}
+                />
+              </div>
+            }
+          />
+        </div>
+        <ITable<WorkerList>
+          total={list.data?.total}
+          loading={list.loading}
+          dataSource={list?.data?.items ?? []}
+          refresh={(values) => list.run({ ...form, ...values })}
+          scroll={{ x: 1300 }}
+          UpdateComponent={UpdateService}
+          form={form}
+          setForm={setForm}
+          columns={[
+            {
+              dataIndex: "family_name",
+              title: "Ургийн овог",
+              align: "left",
+              render: (_, record) => (
+                <div className="flex gap-2">
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record.family_name}
+                  </span>
                 </div>
-              }
-            />
-            <All data={data} />
-          </div>
-
-          <CustomPagination />
-        </Card>
-      </div>
-      {create && (
-        <CreateService
-          open={create || false}
-          onCancel={() => setCreate?.(false)}
-          // onFinish={() => {
-          //   setCreate?.(false);
-          //   refresh &&
-          //     refresh({
-          //       ...pageData,
-          //       page: pageData.page ? pageData.page - 1 : 0,
-          //     });
-          // }}
-          // details={details}
+              ),
+            },
+            {
+              dataIndex: "first_name",
+              title: "Овог",
+              align: "left",
+              render: (_, record) => (
+                <div className="flex gap-2">
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record.first_name}
+                  </span>
+                </div>
+              ),
+            },
+            {
+              dataIndex: "last_name",
+              title: "Нэр",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.last_name}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "email",
+              title: "Төрсөн огноо",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {dayjs(record.birth_date).format("YYYY-MM-DD")}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "rd",
+              title: "Регистрийн дугаар",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.rd}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "gender",
+              title: "Хүйс",
+              width: 80,
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.gender === "male" ? "Эр" : "Эм"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "phone",
+              title: "Утасны дугаар",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.phone}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "position",
+              title: "Албан тушаал",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.position}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "email",
+              title: "Ажилтны төрөл",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.type || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "phone",
+              title: "Ажилласан жил",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.year || "-"}
+                </span>
+              ),
+            },
+          ]}
+          DetailComponent={DetailService}
+          CreateComponent={CreateService}
+          create={create as boolean}
+          setCreate={setCreate}
+          RemoveModelConfig={{
+            action: workers.deleteWorkers,
+            config: (record) => ({
+              uniqueKey: record?.id,
+              display: record?.first_name,
+              title: "Remove",
+            }),
+          }}
         />
-      )}
+      </Card>
     </div>
   );
 };

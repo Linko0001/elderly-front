@@ -6,7 +6,7 @@ const tokenKey = "app.token";
 const userKey = "app.user";
 namespace auth {
   export const login = (body?: any) =>
-    http.post<LoginResponse>("admin/auth/login", {
+    http.post<LoginResponse>("carecenter/auth/login", {
       body,
     });
   // export const singOut = () => auth.signOut();
@@ -19,7 +19,7 @@ namespace auth {
   export const getToken = () => localStorage.getItem(tokenKey);
 
   export const info = () =>
-    http.get<Admin>("admin/auth/info", { hasAuth: true });
+    http.get<Admin>("carecenter/auth/info", { hasAuth: true });
 
   export const rememberUser = (values: LoginData) => {
     if (values.remember) {

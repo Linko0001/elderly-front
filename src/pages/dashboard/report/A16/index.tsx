@@ -23,8 +23,12 @@ import {
   ProductColumnLimitation,
   RegisterID,
 } from "../column";
+import { useAtom } from "jotai";
+import { atomWorkersForm } from "pages/dashboard/workers/store";
+import workers from "service/workers";
 
 const DieInformation: React.FC = () => {
+  const [form, setForm] = useAtom(atomWorkersForm);
   const [data, setData] = useState<any>();
   const [filter, setFilter] = useState<any>({
     page: 0,
@@ -44,6 +48,26 @@ const DieInformation: React.FC = () => {
     };
     fetchData();
   }, []);
+  const list = useRequest(workers.getWorkers, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  useEffect(() => {
+    console.log("formchiyawa");
+    run();
+  }, [form]);
+
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
+
   // const [filter, setFilter] = useState<any>({
   //   page: 0,
   //   pageSize: 20,
@@ -76,6 +100,7 @@ const DieInformation: React.FC = () => {
         <InitTableHeader
           customHeaderTitle="Нас барсан асруулагчын мэдээ"
           hideCreate
+          refresh={() => list.run({ ...form })}
           toolbarItems={
             <div className="flex">
               <ExportButton
@@ -91,13 +116,16 @@ const DieInformation: React.FC = () => {
           }
         />
       </div>
-      <ITable<Offer>
-        dataSource={data}
+      <ITable<any>
         scroll={{ x: 2000 }}
         hideAction
         // loading={list.loading}
-        total={data?.length}
+        dataSource={list?.data?.items ?? []}
+        total={list.data?.total}
+        loading={list.loading}
+        form={form}
         // refresh={(values) => run(values)}
+        refresh={(values) => list.run({ ...form, ...values })}
         columns={[
           FamilyName,
           LastName,

@@ -1,14 +1,22 @@
 import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
-import { createContext, useContext, useEffect, useReducer } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useReducer,
+  useState,
+} from "react";
 import auth from "service/auth";
 import { Action, AuthContextType, AuthReducerType } from "./type";
+import { Admin } from "service/auth/type";
 
 type Props = {
   children: any;
 };
 
 const reducer: AuthReducerType = (state, action) => {
+  console.log(state, action[1], "jjjjj");
   switch (action[0]) {
     case Action.SIGN_IN:
       return { ...state, user: action[1], authorized: true };
@@ -22,31 +30,31 @@ const reducer: AuthReducerType = (state, action) => {
 };
 
 const AuthContext = createContext<AuthContextType>([
-  { authorized: true, init: false },
+  { authorized: false, init: false },
   () => {},
 ]);
 
 export const AuthProvider = ({ children }: Props) => {
   const [state, setState] = useReducer(reducer, {
-    authorized: true,
+    authorized: false,
     init: true,
   });
-  // const _info = useRequest(auth.info, {
-  //   manual: true,
-  //   onSuccess: (data) => {
-  //     setState([Action.SIGN_IN, data]);
-  //     setState([Action.INIT, true]);
-  //   },
-  //   onError: () => {
-  //     auth.removeToken();
-  //     setState([Action.SIGN_OUT]);
-  //     setState([Action.INIT, true]);
-  //   },
-  // });
+  const _info = useRequest(auth.info, {
+    manual: true,
+    onSuccess: (data) => {
+      setState([Action.SIGN_IN, data]);
+      setState([Action.INIT, true]);
+    },
+    onError: () => {
+      auth.removeToken();
+      setState([Action.SIGN_OUT]);
+      setState([Action.INIT, true]);
+    },
+  });
 
-  // useEffect(() => {
-  //   _info.run();
-  // }, []);
+  useEffect(() => {
+    _info.run();
+  }, []);
 
   return (
     <AuthContext.Provider value={[state, setState]}>

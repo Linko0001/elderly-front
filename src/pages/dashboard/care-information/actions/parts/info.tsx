@@ -1,22 +1,11 @@
 import {
   ProFormDatePicker,
-  ProFormDateTimePicker,
-  ProFormItem,
   ProFormSelect,
   ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
-import { Button, Space } from "antd";
 import { SectionContainer, SectionField } from "components/index";
-import { IProFormSelect } from "components/select";
-import {
-  FORM_ITEM_RULE,
-  PRODUCT_CATEGORY_ARRAY,
-  SERVICE_STATUS_ARRAY,
-} from "config";
-import merchantService from "service/merchantService";
-import { ServiceStatusType } from "service/merchantService/type";
-import { ProductType } from "service/product/type";
+import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 
 export const Info = () => {
   //   const title =
@@ -26,17 +15,18 @@ export const Info = () => {
   return (
     <SectionContainer label="Ерөнхий мэдээлэл">
       <div className="flex flex-row gap-2">
-        <SectionField
+        <ProFormText
+          name={"lastname"}
+          placeholder={"Овог"}
           label="Асруулагчийн овог"
-          children={
-            <ProFormText name={"lastname"} placeholder={"Овог"} width={250} />
-          }
+          // width={250}
         />
-        <SectionField
+
+        <ProFormText
+          name={"firstname"}
+          placeholder={"Нэр"}
+          width={250}
           label="Асруулагчийн нэр"
-          children={
-            <ProFormText name={"firstname"} placeholder={"Нэр"} width={250} />
-          }
         />
       </div>
       <div className="flex flex-row gap-2">

@@ -3,7 +3,7 @@ import { FilterForm } from "components/filter";
 import React, { useMemo } from "react";
 import List from "../../components/list";
 import moment from "moment";
-import { CardData } from "service/workers";
+import { CardData } from "service/workers/type";
 
 type DecidedType = {
   data: CardData[];

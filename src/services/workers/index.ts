@@ -1,54 +1,31 @@
-export enum RequestType {
-  decide = "decide",
-  saved = "saved",
-  putOnHold = "putOnHold",
-  migration = "migration",
-  decided = "decided",
-}
-export enum DetailType {
-  history = "historyOfMigration",
-  case = "personalCase",
-  plan = "developmentPlan",
-  pension = "Pension information",
-  food = "Food card",
-  diagnostic = "Diagnostic card",
-}
-export enum CaregiverType {
-  all = "all",
-  died = "died",
-  forcedReleace = "forcedReleace",
-  putOnHold = "putOnHold",
-  registered = "regitered",
-  releasedOwnRequest = "releasedOwnRequest",
-  saved = "saved",
-  takingCare = "takingCare",
+import { PaginationResponse, SuccessResponse } from "types";
+import http from "..";
+import { WorkerList } from "./type";
+
+namespace workers {
+  export const create = (body: any) =>
+    http.post("/carecenter/employee", {
+      hasAuth: true,
+      body,
+    });
+  export const getWorkers = (body: any) =>
+    http.post<PaginationResponse<WorkerList>>("/carecenter/employee/list", {
+      hasAuth: true,
+      body,
+    });
+  export const getUser = (id: any) =>
+    http.get(`/user/${id}`, {
+      hasAuth: true,
+    });
+  export const updateWorkers = (body: any, id: number) =>
+    http.put(`/carecenter/employee/${id}`, {
+      hasAuth: true,
+      body,
+    });
+  export const deleteWorkers = (id: number) =>
+    http.del<SuccessResponse>(`/carecenter/employee/${id}`, {
+      hasAuth: true,
+    });
 }
 
-export type ListProps = {
-  id?: number;
-  image?: string;
-  name?: string;
-  phone?: string;
-  surname?: string;
-  email?: string;
-  registrationNumber?: string;
-  state?: Number;
-  date?: any;
-};
-
-export type RightContentType = {
-  state?: Number;
-  date?: any;
-};
-
-export interface CardData {
-  id?: number;
-  image?: string;
-  email?: string;
-  phone?: string;
-  name?: string;
-  surname?: string;
-  registrationNumber?: string;
-  state?: Number;
-  date?: any;
-}
+export default workers;

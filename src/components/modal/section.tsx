@@ -9,7 +9,9 @@ export const SectionContainer = ({ label, children }: Props) => {
   return (
     <Row>
       <Col span={24}>
-        <div className="text-[#1D2939] text-lg font-medium mb-3">{label}</div>
+        <div className="text-[#1D2939] text-lg font-medium mb-3 my-0">
+          {label}
+        </div>
       </Col>
       <Col span={24}>{children}</Col>
     </Row>

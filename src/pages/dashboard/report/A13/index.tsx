@@ -85,7 +85,8 @@ const SalaryInformation: React.FC = () => {
         scroll={{ x: 2000 }}
         dataSource={data}
         // loading={list.loading}
-        total={data?.length}
+        // total={data?.length}
+        total={100000}
         hideAction
         // refresh={(values) => run(values)}
         columns={[

@@ -1,5 +1,5 @@
 import moment from "moment";
-import { CardData } from "service/workers";
+import { CardData } from "service/workers/type";
 import List from "../../components/list";
 type SavedType = {
   data: CardData[];

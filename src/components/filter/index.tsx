@@ -9,6 +9,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { FilterDeadline, FilterFormButton } from "types";
 import { FiCalendar } from "react-icons/fi";
 import { RiFilter3Fill } from "react-icons/ri";
+import { calculateDeadlineDate } from "utils/index";
 
 type Props = ProFormProps & {
   customHeadFilters?: React.ReactNode;
@@ -17,6 +18,8 @@ type Props = ProFormProps & {
   customState?: React.ReactNode;
   showGroupButton?: boolean;
   hideDatePicker?: boolean;
+  selectedDate?: string;
+  setSelectedDate?: Function;
 };
 export const FilterForm = ({
   showGroupButton = true,
@@ -29,38 +32,39 @@ export const FilterForm = ({
   ...rest
 }: Props) => {
   const [isCustomDate, setCustomDate] = useState(false);
-  const [isSelectedDate, setSelectedDate] = useState(false);
+
+  const [isSelectedDate, setIsSelectedDate] = useState(false);
 
   const buttons: FilterFormButton[] = [
     {
       value: FilterDeadline.FullHours,
       label: "24 цаг",
-      onChange: () => setSelectedDate(false),
+      onChange: () => setIsSelectedDate(false),
     },
     {
       value: FilterDeadline.Week,
       label: "7 хоног",
-      onChange: () => setSelectedDate(false),
+      onChange: () => setIsSelectedDate(false),
     },
     {
       value: FilterDeadline.Month,
       label: "30 хоног",
-      onChange: () => setSelectedDate(false),
+      onChange: () => setIsSelectedDate(false),
     },
     {
       value: FilterDeadline.ThreeMonth,
       label: "3 сар",
-      onChange: () => setSelectedDate(false),
+      onChange: () => setIsSelectedDate(false),
     },
     {
       value: FilterDeadline.SixMonth,
       label: "6 сар",
-      onChange: () => setSelectedDate(false),
+      onChange: () => setIsSelectedDate(false),
     },
     {
       value: FilterDeadline.Year,
       label: "1 жил",
-      onChange: () => setSelectedDate(false),
+      onChange: () => setIsSelectedDate(false),
     },
     {
       value: FilterDeadline.All,
@@ -97,8 +101,22 @@ export const FilterForm = ({
             name={"deadline"}
             radioType="button"
             fieldProps={{
-              onChange: () => setSelectedDate(false),
+              onChange: (e) => {
+                setIsSelectedDate(false);
+                rest.setSelectedDate?.({
+                  ...initialValues,
+                  sortDate: {
+                    start_day: calculateDeadlineDate(e.target.value)?.map(
+                      (el) => el.format("YYYY-MM-DD")
+                    )[0],
+                    end_day: calculateDeadlineDate(e.target.value)?.map((el) =>
+                      el.format("YYYY-MM-DD")
+                    )[1],
+                  },
+                });
+              },
               size: "large",
+              // value: ,
             }}
             options={buttons?.map((el) => ({ ...el }))}
             initialValue={FilterDeadline.Month}
@@ -127,7 +145,7 @@ export const FilterForm = ({
                   suffixIcon: <FiCalendar className="text-gray-700 text-xl" />,
                   onChange(_, formatString) {
                     if (formatString.length === 2) {
-                      setSelectedDate(true);
+                      setIsSelectedDate(true);
                     }
                   },
                 }}

@@ -1,4 +1,4 @@
-import { CardData } from "service/workers";
+import { CardData } from "service/workers/type";
 import List from "../../components/list";
 import moment from "moment";
 type PutOnHoldType = {

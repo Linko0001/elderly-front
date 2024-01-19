@@ -1,6 +1,6 @@
 import moment from "moment";
 import React from "react";
-import { CardData } from "service/workers";
+import { CardData } from "service/workers/type";
 import List from "../../components/list";
 type DiedType = {
   data: CardData[];
