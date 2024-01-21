@@ -10,8 +10,15 @@ export interface LoginResponse {
 }
 
 export interface Admin {
+  token?: String;
+  user?: User;
+}
+
+export interface User {
+  organization_name?: String;
+  logo?: any;
+  id?: number;
   email: string;
   firstName: string;
-  id: string;
   lastName: string;
 }

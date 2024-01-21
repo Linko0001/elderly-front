@@ -1,64 +1,40 @@
 import { ITable } from "components/table";
 import React from "react";
-import offer from "service/report";
-import { Offer } from "service/report/types";
-import { useEffect, useState } from "react";
-import { useDebounceFn, useRequest } from "ahooks";
-import { Card, Avatar } from "antd";
-import { OfferCategory, OfferCategoryArray } from "service/report/types";
+import { useEffect } from "react";
+import { useRequest } from "ahooks";
+import { Card, notification } from "antd";
 import InitTableHeader from "components/table-header";
 import { ExportButton } from "components/index";
 import { exportFromTable } from "utils/export";
-import {
-  RegisterID,
-  Gender,
-  ProductColumnLimitation,
-  FirstName,
-  LastName,
-  FamilyName,
-} from "../column";
-
-const SalaryInformation: React.FC = () => {
-  const [data, setData] = useState<any>();
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
+import { RegisterID, Gender, FirstName, LastName, FamilyName } from "../column";
+import { A13TYPE } from "service/report/A13/type";
+import reportA13 from "service/report/A13";
+interface SalaryInformationProps {
+  form: any;
+  setForm: Function;
+}
+const SalaryInformation: React.FC<SalaryInformationProps> = ({
+  form,
+  setForm,
+}) => {
+  const list = useRequest(reportA13.getReportA13, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
   });
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-  // const list = useRequest(offer.list, {
-  //   manual: true,
-  //   onError: (err) => notification.error({ message: err.message }),
-  // });
+    run();
+  }, [form]);
 
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...filter,
-  //     ...values,
-  //     limit: values?.pageSize,
-  //     created_at: filter.full_date,
-  //   });
-  // };
-
-  const debounceSet = useDebounceFn((values) => setFilter(values), {
-    wait: 500,
-  });
-
-  // useEffect(() => {
-  //   run();
-  // }, [filter]);
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
 
   return (
     <Card className="custom-ant-card-padding-remove">
@@ -66,6 +42,8 @@ const SalaryInformation: React.FC = () => {
         <InitTableHeader
           customHeaderTitle="Цалин хөслний мэдээлэл"
           hideCreate
+          searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+          refresh={() => list.run({ ...form })}
           toolbarItems={
             <div className="flex">
               <ExportButton
@@ -81,30 +59,31 @@ const SalaryInformation: React.FC = () => {
           }
         />
       </div>
-      <ITable<any>
-        scroll={{ x: 2000 }}
-        dataSource={data}
-        // loading={list.loading}
-        // total={data?.length}
-        total={100000}
+      <ITable<A13TYPE>
+        scroll={{ x: 1300 }}
+        loading={list.loading}
+        dataSource={list?.data?.items ?? []}
+        total={list.data?.total ?? 1}
         hideAction
-        // refresh={(values) => run(values)}
+        setForm={setForm}
+        refresh={(values) => list.run({ ...form, ...values })}
         columns={[
           FamilyName,
           LastName,
           FirstName,
           RegisterID,
           Gender,
-          ProductColumnLimitation,
           {
-            width: 100,
             dataIndex: "list_order",
             title: "Утасны дугаар",
           },
           {
-            width: 100,
             dataIndex: "list_order",
             title: "Албан тушаал",
+          },
+          {
+            dataIndex: "list_order",
+            title: "Ажилтны төрөл",
           },
           {
             // width: 130,
@@ -112,39 +91,24 @@ const SalaryInformation: React.FC = () => {
             title: "Ажилд орсон огноо",
           },
           {
-            width: 150,
             dataIndex: "list_order",
             title: "Нийт ажилласан жил",
           },
           {
-            width: 120,
             dataIndex: "list_order",
             title: "Ажилласан жил",
           },
           {
-            width: 100,
             dataIndex: "list_order",
             title: "Үндсэн цалин",
           },
           {
-            width: 100,
             dataIndex: "list_order",
-            title: "Шагналт цалин",
+            title: "Нэмэгдэл цалин",
           },
           {
-            width: 100,
             dataIndex: "list_order",
             title: "Хоол, унаа",
-          },
-          {
-            width: 100,
-            dataIndex: "list_order",
-            title: "Түлээ, нүүрс",
-          },
-          {
-            width: 100,
-            dataIndex: "list_order",
-            title: "Бусад нэмэгдэл",
           },
         ]}
       />

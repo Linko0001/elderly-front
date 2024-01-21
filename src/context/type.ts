@@ -2,7 +2,7 @@ import { Admin } from "service/auth/type";
 
 export interface DataType {
   authorized?: boolean;
-  user?: Admin;
+  user?: any;
   init: boolean;
 }
 export enum Action {

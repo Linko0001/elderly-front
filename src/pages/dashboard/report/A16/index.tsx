@@ -1,54 +1,22 @@
 import { ITable } from "components/table";
 import React from "react";
-import offer from "service/report";
-import { Offer } from "service/report/types";
-import { useEffect, useState } from "react";
-import { useDebounceFn, useRequest } from "ahooks";
-import { Tabs, Tooltip, notification, Card } from "antd";
-import {
-  FilterReportButton,
-  FilterTypeline,
-  OfferCategory,
-  OfferCategoryArray,
-  OfferType,
-} from "service/report/types";
+import { useEffect } from "react";
+import { useRequest } from "ahooks";
+import { notification, Card } from "antd";
 import InitTableHeader from "components/table-header";
 import { ExportButton } from "components/index";
 import { exportFromTable } from "utils/export";
-import {
-  FamilyName,
-  FirstName,
-  Gender,
-  LastName,
-  ProductColumnLimitation,
-  RegisterID,
-} from "../column";
-import { useAtom } from "jotai";
-import { atomWorkersForm } from "pages/dashboard/workers/store";
-import workers from "service/workers";
+import { FamilyName, FirstName, Gender, LastName, RegisterID } from "../column";
+import reportA16 from "service/report/A16";
+import { A16TYPE } from "service/report/A16/type";
 
-const DieInformation: React.FC = () => {
-  const [form, setForm] = useAtom(atomWorkersForm);
-  const [data, setData] = useState<any>();
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
-  });
+interface DieInformation {
+  form: any;
+  setForm: Function;
+}
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-  const list = useRequest(workers.getWorkers, {
+const DieInformation: React.FC<DieInformation> = ({ form, setForm }) => {
+  const list = useRequest(reportA16.getReportA16, {
     manual: true,
     onError: (err) =>
       notification.error({
@@ -57,7 +25,6 @@ const DieInformation: React.FC = () => {
   });
 
   useEffect(() => {
-    console.log("formchiyawa");
     run();
   }, [form]);
 
@@ -68,38 +35,13 @@ const DieInformation: React.FC = () => {
     });
   };
 
-  // const [filter, setFilter] = useState<any>({
-  //   page: 0,
-  //   pageSize: 20,
-  // });
-  // const list = useRequest(offer.list, {
-  //   manual: true,
-  //   onError: (err) => notification.error({ message: err.message }),
-  // });
-
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...filter,
-  //     ...values,
-  //     limit: values?.pageSize,
-  //     created_at: filter.full_date,
-  //   });
-  // };
-
-  // const debounceSet = useDebounceFn((values) => setFilter(values), {
-  //   wait: 500,
-  // });
-
-  // useEffect(() => {
-  //   run();
-  // }, [filter]);
-
   return (
     <Card className="custom-ant-card-padding-remove">
       <div className="p-4 pb-0">
         <InitTableHeader
           customHeaderTitle="Нас барсан асруулагчын мэдээ"
           hideCreate
+          searchPlaceHolder="Овог, нэр , регистрийн дугаар"
           refresh={() => list.run({ ...form })}
           toolbarItems={
             <div className="flex">
@@ -116,15 +58,14 @@ const DieInformation: React.FC = () => {
           }
         />
       </div>
-      <ITable<any>
-        scroll={{ x: 2000 }}
+      <ITable<A16TYPE>
+        scroll={{ x: 1300 }}
         hideAction
-        // loading={list.loading}
+        loading={list.loading}
         dataSource={list?.data?.items ?? []}
         total={list.data?.total}
-        loading={list.loading}
         form={form}
-        // refresh={(values) => run(values)}
+        setForm={setForm}
         refresh={(values) => list.run({ ...form, ...values })}
         columns={[
           FamilyName,
@@ -132,36 +73,10 @@ const DieInformation: React.FC = () => {
           FirstName,
           RegisterID,
           Gender,
-          ProductColumnLimitation,
           {
             width: 150,
             dataIndex: "list_order",
-            title: "Аймаг / Нийслэл",
-          },
-          {
-            // width: 100,
-            dataIndex: "list_order",
-            title: "Сум / Дүүрэг",
-          },
-          {
-            // width: 130,
-            dataIndex: "list_order",
-            title: "Баг / Хороо",
-          },
-          {
-            width: 150,
-            dataIndex: "list_order",
-            title: "Гудамж / Хороолол",
-          },
-          {
-            width: 120,
-            dataIndex: "list_order",
-            title: "Байшин / Байр",
-          },
-          {
-            width: 190,
-            dataIndex: "list_order",
-            title: "Хашаа / Хаалганы  дугаар",
+            title: "Ирсэн огноо",
           },
           {
             // width: 100,
@@ -169,22 +84,22 @@ const DieInformation: React.FC = () => {
             title: "Нас барсан огноо",
           },
           {
-            // width: 100,
+            // width: 130,
             dataIndex: "list_order",
             title: "Шалтгаан",
           },
           {
-            // width: 150,
+            width: 150,
             dataIndex: "list_order",
             title: "Тайлбар",
           },
           {
-            // width: 150,
+            width: 120,
             dataIndex: "list_order",
             title: "Шүүх эмнэлэгт",
           },
           {
-            // width: 150,
+            width: 120,
             dataIndex: "list_order",
             title: "Оршуулгын ажил",
           },

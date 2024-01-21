@@ -10,7 +10,7 @@ import { DetailService } from "./actons/detail";
 import { CreateService } from "./actons/create";
 import workers from "service/workers";
 import { WorkerList } from "service/workers/type";
-import { atomWorkersForm } from "./store";
+import { atomWorkersForm } from "../../../utils/store";
 import dayjs from "dayjs";
 
 const WorkersPage: FC = () => {
@@ -19,6 +19,9 @@ const WorkersPage: FC = () => {
 
   const list = useRequest(workers.getWorkers, {
     manual: true,
+    onSuccess: (hello) => {
+      console.log(hello, "hello");
+    },
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -26,7 +29,6 @@ const WorkersPage: FC = () => {
   });
 
   useEffect(() => {
-    console.log("formchiyawa");
     run();
   }, [form]);
 
@@ -37,7 +39,6 @@ const WorkersPage: FC = () => {
     });
   };
 
-  console.log(list.data, "list");
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
@@ -100,7 +101,7 @@ const WorkersPage: FC = () => {
               render: (_, record) => (
                 <div className="flex gap-2">
                   <span className="text-xs text-[#475467] font-normal">
-                    {record.first_name}
+                    {record.last_name}
                   </span>
                 </div>
               ),
@@ -110,7 +111,7 @@ const WorkersPage: FC = () => {
               title: "Нэр",
               render: (_, record) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {record.last_name}
+                  {record.first_name}
                 </span>
               ),
             },

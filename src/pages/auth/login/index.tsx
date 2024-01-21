@@ -5,10 +5,11 @@ import ProForm, {
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
-import { useAuthContext } from "context/auth";
+import { FORM_ITEM_RULE } from "config";
+import { AuthContext, useAuthContext } from "context/auth";
 import { Action } from "context/type";
 import { AuthErrorCodes } from "firebase/auth";
-import { FC, useRef, useState } from "react";
+import { FC, useContext, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import auth from "service/auth";
 import { LoginData } from "service/auth/type";
@@ -17,6 +18,8 @@ import { authService } from "service/firebase";
 const Login: FC = () => {
   // const [loading, setLoading] = useState(false);
   const formRef = useRef<ProFormInstance<LoginData>>();
+  // const [state, setState] = useContext(AuthContext);
+  // console.log(state, "kksda");
   const [, setAuth] = useAuthContext();
   const userData = auth.getRememberUser();
   const navigate = useNavigate();
@@ -27,7 +30,7 @@ const Login: FC = () => {
       setAuth([Action.SIGN_IN, data.user]);
       navigate("/dashboard/dashboard");
       notification.success({
-        message: "Success",
+        message: "Амжилттай нэвтэрлээ",
       });
     },
     onError: (err) => {
@@ -37,7 +40,7 @@ const Login: FC = () => {
     },
   });
   return (
-    <div style={{ maxWidth: 380 }} className="bg-white rounded-xl p-6">
+    <div style={{ maxWidth: 400 }} className="bg-white rounded-xl">
       <div className="align-left flex justify-start">
         <img src="/images/logo.jpg" alt="logo" style={{ borderRadius: 1000 }} />
       </div>
@@ -72,18 +75,22 @@ const Login: FC = () => {
         }}
       >
         <div className="text-3xl font-semibold mb-3 ml-0 pl-0">Нэвтрэх</div>
-        <div className="space-y-5">
+        <div className="space-y-1">
           <ProFormText
             width="md"
             name="email"
             placeholder="И-мэйл"
             label="Нэвтрэх и-мэйл"
             fieldProps={{ size: "large" }}
-            rules={[
-              {
-                message: "Email is required!",
-              },
-            ]}
+            rules={
+              (FORM_ITEM_RULE(),
+              [
+                {
+                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                },
+              ])
+            }
           />
           <ProFormText.Password
             width="md"
@@ -96,6 +103,11 @@ const Login: FC = () => {
                 message: "Password is required!",
               },
             ]}
+            extra={
+              <div className="text-[#475467] text-sm mt-1">
+                Хамгийн багадаа 8 тэмдэгт оруулна уу.
+              </div>
+            }
           />
           <div className="flex items-center space-x-3 custom-ant-item-margin-remove">
             <ProFormCheckbox
@@ -106,7 +118,7 @@ const Login: FC = () => {
                 marginBottom: 0,
               }}
               fieldProps={{
-                className: "mb-0 pb-0",
+                className: "mb-0 pb-0 mt-0 pt-0",
               }}
             />
             <label htmlFor="remember" className="text-gray-700">

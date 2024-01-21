@@ -24,7 +24,6 @@ export const DetailService = ({
   detail,
   open,
 }: ActionComponentProps<MerchantService>) => {
-  console.log(detail, "sdaaymbe");
   return (
     <IModalForm
       title="Асруулагчийн дэлгэрэнгүй мэдээлэл"
@@ -32,7 +31,7 @@ export const DetailService = ({
       open={open}
       modalProps={{ onCancel }}
     >
-      <div>sdaa ym</div>
+      <div> ym</div>
     </IModalForm>
   );
 };

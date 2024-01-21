@@ -1,24 +1,18 @@
-import { useDebounceFn, useRequest } from "ahooks";
-import { Tabs, Tooltip, notification, Card } from "antd";
 import { FilterForm } from "components/filter";
 import { IfCondition } from "components/index";
 import { useState } from "react";
 import { ProFormRadio } from "@ant-design/pro-form";
 import { FilterReportButton, FilterTypeline } from "service/report/types";
-import { calculateDeadlineDate } from "utils/index";
 import SalaryInformation from "./A13";
 import ReportOfCaregivers from "./A14";
 import MovingInformation from "./A15";
 import DieInformation from "./A16";
+import { useAtom } from "jotai";
+import { atomWorkersForm } from "../../../utils/store";
 
 const ReportPage = () => {
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
-  });
-
-  const [tab, setTab] = useState<any>(FilterTypeline.A16);
-
+  const [form, setForm] = useAtom(atomWorkersForm);
+  const [tab, setTab] = useState<any>(FilterTypeline.A14);
   const buttons: FilterReportButton[] = [
     {
       value: FilterTypeline.A13,
@@ -38,28 +32,13 @@ const ReportPage = () => {
     },
   ];
 
-  console.log(tab, "sdaaa");
-
   return (
     <div className="space-y-3">
       <FilterForm
         initialValues={{
-          ...filter,
+          ...form,
         }}
-        onValuesChange={(curr) => {
-          if (curr.full_date) {
-            curr.deadline = undefined;
-          }
-          if (curr.deadline >= 0) {
-            curr.full_date = calculateDeadlineDate(curr.deadline)?.map((el) =>
-              el.format("YYYY/MM/DD")
-            );
-          }
-          if (!curr.full_date) curr.full_date = undefined;
-          // if (curr.search || !curr.search)
-          //   debounceSet.run({ ...filter, ...curr });
-          else setFilter({ ...filter, ...curr });
-        }}
+        setSelectedDate={setForm}
         customHeadFilters={
           <ProFormRadio.Group
             name={"typeline"}
@@ -77,7 +56,6 @@ const ReportPage = () => {
                 setTab(e);
               },
             }))}
-            initialValue={FilterTypeline.A14}
           />
         }
         customState={
@@ -100,19 +78,19 @@ const ReportPage = () => {
 
       <IfCondition
         condition={tab === FilterTypeline.A13}
-        whenTrue={<SalaryInformation />}
+        whenTrue={<SalaryInformation form={form} setForm={setForm} />}
       />
       <IfCondition
         condition={tab === FilterTypeline.A14}
-        whenTrue={<ReportOfCaregivers />}
+        whenTrue={<ReportOfCaregivers form={form} setForm={setForm} />}
       />
       <IfCondition
         condition={tab === FilterTypeline.A15}
-        whenTrue={<MovingInformation />}
+        whenTrue={<MovingInformation form={form} setForm={setForm} />}
       />
       <IfCondition
         condition={tab === FilterTypeline.A16}
-        whenTrue={<DieInformation />}
+        whenTrue={<DieInformation form={form} setForm={setForm} />}
       />
     </div>
   );

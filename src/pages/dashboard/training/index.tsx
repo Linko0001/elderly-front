@@ -1,58 +1,42 @@
 import { useRequest } from "ahooks";
-import { Button, Card, notification } from "antd";
+import { Card, notification } from "antd";
 import { ExportButton, FilterForm, ITable } from "components/index";
 import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
 import { exportFromTable } from "utils/export";
-import { Avatar } from "antd";
-import { atomProductForm } from "../products/store";
-import { divIcon } from "leaflet";
 import { UpdateService } from "./actions/update";
 import { DetailService } from "./actions/detail";
 import { CreateService } from "./actions/create";
 import InitTableHeader from "components/table-header";
-import CustomPagination from "components/pagination";
-// import { CreateEvent } from "./create";
-// import { UpdateEVent } from "./update";
+import { atomWorkersForm } from "utils/store";
+import training from "service/training";
+import { TrainingList } from "service/training/type";
 
 const TrainingPage: FC = () => {
-  const [form] = useAtom(atomProductForm);
-  const [data, setData] = useState<any>();
+  const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
 
-  // const list = useRequest(product.list, {
-  //   manual: true,
-  //   onError: (err) =>
-  //     notification.error({
-  //       message: err.message,
-  //     }),
-  // });
+  const list = useRequest(training.getTraining, {
+    manual: true,
+    onSuccess: (hello) => {
+      console.log(hello, "hello");
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
+    run();
+  }, [form]);
 
-  // useEffect(() => {
-  //   run();
-  // }, [form]);
-
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...form,
-  //     type: ProductType.event,
-  //     created_at: form.full_date,
-  //     ...values,
-  //   });
-  // };
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -60,13 +44,16 @@ const TrainingPage: FC = () => {
         initialValues={{
           ...form,
         }}
+        setSelectedDate={setForm}
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
             addButtonName="Нэмэх"
             customHeaderTitle="Ажилчдын сургалтанд хамрагдсан судалгаа"
+            searchPlaceHolder="Овог, нэр , албан тушаал "
             setCreate={setCreate}
+            refresh={() => list.run({ ...form })}
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -84,16 +71,15 @@ const TrainingPage: FC = () => {
             }
           />
         </div>
-
-        <ITable<any>
-          total={data?.length}
-          // loading={list.loading}
-          dataSource={data ?? []}
-          // refresh={(values) =>
-          //   list.run({ ...form, created_at: form.full_date, ...values })
-          // }
+        <ITable<TrainingList>
+          total={list.data?.total}
+          loading={list.loading}
+          dataSource={list?.data?.items ?? []}
+          refresh={(values) => list.run({ ...form, ...values })}
           scroll={{ x: 1300 }}
           UpdateComponent={UpdateService}
+          form={form}
+          setForm={setForm}
           columns={[
             {
               dataIndex: "title",
@@ -101,14 +87,6 @@ const TrainingPage: FC = () => {
               align: "left",
               render: (_, record) => (
                 <div className="flex gap-2">
-                  <Avatar
-                    shape="circle"
-                    style={{ backgroundColor: "" }}
-                    size={25}
-                    src={record.images[0]}
-                  >
-                    {/* {record.images[0]} */}
-                  </Avatar>
                   <span className="">{record.title}</span>
                 </div>
               ),
@@ -179,16 +157,14 @@ const TrainingPage: FC = () => {
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}
-          // UpdateComponent={UpdateMerchant}
           RemoveModelConfig={{
-            // action: merchant.remove,
+            // action: workers.deleteWorkers,
             config: (record) => ({
               uniqueKey: record?.id,
-              display: record?.full_name,
+              display: record?.first_name,
               title: "Remove",
             }),
           }}
-          // hideAction
         />
       </Card>
     </div>

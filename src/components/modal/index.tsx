@@ -159,7 +159,7 @@ export const RemoveModal = ({
       onSuccess: () => {
         onDone && onDone();
         notification.success({
-          message: "Success",
+          message: "Амжилттай устгалаа",
         });
       },
       onError: (err) =>

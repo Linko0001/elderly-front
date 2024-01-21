@@ -17,7 +17,6 @@ export const UpdateService = ({
 }: ActionComponentProps<WorkerList>) => {
   const formRef = useRef<ProFormInstance>();
 
-  console.log(detail, "sdsa");
   useEffect(() => {
     if (open) {
       formRef.current?.setFieldsValue({
@@ -27,16 +26,6 @@ export const UpdateService = ({
         family_name: detail?.family_name ?? undefined,
         first_name: detail?.first_name ?? undefined,
         gender: detail?.gender ?? undefined,
-        // logoImage: convertFileToUploadFile(detail?.logo),
-        // timeTable: detail?.hours?.map((el) => {
-        //   let closing = dayjs(el.closing);
-        //   let opening = dayjs(el.opening);
-        //   return {
-        //     ...el,
-        //     closing: `${closing.hour()}:${closing.minute()}:${closing.second()}`,
-        //     opening: `${opening.hour()}:${opening.minute()}:${opening.second()}`,
-        //   };
-        // }) ?? [{}],
         is_disability: detail?.is_disability,
         last_name: detail?.last_name,
         phone: detail?.phone,
@@ -50,7 +39,7 @@ export const UpdateService = ({
   return (
     <IModalForm
       open={open}
-      title="Update"
+      title="Засах"
       formRef={formRef}
       cancelText={"Болих"}
       okText={"Засах"}

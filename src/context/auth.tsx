@@ -16,9 +16,9 @@ type Props = {
 };
 
 const reducer: AuthReducerType = (state, action) => {
-  console.log(state, action[1], "jjjjj");
   switch (action[0]) {
     case Action.SIGN_IN:
+      console.log("sda", state, action);
       return { ...state, user: action[1], authorized: true };
     case Action.SIGN_OUT:
       return { ...state, user: undefined, authorized: false };
@@ -29,7 +29,7 @@ const reducer: AuthReducerType = (state, action) => {
   }
 };
 
-const AuthContext = createContext<AuthContextType>([
+export const AuthContext = createContext<AuthContextType>([
   { authorized: false, init: false },
   () => {},
 ]);
@@ -39,9 +39,11 @@ export const AuthProvider = ({ children }: Props) => {
     authorized: false,
     init: true,
   });
+  console.log(state.user, "sda");
   const _info = useRequest(auth.info, {
     manual: true,
     onSuccess: (data) => {
+      console.log("data", data);
       setState([Action.SIGN_IN, data]);
       setState([Action.INIT, true]);
     },

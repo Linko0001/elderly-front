@@ -1,6 +1,6 @@
 import { ITable } from "components/table";
 import React from "react";
-import offer from "service/report";
+import offer from "service/report/A16";
 import { Offer } from "service/report/types";
 import { useEffect, useState } from "react";
 import { useDebounceFn, useRequest } from "ahooks";

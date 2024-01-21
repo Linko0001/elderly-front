@@ -102,7 +102,7 @@ export const ITable = <T extends {}>({
         search={false}
         pagination={{
           className: "px-6 font-semibold text-gray-500",
-          pageSize: form.pageSize,
+          pageSize: form?.pageSize,
           pageSizeOptions: [20, 50, 100, 200, 500],
           showSizeChanger: true,
           onChange: (page, size) => {
@@ -139,9 +139,9 @@ export const ITable = <T extends {}>({
             valueType: "index",
             className: "text-gray-600",
             render: (_value, _record, index) =>
-              (form.current || 1) * (form.pageSize || 1) +
+              (form?.current || 1) * (form?.pageSize || 1) +
               (index + 1) -
-              (form.pageSize || 1),
+              (form?.pageSize || 1),
           },
           ...(columns as any),
           {
@@ -239,7 +239,7 @@ export const ITable = <T extends {}>({
             refresh &&
               refresh({
                 ...form,
-                page: form.current ? form.current - 1 : 0,
+                page: form?.current ? form?.current - 1 : 0,
               });
           }}
           details={details}

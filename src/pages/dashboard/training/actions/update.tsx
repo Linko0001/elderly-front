@@ -179,7 +179,6 @@ export const UpdateService = ({
         companyItems={
           <>
             <Info />
-            <DetailService />
             <Contact />
             <Location formRef={formRef} detail={detail} />
             <TimeTable />

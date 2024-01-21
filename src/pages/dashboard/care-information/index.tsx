@@ -13,52 +13,40 @@ import { CreateService } from "./actions/create";
 import InitTableHeader from "components/table-header";
 import List from "./grid";
 import CustomPagination from "components/pagination";
+import { atomWorkersForm } from "../../../utils/store";
+import workers from "service/workers";
+import dayjs from "dayjs";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
 const CareInformation: FC = () => {
-  const [form] = useAtom(atomProductForm);
-  const [data, setData] = useState<any>();
+  const [form, setForm] = useAtom(atomWorkersForm);
   const [selectedToggle, setSelectedToggle] = useState<string>("list");
   const [create, setCreate] = useState<boolean>(false);
-  console.log(create, "sda");
+
+  const list = useRequest(workers.getWorkers, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  useEffect(() => {
+    console.log("formchiyawa");
+    run();
+  }, [form]);
+
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
+
   const handleToggle = (value: string) => {
-    console.log(value, "sda");
     setSelectedToggle(value);
   };
-  // const list = useRequest(product.list, {
-  //   manual: true,
-  //   onError: (err) =>
-  //     notification.error({
-  //       message: err.message,
-  //     }),
-  // });
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-
-  // useEffect(() => {
-  //   run();
-  // }, [form]);
-
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...form,
-  //     type: ProductType.event,
-  //     created_at: form.full_date,
-  //     ...values,
-  //   });
-  // };
 
   return (
     <div className="flex flex-col gap-4">
@@ -66,6 +54,7 @@ const CareInformation: FC = () => {
         initialValues={{
           ...form,
         }}
+        setSelectedDate={setForm}
       />
       <Card
         className={
@@ -80,6 +69,7 @@ const CareInformation: FC = () => {
             selectedToggle={selectedToggle}
             customHeaderTitle="Асруулагчдын дэлгэрэнгүй мэдээлэл"
             hideToggle
+            refresh={() => list.run({ ...form })}
             setCreate={setCreate}
             toolbarItems={
               <div className="flex">
@@ -100,54 +90,109 @@ const CareInformation: FC = () => {
         </div>
         {selectedToggle === "list" ? (
           <ITable<any>
-            total={data?.length}
-            // loading={list.loading}
-            dataSource={data ?? []}
-            // refresh={(values) =>
-            //   list.run({ ...form, created_at: form.full_date, ...values })
-            // }
+            total={list.data?.total}
+            loading={list.loading}
+            dataSource={list?.data?.items ?? []}
+            refresh={(values) => list.run({ ...form, ...values })}
+            scroll={{ x: 1300 }}
             UpdateComponent={UpdateService}
+            form={form}
+            setForm={setForm}
             columns={[
               {
-                dataIndex: "title",
-                title: "Овог",
+                dataIndex: "family_name",
+                title: "Ургийн овог",
                 align: "left",
                 render: (_, record) => (
                   <div className="flex gap-2">
-                    <Avatar
-                      shape="circle"
-                      style={{ backgroundColor: "" }}
-                      size={25}
-                      src={record.images[0]}
-                    >
-                      {/* {record.images[0]} */}
-                    </Avatar>
-                    <span className="">{record.title}</span>
+                    <span className="text-xs text-[#475467] font-normal">
+                      {record.family_name}
+                    </span>
                   </div>
                 ),
               },
               {
-                dataIndex: "category",
+                dataIndex: "first_name",
+                title: "Овог",
+                align: "left",
+                render: (_, record) => (
+                  <div className="flex gap-2">
+                    <span className="text-xs text-[#475467] font-normal">
+                      {record.last_name}
+                    </span>
+                  </div>
+                ),
+              },
+              {
+                dataIndex: "last_name",
                 title: "Нэр",
                 render: (_, record) => (
-                  <span className="">{record.category}</span>
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record.first_name}
+                  </span>
                 ),
               },
               {
                 dataIndex: "email",
-                title: "Email",
+                title: "Төрсөн огноо",
                 render: (_, record) => (
-                  <span className="text-md text-gray-900 font-medium">
-                    {record.email}
+                  <span className="text-xs text-[#475467] font-normal">
+                    {dayjs(record.birth_date).format("YYYY-MM-DD")}
+                  </span>
+                ),
+              },
+              {
+                dataIndex: "rd",
+                title: "Регистрийн дугаар",
+                render: (_, record) => (
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record.rd}
+                  </span>
+                ),
+              },
+              {
+                dataIndex: "gender",
+                title: "Хүйс",
+                width: 80,
+                render: (_, record) => (
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record.gender === "male" ? "Эр" : "Эм"}
                   </span>
                 ),
               },
               {
                 dataIndex: "phone",
-                title: "Phone",
+                title: "Утасны дугаар",
                 render: (_, record) => (
-                  <span className="text-md text-gray-900 font-medium">
+                  <span className="text-xs text-[#475467] font-normal">
                     {record.phone}
+                  </span>
+                ),
+              },
+              {
+                dataIndex: "position",
+                title: "Албан тушаал",
+                render: (_, record) => (
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record.position}
+                  </span>
+                ),
+              },
+              {
+                dataIndex: "email",
+                title: "Ажилтны төрөл",
+                render: (_, record) => (
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record?.type || "-"}
+                  </span>
+                ),
+              },
+              {
+                dataIndex: "phone",
+                title: "Ажилласан жил",
+                render: (_, record) => (
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record?.year || "-"}
                   </span>
                 ),
               },
@@ -156,22 +201,20 @@ const CareInformation: FC = () => {
             CreateComponent={CreateService}
             create={create as boolean}
             setCreate={setCreate}
-            // UpdateComponent={UpdateMerchant}
             RemoveModelConfig={{
-              // action: merchant.remove,
+              action: workers.deleteWorkers,
               config: (record) => ({
                 uniqueKey: record?.id,
-                display: record?.full_name,
+                display: record?.first_name,
                 title: "Remove",
               }),
             }}
-            // hideAction
           />
         ) : (
           <>
             <div className="flex gap-5">
               <div className="grid xl:grid-cols-7 lg:grid-cols-5 gap-4 md:grid-cols-4 grid-cols-1">
-                {data?.map(
+                {/* {list?.items?.map(
                   (el: { images: any[][]; title: string; brand: string }) => (
                     <List
                       image={el.images[0]}
@@ -179,7 +222,7 @@ const CareInformation: FC = () => {
                       brand={el.brand}
                     />
                   )
-                )}
+                )} */}
               </div>
             </div>
             <CustomPagination />

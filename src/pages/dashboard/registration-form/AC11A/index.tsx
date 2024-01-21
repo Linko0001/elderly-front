@@ -12,7 +12,7 @@ const AC11A: React.FC<any> = () => {
   const formRef = useRef<ProFormInstance>();
   console.log("hello", formRef.current?.getFieldsValue());
   const [current, setCurrent] = useState(0);
-  console.log(current, "sdaym");
+
   const onChange = (value: number) => {
     console.log("onChange:", value);
     setCurrent(value);
@@ -30,7 +30,6 @@ const AC11A: React.FC<any> = () => {
           width: "30%",
         }}
         progressDot={(icon, { index, status }) => {
-          console.log(status, "sda");
           switch (status) {
             case "finish":
               return (

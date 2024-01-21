@@ -1,11 +1,10 @@
 import ProLayout from "@ant-design/pro-layout";
 import { PageHeader } from "components/page_header";
-import { useAuthContext } from "context/auth";
-import { FC } from "react";
+import { AuthContext, useAuthContext } from "context/auth";
+import { FC, useContext } from "react";
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
-import { GovernmentMenu } from "./menuGovernment";
 import logo from "assets/icons/adblogo.svg";
 // import { Image } from "antd";
 
@@ -14,7 +13,12 @@ type Props = {
   props?: any;
 };
 const DashboardLayout: FC<Props> = ({}) => {
-  const [{ authorized }] = useAuthContext();
+  const [state, setState] = useContext(AuthContext);
+  // console.log(state, "kkk");
+  const [{ authorized, user }] = useAuthContext();
+
+  console.log("user", user);
+
   const navigate = useNavigate();
   const a = false;
   if (!authorized) return <Navigate to={"/auth/login"} />;
@@ -58,12 +62,10 @@ const DashboardLayout: FC<Props> = ({}) => {
         //   </Link>;
         // }}
         rightContentRender={() => <Header />}
-        // footerRender={() => <Footer />}
         contentStyle={{
           margin: 0,
           overflowY: "auto",
           height: "calc(100vh - 1px)",
-          // height: "100%",
           fontFamily: "'Inter', sans-serif",
           background: "#E7EDEE",
         }}
@@ -72,18 +74,20 @@ const DashboardLayout: FC<Props> = ({}) => {
         logo={
           <>
             <img
-              src={logo}
+              src={`http://103.41.112.73:9000/${
+                user?.user?.logo?.physical_path ||
+                state.user.logo?.physical_path
+              } `}
               alt="logo"
               className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
               onClick={() => navigate("/dashboard/dashboard")}
             />
             <div className="text-xs text-[#FFF] font-medium ml-2">
-              Хөвсгөл “Ахмадын асрамж үйлчилгээний төв”
+              {user?.user?.organization_name || state.user.organization_name}
             </div>
           </>
         }
         logoStyle={{
-          // height: "20vh",
           marginTop: "3vh",
           display: "flex",
           justifyContent: "center",
