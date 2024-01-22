@@ -35,15 +35,6 @@ const DashboardReportPage = lazy(() => import("pages/dashboard/report/index"));
 const CareInformation = lazy(
   () => import("pages/dashboard/care-information/index")
 );
-// GOVERNMENT
-const RequestPage = lazy(() => import("pages/government/requests/index"));
-const ReportPage = lazy(() => import("pages/government/report/index"));
-const CaregiverPage = lazy(() => import("pages/government/caregiver/index"));
-const OrphanPage = lazy(() => import("pages/government/orphan/index"));
-const GovSettingsPage = lazy(() => import("pages/government/settings/index"));
-const CaregiverDetail = lazy(
-  () => import("pages/government/caregiver/detail/index")
-);
 
 const dashboardRoutes: IRoute[] = [
   {
@@ -160,36 +151,6 @@ const dashboardRoutes: IRoute[] = [
     key: "sponsored",
     path: "sponsored",
     component: <DashboardReportPage />,
-  },
-  {
-    key: "gov-requests",
-    path: "government/requests",
-    component: <RequestPage />,
-  },
-  {
-    key: "gov-report",
-    path: "government/report",
-    component: <ReportPage />,
-  },
-  {
-    key: "gov-caregiver",
-    path: "government/caregiver",
-    component: <CaregiverPage />,
-  },
-  {
-    key: "gov-orphan",
-    path: "government/orphan",
-    component: <OrphanPage />,
-  },
-  {
-    key: "gov-settings",
-    path: "government/settings",
-    component: <GovSettingsPage />,
-  },
-  {
-    key: "caregiver-detail",
-    path: "government/caregiver/:id",
-    component: <CaregiverDetail />,
   },
 ];
 

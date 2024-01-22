@@ -20,14 +20,12 @@ const DashboardLayout: FC<Props> = ({}) => {
   console.log("user", user);
 
   const navigate = useNavigate();
-  const a = false;
   if (!authorized) return <Navigate to={"/auth/login"} />;
 
   return (
     <div id="pro-layout">
       <ProLayout
         collapsedButtonRender={false}
-        // menuDataRender={() => (a ? GroupedMenu : GovernmentMenu)}
         menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any) => {
           return (
