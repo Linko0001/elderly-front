@@ -83,7 +83,8 @@ const DashboardLayout: FC<Props> = ({}) => {
             <div
               className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}
             >
-              {user?.user?.organization_name || state.user.organization_name}
+              {/* {user?.user?.organization_name || state.user.organization_name} */}
+              Асрамжийн газар
             </div>
           </>
         }
