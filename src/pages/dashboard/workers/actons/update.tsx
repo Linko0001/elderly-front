@@ -2,9 +2,7 @@ import { ProFormInstance, ProFormText } from "@ant-design/pro-form";
 import { IModalForm } from "components/modal";
 import dayjs from "dayjs";
 import { useEffect, useRef } from "react";
-import merchantService from "service/merchantService";
 import { ActionComponentProps } from "types";
-import { convertFileToUploadFile } from "utils/index";
 import { WorkerList } from "service/workers/type";
 import { Info } from "./parts/info";
 import workers from "service/workers";
@@ -54,7 +52,6 @@ export const UpdateService = ({
           },
           detail?.id || 0
         );
-        // return workers.updateWorkers({});
       }}
       onSuccess={onFinish}
     >

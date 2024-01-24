@@ -12,47 +12,36 @@ import { DetailService } from "./actions/detail";
 import { CreateService } from "./actions/create";
 import InitTableHeader from "components/table-header";
 import CustomPagination from "components/pagination";
+import { atomWorkersForm } from "utils/store";
+import award from "service/award";
+import dayjs from "dayjs";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
 const AwardPage: FC = () => {
-  const [form] = useAtom(atomProductForm);
-  const [data, setData] = useState<any>();
+  const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
 
-  // const list = useRequest(product.list, {
-  //   manual: true,
-  //   onError: (err) =>
-  //     notification.error({
-  //       message: err.message,
-  //     }),
-  // });
+  const list = useRequest(award.getAward, {
+    manual: true,
+    onSuccess: (hello) => {
+      console.log(hello, "hello");
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
+    run();
+  }, [form]);
 
-  // useEffect(() => {
-  //   run();
-  // }, [form]);
-
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...form,
-  //     type: ProductType.event,
-  //     created_at: form.full_date,
-  //     ...values,
-  //   });
-  // };
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -60,13 +49,16 @@ const AwardPage: FC = () => {
         initialValues={{
           ...form,
         }}
+        setselecteddate={setForm}
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
             addButtonName="Нэмэх"
+            searchPlaceHolder="Овог, нэр , албан тушаал "
             customHeaderTitle="Ажилчдын шагналын судалгаа"
             setCreate={setCreate}
+            refresh={() => list.run({ ...form })}
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -85,85 +77,79 @@ const AwardPage: FC = () => {
           />
         </div>
         <ITable<any>
-          total={data?.length}
-          // loading={list.loading}
-          dataSource={data ?? []}
-          // refresh={(values) =>
-          //   list.run({ ...form, created_at: form.full_date, ...values })
-          // }
+          total={list.data?.total}
+          loading={list.loading}
+          dataSource={list?.data?.items ?? []}
+          refresh={(values) => list.run({ ...form, ...values })}
           scroll={{ x: 1300 }}
           UpdateComponent={UpdateService}
+          form={form}
+          setForm={setForm}
           columns={[
             {
-              dataIndex: "title",
+              dataIndex: "employee",
               title: "Овог",
               align: "left",
-              render: (_, record) => (
-                <div className="flex gap-2">
-                  <Avatar
-                    shape="circle"
-                    style={{ backgroundColor: "" }}
-                    size={25}
-                    src={record.images[0]}
-                  >
-                    {/* {record.images[0]} */}
-                  </Avatar>
-                  <span className="">{record.title}</span>
+              render: (value: any) => (
+                <div className="text-xs text-[#475467] font-normal">
+                  <span className="">{value?.family_name || ""}</span>
                 </div>
               ),
             },
             {
-              dataIndex: "category",
+              dataIndex: "employee",
               title: "Нэр",
-              //   render: (_, record) => (
-              //     <span className="">{record.category}</span>
-              //   ),
+              render: (value: any) => (
+                <div className="text-xs text-[#475467] font-normal">
+                  <span>{value?.first_name || ""}</span>
+                </div>
+              ),
             },
             {
-              dataIndex: "email",
+              dataIndex: "employee",
               title: "Албан тушаал",
-              render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.email} -
-                </span>
+              render: (value: any) => (
+                <div className="text-xs text-[#475467] font-normal">
+                  <span>{value?.position || ""}</span>
+                </div>
               ),
             },
             {
               dataIndex: "phone",
               title: "Ажилласан жил",
-              render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
+              render: (value: any) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {value.phone || ""}
                 </span>
               ),
             },
             {
-              dataIndex: "phone",
+              dataIndex: "created_at",
               title: "Шагнуулсан огноо",
-              render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
+              render: (value: any) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {dayjs(value).format("YYYY-MM-DD")}
                 </span>
               ),
             },
             {
-              dataIndex: "phone",
+              dataIndex: "description",
               title: "Шагналын мэдээлэл",
-              render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
+              render: (value: any) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {value}
                 </span>
               ),
             },
-            {
-              dataIndex: "phone",
-              title: "Хавсралт",
-              render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
-                </span>
-              ),
-            },
+            // {
+            //   dataIndex: "phone",
+            //   title: "Хавсралт",
+            //   render: (value: any) => (
+            //     <span className="text-xs text-[#475467] font-normal">
+            //       {record.phone} -
+            //     </span>
+            //   ),
+            // },
           ]}
           DetailComponent={DetailService}
           CreateComponent={CreateService}
@@ -171,7 +157,7 @@ const AwardPage: FC = () => {
           setCreate={setCreate}
           // UpdateComponent={UpdateMerchant}
           RemoveModelConfig={{
-            // action: merchant.remove,
+            action: award.deletereward,
             config: (record) => ({
               uniqueKey: record?.id,
               display: record?.full_name,

@@ -19,7 +19,7 @@ const Login: FC = () => {
   // const [loading, setLoading] = useState(false);
   const formRef = useRef<ProFormInstance<LoginData>>();
   // const [state, setState] = useContext(AuthContext);
-  // console.log(state, "kksda");
+
   const [, setAuth] = useAuthContext();
   const userData = auth.getRememberUser();
   const navigate = useNavigate();

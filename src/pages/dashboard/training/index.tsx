@@ -11,6 +11,7 @@ import InitTableHeader from "components/table-header";
 import { atomWorkersForm } from "utils/store";
 import training from "service/training";
 import { TrainingList } from "service/training/type";
+import dayjs from "dayjs";
 
 const TrainingPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -37,14 +38,14 @@ const TrainingPage: FC = () => {
       ...values,
     });
   };
-
+  console.log("lllll");
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
         initialValues={{
           ...form,
         }}
-        setSelectedDate={setForm}
+        setselecteddate={setForm}
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
@@ -71,7 +72,8 @@ const TrainingPage: FC = () => {
             }
           />
         </div>
-        <ITable<TrainingList>
+        {/* <ITable<TrainingList> */}
+        <ITable<any>
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -82,28 +84,30 @@ const TrainingPage: FC = () => {
           setForm={setForm}
           columns={[
             {
-              dataIndex: "title",
+              dataIndex: "employee",
               title: "Овог",
               align: "left",
-              render: (_, record) => (
-                <div className="flex gap-2">
-                  <span className="">{record.title}</span>
+              render: (value: any) => (
+                <div className="text-xs text-[#475467] font-normal">
+                  <span className="">{value?.family_name}</span>
                 </div>
               ),
             },
             {
-              dataIndex: "category",
+              dataIndex: "employee",
               title: "Нэр",
-              //   render: (_, record) => (
-              //     <span className="">{record.category}</span>
-              //   ),
+              render: (value: any) => (
+                <div className="text-xs text-[#475467] font-normal">
+                  <span className="">{value?.first_name}</span>
+                </div>
+              ),
             },
             {
-              dataIndex: "email",
+              dataIndex: "employee",
               title: "Албан тушаал",
-              render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.email} -
+              render: (value: any) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {value.position}
                 </span>
               ),
             },
@@ -111,8 +115,8 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Ажилласан жил",
               render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.phone}
                 </span>
               ),
             },
@@ -120,8 +124,8 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Сургалтанд суусан огноо",
               render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
+                <span className="text-xs text-[#475467] font-normal">
+                  {dayjs(record.start_date).format("YYYY-MM-DD")}
                 </span>
               ),
             },
@@ -129,8 +133,8 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Сургалтын нэр",
               render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
-                  {record.phone} -
+                <span className="text-xs text-[#475467] font-normal">
+                  {record.name}
                 </span>
               ),
             },
@@ -138,7 +142,7 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Хугацаа /хоног/",
               render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
+                <span className="text-xs text-[#475467] font-normal">
                   {record.phone} -
                 </span>
               ),
@@ -147,21 +151,21 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Сертификаттай эсэх",
               render: (_, record) => (
-                <span className="text-md text-gray-900 font-medium">
+                <span className="text-xs text-[#475467] font-normal">
                   {record.phone} -
                 </span>
               ),
             },
           ]}
-          DetailComponent={DetailService}
-          CreateComponent={CreateService}
+          // DetailComponent={DetailService}
+          CreateComponent={create ? CreateService : undefined}
           create={create as boolean}
           setCreate={setCreate}
           RemoveModelConfig={{
-            // action: workers.deleteWorkers,
+            action: training.deleteTraining,
             config: (record) => ({
               uniqueKey: record?.id,
-              display: record?.first_name,
+              display: record?.employee.first_name,
               title: "Remove",
             }),
           }}

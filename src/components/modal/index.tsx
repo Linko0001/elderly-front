@@ -5,7 +5,7 @@ import {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Typography, notification } from "antd";
+import { Button, Card, Typography, notification } from "antd";
 import { useRef } from "react";
 
 type Props = ModalFormProps & {
@@ -173,7 +173,7 @@ export const RemoveModal = ({
       {...rest}
       modalProps={{
         onCancel,
-        className: "max-w-lg custom-ant-modal-footer-remove ",
+        className: "max-w-lg custom-ant-modal-footer-remove rounded",
       }}
       className="p-5"
       width={400}
@@ -183,7 +183,7 @@ export const RemoveModal = ({
       submitter={{
         render: ({ submit }) => {
           return (
-            <div className="flex  justify-between  w-full px-6  pb-6">
+            <div className="flex  justify-between  w-full px-6  pb-6 rounded-xl">
               <Button
                 size="large"
                 className="w-1/2 text-sm"

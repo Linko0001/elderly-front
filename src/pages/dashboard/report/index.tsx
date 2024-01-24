@@ -38,7 +38,7 @@ const ReportPage = () => {
         initialValues={{
           ...form,
         }}
-        setSelectedDate={setForm}
+        setselecteddate={setForm}
         customHeadFilters={
           <ProFormRadio.Group
             name={"typeline"}

@@ -5,36 +5,37 @@ import {
   ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
-import { Col, Row, Switch } from "antd";
-import {
-  SectionContainer,
-  SectionField,
-  UploadButton,
-  UploadDraggerButton,
-} from "components/index";
-import { SectionInlineField } from "components/modal/section";
+import { Col, Row } from "antd";
+import { SectionContainer, UploadDraggerButton } from "components/index";
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 import { useState } from "react";
+interface InfoProps {
+  data: DataProps[];
+}
 
-export const Info = () => {
+interface DataProps {
+  value: any;
+  label: string;
+}
+
+export const Info = ({ data }: InfoProps) => {
   const [readonly, setReadonly] = useState(false);
 
   return (
     <>
       <ProFormSelect
         label="Ажилтан"
-        name={"employ_name"}
-        options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
+        name={"employee_id"}
+        options={data?.map((el: any) => ({ ...el }))}
         rules={FORM_ITEM_RULE()}
         placeholder={"Сонгоно уу."}
+        showSearch
       />
-
       <div className="h-px bg-[#EAECF0] mb-2"></div>
-
       <>
         <ProFormTextArea
           label={"Сургалтын нэр"}
-          name="training_name"
+          name="name"
           placeholder="Сургалтын нэр"
           //   fieldProps={inputTextAreaProps}
         />
@@ -42,7 +43,7 @@ export const Info = () => {
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDatePicker
-            name={"birth_date"}
+            name={"start_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}
             label={"Сургалт эхэлсэн огноо"}
@@ -52,26 +53,28 @@ export const Info = () => {
         <Col span={12}>
           <ProFormText
             label="Үргэлжилсэн хугацаа"
-            name={"бday"}
+            name={"end_date"}
             placeholder={"Хоног оруулна уу."}
             //   width={250}
           />
         </Col>
       </Row>
-      <SectionInlineField
+      <ProFormSwitch
+        name="is_certificate"
         label="Сертификат"
-        children={
-          <Switch
-            checked={readonly}
-            onChange={setReadonly}
-            className="m-0 p-0"
-          />
-        }
+        style={{
+          display: "flex",
+        }}
+        fieldProps={{
+          onChange: (checked) => {
+            setReadonly(checked);
+          },
+        }}
       />
       <SectionContainer
         children={
           <UploadDraggerButton
-            name={"bannerImages"}
+            name={"certifcateImages"}
             required={false}
             readonly={!readonly}
           />

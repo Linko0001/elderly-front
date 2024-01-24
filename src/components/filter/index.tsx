@@ -19,7 +19,7 @@ type Props = ProFormProps & {
   showGroupButton?: boolean;
   hideDatePicker?: boolean;
   selectedDate?: string;
-  setSelectedDate?: Function;
+  setselecteddate?: Function;
 };
 export const FilterForm = ({
   showGroupButton = true,
@@ -103,7 +103,7 @@ export const FilterForm = ({
             fieldProps={{
               onChange: (e) => {
                 setIsSelectedDate(false);
-                rest.setSelectedDate?.({
+                rest.setselecteddate?.({
                   ...initialValues,
                   sortDate: {
                     start_day: calculateDeadlineDate(e.target.value)?.map(

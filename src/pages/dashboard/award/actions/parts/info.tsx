@@ -15,64 +15,57 @@ import {
 import { SectionInlineField } from "components/modal/section";
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 import { useState } from "react";
+interface InfoProps {
+  data: DataProps[];
+}
 
-export const Info = () => {
+interface DataProps {
+  value: any;
+  label: string;
+}
+
+export const Info = ({ data }: InfoProps) => {
   const [readonly, setReadonly] = useState(false);
 
   return (
     <>
-      <SectionField
+      <ProFormSelect
         label="Ажилтан"
-        children={
-          <ProFormSelect
-            name={"employ_name"}
-            options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-            rules={FORM_ITEM_RULE()}
-            placeholder={"Сонгоно уу."}
-          />
-        }
+        name={"employee_id"}
+        options={data?.map((el: any) => ({ ...el }))}
+        rules={FORM_ITEM_RULE()}
+        placeholder={"Сонгоно уу."}
+        showSearch
       />
       <div className="h-px bg-[#EAECF0] mb-2"></div>
-      <SectionField
+
+      <ProFormTextArea
+        name="description"
+        placeholder="Шагнал"
         label={"Шагнал"}
-        children={
-          <>
-            <ProFormTextArea
-              name="award_name"
-              placeholder="Шагнал"
-              //   fieldProps={inputTextAreaProps}
-            />
-          </>
-        }
       />
-      <SectionField
+      <ProFormDatePicker
+        name={"date"}
         label={"Шагнуулсан огноо"}
-        children={
-          <>
-            <ProFormDatePicker
-              name={"start_date"}
-              rules={FORM_ITEM_RULE()}
-              placeholder={"Огноо сонгох"}
-            />
-          </>
-        }
+        rules={FORM_ITEM_RULE()}
+        placeholder={"Огноо сонгох"}
       />
-      <SectionInlineField
+      <ProFormSwitch
+        name="is_attachment"
         label="Хавсралт"
-        children={
-          <Switch
-            checked={readonly}
-            onChange={setReadonly}
-            // name={"ongoing-care"}
-            // label="Байнгын асаргаа шаардлагатай эсэх"
-            className="m-0 p-0"
-          />
-        }
+        style={{
+          display: "flex",
+        }}
+        fieldProps={{
+          onChange: (checked) => {
+            setReadonly(checked);
+          },
+        }}
       />
       {readonly && (
         <SectionContainer
           children={
-            <UploadDraggerButton name={"bannerImages"} required={false} />
+            <UploadDraggerButton required={false} name={"attachmentImages"} />
           }
         />
       )}

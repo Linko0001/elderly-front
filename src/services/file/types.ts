@@ -1,5 +1,5 @@
 export interface FileRecord {
-  path: string;
+  path: any;
 }
 
 export interface StorageFile {
@@ -9,8 +9,6 @@ export interface StorageFile {
 }
 
 export interface SingleFileUpload {
-  name: string;
-  bucket_name: string;
   file: any;
   onUploadProgress?: (progressEvent: any) => void;
 }

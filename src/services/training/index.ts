@@ -4,12 +4,12 @@ import { TrainingList } from "./type";
 
 namespace training {
   export const create = (body: any) =>
-    http.post("/carecenter/employee", {
+    http.post("/carecenter/training", {
       hasAuth: true,
       body,
     });
   export const getTraining = (body: any) =>
-    http.post<PaginationResponse<TrainingList>>("/carecenter/employee/list", {
+    http.post<PaginationResponse<any>>("/carecenter/training/list", {
       hasAuth: true,
       body,
     });
@@ -17,13 +17,14 @@ namespace training {
     http.get(`/user/${id}`, {
       hasAuth: true,
     });
-  export const updateWorkers = (body: any, id: number) =>
-    http.put(`/carecenter/employee/${id}`, {
+
+  export const updateTraining = (body: any, id: number) =>
+    http.put(`/carecenter/training/${id}`, {
       hasAuth: true,
       body,
     });
-  export const deleteWorkers = (id: number) =>
-    http.del<SuccessResponse>(`/carecenter/employee/${id}`, {
+  export const deleteTraining = (id: number) =>
+    http.del<SuccessResponse>(`/carecenter/training/${id}`, {
       hasAuth: true,
     });
 }

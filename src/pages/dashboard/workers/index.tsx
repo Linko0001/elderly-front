@@ -6,7 +6,7 @@ import { FC, useEffect, useState } from "react";
 import { exportFromTable } from "utils/export";
 import InitTableHeader from "components/table-header";
 import { UpdateService } from "./actons/update";
-import { DetailService } from "./actons/detail";
+import { DetailService } from "./actons/detail/index";
 import { CreateService } from "./actons/create";
 import workers from "service/workers";
 import { WorkerList } from "service/workers/type";
@@ -16,7 +16,6 @@ import dayjs from "dayjs";
 const WorkersPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
-
   const list = useRequest(workers.getWorkers, {
     manual: true,
     onSuccess: (hello) => {
@@ -45,7 +44,7 @@ const WorkersPage: FC = () => {
         initialValues={{
           ...form,
         }}
-        setSelectedDate={setForm}
+        setselecteddate={setForm}
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">

@@ -74,13 +74,15 @@ const DashboardLayout: FC<Props> = ({}) => {
             <img
               src={`http://103.41.112.73:9000/${
                 user?.user?.logo?.physical_path ||
-                state.user.logo?.physical_path
+                state?.user.logo?.physical_path
               } `}
               alt="logo"
               className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
               onClick={() => navigate("/dashboard/dashboard")}
             />
-            <div className="text-xs text-[#FFF] font-medium ml-2">
+            <div
+              className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}
+            >
               {user?.user?.organization_name || state.user.organization_name}
             </div>
           </>

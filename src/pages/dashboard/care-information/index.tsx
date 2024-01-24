@@ -54,7 +54,7 @@ const CareInformation: FC = () => {
         initialValues={{
           ...form,
         }}
-        setSelectedDate={setForm}
+        setselecteddate={setForm}
       />
       <Card
         className={
