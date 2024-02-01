@@ -14,7 +14,7 @@ type Props = {
 };
 const DashboardLayout: FC<Props> = ({}) => {
   const [state, setState] = useContext(AuthContext);
-  // console.log(state, "kkk");
+  console.log(state, "kkk");
   const [{ authorized, user }] = useAuthContext();
 
   console.log("user", user);
@@ -74,8 +74,7 @@ const DashboardLayout: FC<Props> = ({}) => {
             <img
               src={
                 `http://103.41.112.73:9000/${
-                  user?.user?.logo?.physical_path ||
-                  state?.user.logo?.physical_path
+                  user?.logo?.physical_path || state?.user.logo?.physical_path
                 } ` || "/public/images/logo.jpg"
               }
               alt="logo"
@@ -85,7 +84,7 @@ const DashboardLayout: FC<Props> = ({}) => {
             <div
               className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}
             >
-              {user?.user?.organization_name || state.user.organization_name}
+              {user?.organization_name || state.user.organization_name}
               {/* Асрамжийн газар */}
             </div>
           </>
