@@ -6,6 +6,8 @@ import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
 import logo from "assets/icons/adblogo.svg";
+import { User } from "service/auth/type";
+import file from "service/file";
 // import { Image } from "antd";
 
 type Props = {
@@ -21,6 +23,26 @@ const DashboardLayout: FC<Props> = ({}) => {
 
   const navigate = useNavigate();
   if (!authorized) return <Navigate to={"/auth/login"} />;
+
+  //
+  const Logo = ({ user }: { user: User }) => {
+    const imgSrc = user
+      ? file.fileToUrl(user?.logo?.physical_path)
+      : "/public/images/logo.jpg";
+    return (
+      <div>
+        <img
+          src={imgSrc}
+          alt="logo"
+          className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
+          onClick={() => navigate("/dashboard/dashboard")}
+        />
+        <div className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}>
+          {user?.organization_name || ""}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div id="pro-layout">
@@ -69,26 +91,7 @@ const DashboardLayout: FC<Props> = ({}) => {
         }}
         layout="side"
         colorWeak={false}
-        logo={
-          <>
-            <img
-              src={
-                `http://103.41.112.73:9000/${
-                  user?.logo?.physical_path || state?.user.logo?.physical_path
-                } ` || "/public/images/logo.jpg"
-              }
-              alt="logo"
-              className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
-              onClick={() => navigate("/dashboard/dashboard")}
-            />
-            <div
-              className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}
-            >
-              {user?.organization_name || state.user.organization_name}
-              {/* Асрамжийн газар */}
-            </div>
-          </>
-        }
+        logo={<Logo user={user || state?.user} />}
         logoStyle={{
           marginTop: "3vh",
           display: "flex",
