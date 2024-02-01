@@ -1,119 +1,98 @@
 import {
   ProFormDatePicker,
+  ProFormDigit,
   ProFormSelect,
+  ProFormSwitch,
   ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { SectionContainer, SectionField } from "components/index";
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
+import {
+  FORM_ITEM_RULE,
+  PRODUCT_CATEGORY_ARRAY,
+  workersGenderArray,
+} from "config";
 
 export const Info = () => {
-  //   const title =
-  //     (type === ProductType.event && "Event") ||
-  //     (type === ProductType.coupon && "Coupon") ||
-  //     ProductType.product;
   return (
     <SectionContainer label="Ерөнхий мэдээлэл">
-      <div className="flex flex-row gap-2">
-        <ProFormText
-          name={"lastname"}
-          placeholder={"Овог"}
-          label="Асруулагчийн овог"
-          // width={250}
-        />
-
-        <ProFormText
-          name={"firstname"}
-          placeholder={"Нэр"}
-          width={250}
-          label="Асруулагчийн нэр"
-        />
-      </div>
-      <div className="flex flex-row gap-2">
-        <SectionField
-          label="Регистрийн дугаар"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Регистр"}
-              width={250}
-            />
-          }
-        />
-        <SectionField
-          label="Нас"
-          children={
-            <ProFormSelect
-              name={"category"}
-              options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-              rules={FORM_ITEM_RULE()}
-              width={120}
-            />
-          }
-        />
-        <SectionField
-          label="Хүйс"
-          children={
-            <ProFormSelect
-              name={"category"}
-              options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-              rules={FORM_ITEM_RULE()}
-              width={120}
-            />
-          }
-        />
-      </div>
-      <div className="flex flex-row gap-2">
-        <SectionField
-          label={"Асрамжид ирсэн огноо"}
-          children={
-            <>
-              <ProFormDatePicker
-                name={"start_date"}
-                rules={FORM_ITEM_RULE()}
-                width={250}
-                placeholder={"Огноо сонгох"}
-              />
-            </>
-          }
-        />
-        <SectionField
-          label={"Гарсан огноо"}
-          children={
-            <>
-              <ProFormDatePicker
-                name={"end_date"}
-                rules={FORM_ITEM_RULE()}
-                width={250}
-                placeholder={"Огноо сонгох"}
-              />
-            </>
-          }
-        />
-      </div>
-      <SectionField
-        label={"Асруулж байгаа шалтгаан"}
-        children={
-          <>
-            <ProFormTextArea
-              name="care-reason"
-              placeholder="Асруулах болсон шалтгааныг дэлгэрэнгүй бичнэ үү."
-              //   fieldProps={inputTextAreaProps}
-            />
-          </>
-        }
+      <ProFormText
+        name={"first_name"}
+        placeholder={"Овог"}
+        label="Асруулагчийн овог"
       />
-      <SectionField
+
+      <ProFormText
+        name={"last_name"}
+        placeholder={"Нэр"}
+        label="Асруулагчийн нэр"
+      />
+
+      <ProFormText
+        label="Регистрийн дугаар"
+        name={"rd"}
+        placeholder={"Регистр"}
+      />
+      <ProFormDigit label="Нас" name={"age"} placeholder={"Нас"} />
+      <ProFormSelect
+        name={"gender"}
+        options={workersGenderArray.map((el) => ({ ...el }))}
+        rules={FORM_ITEM_RULE()}
+        label="Хүйс"
+      />
+      <ProFormSwitch
+        name="is_disability"
+        label="Хөгжлийн бэрхшээлтэй эсэх"
+        style={{
+          display: "flex",
+        }}
+      />
+      <ProFormText
+        rules={FORM_ITEM_RULE()}
+        name={"education"}
+        placeholder={"Боловсрол"}
         label="Боловсрол"
-        children={
-          <ProFormSelect
-            name={"category"}
-            options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-            rules={FORM_ITEM_RULE()}
-            placeholder={"Сонгоно уу."}
-            // width={120}
-          />
-        }
+      />
+      <ProFormText
+        rules={FORM_ITEM_RULE()}
+        name={"occupation"}
+        placeholder={"Мэргэжил"}
+        label="Мэргэжил"
+      />
+      <ProFormDigit
+        rules={FORM_ITEM_RULE()}
+        name={"pension"}
+        placeholder={"Тэтгэвэр тогтоолт"}
+        label="Тэтгэвэр тогтоолт"
+      />
+      <ProFormText
+        rules={FORM_ITEM_RULE()}
+        name={"marriage"}
+        placeholder={"Гэрлэлт"}
+        label="Гэрлэлт"
+      />
+      <ProFormDigit
+        rules={FORM_ITEM_RULE()}
+        name={"family_count"}
+        placeholder={"Ам бүлийн тоо"}
+        label="Ам бүлийн тоо"
+      />
+      <ProFormDigit
+        rules={FORM_ITEM_RULE()}
+        name={"children_count"}
+        placeholder={"Хүүхдийн тоо"}
+        label="Хүүхдийн тоо"
+      />
+      <ProFormText
+        rules={FORM_ITEM_RULE()}
+        name={"main_address"}
+        placeholder={"Үндсэн захиргаа хаяг"}
+        label="Хаяг"
+      />
+      <ProFormTextArea
+        label={"Асруулж байгаа шалтгаан"}
+        name="reason"
+        placeholder="Асруулах болсон шалтгааныг дэлгэрэнгүй бичнэ үү."
       />
     </SectionContainer>
   );

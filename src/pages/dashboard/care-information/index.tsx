@@ -16,6 +16,7 @@ import CustomPagination from "components/pagination";
 import { atomWorkersForm } from "../../../utils/store";
 import workers from "service/workers";
 import dayjs from "dayjs";
+import careInformation from "service/care-information";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
@@ -24,7 +25,7 @@ const CareInformation: FC = () => {
   const [selectedToggle, setSelectedToggle] = useState<string>("list");
   const [create, setCreate] = useState<boolean>(false);
 
-  const list = useRequest(workers.getWorkers, {
+  const list = useRequest(careInformation.getElderlyList, {
     manual: true,
     onError: (err) =>
       notification.error({
@@ -202,7 +203,7 @@ const CareInformation: FC = () => {
             create={create as boolean}
             setCreate={setCreate}
             RemoveModelConfig={{
-              action: workers.deleteWorkers,
+              action: careInformation.deleteElderly,
               config: (record) => ({
                 uniqueKey: record?.id,
                 display: record?.first_name,

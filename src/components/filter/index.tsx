@@ -13,9 +13,9 @@ import { calculateDeadlineDate } from "utils/index";
 
 type Props = ProFormProps & {
   customHeadFilters?: React.ReactNode;
-  customIncomeFilters?: React.ReactNode;
-  customMoneyFilters?: React.ReactNode;
+  others?: React.ReactNode;
   customState?: React.ReactNode;
+  hideFilters?: boolean;
   showGroupButton?: boolean;
   hideDatePicker?: boolean;
   selectedDate?: string;
@@ -25,9 +25,9 @@ export const FilterForm = ({
   showGroupButton = true,
   customHeadFilters,
   initialValues,
-  customMoneyFilters,
+  others,
+  hideFilters,
   customState,
-  customIncomeFilters,
   hideDatePicker = false,
   ...rest
 }: Props) => {
@@ -95,68 +95,70 @@ export const FilterForm = ({
     >
       <div className="flex items-center flex-wrap gap-2 md:gap-0">
         {customHeadFilters}
-        <div className="gap-2 custom-ant-radio-button relative ">
-          <ProFormRadio.Group
-            hidden={!showGroupButton}
-            name={"deadline"}
-            radioType="button"
-            fieldProps={{
-              onChange: (e) => {
-                setIsSelectedDate(false);
-                rest.setselecteddate?.({
-                  ...initialValues,
-                  sortDate: {
-                    start_day: calculateDeadlineDate(e.target.value)?.map(
-                      (el) => el.format("YYYY-MM-DD")
-                    )[0],
-                    end_day: calculateDeadlineDate(e.target.value)?.map((el) =>
-                      el.format("YYYY-MM-DD")
-                    )[1],
-                  },
-                });
-              },
-              size: "large",
-              // value: ,
-            }}
-            options={buttons?.map((el) => ({ ...el }))}
-            initialValue={FilterDeadline.Month}
-          />
+        {hideFilters ? null : (
+          <div className="gap-2 custom-ant-radio-button relative ">
+            <ProFormRadio.Group
+              hidden={!showGroupButton}
+              name={"deadline"}
+              radioType="button"
+              fieldProps={{
+                onChange: (e) => {
+                  setIsSelectedDate(false);
+                  rest.setselecteddate?.({
+                    ...initialValues,
+                    sortDate: {
+                      start_day: calculateDeadlineDate(e.target.value)?.map(
+                        (el) => el.format("YYYY-MM-DD")
+                      )[0],
+                      end_day: calculateDeadlineDate(e.target.value)?.map(
+                        (el) => el.format("YYYY-MM-DD")
+                      )[1],
+                    },
+                  });
+                },
+                size: "large",
+                // value: ,
+              }}
+              options={buttons?.map((el) => ({ ...el }))}
+              initialValue={FilterDeadline.Month}
+            />
 
-          <div
-            className={`absolute ${
-              isSelectedDate ? "-right-[223px]" : "right-0"
-            } top-[1px] z-10 cursor-pointer h-10`}
-          >
             <div
-              className={`custom-ant-date-range-picker ${
-                isSelectedDate
-                  ? "w-80 opacity-100 -mt-[1px] -mr-4 md:mr-0 animate-scaleX"
-                  : "opacity-0 ml-0 mr-0 w-24"
-              } `}
+              className={`absolute ${
+                isSelectedDate ? "-right-[223px]" : "right-0"
+              } top-[1px] z-10 cursor-pointer h-10`}
             >
-              <ProFormDateRangePicker
-                name="full_date"
-                className="text-gray-700 cursor-pointer m-0  ant-layot-picker"
-                allowClear={false}
-                hidden={hideDatePicker}
-                fieldProps={{
-                  size: "large",
-                  className: "text-sm m-0",
-                  suffixIcon: <FiCalendar className="text-gray-700 text-xl" />,
-                  onChange(_, formatString) {
-                    if (formatString.length === 2) {
-                      setIsSelectedDate(true);
-                    }
-                  },
-                }}
-              />
+              <div
+                className={`custom-ant-date-range-picker ${
+                  isSelectedDate
+                    ? "w-80 opacity-100 -mt-[1px] -mr-4 md:mr-0 animate-scaleX"
+                    : "opacity-0 ml-0 mr-0 w-24"
+                } `}
+              >
+                <ProFormDateRangePicker
+                  name="full_date"
+                  className="text-gray-700 cursor-pointer m-0  ant-layot-picker"
+                  allowClear={false}
+                  hidden={hideDatePicker}
+                  fieldProps={{
+                    size: "large",
+                    className: "text-sm m-0",
+                    suffixIcon: (
+                      <FiCalendar className="text-gray-700 text-xl" />
+                    ),
+                    onChange(_, formatString) {
+                      if (formatString.length === 2) {
+                        setIsSelectedDate(true);
+                      }
+                    },
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
-        {customIncomeFilters}
-        {customMoneyFilters}
+        )}
+        {others}
       </div>
-
       <div className="flex items-center flex-wrap gap-2">{customState}</div>
     </ProForm>
   );

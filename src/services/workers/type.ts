@@ -14,8 +14,8 @@ export interface MerchantService extends Base {
 }
 
 export enum GenderType {
-  male = "male",
-  female = "female",
+  male = 0,
+  female = 1,
 }
 
 export interface WorkerList {

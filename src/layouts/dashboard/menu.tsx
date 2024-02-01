@@ -8,7 +8,7 @@ import Certifcate from "assets/icons/certificate-01.svg";
 import Trophy from "assets/icons/trophy-01.svg";
 import List from "assets/icons/list.svg";
 import UserRight from "assets/icons/user-right-01.svg";
-import UserX from "assets/icons/user-x-01.svg";
+import Requested from "assets/icons/requests.svg";
 import Workers from "assets/icons/users-01.svg";
 
 export interface GroupedMenuProps {
@@ -96,9 +96,9 @@ export const GroupedMenu: GroupedMenuProps[] = [
         path: "/dashboard/transictions",
       },
       {
-        icon: <img src={UserX} />,
-        name: "Нас барсан иргэд",
-        path: "/dashboard/deceased",
+        icon: <img src={Requested} />,
+        name: "Хүсэлтүүд",
+        path: "/dashboard/requested",
       },
     ],
   },

@@ -37,7 +37,7 @@ export const AuthContext = createContext<AuthContextType>([
 export const AuthProvider = ({ children }: Props) => {
   const [state, setState] = useReducer(reducer, {
     authorized: false,
-    init: true,
+    init: false,
   });
 
   const _info = useRequest(auth.info, {

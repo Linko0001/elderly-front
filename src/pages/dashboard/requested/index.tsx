@@ -3,7 +3,7 @@ import React from "react";
 import { useEffect, useState } from "react";
 import { useDebounceFn, useRequest } from "ahooks";
 import { Card, Avatar } from "antd";
-import { OfferCategory, OfferCategoryArray } from "service/report/types";
+// import { OfferCategory, OfferCategoryArray } from "service/report/types";
 import InitTableHeader from "components/table-header";
 import { ExportButton, FilterForm } from "components/index";
 import { exportFromTable } from "utils/export";
@@ -67,11 +67,12 @@ const DeceasedCitizensPage: React.FC = () => {
         initialValues={{
           ...form,
         }}
+        hideFilters
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
-            customHeaderTitle="Цалин хөслний мэдээлэл"
+            customHeaderTitle="Ирсэн хүсэлтийн жагсаалт"
             hideCreate
             toolbarItems={
               <div className="flex">

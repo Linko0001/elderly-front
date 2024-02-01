@@ -71,7 +71,7 @@ const DashboardLayout: FC<Props> = ({}) => {
         colorWeak={false}
         logo={
           <>
-            {/* <img
+            <img
               src={`http://103.41.112.73:9000/${
                 user?.user?.logo?.physical_path ||
                 state?.user.logo?.physical_path
@@ -79,12 +79,12 @@ const DashboardLayout: FC<Props> = ({}) => {
               alt="logo"
               className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
               onClick={() => navigate("/dashboard/dashboard")}
-            /> */}
+            />
             <div
               className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}
             >
-              {/* {user?.user?.organization_name || state.user.organization_name} */}
-              Асрамжийн газар
+              {user?.user?.organization_name || state.user.organization_name}
+              {/* Асрамжийн газар */}
             </div>
           </>
         }

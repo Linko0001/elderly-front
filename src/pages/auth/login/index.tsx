@@ -42,11 +42,7 @@ const Login: FC = () => {
   return (
     <div style={{ maxWidth: 400 }} className="bg-white rounded-xl">
       <div className="align-left flex justify-start">
-        <img
-          src="/public/images/logo.jpg"
-          alt="logo"
-          style={{ borderRadius: 1000 }}
-        />
+        <img src="/images/logo.jpg" alt="logo" style={{ borderRadius: 1000 }} />
       </div>
       <ProForm<LoginData>
         formRef={formRef}
