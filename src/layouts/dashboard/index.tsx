@@ -30,7 +30,7 @@ const DashboardLayout: FC<Props> = ({}) => {
       ? file.fileToUrl(user?.logo?.physical_path)
       : "/public/images/logo.jpg";
     return (
-      <div>
+      <>
         <img
           src={imgSrc}
           alt="logo"
@@ -40,7 +40,7 @@ const DashboardLayout: FC<Props> = ({}) => {
         <div className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}>
           {user?.organization_name || ""}
         </div>
-      </div>
+      </>
     );
   };
 
