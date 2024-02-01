@@ -72,10 +72,12 @@ const DashboardLayout: FC<Props> = ({}) => {
         logo={
           <>
             <img
-              src={`http://103.41.112.73:9000/${
-                user?.user?.logo?.physical_path ||
-                state?.user.logo?.physical_path
-              } `}
+              src={
+                `http://103.41.112.73:9000/${
+                  user?.user?.logo?.physical_path ||
+                  state?.user.logo?.physical_path
+                } ` || "/public/images/logo.jpg"
+              }
               alt="logo"
               className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
               onClick={() => navigate("/dashboard/dashboard")}
