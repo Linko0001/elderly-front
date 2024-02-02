@@ -71,16 +71,10 @@ const DashboardLayout: FC<Props> = ({}) => {
         subMenuItemRender={(item) => {
           return (
             <div className="text-[#A0B6BA] flex font-semibold  items-center gap-4  rounded-lg px-1 text-xs mt-6 pb-2 pt-2">
-              {/* <div>{item.icon}</div> */}
               <div>{item.name}</div>
             </div>
           );
         }}
-        // menuHeaderRender={(_: any, titleDom: any) => {
-        //   return <Link to="/dashboard/dashboard" className=" hidden md:flex h-20  min-[1000px]:h-24">
-        //     <Image src="/images/logo.jpg" alt="logo" width={32} height={32} className="rounded-lg w-8 h-8 min-[1000px]:w-20 min-[1000px]:h-20 relative min-[1000px]:-left-5" onClick={() => navigate("/dashboard/dashboard")} />
-        //   </Link>;
-        // }}
         rightContentRender={() => <Header />}
         contentStyle={{
           margin: 0,
