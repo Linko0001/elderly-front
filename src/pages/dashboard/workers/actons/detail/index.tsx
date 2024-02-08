@@ -6,14 +6,16 @@ import workers from "service/workers";
 import dayjs from "dayjs";
 import { WorkerList } from "service/workers/type";
 import { Info } from "../parts/info";
-import LeftDetail from "./components/leftDetail";
-import RightDetail from "./components/rightDetail";
+import LeftDetail from "components/detail-modal/left-detail";
+import RightDetail from "components/detail-modal/right-detail";
+import Migration from "./components/migration";
+import { Button } from "antd";
 
 export const DetailService = ({
   ...rest
 }: ActionComponentProps<WorkerList>) => {
   const formRef = useRef<ProFormInstance>();
-  console.log(rest.detail, "detail");
+  console.log(rest, "res");
   useEffect(() => {
     if (rest.open) {
       formRef.current?.setFieldsValue({
@@ -32,23 +34,128 @@ export const DetailService = ({
       });
     }
   }, [open]);
+
+  const text = `
+  A dog is a type of domesticated animal.
+  Known for its loyalty and faithfulness,
+  it can be found as a welcome guest in many households across the world.
+`;
+
+  const detailPromt = [
+    {
+      name: "Регистрийн дугаар:",
+      value: rest.detail?.last_name,
+    },
+    {
+      name: "Регистрийн дугаар:",
+      value: rest.detail?.rd,
+    },
+    {
+      name: "Регистрийн дугаар:",
+      value: rest.detail?.first_name,
+    },
+    {
+      name: "Регистрийн дугаар:",
+      value: rest.detail?.email,
+    },
+    {
+      name: "Регистрийн дугаар:",
+      value: rest.detail?.gender,
+    },
+    {
+      name: "Регистрийн дугаар:",
+      value: rest.detail?.phone,
+    },
+  ];
+
+  const rightItems = [
+    {
+      key: "1",
+      label: "Шилжилт хөдөлгөөн",
+      children: <Migration />,
+    },
+    {
+      key: "2",
+      label: "Tab 2",
+      children: "Content of Tab Pane 2",
+    },
+    {
+      key: "3",
+      label: "Tab 3",
+      children: "Content of Tab Pane 3",
+    },
+  ];
+
+  const leftitems = [
+    {
+      key: "1",
+      label: <div className="font-semibold text-base">Хувийн мэдээлэл</div>,
+      children: (
+        <div>
+          {detailPromt?.map((item, index) => {
+            return (
+              <div
+                key={index}
+                className="mb-4 pt-0 mt-0 w-full flex justify-between"
+              >
+                <div className="text-[#475467] mt-2 col-span-1 font-normal w-[60%]">
+                  {item.name}
+                </div>
+                <div className="font-semibold  mt-2 w-[40%]">{item.value}</div>
+              </div>
+            );
+          })}
+        </div>
+      ),
+    },
+    {
+      key: "2",
+      label: "This is panel header 2",
+      children: <p>{text}</p>,
+    },
+    {
+      key: "3",
+      label: "This is panel header 3",
+      children: <p>{text}</p>,
+    },
+  ];
+
   return (
     <IModalForm
       open={rest.open}
       title="Ажилтны дэлгэрэнгүй мэдээлэл"
-      submitter={false}
-      width={1100}
+      submitter={{
+        render: ({ submit }) => {
+          return (
+            <div className="flex justify-end rounded-xl">
+              <Button
+                type="primary"
+                // onClick={onSubmit}
+                // loading={submit.loading}
+              >
+                Үргэлжүүлэх
+              </Button>
+            </div>
+          );
+        },
+      }}
+      okText={""}
+      width={1330}
       scrollToFirstError={true}
       modalProps={{
         onCancel: rest.onCancel,
       }}
     >
-      <div className="w-full grid grid-cols-3">
-        <div className="col-span-1">
-          <LeftDetail data={rest.detail ?? {}} />
+      <div className="w-full flex gap-4">
+        <div className="w-[35%]">
+          <LeftDetail
+            items={leftitems}
+            last_name={rest.detail?.last_name}
+            first_name={rest.detail?.first_name}
+          />
         </div>
-        <div className="col-span-2">
-          <RightDetail />
+        <div className="w-[65%]">
+          <RightDetail items={rightItems} />
         </div>
       </div>
     </IModalForm>

@@ -16,6 +16,7 @@ type Props = ModalFormProps & {
   footer?: React.ReactNode;
   cancelText?: any;
   okText?: any;
+  customSubmitter?: React.ReactNode;
 };
 
 export const IModalForm = ({
@@ -25,6 +26,7 @@ export const IModalForm = ({
   footer,
   cancelText,
   okText,
+  customSubmitter,
   ...rest
 }: Props) => {
   const submit = useRequest(async (values) => onRequest && onRequest(values), {
@@ -125,6 +127,7 @@ export const IModalForm = ({
     />
   );
 };
+
 type PropsRemove = ModalFormProps & {
   onRequest?: (id: number, body: any) => Promise<any>;
   onDone?: () => void;
@@ -137,6 +140,7 @@ type PropsRemove = ModalFormProps & {
   cancelTitle?: string;
   customTitle?: string;
 };
+
 export const RemoveModal = ({
   onCancel,
   open,
