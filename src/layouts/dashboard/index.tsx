@@ -16,15 +16,11 @@ type Props = {
 };
 const DashboardLayout: FC<Props> = ({}) => {
   const [state, setState] = useContext(AuthContext);
-  console.log(state, "kkk");
   const [{ authorized, user }] = useAuthContext();
-
-  console.log("user", user);
 
   const navigate = useNavigate();
   if (!authorized) return <Navigate to={"/auth/login"} />;
 
-  //
   const Logo = ({ user }: { user: User }) => {
     const imgSrc = user
       ? file.fileToUrl(user?.logo?.physical_path)

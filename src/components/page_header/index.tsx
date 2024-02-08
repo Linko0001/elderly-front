@@ -1,3 +1,4 @@
+import NotificationComponent from "layout/dashboard/notifcation";
 import { BsChevronRight } from "react-icons/bs";
 import { RiHome6Line } from "react-icons/ri";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -26,6 +27,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
         break;
       case "report":
         result = "Тайлан";
+        break;
+      case "credentials":
+        result = "Магадлан итгэмжлэл";
         break;
       case "training":
         result = "Сургалт";
@@ -58,7 +62,7 @@ export const PageHeader = ({ title, subTitle }: Props) => {
   };
 
   return (
-    <div>
+    <div className="flex flex-row items-center justify-between">
       <div className="flex items-center gap-4">
         <RiHome6Line
           size={20}
@@ -80,6 +84,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
             );
           })}
         </div>
+      </div>
+      <div>
+        <NotificationComponent />
       </div>
     </div>
   );

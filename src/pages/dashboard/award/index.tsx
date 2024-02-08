@@ -32,6 +32,7 @@ const AwardPage: FC = () => {
         message: err.message,
       }),
   });
+
   useEffect(() => {
     run();
   }, [form]);

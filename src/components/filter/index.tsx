@@ -122,7 +122,6 @@ export const FilterForm = ({
               options={buttons?.map((el) => ({ ...el }))}
               initialValue={FilterDeadline.Month}
             />
-
             <div
               className={`absolute ${
                 isSelectedDate ? "-right-[223px]" : "right-0"

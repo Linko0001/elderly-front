@@ -19,7 +19,7 @@ interface TableHeaderProps {
   hideSearch?: boolean;
   hideCreate?: boolean;
   refresh?: () => void;
-  toolbarItems: React.ReactNode;
+  toolbarItems?: React.ReactNode;
   hideCreateButton?: boolean;
   setCreate?: (value: boolean) => void;
 }

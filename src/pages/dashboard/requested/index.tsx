@@ -17,6 +17,11 @@ import {
 import { ProductColumnLimitation } from "../products/column";
 import { useAtom } from "jotai";
 import { atomProductForm } from "../products/store";
+import {
+  FilterBeedbackButton,
+  FilterFeedbackline,
+} from "service/requested/types";
+import { ProFormRadio } from "@ant-design/pro-form";
 
 const DeceasedCitizensPage: React.FC = () => {
   const [form] = useAtom(atomProductForm);
@@ -39,6 +44,8 @@ const DeceasedCitizensPage: React.FC = () => {
     };
     fetchData();
   }, []);
+
+  const [feedBackTab, setfeedBackTab] = useState<any>(FilterFeedbackline.Come);
   // const list = useRequest(offer.list, {
   //   manual: true,
   //   onError: (err) => notification.error({ message: err.message }),
@@ -61,6 +68,17 @@ const DeceasedCitizensPage: React.FC = () => {
   //   run();
   // }, [filter]);
 
+  const feedBackButtons: FilterBeedbackButton[] = [
+    {
+      value: FilterFeedbackline.Come,
+      label: "Ирсэн хүсэлтүүд",
+    },
+    {
+      value: FilterFeedbackline.Send,
+      label: "Илгээсэн хүсэлтүүд",
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
@@ -68,27 +86,52 @@ const DeceasedCitizensPage: React.FC = () => {
           ...form,
         }}
         hideFilters
+        others={
+          <>
+            {/* <ProFormRadio.Group
+              name={"cetizens"}
+              radioType="button"
+              fieldProps={{
+                size: "large",
+                value: citizensTab,
+                onChange: (e) => {
+                  setTab(e.target.value);
+                },
+              }}
+              options={Citizensbuttons?.map((el) => ({
+                ...el,
+                onChange: (e) => {
+                  setTab(e);
+                },
+              }))}
+              initialValue={FilterCitizensline.Citizins}
+            /> */}
+            <ProFormRadio.Group
+              name={"feedback"}
+              radioType="button"
+              fieldProps={{
+                size: "large",
+                value: feedBackTab,
+                onChange: (e) => {
+                  setfeedBackTab(e.target.value);
+                },
+              }}
+              options={feedBackButtons?.map((el) => ({
+                ...el,
+                onChange: (e) => {
+                  setfeedBackTab(e);
+                },
+              }))}
+              initialValue={FilterFeedbackline.Come}
+            />
+          </>
+        }
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
             customHeaderTitle="Ирсэн хүсэлтийн жагсаалт"
             hideCreate
-            toolbarItems={
-              <div className="flex">
-                <ExportButton
-                  onClick={() => {
-                    exportFromTable(
-                      ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
-                      window.document.getElementById(
-                        "main-table"
-                      ) as HTMLElement,
-                      window
-                    );
-                  }}
-                />
-              </div>
-            }
           />
         </div>
         <ITable<any>
@@ -99,57 +142,57 @@ const DeceasedCitizensPage: React.FC = () => {
           hideAction
           // refresh={(values) => run(values)}
           columns={[
-            FamilyName,
-            LastName,
-            FirstName,
-            RegisterID,
-            Gender,
+            // FamilyName,
+            // LastName,
+            // FirstName,
+            // RegisterID,
+            // Gender,
             ProductColumnLimitation,
-            {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Аймаг / Нийслэл",
-            },
-            {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Сум / Дүүрэг",
-            },
-            {
-              // width: 130,
-              dataIndex: "list_order",
-              title: "Баг / Хороо",
-            },
-            {
-              width: 150,
-              dataIndex: "list_order",
-              title: "Байшин / Байр",
-            },
-            {
-              width: 120,
-              dataIndex: "list_order",
-              title: "Хашаа / Хаалганы  дугаар",
-            },
-            {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Нас барсан огноо",
-            },
-            {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Шалтгаан",
-            },
-            {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Шүүх эмнэлэгт",
-            },
-            {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Оршуулгын ажил",
-            },
+            // {
+            //   width: 100,
+            //   dataIndex: "list_order",
+            //   title: "Аймаг / Нийслэл",
+            // },
+            // {
+            //   width: 100,
+            //   dataIndex: "list_order",
+            //   title: "Сум / Дүүрэг",
+            // },
+            // {
+            //   // width: 130,
+            //   dataIndex: "list_order",
+            //   title: "Баг / Хороо",
+            // },
+            // {
+            //   width: 150,
+            //   dataIndex: "list_order",
+            //   title: "Байшин / Байр",
+            // },
+            // {
+            //   width: 120,
+            //   dataIndex: "list_order",
+            //   title: "Хашаа / Хаалганы  дугаар",
+            // },
+            // {
+            //   width: 100,
+            //   dataIndex: "list_order",
+            //   title: "Нас барсан огноо",
+            // },
+            // {
+            //   width: 100,
+            //   dataIndex: "list_order",
+            //   title: "Шалтгаан",
+            // },
+            // {
+            //   width: 100,
+            //   dataIndex: "list_order",
+            //   title: "Шүүх эмнэлэгт",
+            // },
+            // {
+            //   width: 100,
+            //   dataIndex: "list_order",
+            //   title: "Оршуулгын ажил",
+            // },
           ]}
         />
       </Card>
