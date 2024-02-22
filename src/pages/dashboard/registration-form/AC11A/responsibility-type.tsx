@@ -14,8 +14,6 @@ import { SectionTwoField } from "components/modal/section";
 const ResponsibilityType: React.FC = () => {
   const formRef = useRef<ProFormInstance>();
 
-  console.log("hello", formRef.current?.getFieldsValue());
-
   return (
     <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8]">
       <ProForm

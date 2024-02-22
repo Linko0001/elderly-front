@@ -70,47 +70,47 @@ const IncomePage = () => {
           //   debounceSet.run({ ...filter, ...curr });
           else setFilter({ ...filter, ...curr });
         }}
-        customIncomeFilters={
-          <ProFormRadio.Group
-            name={"incomeline"}
-            radioType="button"
-            fieldProps={{
-              size: "large",
-              value: tab,
-              onChange: (e) => {
-                setTab(e.target.value);
-              },
-            }}
-            options={Incomebuttons?.map((el) => ({
-              ...el,
-              onChange: (e) => {
-                setTab(e);
-              },
-            }))}
-            initialValue={FilterIncomeline.Donation}
-          />
-        }
-        customMoneyFilters={
-          tab === "Donation" ? (
+        others={
+          <>
             <ProFormRadio.Group
-              name={"moneyline"}
+              name={"incomeline"}
               radioType="button"
               fieldProps={{
                 size: "large",
-                value: MoneyTab,
+                value: tab,
                 onChange: (e) => {
-                  setMoneyTab(e.target.value);
+                  setTab(e.target.value);
                 },
               }}
-              options={Moneybuttons?.map((el) => ({
+              options={Incomebuttons?.map((el) => ({
                 ...el,
                 onChange: (e) => {
-                  setMoneyTab(e);
+                  setTab(e);
                 },
               }))}
-              initialValue={FilterMoneyline.Money}
+              initialValue={FilterIncomeline.Donation}
             />
-          ) : undefined
+            {tab === "Donation" ? (
+              <ProFormRadio.Group
+                name={"moneyline"}
+                radioType="button"
+                fieldProps={{
+                  size: "large",
+                  value: MoneyTab,
+                  onChange: (e) => {
+                    setMoneyTab(e.target.value);
+                  },
+                }}
+                options={Moneybuttons?.map((el) => ({
+                  ...el,
+                  onChange: (e) => {
+                    setMoneyTab(e);
+                  },
+                }))}
+                initialValue={FilterMoneyline.Money}
+              />
+            ) : undefined}
+          </>
         }
       />
 

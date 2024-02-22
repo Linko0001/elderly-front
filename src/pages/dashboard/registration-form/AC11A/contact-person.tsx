@@ -14,7 +14,6 @@ import { SectionTwoField } from "components/modal/section";
 const ContactPerson: React.FC = () => {
   const formRef = useRef<ProFormInstance>();
 
-  console.log("hello", formRef.current?.getFieldsValue());
 
   return (
     <Card

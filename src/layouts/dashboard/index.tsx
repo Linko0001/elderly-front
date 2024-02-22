@@ -26,23 +26,28 @@ const DashboardLayout: FC<Props> = ({}) => {
       ? file.fileToUrl(user?.logo?.physical_path)
       : "/public/images/logo.jpg";
     return (
-      <>
-        <img
-          src={imgSrc}
-          alt="logo"
-          className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
-          onClick={() => navigate("/dashboard/dashboard")}
-        />
-        <div className={`hidden lg:block text-xs text-[#FFF] font-medium ml-2`}>
-          {user?.organization_name || ""}
+      <div className="w-full">
+        <div className="flex justify-center ml-2">
+          <img
+            src={imgSrc}
+            alt="logo"
+            className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
+            onClick={() => navigate("/dashboard/dashboard")}
+          />
+          <div
+            className={`hidden lg:block text-sm text-[#FFF] font-medium ml-2 `}
+          >
+            {user?.organization_name || ""}
+          </div>
         </div>
-      </>
+      </div>
     );
   };
 
   return (
     <div id="pro-layout">
       <ProLayout
+        siderWidth={280}
         collapsedButtonRender={false}
         menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any) => {

@@ -10,9 +10,7 @@ const GenderBadge: FC<Props> = ({ gender }) => {
   if (!gender) return <span>-</span>;
   return (
     <Badge
-
       title={GENDERS_CONFIG.find((e) => e.key === gender)?.label || gender}
-
     />
   );
 };

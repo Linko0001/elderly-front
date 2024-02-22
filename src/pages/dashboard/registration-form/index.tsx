@@ -42,6 +42,7 @@ const RegistrationForm: React.FC = () => {
           initialValues={{
             ...filter,
           }}
+          hideFilters
           onValuesChange={(curr) => {
             if (curr.full_date) {
               curr.deadline = undefined;
@@ -54,7 +55,7 @@ const RegistrationForm: React.FC = () => {
             if (!curr.full_date) curr.full_date = undefined;
             else setFilter({ ...filter, ...curr });
           }}
-          customHeadFilters={
+          others={
             <ProFormRadio.Group
               name={"typeline"}
               radioType="button"

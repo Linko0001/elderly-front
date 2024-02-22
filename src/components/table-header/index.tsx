@@ -18,9 +18,9 @@ interface TableHeaderProps {
   handleToggle?: Function;
   hideSearch?: boolean;
   hideCreate?: boolean;
+  hideFormFilter?: boolean;
   refresh?: () => void;
   toolbarItems?: React.ReactNode;
-  hideCreateButton?: boolean;
   setCreate?: (value: boolean) => void;
 }
 
@@ -33,10 +33,10 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   searchPlaceHolder,
   handleToggle,
   hideSearch,
+  hideFormFilter: hideFormFilter = false,
   hideCreate,
   refresh,
   toolbarItems,
-  hideCreateButton,
   setCreate,
 }) => {
   const form = useRef<ProFormInstance>();
@@ -84,17 +84,21 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
         ) : (
           ""
         )}
-        <Button
-          size="large"
-          className={`flex items-center  text-sm gap-2 font-semibold  relative`}
-          icon={
-            <RiFilter3Fill className="text-lg text-primary items-center flex ml-2.5" />
-          }
-        >
-          {checkIfChanged() && (
-            <div className="absolute -top-1 -right-1 w-2 z-[10] h-2 bg-red-500 rounded-full"></div>
-          )}
-        </Button>
+        {!hideFormFilter ? (
+          <Button
+            size="large"
+            className={`flex items-center  text-sm gap-2 font-semibold  relative`}
+            icon={
+              <RiFilter3Fill className="text-lg text-primary items-center flex ml-2.5" />
+            }
+          >
+            {checkIfChanged() && (
+              <div className="absolute -top-1 -right-1 w-2 z-[10] h-2 bg-red-500 rounded-full"></div>
+            )}
+          </Button>
+        ) : (
+          ""
+        )}
         <ProFormText
           name={"text"}
           placeholder={searchPlaceHolder || "Хайх"}
@@ -112,7 +116,6 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
         {!hideCreate ? (
           <CreateButton
             size="large"
-            className={`${hideCreateButton && "hidden"}`}
             onClick={() => setCreate?.(true)}
             addButtonName={addButtonName}
           />

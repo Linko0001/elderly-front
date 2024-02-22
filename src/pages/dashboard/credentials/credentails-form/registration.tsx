@@ -6,28 +6,65 @@ import ProForm, {
 } from "@ant-design/pro-form";
 import type { CheckboxProps } from "antd";
 
+interface CheckboxGroupProps {
+  options: string[];
+  title: string;
+}
+
+const CheckboxGroup: React.FC<CheckboxGroupProps> = ({ options, title }) => {
+  const [checkedList, setCheckedList] = useState<string[]>([]);
+  const checkAll = options.length === checkedList.length;
+
+  console.log(checkedList, "ll");
+  const onChange = (list: any[]) => {
+    setCheckedList(list);
+  };
+
+  const onCheckAllChange: CheckboxProps["onChange"] = (e) => {
+    setCheckedList(e.target.checked ? options : []);
+  };
+
+  return (
+    <div>
+      <div className="flex justify-between mb-3 items-center">
+        <Checkbox onChange={onCheckAllChange} checked={checkAll}>
+          <div className="text-[#475467]">{title}</div>
+        </Checkbox>
+        <div className="text-[#144E5A]">Шинэчлэх</div>
+      </div>
+      <Checkbox.Group style={{ width: "100%" }} onChange={onChange}>
+        <ProFormCheckbox.Group
+          fieldProps={{
+            options,
+            value: checkedList,
+            onChange,
+            className:
+              "flex flex-col space-y-3 px-5 text-base text-[#475467] font-normal w-full",
+          }}
+        />
+      </Checkbox.Group>
+    </div>
+  );
+};
 const Registration: React.FC = () => {
+  const formRef = useRef<ProFormInstance>();
   const plainOptions = [
     "Аж ахуйн нэгж, байгууллагын хаяг",
     "Хариуцлагын хэлбэр",
     "Холбоо барих хүний талаарх мэдээлэл",
   ];
+  const BuildingsOptions = [
+    "Үндсэн мэдээлэл",
+    "Бие засах газрын төрөл",
+    "Засвар үйлчилгээ хийсэн эсэх",
+  ];
+  const IncomeOptions = [
+    "Орлого",
+    "Зардал",
+    "Үл хөдлөх хөрөнгө",
+    "Хөдлөх хөрөнгө",
+  ];
 
-  const formRef = useRef<ProFormInstance>();
-
-  const [checkedList, setCheckedList] = useState<any>([]);
-
-  const onChange = (list: any) => {
-    setCheckedList(list);
-  };
-
-  const onCheckAllChange: CheckboxProps["onChange"] = (e) => {
-    setCheckedList(e.target.checked ? plainOptions : []);
-  };
-
-  const checkAll = plainOptions.length === checkedList.length;
-
-  const gloabalCss = "text-base  font-normal";
   return (
     <Card title={"Бүртгэлийн маягт"} className="bg-[#F5F8F8] p-3 w-full">
       <ProForm
@@ -51,33 +88,22 @@ const Registration: React.FC = () => {
           },
         }}
       >
-        <div className="flex justify-between mb-3 items-center">
-          <Checkbox
-            onChange={onCheckAllChange}
-            checked={checkAll}
-            className={`${gloabalCss}`}
-          >
-            <div className="text-[#475467]">
-              Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
-              байгууллагын мэдээ
-            </div>
-          </Checkbox>
-          <div className={`text-[#144E5A] ${gloabalCss}`}>Шинэчлэх</div>
-        </div>
-        <Checkbox.Group style={{ width: "100%" }} onChange={onChange}>
-          <ProFormCheckbox.Group
-            fieldProps={{
-              options: plainOptions,
-              value: checkedList,
-              onChange: onChange,
-              className:
-                "flex flex-col space-y-3 px-5 text-base text-[#475467] font-normal w-full",
-            }}
+        <>
+          <CheckboxGroup
+            options={plainOptions}
+            title="Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын мэдээ"
           />
-        </Checkbox.Group>
+          <CheckboxGroup
+            options={BuildingsOptions}
+            title="Барилга байгууламжийн мэдээлэл"
+          />
+          <CheckboxGroup
+            options={IncomeOptions}
+            title="Орлого, зарлага, хөрөнгийн мэдээ"
+          />
+        </>
       </ProForm>
     </Card>
   );
 };
-
 export default Registration;

@@ -85,9 +85,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
           })}
         </div>
       </div>
-      <div>
+      {/* <div>
         <NotificationComponent />
-      </div>
+      </div> */}
     </div>
   );
 };

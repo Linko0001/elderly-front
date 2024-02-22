@@ -55,7 +55,7 @@ export const ApproveButton = ({ ...rest }: ButtonProps) => {
 };
 export const DeleteButton = ({ ...rest }: ButtonProps) => {
   return (
-    <Tooltip title="Delete">
+    <Tooltip title="Устгах">
       <Button
         {...rest}
         color="red"
@@ -73,7 +73,7 @@ export const DetailButton = ({
   ...rest
 }: ButtonProps & { color?: string }) => {
   return (
-    <Tooltip title="Detail">
+    <Tooltip title="Дэлгэрэнгүй">
       <Button
         {...rest}
         className="flex gap-1 items-center font-medium px-1"
@@ -87,7 +87,7 @@ export const DetailButton = ({
 
 export const EditButton = ({ ...rest }: ButtonProps) => {
   return (
-    <Tooltip title={rest.title}>
+    <Tooltip title="Засварлах">
       <Button
         {...rest}
         // type="primary"

@@ -12,19 +12,21 @@ const Header: FC = () => {
   const { email } = user.user || {};
   const avatar = email?.substring(0, 2) || "AA";
   const color = "#146135";
+  console.log(user?.user, "kkkk");
   return (
     <>
-      <div className=" p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden">
-        <div className="">
+      <div className="p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden">
+        <div className="flex flex-row justify-center items-center gap-3">
           <Avatar shape="circle" style={{ backgroundColor: color }} size={40}>
             {avatar.toUpperCase()}
           </Avatar>
-          <div>
-            <p>{user.user?.email}</p>
+          <div className="flex flex-col justify-start gap-1">
+            <p className="m-0">{user.user?.contact?.first_name}</p>
+            <p className="m-0 text-[#A0B6BA]">{user.user?.contact?.position}</p>
           </div>
         </div>
         <div
-          className="p-2 rounded-md text-black md:text-white  hover:bg-gray-600 cursor-pointer"
+          className="p-2 rounded-md text-black md:text-white  hover:bg-gray-300 cursor-pointer"
           onClick={() => {
             auth.removeToken();
             setAuth([Action.SIGN_OUT]);

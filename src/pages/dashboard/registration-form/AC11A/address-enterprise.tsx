@@ -1,4 +1,4 @@
-import { Card } from "antd";
+import { Card, Col, Row } from "antd";
 import React, { useRef } from "react";
 import ProForm, {
   ProFormInstance,
@@ -12,28 +12,58 @@ import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 const AddressOfEnterprise: React.FC = () => {
   const formRef = useRef<ProFormInstance>();
 
-  console.log("hello", formRef.current?.getFieldsValue());
 
   return (
-    <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-        // submitter={}
-      >
-        <SectionField
-          label="Регистрийн дугаар"
-          children={
-            <ProFormText name={"description"} placeholder={"Регистр"} />
-          }
-        />
-        <SectionField
+    <div className="w-[100vh] bg-black h-full">
+      <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">
+        <ProForm
+          formRef={formRef}
+          initialValues={{
+            firstName: "Test",
+          }}
+          onFinish={(formData: any) => {
+            console.log("e", formData);
+            return Promise.resolve(true);
+          }}
+          // submitter={}
+        >
+          <ProFormText
+            name={"description"}
+            placeholder={"Регистр"}
+            label={"Регистрийн дугаар"}
+            fieldProps={{
+              addonBefore: "РД",
+            }}
+            rules={
+              (FORM_ITEM_RULE(),
+              [
+                {
+                  pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
+                  message: "Энэ талбар РД байх ёстой",
+                },
+              ])
+            }
+          />
+          <Row gutter={[24, 24]}>
+            <Col span={12} className="w-full">
+              <ProFormSelect
+                name={"category"}
+                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
+                rules={FORM_ITEM_RULE()}
+                label="Аймаг / Нийслэл"
+              />
+            </Col>
+            <Col span={12} className="w-full">
+              <ProFormSelect
+                name={"category"}
+                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
+                rules={FORM_ITEM_RULE()}
+                label="Сум / Дүүрэг"
+                width={270}
+              />
+            </Col>
+          </Row>
+          {/* <SectionField
           label="Байгууллагын нэр"
           children={
             <ProFormText
@@ -150,9 +180,10 @@ const AddressOfEnterprise: React.FC = () => {
               placeholder={"sample@example.domain"}
             />
           }
-        />
-      </ProForm>
-    </Card>
+        /> */}
+        </ProForm>
+      </Card>
+    </div>
   );
 };
 

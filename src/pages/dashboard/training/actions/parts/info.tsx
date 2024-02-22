@@ -8,7 +8,7 @@ import {
 import { Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 interface InfoProps {
   data: DataProps[];
 }
@@ -20,6 +20,11 @@ interface DataProps {
 
 export const Info = ({ data }: InfoProps) => {
   const [readonly, setReadonly] = useState(false);
+  // useEffect(() => {
+  //   if (data.is_certificate) {
+  //     setReadonly(true);
+  //   }
+  // }, [data]);
 
   return (
     <>
@@ -76,7 +81,7 @@ export const Info = ({ data }: InfoProps) => {
           <UploadDraggerButton
             name={"certifcateImages"}
             required={false}
-            readonly={!readonly}
+            // readonly={!readonly}
           />
         }
       />

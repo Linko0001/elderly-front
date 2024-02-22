@@ -9,6 +9,7 @@ import { ActionComponentProps } from "types";
 import workers from "service/workers";
 import { Info } from "./parts/info";
 import training from "service/training";
+import file from "service/file";
 
 export const UpdateService = ({
   onCancel,
@@ -28,7 +29,6 @@ ActionComponentProps<any>) => {
       }),
     ready: open,
   });
-  console.log("kkkk");
 
   const data = list.data?.items.map((el) => {
     return {
@@ -46,7 +46,6 @@ ActionComponentProps<any>) => {
   });
 
   useEffect(() => {
-    console.log(detail, "sda");
     if (open) {
       formRef.current?.setFieldsValue({
         ...detail,
@@ -55,9 +54,15 @@ ActionComponentProps<any>) => {
         end_date: detail?.end_date ?? [],
         name: detail?.name,
         employee_id: detail.employee_id,
+        certifcateImages: [
+          {
+            url: file.fileToUrl(detail?.certificate?.physical_path),
+            name: detail?.certificate?.original_name,
+          },
+        ],
       });
     }
-  }, [open]);
+  }, [detail]);
 
   return (
     <IModalForm

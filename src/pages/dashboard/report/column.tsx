@@ -17,6 +17,7 @@ export const FamilyName: ProColumns<any> = {
   dataIndex: "title",
   title: "Ургийн овог",
   align: "left",
+  width: 100,
   // render: (_, record) => (
   //   <div className="flex gap-2">
   //     <Avatar
@@ -51,7 +52,7 @@ export const RegisterID: ProColumns<any> = {
   dataIndex: "stock",
   align: "center",
   title: "Регистрийн дугаар",
-  render: (_, record) => <span className="">{record.stock}</span>,
+  render: (_, record) => <span className="ml-2">{record.stock}</span>,
 };
 
 export const Gender: ProColumns<any> = {

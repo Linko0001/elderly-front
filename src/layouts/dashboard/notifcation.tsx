@@ -14,7 +14,7 @@ const NotificationComponent = () => {
   const list = useRequest(award.getAward, {
     manual: true,
     onSuccess: (hello) => {
-      console.log(hello, "hello");
+      // console.log(hello, "hello");
     },
     onError: (err) =>
       notification.error({

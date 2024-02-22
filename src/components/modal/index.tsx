@@ -14,8 +14,8 @@ type Props = ModalFormProps & {
   children?: React.ReactNode;
   title?: React.ReactNode;
   footer?: React.ReactNode;
-  cancelText?: any;
-  okText?: any;
+  cancelText?: string;
+  okText?: string;
   customSubmitter?: React.ReactNode;
 };
 

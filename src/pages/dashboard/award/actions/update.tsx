@@ -29,7 +29,6 @@ ActionComponentProps<any>) => {
       }),
     ready: open,
   });
-  console.log("kkkk");
 
   const data = list.data?.items.map((el) => {
     return {
@@ -47,7 +46,6 @@ ActionComponentProps<any>) => {
   });
 
   useEffect(() => {
-    console.log(detail, "sda");
     if (open) {
       formRef.current?.setFieldsValue({
         ...detail,

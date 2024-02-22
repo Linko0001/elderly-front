@@ -13,6 +13,7 @@ import {
   InActiveButton,
   StopPagination,
 } from "..";
+
 type Props<T> = ProTableProps<T, any, any> & {
   CreateComponent?: React.FC<ActionComponentProps<T>>;
   DetailComponent?: React.FC<ActionComponentProps<T>>;
@@ -39,6 +40,9 @@ type Props<T> = ProTableProps<T, any, any> & {
   limit?: number;
   setCreate?: Function;
   scroll?: any;
+  setCloseModal?: Function;
+  setWaitModal?: Function;
+  setApproveModal?: Function;
   actionWidth?: number;
   // customListType? : (records) => void
 };
@@ -67,6 +71,9 @@ export const ITable = <T extends {}>({
   noShadow = false,
   page,
   limit,
+  setCloseModal,
+  setWaitModal,
+  setApproveModal,
   actionWidth,
   ...rest
 }: Props<T>) => {
@@ -89,9 +96,6 @@ export const ITable = <T extends {}>({
         {...rest}
         actionRef={actionRef}
         options={{
-          // reload: () => {
-          //   refresh?.();
-          // },
           reload: false,
           setting: false,
           density: false,
@@ -126,7 +130,6 @@ export const ITable = <T extends {}>({
           onShowSizeChange: (page, size) => {
             setForm({ current: page, pageSize: size });
           },
-
           responsive: true,
         }}
         columns={[
@@ -154,8 +157,7 @@ export const ITable = <T extends {}>({
             render: (_, record) => {
               return (
                 <StopPagination>
-                  <div className="gap-2 flex items-center justify-center">
-                    {customActions && customActions(record)}
+                  <div className="gap-3 flex items-center justify-center">
                     {DetailComponent && (
                       <DetailButton
                         style={{
@@ -206,6 +208,7 @@ export const ITable = <T extends {}>({
                         }}
                       />
                     )}
+                    {customActions && customActions(record)}
                   </div>
                 </StopPagination>
               );
@@ -247,6 +250,9 @@ export const ITable = <T extends {}>({
       )}
       {DetailComponent && (
         <DetailComponent
+          setCloseModal={setCloseModal}
+          setWaitModal={setWaitModal}
+          setApproveModal={setApproveModal}
           open={!!detail}
           detail={detail}
           onCancel={() => setDetail(undefined)}
