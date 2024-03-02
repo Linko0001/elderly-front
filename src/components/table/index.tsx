@@ -40,9 +40,9 @@ type Props<T> = ProTableProps<T, any, any> & {
   limit?: number;
   setCreate?: Function;
   scroll?: any;
-  setCloseModal?: Function;
-  setWaitModal?: Function;
-  setApproveModal?: Function;
+  setCloseModal?: (record: T) => void;
+  setWaitModal?: (record: T) => void;
+  setApproveModal?: (record: T) => void;
   actionWidth?: number;
   // customListType? : (records) => void
 };

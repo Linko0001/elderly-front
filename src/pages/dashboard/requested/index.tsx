@@ -1,22 +1,15 @@
 import { ITable } from "components/table";
 import React from "react";
 import { useEffect, useState } from "react";
-import { useDebounceFn } from "ahooks";
-import { Card, Tooltip } from "antd";
+import { useRequest } from "ahooks";
+import { Avatar, Card, Tag, Tooltip, notification } from "antd";
 import InitTableHeader from "components/table-header";
 import { FilterForm } from "components/index";
-import {
-  FamilyName,
-  FirstName,
-  Gender,
-  LastName,
-  RegisterID,
-} from "../report/column";
 import { useAtom } from "jotai";
-import { atomProductForm } from "../products/store";
 import {
   FilterBeedbackButton,
   FilterFeedbackline,
+  RequestItem,
 } from "service/requested/types";
 import { ProFormRadio } from "@ant-design/pro-form";
 import { DetailService } from "./actions/detail";
@@ -27,54 +20,46 @@ import { CancelModal } from "./actions/modals/cancel";
 import workers from "service/workers";
 import { WaitModal } from "./actions/modals/wait";
 import { ApproveModal } from "./actions/modals/approve";
+import requested from "service/requested";
+import { atomWorkersForm } from "utils/store";
+import dayjs from "dayjs";
+import { ElderlyWaitStatus } from "config";
+import file from "service/file";
 
 const DeceasedCitizensPage: React.FC = () => {
-  const [form] = useAtom(atomProductForm);
-  const [data, setData] = useState<any>();
-  const [closeAction, setCloseAction] = useState<Object | null>(null);
-  const [approveAction, setApproveAction] = useState<Object | null>(null);
-  const [waitAction, setWaitAction] = useState<Object | null>(null);
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
+  const [form, setForm] = useAtom(atomWorkersForm);
+  const [closeAction, setCloseAction] = useState<RequestItem>();
+  const [waitAction, setWaitAction] = useState<RequestItem>();
+  const [approveAction, setApproveAction] = useState<RequestItem>();
+  console.log(closeAction, "esit");
+  const [feedBackTab, setfeedBackTab] = useState<any>(FilterFeedbackline.Come);
+  const list = useRequest(requested.getRequested, {
+    manual: true,
+    onSuccess: (hello) => {
+      console.log(hello, "hello");
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
   });
+
+  const Color = {
+    1: "#FFFAEB",
+    2: "#1890FF",
+    3: "#FFFAEB",
+    4: "#50A1FF",
+  };
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+    });
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-
-  const [feedBackTab, setfeedBackTab] = useState<any>(FilterFeedbackline.Come);
-  // const list = useRequest(offer.list, {
-  //   manual: true,
-  //   onError: (err) => notification.error({ message: err.message }),
-  // });
-
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...filter,
-  //     ...values,
-  //     limit: values?.pageSize,
-  //     created_at: filter.full_date,
-  //   });
-  // };
-
-  const debounceSet = useDebounceFn((values) => setFilter(values), {
-    wait: 500,
-  });
-
-  // useEffect(() => {
-  //   run();
-  // }, [filter]);
+    run();
+  }, [form]);
 
   const feedBackButtons: FilterBeedbackButton[] = [
     {
@@ -122,45 +107,139 @@ const DeceasedCitizensPage: React.FC = () => {
           <InitTableHeader
             customHeaderTitle="Ирсэн хүсэлтийн жагсаалт"
             hideCreate
+            refresh={() => list.run({ ...form })}
             hideFormFilter={true}
           />
         </div>
-        <ITable<any>
-          scroll={{ x: 1600 }}
-          dataSource={data}
-          // loading={list.loading}
-          total={data?.length}
-          actionWidth={120}
-          // refresh={(values) => run(values)}
+        <ITable<RequestItem>
+          scroll={{ x: 1000 }}
+          dataSource={list?.data?.items ?? []}
+          total={list.data?.total}
+          loading={list.loading}
+          actionWidth={180}
+          form={form}
+          setForm={setForm}
           columns={[
-            FamilyName,
-            LastName,
-            FirstName,
-            RegisterID,
             {
-              width: 100,
-              dataIndex: "list_order",
+              dataIndex: ["profile", "physical_path"],
+              title: "",
+              align: "center",
+              width: 40,
+              render: (_value, record) => (
+                <Avatar
+                  shape="circle"
+                  size={25}
+                  src={file.fileToUrl(record?.profile.physical_path ?? "")}
+                />
+              ),
+            },
+            {
+              dataIndex: "first_name",
+              title: "Овог",
+              align: "left",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {record?.last_name ? record?.last_name : "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "last_name",
+              title: "Нэр",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.first_name ? record?.first_name : "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "rd",
+              title: "Регистрийн дугаар",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.rd ? record?.rd : "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "age",
+              title: "Нас",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.age ? record?.age : "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: ["city", "name"],
               title: "Хаанаас ирсэн",
+              render: (value) => (
+                <div className="flex gap-2 items-center">
+                  <Avatar shape="circle" size={20} src={"/svg/vector.svg"} />
+                  <span className="text-xs text-[#475467] font-normal">
+                    {value}
+                  </span>
+                </div>
+              ),
             },
-            Gender,
             {
-              width: 100,
-              dataIndex: "list_order",
-              title: "Ирсэн огноо",
+              dataIndex: "gender",
+              title: "Хүйс",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.gender ?? record.gender === 0 ? "Эр" : "Эм"}
+                </span>
+              ),
             },
             {
-              width: 130,
-              dataIndex: "list_order",
+              dataIndex: "email",
+              title: "Төрсөн огноо",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {dayjs(record?.created_at ? record?.created_at : "-").format(
+                    "YYYY-MM-DD"
+                  )}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "phone",
               title: "Боловсрол",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.education ? record?.education : "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "position",
+              title: "Төлөв",
+              render: (_, record) => (
+                <Tag
+                  color={
+                    (Color as { [key: string]: string })[
+                      record.status ? record.status : 1
+                    ]
+                  }
+                >
+                  <span className="text-xs text-[#B54708] font-normal">
+                    {
+                      (ElderlyWaitStatus as { [key: string]: string })[
+                        record?.status ? record?.status : 1
+                      ]
+                    }
+                  </span>
+                </Tag>
+              ),
             },
           ]}
-          setCloseModal={(record: Object) => {
+          setCloseModal={(record) => {
             setCloseAction(record);
           }}
-          setWaitModal={(record: Object) => {
+          setWaitModal={(record) => {
             setWaitAction(record);
           }}
-          setApproveModal={(record: Object) => {
+          setApproveModal={(record) => {
             setApproveAction(record);
           }}
           DetailComponent={DetailService}
@@ -171,14 +250,18 @@ const DeceasedCitizensPage: React.FC = () => {
                   <IoMdClose
                     size={21}
                     color="red"
-                    onClick={() => setCloseAction(record)}
+                    onClick={() => {
+                      setCloseAction(record);
+                    }}
                   />
                 </Tooltip>
                 <Tooltip title="Хүлээлгэх">
                   <MdAccessTime
                     size={21}
                     color="#F79009"
-                    onClick={() => setWaitAction(record)}
+                    onClick={() => {
+                      setWaitAction(record);
+                    }}
                   />
                 </Tooltip>
                 <Tooltip title="Зөвшөөрөх">
@@ -188,57 +271,32 @@ const DeceasedCitizensPage: React.FC = () => {
             );
           }}
         />
-        {closeAction !== null && (
-          <div>
-            <CancelModal
-              onDone={() => setCloseAction(null)}
-              onCancel={() => setCloseAction(null)}
-              open={true}
-              onRequest={async (values) => {
-                return workers.updateWorkers(
-                  {
-                    ...closeAction,
-                  },
-                  values
-                );
-              }}
-            />
-          </div>
-        )}
-        {waitAction !== null && (
-          <div>
-            <WaitModal
-              onDone={() => setWaitAction(null)}
-              onCancel={() => setWaitAction(null)}
-              open={true}
-              onRequest={async (values) => {
-                return workers.updateWorkers(
-                  {
-                    ...waitAction,
-                  },
-                  values
-                );
-              }}
-            />
-          </div>
-        )}
-        {approveAction !== null && (
-          <div>
-            <ApproveModal
-              onDone={() => setApproveAction(null)}
-              onCancel={() => setApproveAction(null)}
-              open={true}
-              onRequest={async (values) => {
-                return workers.updateWorkers(
-                  {
-                    ...waitAction,
-                  },
-                  values
-                );
-              }}
-            />
-          </div>
-        )}
+        <CancelModal
+          data={closeAction}
+          onCancel={() => setCloseAction(undefined)}
+          onFinish={async () => {
+            run();
+            setCloseAction(undefined);
+          }}
+        />
+
+        <WaitModal
+          data={waitAction}
+          onCancel={() => setWaitAction(undefined)}
+          onFinish={async () => {
+            run();
+            setWaitAction(undefined);
+          }}
+        />
+
+        <ApproveModal
+          data={approveAction}
+          onCancel={() => setApproveAction(undefined)}
+          onFinish={async () => {
+            run();
+            setApproveAction(undefined);
+          }}
+        />
       </Card>
     </div>
   );

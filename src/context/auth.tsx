@@ -1,15 +1,8 @@
 import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useReducer,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useReducer } from "react";
 import auth from "service/auth";
 import { Action, AuthContextType, AuthReducerType } from "./type";
-import { Admin } from "service/auth/type";
 
 type Props = {
   children: any;
@@ -18,7 +11,6 @@ type Props = {
 const reducer: AuthReducerType = (state, action) => {
   switch (action[0]) {
     case Action.SIGN_IN:
-      console.log(state, action);
       return { ...state, user: action[1], authorized: true };
     case Action.SIGN_OUT:
       return { ...state, user: undefined, authorized: false };
@@ -30,7 +22,7 @@ const reducer: AuthReducerType = (state, action) => {
 };
 
 export const AuthContext = createContext<AuthContextType>([
-  { authorized: false, init: false },
+  { authorized: false, init: false, user: undefined },
   () => {},
 ]);
 

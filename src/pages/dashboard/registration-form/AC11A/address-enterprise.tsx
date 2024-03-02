@@ -12,7 +12,6 @@ import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 const AddressOfEnterprise: React.FC = () => {
   const formRef = useRef<ProFormInstance>();
 
-
   return (
     <div className="w-[100vh] bg-black h-full">
       <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">

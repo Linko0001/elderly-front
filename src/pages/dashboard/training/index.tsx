@@ -38,7 +38,6 @@ const TrainingPage: FC = () => {
       ...values,
     });
   };
-  console.log("lllll");
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
@@ -72,7 +71,6 @@ const TrainingPage: FC = () => {
             }
           />
         </div>
-        {/* <ITable<TrainingList> */}
         <ITable<any>
           total={list.data?.total}
           loading={list.loading}

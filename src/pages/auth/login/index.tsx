@@ -6,19 +6,15 @@ import ProForm, {
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import { FORM_ITEM_RULE } from "config";
-import { AuthContext, useAuthContext } from "context/auth";
+import { useAuthContext } from "context/auth";
 import { Action } from "context/type";
-import { AuthErrorCodes } from "firebase/auth";
-import { FC, useContext, useRef, useState } from "react";
+import { FC, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import auth from "service/auth";
 import { LoginData } from "service/auth/type";
-import { authService } from "service/firebase";
 
 const Login: FC = () => {
-  // const [loading, setLoading] = useState(false);
   const formRef = useRef<ProFormInstance<LoginData>>();
-  // const [state, setState] = useContext(AuthContext);
 
   const [, setAuth] = useAuthContext();
   const userData = auth.getRememberUser();
@@ -27,7 +23,7 @@ const Login: FC = () => {
     manual: true,
     onSuccess: (data) => {
       auth.saveToken(data.token);
-      setAuth([Action.SIGN_IN, data.user]);
+      setAuth([Action.SIGN_IN, data?.employee]);
       navigate("/dashboard/dashboard");
       notification.success({
         message: "Амжилттай нэвтэрлээ",

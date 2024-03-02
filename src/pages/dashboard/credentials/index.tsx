@@ -115,11 +115,11 @@ const RegistrationForm: React.FC = () => {
                   );
                 }}
               />
-              <SendButton />
+              <SendButton disabled={!isSelectedDate} />
             </div>
           }
         />
-        <div className="flex w-full">
+        <div className="flex w-full justify-between">
           <CredentailsForm />
         </div>
       </div>

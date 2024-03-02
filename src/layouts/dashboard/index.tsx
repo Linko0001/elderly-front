@@ -5,10 +5,7 @@ import { FC, useContext } from "react";
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
-import logo from "assets/icons/adblogo.svg";
-import { User } from "service/auth/type";
 import file from "service/file";
-// import { Image } from "antd";
 
 type Props = {
   children?: any;
@@ -17,14 +14,13 @@ type Props = {
 const DashboardLayout: FC<Props> = ({}) => {
   const [state, setState] = useContext(AuthContext);
   const [{ authorized, user }] = useAuthContext();
-
   const navigate = useNavigate();
   if (!authorized) return <Navigate to={"/auth/login"} />;
 
-  const Logo = ({ user }: { user: User }) => {
-    const imgSrc = user
-      ? file.fileToUrl(user?.logo?.physical_path)
-      : "/public/images/logo.jpg";
+  const Logo = ({ user }: { user: any }) => {
+    const imgSrc = user?.care_center
+      ? file.fileToUrl(user?.care_center?.logo?.physical_path)
+      : "/images/logo.jpg";
     return (
       <div className="w-full">
         <div className="flex justify-center ml-2">
@@ -37,7 +33,7 @@ const DashboardLayout: FC<Props> = ({}) => {
           <div
             className={`hidden lg:block text-sm text-[#FFF] font-medium ml-2 `}
           >
-            {user?.organization_name || ""}
+            {user?.care_center?.organization_name || ""}
           </div>
         </div>
       </div>

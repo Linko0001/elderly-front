@@ -2,10 +2,10 @@ import { Avatar } from "antd";
 import CheckIcon from "assets/icons/check_border.svg";
 import { File } from "components/file";
 import moment from "moment";
-// import { ElderlyInterface } from "service/social-worker/customer/type";
+import { UserDetailListType } from "service/requested/types";
 
 type MigrationType = {
-  data?: any;
+  data?: UserDetailListType;
 };
 
 export const Migration: React.FC<MigrationType> = ({ data }) => {

@@ -411,3 +411,9 @@ export const LANGUAGES = Object.freeze([
     value: "ru",
   },
 ]);
+
+export const ElderlyWaitStatus = {
+  0: "No",
+  1: "Waiting",
+  3: "Хүлээгдэж байгаа",
+};

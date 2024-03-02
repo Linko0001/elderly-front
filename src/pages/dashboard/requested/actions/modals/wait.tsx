@@ -10,44 +10,33 @@ import { SectionContainer } from "components/index";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmark } from "react-icons/io";
+import requested from "service/requested";
+import { RequestItem } from "service/requested/types";
 
 type PropsWait = ModalFormProps & {
-  onRequest?: (id: number, body: any) => Promise<any>;
-  onDone?: () => void;
-  uniqueKey?: number;
   onCancel: () => void;
-  body?: any;
-  remove?: boolean;
+  data?: RequestItem;
+  onFinish?: () => void;
 };
 
-export const WaitModal = ({
-  onCancel,
-  open,
-  onRequest,
-  onDone,
-  uniqueKey,
-  title,
-  body,
-  remove,
-  ...rest
-}: PropsWait) => {
+export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
   const formRef = useRef<ProFormInstance>();
-  const submit = useRequest(
-    async () => onRequest && onRequest(uniqueKey ?? 0, body),
-    {
-      manual: true,
-      onSuccess: () => {
-        onDone && onDone();
-        notification.success({
-          message: "Амжилттай",
-        });
-      },
-      onError: (err) =>
-        notification.error({
-          message: err.message,
-        }),
-    }
-  );
+  const waitRequest = useRequest(requested.waitRequest, {
+    manual: true,
+    onSuccess: () => {
+      notification.success({
+        message: "Амжилттай",
+      }),
+        onFinish && onFinish();
+    },
+
+    onError: (err) => {
+      notification.error({
+        message: err.message,
+      }),
+        onFinish && onFinish();
+    },
+  });
   return (
     <ModalForm
       {...rest}
@@ -59,9 +48,9 @@ export const WaitModal = ({
       width={450}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
-      open={open}
+      open={!!data}
       submitter={{
-        render: ({ submit }) => {
+        render: ({ submit: waitRequest }) => {
           return (
             <div className="flex  justify-between  w-full px-6  pb-6 rounded-xl">
               <Button
@@ -81,7 +70,7 @@ export const WaitModal = ({
                 size="large"
                 className="w-1/2  bg-[#F79009] text-sm flex items-center justify-center"
                 type="primary"
-                onClick={submit}
+                onClick={waitRequest}
               >
                 <IoMdCheckmark color="#fff" size={13} className="mx-2" />
                 Хүлээлэгт оруулах
@@ -91,7 +80,7 @@ export const WaitModal = ({
         },
       }}
       onFinish={async () => {
-        if (await submit.runAsync()) {
+        if (!!data && (await waitRequest.runAsync(data.id, { status: 4 }))) {
           return true;
         }
         return false;

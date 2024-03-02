@@ -7,6 +7,7 @@ export interface LoginData {
 export interface LoginResponse {
   token: string;
   user: Admin;
+  employee: any;
 }
 
 export interface Admin {

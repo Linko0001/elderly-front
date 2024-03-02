@@ -11,15 +11,17 @@ import { SectionField } from "components/index";
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 import { SectionTwoField } from "components/modal/section";
 
-const ContactPerson: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
-
+const RequestForm = ({
+  formRef,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+}) => {
   console.log("hello", formRef.current?.getFieldsValue());
 
   return (
     <Card
       title={"Холбоо барих хүний талаарх мэдээлэл"}
-      className="bg-[#F5F8F8]"
+      className="bg-[#F5F8F8] w-[100%]"
     >
       <ProForm
         formRef={formRef}
@@ -30,7 +32,6 @@ const ContactPerson: React.FC = () => {
           console.log("e", formData);
           return Promise.resolve(true);
         }}
-        // submitter={}
       >
         <div className="flex flex-row gap-2">
           <SectionField
@@ -95,4 +96,4 @@ const ContactPerson: React.FC = () => {
   );
 };
 
-export default ContactPerson;
+export default RequestForm;

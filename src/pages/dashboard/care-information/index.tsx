@@ -34,7 +34,6 @@ const CareInformation: FC = () => {
   });
 
   useEffect(() => {
-    console.log("formchiyawa");
     run();
   }, [form]);
 

@@ -5,6 +5,8 @@ import ProForm, {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import type { CheckboxProps } from "antd";
+import { FaArrowRight } from "react-icons/fa";
+import { MdArrowForward } from "react-icons/md";
 
 interface CheckboxGroupProps {
   options: string[];
@@ -15,7 +17,6 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({ options, title }) => {
   const [checkedList, setCheckedList] = useState<string[]>([]);
   const checkAll = options.length === checkedList.length;
 
-  console.log(checkedList, "ll");
   const onChange = (list: any[]) => {
     setCheckedList(list);
   };
@@ -30,7 +31,13 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({ options, title }) => {
         <Checkbox onChange={onCheckAllChange} checked={checkAll}>
           <div className="text-[#475467]">{title}</div>
         </Checkbox>
-        <div className="text-[#144E5A]">Шинэчлэх</div>
+        <Button
+          type="link"
+          className="text-[#144E5A]"
+          onClick={() => setCheckedList([])}
+        >
+          Шинэчлэх
+        </Button>
       </div>
       <Checkbox.Group style={{ width: "100%" }} onChange={onChange}>
         <ProFormCheckbox.Group
@@ -46,8 +53,11 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({ options, title }) => {
     </div>
   );
 };
-const Registration: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
+const Registration = ({
+  formRef,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+}) => {
   const plainOptions = [
     "Аж ахуйн нэгж, байгууллагын хаяг",
     "Хариуцлагын хэлбэр",
@@ -65,44 +75,38 @@ const Registration: React.FC = () => {
     "Хөдлөх хөрөнгө",
   ];
 
+  // const submit = current + 1;
   return (
-    <Card title={"Бүртгэлийн маягт"} className="bg-[#F5F8F8] p-3 w-full">
-      <ProForm
-        formRef={formRef}
-        onFinish={(formData: any) => {
-          return Promise.resolve(true);
-        }}
-        submitter={{
-          render: ({ submit }) => {
-            return (
-              <div className="flex justify-end rounded-xl">
-                <Button
-                  type="primary"
-                  // onClick={onSubmit}
-                  // loading={submit.loading}
-                >
-                  Үргэлжүүлэх
-                </Button>
-              </div>
-            );
-          },
-        }}
-      >
-        <>
-          <CheckboxGroup
-            options={plainOptions}
-            title="Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын мэдээ"
-          />
-          <CheckboxGroup
-            options={BuildingsOptions}
-            title="Барилга байгууламжийн мэдээлэл"
-          />
-          <CheckboxGroup
-            options={IncomeOptions}
-            title="Орлого, зарлага, хөрөнгийн мэдээ"
-          />
-        </>
-      </ProForm>
+    <Card
+      title={"Бүртгэлийн маягт"}
+      className="bg-[#F5F8F8] p-3 w-[100%] mt-2 rounded-md shadow-sm ml-10"
+    >
+      <CheckboxGroup
+        options={plainOptions}
+        title="Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын мэдээ"
+      />
+      <CheckboxGroup
+        options={BuildingsOptions}
+        title="Барилга байгууламжийн мэдээлэл"
+      />
+      <CheckboxGroup
+        options={IncomeOptions}
+        title="Орлого, зарлага, хөрөнгийн мэдээ"
+      />
+
+      <Row gutter={[16, 16]}>
+        <Col span={12}></Col>
+        <Col span={12} className="flex justify-end">
+          <Button
+            type="primary"
+            onClick={() => formRef.current?.submit()}
+            className="flex justify-center items-center gap-2"
+          >
+            Үргэжлүүлэх
+            <FaArrowRight />
+          </Button>
+        </Col>
+      </Row>
     </Card>
   );
 };

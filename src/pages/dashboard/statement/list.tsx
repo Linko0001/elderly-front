@@ -47,8 +47,6 @@ export const ListStatement = () => {
       }),
   });
 
-  console.log(data);
-
   return (
     <>
       <ITable<Order>
@@ -58,7 +56,6 @@ export const ListStatement = () => {
             setSelectedOrderIDS(selectedRowKeys as any);
           },
         }}
-        hideCreateButton
         toolbarItems={
           <div className="flex items-center gap-2">
             <ExportButton

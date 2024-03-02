@@ -35,24 +35,24 @@ export const FamilyName: ProColumns<any> = {
 
 export const LastName: ProColumns<any> = {
   ...tableCellFixed(80),
-  dataIndex: "price",
+  dataIndex: "last_name",
   title: "Овог",
-  render: (_, record) => record.price,
+  render: (_, record) => record.last_name,
 };
 
 export const FirstName: ProColumns<any> = {
   ...tableCellFixed(80),
-  dataIndex: "title",
+  dataIndex: "first_name",
   title: "Нэр",
-  render: (_, record) => <span className="">{record.title}</span>,
+  render: (_, record) => <span className="">{record.first_name}</span>,
 };
 
 export const RegisterID: ProColumns<any> = {
   ...tableCellFixed(120),
-  dataIndex: "stock",
+  dataIndex: "rd",
   align: "center",
   title: "Регистрийн дугаар",
-  render: (_, record) => <span className="ml-2">{record.stock}</span>,
+  render: (_, record) => <span className="ml-2">{record.rd}</span>,
 };
 
 export const Gender: ProColumns<any> = {
