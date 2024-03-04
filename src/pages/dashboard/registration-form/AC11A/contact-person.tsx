@@ -1,96 +1,106 @@
-import { Card } from "antd";
-import React, { useRef } from "react";
-import ProForm, {
-  ProFormDatePicker,
-  ProFormInstance,
-  ProFormSelect,
-  ProFormText,
-} from "@ant-design/pro-form";
-import { SectionField } from "components/index";
+import { ProFormInstance, ProFormText } from "@ant-design/pro-form";
+import { Button, Card, Col, Row } from "antd";
+import React from "react";
 
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import { SectionTwoField } from "components/modal/section";
+import { FORM_ITEM_RULE } from "config";
+import { FaArrowLeft } from "react-icons/fa";
+import { IoIosSave } from "react-icons/io";
 
-const ContactPerson: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
-
-
+const ContactPerson = ({
+  formRef,
+  setCurrent,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  setCurrent: Function;
+}) => {
   return (
-    <Card
-      title={"Холбоо барих хүний талаарх мэдээлэл"}
-      className="bg-[#F5F8F8]"
-    >
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-        // submitter={}
+    <div>
+      <Card
+        title={"Холбоо барих хүний талаарх мэдээлэл"}
+        className="bg-[#F5F8F8]"
       >
-        <div className="flex flex-row gap-2">
-          <SectionField
-            label="Овог"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Овог"}
-                // width={300}
-              />
-            }
-          />
-          <SectionField
-            label="Нэр"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Нэр"}
-                // width={300}
-              />
-            }
-          />
-          <SectionField
-            label="Албан тушаал"
-            children={
-              <ProFormSelect
-                name={"category"}
-                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-                rules={FORM_ITEM_RULE()}
-                // width={300}
-              />
-            }
-          />
-        </div>
+        <Row gutter={[24, 24]}>
+          <Col span={8} className="w-full">
+            <ProFormText
+              name={"contact_last_name"}
+              placeholder={"Овог"}
+              label="Овог"
+            />
+          </Col>
+          <Col span={8}>
+            <ProFormText
+              name={"contact_first_name"}
+              placeholder={"Нэр"}
+              label="Нэр"
+            />
+          </Col>
+          <Col span={8}>
+            <ProFormText
+              name={"contact_position"}
+              rules={FORM_ITEM_RULE()}
+              label="Албан тушаал"
+              placeholder="Албан тушаал"
+            />
+          </Col>
+        </Row>
 
-        <div className="flex gap-2">
-          <SectionField
-            label="Утас"
-            children={
-              <ProFormText
-                name={"firstname"}
-                placeholder={"Утас"}
-                fieldProps={{
-                  addonBefore: "+976",
-                }}
-                // width={270}
-              />
-            }
-          />
-          <SectionField
-            label="Цахим шуудан"
-            children={
-              <ProFormText
-                name={"firstname"}
-                placeholder={"sample@example.domain"}
-              />
-            }
-          />
+        <Row gutter={[24, 24]}>
+          <Col span={12} className="w-full">
+            <ProFormText
+              label="Утас"
+              name={"contact_phone_number"}
+              placeholder={"Утас"}
+              fieldProps={{
+                addonBefore: "+976",
+              }}
+              rules={
+                (FORM_ITEM_RULE(),
+                [
+                  {
+                    pattern: /^[1-9]{1}[0-9]{7}$/g,
+                    message: "Энэ талбар утасны дугаар байх ёстой",
+                  },
+                ])
+              }
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              label="Цахим шуудан"
+              name={"contact_email"}
+              placeholder={"sample@example.domain"}
+              rules={
+                (FORM_ITEM_RULE(),
+                [
+                  {
+                    pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                    message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                  },
+                ])
+              }
+            />
+          </Col>
+        </Row>
+        <div className="flex gap-2 justify-end">
+          <Button
+            type="default"
+            onClick={() => setCurrent(1)}
+            className="flex justify-center items-center gap-2"
+          >
+            <FaArrowLeft />
+            Буцах
+          </Button>
+          <Button
+            type="primary"
+            onClick={() => formRef.current?.submit()}
+            className="flex justify-center items-center gap-2"
+          >
+            <IoIosSave />
+            Хадгалах
+          </Button>
         </div>
-      </ProForm>
-    </Card>
+      </Card>
+    </div>
   );
 };
 

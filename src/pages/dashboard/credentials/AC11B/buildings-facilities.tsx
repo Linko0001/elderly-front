@@ -1,4 +1,4 @@
-import { Card } from "antd";
+import { Card, Col, Row } from "antd";
 import React, { useRef, useState } from "react";
 import ProForm, {
   ProFormDatePicker,
@@ -9,56 +9,309 @@ import ProForm, {
 } from "@ant-design/pro-form";
 import { SectionField } from "components/index";
 
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
+import {
+  FORM_ITEM_RULE,
+  PRODUCT_CATEGORY_ARRAY,
+  RESPONSIBILITY_TYPE,
+} from "config";
 import { SectionThreeField, SectionTwoField } from "components/modal/section";
 import {
-  FilterRegistrationRoomButton,
-  FilterRegistrationRoomline,
+  FilterPropertyFormButton,
+  FilterPropertyFormLine,
+  // FilterRegistrationRoomButton,
+  // FilterRegistrationRoomline,
 } from "service/registration-form/types";
 
-const BuildingsFacilities: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
+const BuildingsFacilities = ({
+  formRef,
+  setCurrent,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  setCurrent: Function;
+}) => {
+  // const [propertyForm, setPropertyForm] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
+  // const [ownershipForm, setOwnershipForm] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
+  // const [roomNumber, setRoomNumber] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
+  // const [sourceWater, setSourceWater] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
 
-  console.log("hello", formRef.current?.getFieldsValue());
-  const [RoomTab, setRoomTab] = useState<any>(FilterRegistrationRoomline.have);
+  // const [disablityFromRoom, setDisablityFromRoom] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
 
-  const Roombuttons: FilterRegistrationRoomButton[] = [
-    {
-      value: FilterRegistrationRoomline.have,
-      label: "Байгаа",
-    },
-    {
-      value: FilterRegistrationRoomline.none,
-      label: "Байхгүй",
-    },
-  ];
+  // const [maintenanceDone, setMaintenanceDone] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
+
+  // const [operationsPossible, setOperationsPossible] = useState<any>(
+  //   FilterPropertyFormLine.state
+  // );
+
+  // const propertyFormButtons: FilterPropertyFormButton[] = [
+  //   {
+  //     value: FilterPropertyFormLine.state,
+  //     label: "Төрийн",
+  //   },
+  //   {
+  //     value: FilterPropertyFormLine.locally,
+  //     label: "Орон нутгийн",
+  //   },
+  //   {
+  //     value: FilterPropertyFormLine.personal,
+  //     label: "Хувийн",
+  //   },
+  // ];
+
+  // const Roombuttons: FilterRegistrationRoomButton[] = [
+  //   {
+  //     value: FilterRegistrationRoomline.have,
+  //     label: "Байгаа",
+  //   },
+  //   {
+  //     value: FilterRegistrationRoomline.none,
+  //     label: "Байхгүй",
+  //   },
+  // ];
 
   return (
-    <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-        // submitter={}
-      >
+    <Card title={"Барилга, байгууламжийн үзүүлэлт"} className="bg-[#F5F8F8]">
+      <div className="bg-[#E7EDEE] rounded m-2 p-8">
+        <h1 className="text-[#1D2939] text-xl ml-1">Барилга байгууламж</h1>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormDatePicker
+              label={"Барилга ашиглалтанд орсон огноо"}
+              name={"start_date"}
+              rules={FORM_ITEM_RULE()}
+              placeholder={"Огноо сонгох"}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormSelect
+              label="Халуун усны хангамж"
+              name={"responsibility_type"}
+              options={RESPONSIBILITY_TYPE.map((el) => ({ ...el }))}
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
+        </Row>
+        <div className="mb-2 w-full">
+          <label className="text-gray-700 text-sm font-medium ">
+            Барилгын нийт талбайн хэмжээ
+          </label>
+        </div>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Нийт",
+              }}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Сууц",
+              }}
+            />
+          </Col>
+        </Row>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Үйлчилгээ",
+              }}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Бусад",
+              }}
+            />
+          </Col>
+        </Row>
+        <div className="mb-2 w-full">
+          <label className="text-gray-700 text-sm font-medium ">
+            Өмчийн хэлбэр
+          </label>
+        </div>
+        {/* <ProFormRadio.Group
+          name={"moneyline"}
+          radioType="button"
+          fieldProps={{
+            size: "large",
+            value: propertyForm,
+            onChange: (e) => {
+              setPropertyForm(e.target.value);
+            },
+          }}
+          options={propertyFormButtons?.map((el) => ({
+            ...el,
+            onChange: (e) => {
+              setPropertyForm(e);
+            },
+          }))}
+        /> */}
+        <h1 className="text-[#1D2939] text-xl ml-1">Бие засах газрын төрөл</h1>
         <SectionField
-          label={"Барилга ашиглалтанд орсон огноо"}
+          label="Ус татуургын бие засах газар"
           children={
             <>
-              <ProFormDatePicker
-                name={"start_date"}
-                rules={FORM_ITEM_RULE()}
-                placeholder={"Огноо сонгох"}
+              <ProFormText
+                name={"firstname"}
+                placeholder={"Тоо хэмжээ"}
+                fieldProps={{
+                  addonBefore: "Төвлөрсөн системд холбогдсон",
+                }}
+              />
+              <ProFormText
+                name={"firstname"}
+                placeholder={"Тоо хэмжээ"}
+                fieldProps={{
+                  addonBefore: "Битүү тунгаагуур руу урсдаг",
+                }}
+              />
+              <ProFormText
+                name={"firstname"}
+                placeholder={"Тоо хэмжээ"}
+                fieldProps={{
+                  addonBefore: "Нүхэн жорлон руу урсдаг",
+                }}
               />
             </>
           }
         />
-        <SectionThreeField
+        <div className="mb-2 w-full">
+          <label className="text-gray-700 text-sm font-medium ">
+            Нүхэн жорлон
+          </label>
+        </div>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Сайжруулсан",
+              }}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Энгийн",
+              }}
+            />
+          </Col>
+        </Row>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Задгай нүх",
+              }}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              name={"description"}
+              placeholder={"Тоо хэмжээ"}
+              fieldProps={{
+                addonBefore: "Био жорлон",
+              }}
+            />
+          </Col>
+        </Row>
+        <div className="mb-2 w-full">
+          <label className="text-gray-700 text-sm font-medium ">
+            Хөгжлийн бэрхшээлтэй иргэнд тусгайлан тохижуулсан (налуу зам,
+            цахилгаан шат) ариун цэврийн байгууламж
+          </label>
+        </div>
+
+        {/* <ProFormRadio.Group
+          name={"moneyline"}
+          radioType="button"
+          fieldProps={{
+            size: "large",
+            value: disablityFromRoom,
+            onChange: (e) => {
+              setDisablityFromRoom(e.target.value);
+            },
+          }}
+          options={Roombuttons?.map((el) => ({
+            ...el,
+            onChange: (e) => {
+              setDisablityFromRoom(e);
+            },
+          }))}
+          initialValue={FilterRegistrationRoomline.have}
+        /> */}
+        <h1 className="text-[#1D2939] text-xl ml-1">
+          Засвар үйлчилгээний мэдээлэл
+        </h1>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormDatePicker
+              label={"Барилга ашиглалтанд орсон огноо"}
+              name={"start_date"}
+              rules={FORM_ITEM_RULE()}
+              placeholder={"Огноо сонгох"}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              label="Мөнгөн дүн"
+              name={"description"}
+              placeholder={"1'000'000"}
+              fieldProps={{
+                addonAfter: "₮",
+              }}
+            />
+          </Col>
+        </Row>
+        <Row gutter={[24, 24]}>
+          <Col span={12}>
+            <ProFormDatePicker
+              label={"Барилга ашиглалтанд орсон огноо"}
+              name={"start_date"}
+              rules={FORM_ITEM_RULE()}
+              placeholder={"Огноо сонгох"}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              label="Мөнгөн дүн"
+              name={"description"}
+              placeholder={"1'000'000"}
+              fieldProps={{
+                addonAfter: "₮",
+              }}
+            />
+          </Col>
+        </Row>
+        {/* <SectionThreeField
           label="Өмчийн хэлбэр"
           children={
             <ProFormText
@@ -210,8 +463,8 @@ const BuildingsFacilities: React.FC = () => {
               }
             />
           </>
-        )}
-      </ProForm>
+        )} */}
+      </div>
     </Card>
   );
 };

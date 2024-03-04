@@ -20,7 +20,7 @@ namespace file {
   export const uploads = async ({
     files,
     names,
-    bucket_name,
+    onUploadProgress,
   }: MultiFileUpload) => {
     const body = new FormData();
 
@@ -30,12 +30,12 @@ namespace file {
     files.forEach((file, ind) => {
       body.append("names", names[ind]);
       body.append("files", file.originFileObj);
-      body.append("bucket_name", bucket_name);
     });
 
-    return http.post<FileRecord[]>("global/file/multi/upload", {
+    return http.post<FileRecord[]>("/upload/files", {
       body,
       hasAuth: true,
+      onUploadProgress: onUploadProgress,
     });
   };
 

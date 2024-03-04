@@ -7,6 +7,10 @@ import {
 } from "service/merchantService/type";
 import { NotificationType } from "service/notifications/types";
 import { ProductCategoryType } from "service/product/type";
+import {
+  PROPERTY_TYPE_ENUM,
+  RESPONSIBILITY_TYPE_ENUM,
+} from "service/registration-form/types";
 import { GenderType } from "service/workers/type";
 import { Week } from "types";
 export const deleteConfirm = "delete me";
@@ -412,8 +416,96 @@ export const LANGUAGES = Object.freeze([
   },
 ]);
 
+// requested
 export const ElderlyWaitStatus = {
   0: "No",
   1: "Waiting",
   3: "Хүлээгдэж байгаа",
 };
+
+// registration-form
+export const RESPONSIBILITY_TYPE = Object.freeze([
+  {
+    label: "Хувьцаат компани",
+    value: RESPONSIBILITY_TYPE_ENUM.joint_stock_company,
+  },
+  {
+    label: "Хязгаарлагдмал хариуцлагатай компани",
+    value: RESPONSIBILITY_TYPE_ENUM.limited_liability_Company,
+  },
+  {
+    label: "Бүх гишүүд нь хариуцлагатай нөхөрлөл",
+    value: RESPONSIBILITY_TYPE_ENUM.all_members_responsible_partnership,
+  },
+  {
+    label: "Зарим гишүүд нь хариуцлагатай нөхөрлөл",
+    value: RESPONSIBILITY_TYPE_ENUM.some_members_responsible_partnership,
+  },
+  {
+    label: "Хоршоо",
+    value: RESPONSIBILITY_TYPE_ENUM.cooperative,
+  },
+  {
+    label: "Төрийн өмчит үйлдвэрийн газар",
+    value: RESPONSIBILITY_TYPE_ENUM.state_owned_industrial_estate,
+  },
+  {
+    label: "Орон нутгийн өмчит үйлдвэрийн газар",
+    value: RESPONSIBILITY_TYPE_ENUM.localle_owned_industrial_estate,
+  },
+  {
+    label: "Төсөвт байгууллага",
+    value: RESPONSIBILITY_TYPE_ENUM.budgetary_organization,
+  },
+  {
+    label: "Төрийн бус байгууллага",
+    value: RESPONSIBILITY_TYPE_ENUM.non_governmental_organization,
+  },
+  {
+    label: "Сан",
+    value: RESPONSIBILITY_TYPE_ENUM.San,
+  },
+  {
+    label: "Бусад",
+    value: RESPONSIBILITY_TYPE_ENUM.others,
+  },
+]);
+
+export const PROPERTY_TYPE = Object.freeze([
+  {
+    label: "Төрийн өмчийн",
+    value: PROPERTY_TYPE_ENUM.state_owned,
+  },
+  {
+    label: "Төрийн өмчийн оролцоотой",
+    value: PROPERTY_TYPE_ENUM.state_equity_participation,
+  },
+  {
+    label: "Төрийн хамтарсан",
+    value: PROPERTY_TYPE_ENUM.state_joind,
+  },
+  {
+    label: "Орон нутгийн өмчийн",
+    value: PROPERTY_TYPE_ENUM.local_owned,
+  },
+  {
+    label: "Орон нутгийн өмчийн оролцоотой",
+    value: PROPERTY_TYPE_ENUM.local_equity_participation,
+  },
+  {
+    label: "Орон нутгийн хамтарсан",
+    value: PROPERTY_TYPE_ENUM.local_joind,
+  },
+  {
+    label: "Хувийн Монгол Улсын",
+    value: PROPERTY_TYPE_ENUM.personal_mongolia,
+  },
+  {
+    label: "Хувийн гадаадтай хамтарсан",
+    value: PROPERTY_TYPE_ENUM.personal_joint_country,
+  },
+  {
+    label: "Хувийн гадаад улсын",
+    value: PROPERTY_TYPE_ENUM.personal_foreign_country,
+  },
+]);

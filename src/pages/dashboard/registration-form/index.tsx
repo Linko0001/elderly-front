@@ -18,7 +18,7 @@ const RegistrationForm: React.FC = () => {
     page: 0,
     pageSize: 20,
   });
-  const [tab, setTab] = useState<any>(FilterRegistrationline.AC11A);
+  const [tab, setTab] = useState<any>(FilterRegistrationline.AC11B);
 
   const buttons: FilterRegistrationButton[] = [
     {
@@ -112,14 +112,6 @@ const RegistrationForm: React.FC = () => {
             whenTrue={<AC12 />}
           />
         </div>
-        {/* <IfCondition
-        condition={tab === FilterTypeline.A15}
-        whenTrue={<MovingInformation />}
-      />
-      <IfCondition
-        condition={tab === FilterTypeline.A16}
-        whenTrue={<DieInformation />}
-      /> */}
       </div>
     </div>
   );

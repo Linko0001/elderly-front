@@ -31,7 +31,6 @@ const DeceasedCitizensPage: React.FC = () => {
   const [closeAction, setCloseAction] = useState<RequestItem>();
   const [waitAction, setWaitAction] = useState<RequestItem>();
   const [approveAction, setApproveAction] = useState<RequestItem>();
-  console.log(closeAction, "esit");
   const [feedBackTab, setfeedBackTab] = useState<any>(FilterFeedbackline.Come);
   const list = useRequest(requested.getRequested, {
     manual: true,
@@ -44,12 +43,21 @@ const DeceasedCitizensPage: React.FC = () => {
       }),
   });
 
-  const Color = {
-    1: "#FFFAEB",
-    2: "#1890FF",
-    3: "#FFFAEB",
-    4: "#50A1FF",
+  const getColor = (status: number) => {
+    switch (status) {
+      case 1:
+        return "#FFFAEB";
+      case 2:
+        return "#1890FF";
+      case 3:
+        return "#FFFAEB";
+      case 4:
+        return "#50A1FF";
+      default:
+        return "#FFFAEB";
+    }
   };
+
   const run = (values?: any) => {
     list.run({
       ...form,
@@ -112,7 +120,7 @@ const DeceasedCitizensPage: React.FC = () => {
           />
         </div>
         <ITable<RequestItem>
-          scroll={{ x: 1000 }}
+          scroll={{ x: 1600 }}
           dataSource={list?.data?.items ?? []}
           total={list.data?.total}
           loading={list.loading}
@@ -121,107 +129,102 @@ const DeceasedCitizensPage: React.FC = () => {
           setForm={setForm}
           columns={[
             {
-              dataIndex: ["profile", "physical_path"],
+              dataIndex: ["elderly", "profile", "physical_path"],
               title: "",
               align: "center",
               width: 40,
-              render: (_value, record) => (
+              render: (_, record) => (
                 <Avatar
                   shape="circle"
                   size={25}
-                  src={file.fileToUrl(record?.profile.physical_path ?? "")}
+                  src={file.fileToUrl(
+                    record.elderly.profile.physical_path || "AS"
+                  )}
                 />
               ),
             },
             {
-              dataIndex: "first_name",
+              dataIndex: ["elderly", "last_name"],
               title: "Овог",
               align: "left",
-              render: (_, record) => (
+              render: (value) => (
                 <span className="text-xs text-[#475467] font-normal flex text-center">
-                  {record?.last_name ? record?.last_name : "-"}
+                  {value || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: "last_name",
+              dataIndex: ["elderly", "first_name"],
               title: "Нэр",
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record?.first_name ? record?.first_name : "-"}
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: "rd",
+              dataIndex: ["elderly", "rd"],
               title: "Регистрийн дугаар",
-              render: (_, record) => (
+              render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {record?.rd ? record?.rd : "-"}
+                  {value || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: "age",
+              dataIndex: ["elderly", "age"],
               title: "Нас",
-              render: (_, record) => (
+              render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {record?.age ? record?.age : "-"}
+                  {value || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: ["city", "name"],
+              dataIndex: ["social_worker_elderly", "city", "name"],
               title: "Хаанаас ирсэн",
               render: (value) => (
                 <div className="flex gap-2 items-center">
                   <Avatar shape="circle" size={20} src={"/svg/vector.svg"} />
                   <span className="text-xs text-[#475467] font-normal">
-                    {value}
+                    {value || "-"}
                   </span>
                 </div>
               ),
             },
             {
-              dataIndex: "gender",
+              dataIndex: "elderly",
               title: "Хүйс",
-              render: (_, record) => (
+              align: "center",
+              render: (value, record) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {record?.gender ?? record.gender === 0 ? "Эр" : "Эм"}
+                  {record.elderly.gender === 0 ? "Эр" : "Эм"}
                 </span>
               ),
             },
             {
-              dataIndex: "email",
+              dataIndex: ["elderly", "birth_date"],
               title: "Төрсөн огноо",
-              render: (_, record) => (
+              render: (value, record) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {dayjs(record?.created_at ? record?.created_at : "-").format(
-                    "YYYY-MM-DD"
-                  )}
+                  {dayjs(record.elderly.birth_date).format("YYYY-MM-DD")}
                 </span>
               ),
             },
             {
-              dataIndex: "phone",
+              dataIndex: ["elderly", "education"],
               title: "Боловсрол",
-              render: (_, record) => (
+              render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {record?.education ? record?.education : "-"}
+                  {value || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: "position",
+              dataIndex: "status",
               title: "Төлөв",
               render: (_, record) => (
-                <Tag
-                  color={
-                    (Color as { [key: string]: string })[
-                      record.status ? record.status : 1
-                    ]
-                  }
-                >
+                <Tag color={getColor(record.status)}>
                   <span className="text-xs text-[#B54708] font-normal">
                     {
                       (ElderlyWaitStatus as { [key: string]: string })[

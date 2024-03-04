@@ -194,29 +194,6 @@ const AddInformation: React.FC = () => {
             />
           }
         />
-        <SectionField
-          label="Хөгжлийн бэрхшээлтэй иргэнд тусгайлан тохижуулсан (налуу зам, цахилгаан шат) ариун цэврийн байгууламж"
-          children={
-            <ProFormRadio.Group
-              name={"moneyline"}
-              radioType="button"
-              fieldProps={{
-                size: "large",
-                value: RoomTab,
-                onChange: (e) => {
-                  setRoomTab(e.target.value);
-                },
-              }}
-              options={Roombuttons?.map((el) => ({
-                ...el,
-                onChange: (e) => {
-                  setRoomTab(e);
-                },
-              }))}
-              initialValue={FilterRegistrationRoomline.have}
-            />
-          }
-        />
       </ProForm>
     </Card>
   );

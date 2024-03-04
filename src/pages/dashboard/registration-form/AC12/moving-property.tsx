@@ -1,192 +1,95 @@
-import { Card } from "antd";
-import React, { useRef, useState } from "react";
-import ProForm, {
-  ProFormInstance,
-  ProFormRadio,
-  ProFormSelect,
-  ProFormText,
-} from "@ant-design/pro-form";
-import { SectionTwoField } from "components/modal/section";
+import { ProFormDigit, ProFormInstance } from "@ant-design/pro-form";
+import { Button, Card, Col, Row } from "antd";
+import { FORM_ITEM_RULE } from "config";
+import React from "react";
+import { FaArrowLeft } from "react-icons/fa";
+import { IoIosSave } from "react-icons/io";
 
-const MovingProperty: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
-
-  console.log("hello", formRef.current?.getFieldsValue());
-
+const MovingProperty = ({
+  formRef,
+  setCurrent,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  setCurrent: Function;
+}) => {
   return (
-    <Card title="Орлого" className="bg-[#F5F8F8] justify-center">
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-      >
-        <SectionTwoField
-          label="Машин, тээврийн хэрэгсэл, тоног төхөөрөмж"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-        <SectionTwoField
-          label="Тавилга, эд хогшил"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-        <SectionTwoField
-          label="Ор"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-        <SectionTwoField
-          label="Ширээ"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-        <SectionTwoField
-          label="Сандал"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-        <SectionTwoField
-          label="Мал, амьтад"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-        <SectionTwoField
-          label="Нийт"
-          children={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эхэнд",
-              }}
-            />
-          }
-          children2={
-            <ProFormText
-              name={"description"}
-              placeholder={"Үнийн дүн"}
-              width={400}
-              fieldProps={{
-                addonBefore: "Оны эцэст",
-              }}
-            />
-          }
-        />
-      </ProForm>
+    <Card
+      title="Хөдлөх хөрөнгө (Төгрөгөөр)"
+      className="bg-[#F5F8F8] justify-center"
+    >
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormDigit
+            label="Машин, тээврийн хэрэгсэл, тоног төхөөрөмж"
+            name={["movable_assets", "vehicles_equipment"]}
+            placeholder={"Үнийн дүн"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormDigit
+            label="Хангамжийн материал"
+            name={["movable_assets", "supply_materials"]}
+            placeholder={"Үнийн дүн"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+      </Row>
+
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormDigit
+            name={["movable_assets", "bed"]}
+            label="Ор"
+            placeholder={"Үнийн дүн"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormDigit
+            label="Ширээ"
+            name={["movable_assets", "table"]}
+            placeholder={"Үнийн дүн"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+      </Row>
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormDigit
+            label="Сандал"
+            name={["movable_assets", "chair"]}
+            placeholder={"Үнийн дүн"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormDigit
+            label="Мал, амьтад"
+            name={["movable_assets", "animal"]}
+            placeholder={"Үнийн дүн"}
+            rules={FORM_ITEM_RULE()}
+          />
+        </Col>
+      </Row>
+      <div className="flex gap-2 justify-end">
+        <Button
+          type="default"
+          onClick={() => setCurrent(2)}
+          className="flex justify-center items-center gap-2"
+        >
+          <FaArrowLeft />
+          Буцах
+        </Button>
+        <Button
+          type="primary"
+          onClick={() => formRef.current?.submit()}
+          className="flex justify-center items-center gap-2"
+        >
+          <IoIosSave />
+          Хадгалах
+        </Button>
+      </div>
     </Card>
   );
 };

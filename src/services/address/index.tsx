@@ -1,18 +1,17 @@
 import http from "..";
-
+import { ResponseType } from "./type";
 namespace Address {
-  export const getKhoroo = (id: any) =>
-    http.get(`/public/address/khoroo/${id}`, {
+  export const city = () =>
+    http.get<ResponseType[]>("/public/address/city", {
       hasAuth: true,
     });
-  export const getCity = (id: any) =>
-    http.get(`/public//address/khoroo/${id}`, {
+  export const district = (id: any) =>
+    http.get<ResponseType[]>(`/public/address/district/${id}`, {
       hasAuth: true,
     });
-  export const allCity = (body: any) =>
-    http.post<any>(`/public/address/city`, {
+  export const khoroo = (id: any) =>
+    http.get<ResponseType[]>(`/public/address/khoroo/${id}`, {
       hasAuth: true,
-      body,
     });
 }
 

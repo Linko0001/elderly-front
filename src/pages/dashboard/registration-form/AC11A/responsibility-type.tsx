@@ -1,174 +1,113 @@
-import { Card } from "antd";
-import React, { useRef } from "react";
-import ProForm, {
+import {
   ProFormDatePicker,
+  ProFormDigit,
   ProFormInstance,
   ProFormSelect,
   ProFormText,
 } from "@ant-design/pro-form";
-import { SectionField } from "components/index";
+import { Button, Card, Col, Form, Row } from "antd";
+import {
+  FORM_ITEM_RULE,
+  PRODUCT_CATEGORY_ARRAY,
+  PROPERTY_TYPE,
+  RESPONSIBILITY_TYPE,
+} from "config";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import { SectionTwoField } from "components/modal/section";
-
-const ResponsibilityType: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
-
+const ResponsibilityType = ({
+  formRef,
+  setCurrent,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  setCurrent: Function;
+}) => {
   return (
-    <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8]">
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-        // submitter={}
-      >
-        <SectionField
+    <div>
+      <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8] ">
+        <ProFormDatePicker
           label={"Асрамжид ирсэн огноо"}
-          children={
-            <>
-              <ProFormDatePicker
-                name={"start_date"}
-                rules={FORM_ITEM_RULE()}
-                width={300}
-                placeholder={"Огноо сонгох"}
-              />
-            </>
-          }
+          name={"start_date"}
+          rules={FORM_ITEM_RULE()}
+          placeholder={"Огноо сонгох"}
         />
-        <div className="flex flex-row gap-2">
-          <SectionField
-            label="Хариуцлагын хэлбэр"
-            children={
-              <ProFormSelect
-                name={"category"}
-                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-                rules={FORM_ITEM_RULE()}
-                width={300}
-              />
-            }
-          />
-          <SectionField
-            label="Өмчийн хэлбэр"
-            children={
-              <ProFormSelect
-                name={"category"}
-                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-                rules={FORM_ITEM_RULE()}
-                width={300}
-              />
-            }
-          />
-        </div>
+        <Row gutter={[24, 24]}>
+          <Col span={12} className="w-full">
+            <ProFormSelect
+              label="Хариуцлагын хэлбэр"
+              name={"responsibility_type"}
+              options={RESPONSIBILITY_TYPE.map((el) => ({ ...el }))}
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
+          <Col span={12} className="w-full">
+            <ProFormSelect
+              label="Өмчийн хэлбэр"
+              name={"property_type"}
+              options={PROPERTY_TYPE.map((el) => ({ ...el }))}
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
+        </Row>
         <div className="text-base font-semibold mb-4">
           Хүчин чадлын үзүүлэлт
         </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Хүлээн авах боломжтой хүний тоо"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
+        <Row gutter={[24, 24]}>
+          <Col span={12} className="w-full">
+            <ProFormDigit
+              label="Хүлээн авах боломжтой хүний тоо"
+              name={"possible_peaople_number"}
+              placeholder={"Тоо хэмжээ"}
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
+          <Col span={12} className="w-full">
+            <ProFormDigit
+              name={"bed_count"}
+              placeholder={"Тоо хэмжээ"}
+              label="Орны тоо"
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
+        </Row>
+        <Row gutter={[24, 24]}>
+          <Col span={12} className="w-full">
+            <ProFormDigit
+              name={"table_count"}
+              placeholder={"Тоо хэмжээ"}
+              rules={FORM_ITEM_RULE()}
+              label="Ширээ"
+            />
+          </Col>
+          <Col span={12} className="w-full">
+            <ProFormDigit
+              name={"chair_count"}
+              placeholder={"Тоо хэмжээ"}
+              rules={FORM_ITEM_RULE()}
+              label="Сандал"
+            />
+          </Col>
+        </Row>
+
+        <div className="flex gap-2 justify-end">
+          <Button
+            type="default"
+            onClick={() => setCurrent(0)}
+            className="flex justify-center items-center gap-2"
+          >
+            <FaArrowLeft />
+            Буцах
+          </Button>
+          <Button
+            type="primary"
+            onClick={() => formRef.current?.submit()}
+            className="flex justify-center items-center gap-2"
+          >
+            Үргэжлүүлэх
+            <FaArrowRight />
+          </Button>
         </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Орны тоо"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Ширээ"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Сандал"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-      </ProForm>
-    </Card>
+      </Card>
+    </div>
   );
 };
 

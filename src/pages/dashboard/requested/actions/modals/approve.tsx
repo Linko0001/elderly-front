@@ -4,15 +4,17 @@ import {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Checkbox, notification } from "antd";
+import { Button, Checkbox, UploadFile, notification } from "antd";
 import {
   SectionContainer,
   SectionField,
   UploadDraggerButton,
 } from "components/index";
+import { IModalForm } from "components/modal";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmark } from "react-icons/io";
+import file from "service/file";
 import requested from "service/requested";
 import { RequestItem } from "service/requested/types";
 
@@ -28,6 +30,21 @@ export const ApproveModal = ({
   onFinish,
   ...rest
 }: PropsApprove) => {
+  const upload = useRequest(file.upload, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const uploadMulti = useRequest(file.uploads, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
   const formRef = useRef<ProFormInstance>();
   const approveRequest = useRequest(requested.approveRequest, {
     manual: true,
@@ -37,7 +54,6 @@ export const ApproveModal = ({
       }),
         onFinish && onFinish();
     },
-
     onError: (err) => {
       notification.error({
         message: err.message,
@@ -95,21 +111,47 @@ export const ApproveModal = ({
         },
       }}
       onFinish={async (values) => {
-        if (
-          !!data &&
-          (await approveRequest.runAsync(data.id, { ...values, status: 5 }))
-        ) {
-          return true;
+        if (!!data) {
+          if (
+            values.three_way_contract &&
+            values.three_way_contract.length > 0
+          ) {
+            values.three_way_contract = await upload
+              .runAsync({
+                file: values.three_way_contract[0].originFileObj,
+              })
+              .then((el: any) => el[0].id);
+          }
+          if (values.jewelry_registry && values.jewelry_registry.length > 0) {
+            values.jewelry_registry = await uploadMulti
+              .runAsync({
+                names: values.jewelry_registry?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.jewelry_registry,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
+            await approveRequest.runAsync(data.id, {
+              ...values,
+              three_way_contract: values.three_way_contract,
+              jewelry_registry: values.jewelry_registry,
+              status: 5,
+            })
+          ) {
+            return true;
+          }
         }
         return false;
       }}
     >
       <SectionContainer>
         <SectionField label="3 талт гэрээ">
-          <UploadDraggerButton required={false} name={"contractFiles"} />
+          <UploadDraggerButton required={false} name={"three_way_contract"} />
         </SectionField>
         <SectionField label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл">
-          <UploadDraggerButton required={false} name={"jewelryFiles"} />
+          <UploadDraggerButton required={false} name={"jewelry_registry"} />
         </SectionField>
       </SectionContainer>
       <Checkbox value="true">Дотоод дүрэм журамтай танилцсан эсэх</Checkbox>

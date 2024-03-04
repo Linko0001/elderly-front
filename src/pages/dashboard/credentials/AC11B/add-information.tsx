@@ -9,45 +9,45 @@ import ProForm, {
 import { SectionField } from "components/index";
 
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import {
-  FilterRegistrationRoomButton,
-  FilterRegistrationRoomline,
-  FilterRegistrationWaterButton,
-  FilterRegistrationWaterline,
-} from "service/registration-form/types";
+// import {
+//   FilterRegistrationRoomButton,
+//   FilterRegistrationRoomline,
+//   FilterRegistrationWaterButton,
+//   FilterRegistrationWaterline,
+// } from "service/registration-form/types";
 import { SectionTwoField } from "components/modal/section";
 
 const AddInformation: React.FC = () => {
   const formRef = useRef<ProFormInstance>();
 
   console.log("hello", formRef.current?.getFieldsValue());
-  const [waterTab, setWaterTab] = useState<any>(
-    FilterRegistrationWaterline.con
-  );
+  // const [waterTab, setWaterTab] = useState<any>(
+  //   FilterRegistrationWaterline.con
+  // );
 
-  const Waterbuttons: FilterRegistrationWaterButton[] = [
-    {
-      value: FilterRegistrationWaterline.con,
-      label: "Төвлөрсөн",
-    },
-    {
-      value: FilterRegistrationWaterline.dec,
-      label: "Төвлөрсөн бус",
-    },
-  ];
+  // const Waterbuttons: FilterRegistrationWaterButton[] = [
+  //   {
+  //     value: FilterRegistrationWaterline.con,
+  //     label: "Төвлөрсөн",
+  //   },
+  //   {
+  //     value: FilterRegistrationWaterline.dec,
+  //     label: "Төвлөрсөн бус",
+  //   },
+  // ];
 
-  const [RoomTab, setRoomTab] = useState<any>(FilterRegistrationRoomline.have);
+  // const [RoomTab, setRoomTab] = useState<any>(FilterRegistrationRoomline.have);
 
-  const Roombuttons: FilterRegistrationRoomButton[] = [
-    {
-      value: FilterRegistrationRoomline.have,
-      label: "Байгаа",
-    },
-    {
-      value: FilterRegistrationRoomline.none,
-      label: "Байхгүй",
-    },
-  ];
+  // const Roombuttons: FilterRegistrationRoomButton[] = [
+  //   {
+  //     value: FilterRegistrationRoomline.have,
+  //     label: "Байгаа",
+  //   },
+  //   {
+  //     value: FilterRegistrationRoomline.none,
+  //     label: "Байхгүй",
+  //   },
+  // ];
   return (
     <Card className="bg-[#F5F8F8] justify-center flex ">
       <ProForm
@@ -61,29 +61,29 @@ const AddInformation: React.FC = () => {
         }}
         // submitter={}
       >
-        <SectionField
+        {/* <SectionField
           label="Ундны усны эх үүсвэр"
           children={
-            <ProFormRadio.Group
-              name={"moneyline"}
-              radioType="button"
-              fieldProps={{
-                size: "large",
-                value: waterTab,
-                onChange: (e) => {
-                  setWaterTab(e.target.value);
-                },
-              }}
-              options={Waterbuttons?.map((el) => ({
-                ...el,
-                onChange: (e) => {
-                  setWaterTab(e);
-                },
-              }))}
-              initialValue={FilterRegistrationWaterline.con}
-            />
+            // <ProFormRadio.Group
+            //   name={"moneyline"}
+            //   radioType="button"
+            //   fieldProps={{
+            //     size: "large",
+            //     value: waterTab,
+            //     onChange: (e) => {
+            //       setWaterTab(e.target.value);
+            //     },
+            //   }}
+            //   options={Waterbuttons?.map((el) => ({
+            //     ...el,
+            //     onChange: (e) => {
+            //       setWaterTab(e);
+            //     },
+            //   }))}
+            //   initialValue={FilterRegistrationWaterline.con}
+            // />
           }
-        />
+        /> */}
         <SectionField
           label="Халуун усны хангамж"
           children={
@@ -194,7 +194,7 @@ const AddInformation: React.FC = () => {
             />
           }
         />
-        <SectionField
+        {/* <SectionField
           label="Хөгжлийн бэрхшээлтэй иргэнд тусгайлан тохижуулсан (налуу зам, цахилгаан шат) ариун цэврийн байгууламж"
           children={
             <ProFormRadio.Group
@@ -216,7 +216,7 @@ const AddInformation: React.FC = () => {
               initialValue={FilterRegistrationRoomline.have}
             />
           }
-        />
+        /> */}
       </ProForm>
     </Card>
   );

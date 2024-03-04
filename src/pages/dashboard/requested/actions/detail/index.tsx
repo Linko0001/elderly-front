@@ -10,19 +10,22 @@ import { Migration } from "./components/migration";
 import { CreatedDocument } from "./components/created-document";
 import { useRequest } from "ahooks";
 import requested from "service/requested";
+import { HealthConditionDocument } from "./components/health_condition";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const formRef = useRef<ProFormInstance>();
 
-  const list = useRequest(() => requested.getUserDetail(rest.detail?.id), {
-    ready: rest.open,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
+  const list = useRequest(
+    () => requested.getUserDetail(rest.detail?.elderly?.id),
+    {
+      ready: rest.open,
+      onError: (err) =>
+        notification.error({
+          message: err.message,
+        }),
+    }
+  );
 
-  console.log(rest.detail, "rest.detail");
   // const khorooAPI = useRequest(() => Address.getKhoroo(list?.data?.khoroo_id), {
   //   manual: true,
   //   onError: (err) =>
@@ -61,80 +64,81 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const detailPromt = [
     {
       name: "Ургийн овог:",
-      value: list?.data?.family_name,
+      value: list?.data?.elderly.family_name,
     },
     {
       name: "Регистрийн дугаар:",
-      value: list?.data?.rd,
+      value: list?.data?.elderly.rd,
     },
     {
       name: "Нас:",
-      value: list?.data?.age,
+      value: list?.data?.elderly.age,
     },
     {
       name: "Хүйс:",
-      value: list?.data?.gender === 0 ? "Эрэгтэй" : "Эмэгтэй",
+      value: list?.data?.elderly.gender === 0 ? "Эрэгтэй" : "Эмэгтэй",
     },
     {
       name: "Гэрлэлтийн байдал:",
-      value: list?.data?.marriage,
+      value: list?.data?.elderly.marriage,
     },
     {
       name: "Ам бүл",
-      value: list?.data?.family_count,
+      value: list?.data?.elderly.family_count,
     },
     {
       name: "Хүүхдийн тоо:",
-      value: list?.data?.children_count,
+      value: list?.data?.elderly.children_count,
     },
     {
       name: "Асруулж байгаа шалтгаан:",
-      value: list?.data?.reason,
+      value: list?.data?.elderly.reason,
     },
     {
       name: "Хөгжлийн бэрхшээлтэй эсэх:",
-      value: list?.data?.is_disability ? "Тийм" : "Үгүй",
+      value: list?.data?.elderly.is_disability ? "Тийм" : "Үгүй",
     },
     {
       name: "Онош, ХЧА-ын хувь:",
-      value: list?.data?.disability_desc,
+      value: list?.data?.elderly.disability_desc,
     },
     {
       name: "Аймаг / Нийслэл:",
-      value: list?.data?.address?.city?.name,
+      value: list?.data?.elderly?.address?.city?.name,
     },
     {
       name: "Сум /Дүүрэг:",
-      value: list?.data?.address?.district?.name,
+      value: list?.data?.elderly.address?.district?.name,
     },
     {
       name: "Баг / Хороо:",
-      value: list?.data?.address?.khoroo?.name,
+      value: list?.data?.elderly?.address?.khoroo?.name,
     },
     {
       name: "Гудамж / Хороолол:",
-      value: list?.data?.address?.street,
+      value: list?.data?.elderly?.address?.street,
     },
     {
       name: "Хашаа / Хаалганы дугаар:",
-      value: list?.data?.address?.description,
+      value: list?.data?.elderly?.address?.description,
     },
   ];
+
   const rightItems = [
     {
       key: "1",
       label: "Шилжилт хөдөлгөөн",
-      children: <Migration data={list?.data} />,
+      children: <Migration data={list?.data?.elderly} />,
     },
     {
       key: "2",
       label: "Бүрдүүлсэн бичиг баримт",
-      children: <CreatedDocument data={list?.data} />,
+      children: <CreatedDocument data={list?.data?.elderly} />,
     },
     {
       key: "3",
-      label: "Tab 3",
-      children: "Content of Tab Pane 3",
+      label: "Эрүүл мэндийн байдал",
+      children: <HealthConditionDocument data={list?.data?.elderly} />,
     },
   ];
 
@@ -266,9 +270,9 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
         <div className="w-[35%]">
           <LeftDetail
             items={leftitems}
-            last_name={rest.detail?.last_name}
-            first_name={rest.detail?.first_name}
-            avatar={rest.detail?.profile?.physical_path}
+            last_name={rest.detail?.elderly?.last_name}
+            first_name={rest.detail?.elderly?.first_name}
+            avatar={rest.detail?.elderly?.profile?.physical_path}
           />
         </div>
         <div className="w-[65%]">
