@@ -108,4 +108,21 @@ export const GroupedMenu: GroupedMenuProps[] = [
       },
     ],
   },
+  {
+    name: "Тохиргоо",
+    icon: null,
+    path: "",
+    children: [
+      {
+        icon: <img src={List} />,
+        name: "Эрхийн тохиргоо",
+        path: "/dashboard/settings",
+      },
+      {
+        icon: <img src={UserRight} />,
+        name: "Хөгжлийн төлөвлөгөө",
+        path: "/dashboard/developer-plan",
+      },
+    ],
+  },
 ];
