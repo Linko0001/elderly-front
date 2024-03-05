@@ -80,7 +80,7 @@ export const AddOther = () => {
         }}
       </ProFormList>
       <Button
-        icon={<PlusOutlined />}
+        icon={<PlusOutlined rev={undefined} />}
         type="primary"
         ghost
         className="mb-3 border-0  font-medium"
