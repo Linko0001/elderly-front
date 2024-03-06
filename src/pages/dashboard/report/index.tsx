@@ -9,7 +9,13 @@ import MovingInformation from "./A15";
 import DieInformation from "./A16";
 import { useAtom } from "jotai";
 import { atomWorkersForm } from "../../../utils/store";
+import { Button, Cascader, Dropdown } from "antd";
 
+interface Option {
+  value: string;
+  label: string;
+  children?: Option[];
+}
 const ReportPage = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
   const [tab, setTab] = useState<any>(FilterTypeline.A14);
@@ -32,31 +38,53 @@ const ReportPage = () => {
     },
   ];
 
+  const options: Option[] = [
+    {
+      value: "zhejiang",
+      label: "Zhejiang",
+      children: [
+        {
+          value: "hangzhou",
+          label: "Hanzhou",
+          children: [
+            {
+              value: "xihu",
+              label: "West Lake",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      value: "jiangsu",
+      label: "Jiangsu",
+      children: [
+        {
+          value: "nanjing",
+          label: "Nanjing",
+          children: [
+            {
+              value: "zhonghuamen",
+              label: "Zhong Hua Men",
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const onChange = (value: any[]) => {
+    console.log(value);
+  };
   return (
     <div className="space-y-3">
       <FilterForm
         initialValues={{
           ...form,
         }}
+        hideFilters
         setselecteddate={setForm}
         customHeadFilters={
-          <ProFormRadio.Group
-            name={"typeline"}
-            radioType="button"
-            fieldProps={{
-              size: "large",
-              value: tab,
-              onChange: (e) => {
-                setTab(e.target.value);
-              },
-            }}
-            options={buttons?.map((el) => ({
-              ...el,
-              onChange: (e) => {
-                setTab(e);
-              },
-            }))}
-          />
+          <Cascader options={options} onChange={onChange} changeOnSelect />
         }
         customState={
           <div className="flex flex-col p-4 ">

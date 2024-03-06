@@ -80,6 +80,7 @@ const DeceasedCitizensPage: React.FC = () => {
     },
   ];
 
+  console.log(form, "listsda");
   return (
     <div className="flex flex-col gap-4">
       <FilterForm

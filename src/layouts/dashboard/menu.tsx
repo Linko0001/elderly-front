@@ -11,6 +11,7 @@ import UserRight from "assets/icons/user-right-01.svg";
 import Requested from "assets/icons/requests.svg";
 import Workers from "assets/icons/users-01.svg";
 import Credentials from "assets/icons/credentials.svg";
+import DeveloperPlan from "assets/icons/file-06.svg";
 
 export interface GroupedMenuProps {
   icon: any;
@@ -113,13 +114,13 @@ export const GroupedMenu: GroupedMenuProps[] = [
     icon: null,
     path: "",
     children: [
+      // {
+      //   icon: <img src={List} />,
+      //   name: "Эрхийн тохиргоо",
+      //   path: "/dashboard/settings",
+      // },
       {
-        icon: <img src={List} />,
-        name: "Эрхийн тохиргоо",
-        path: "/dashboard/settings",
-      },
-      {
-        icon: <img src={UserRight} />,
+        icon: <img src={DeveloperPlan} />,
         name: "Хөгжлийн төлөвлөгөө",
         path: "/dashboard/developer-plan",
       },

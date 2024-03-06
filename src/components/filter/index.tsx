@@ -117,7 +117,6 @@ export const FilterForm = ({
                   });
                 },
                 size: "large",
-                // value: ,
               }}
               options={buttons?.map((el) => ({ ...el }))}
               initialValue={FilterDeadline.Month}

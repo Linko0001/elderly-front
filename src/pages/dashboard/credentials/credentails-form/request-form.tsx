@@ -22,7 +22,9 @@ const RequestForm = ({
     >
       <SectionField
         label="Магадлан итгэмжлэлд орохыг хүссэн албан бичиг"
-        children={<UploadDraggerButton name={"logImage"} required={false} />}
+        children={
+          <UploadDraggerButton name={"letter_of_request"} required={false} />
+        }
       />
       <SectionField
         label="Ажилтан, албан хаагчдын дэлгэрэнгүй анкет"

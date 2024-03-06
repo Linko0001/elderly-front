@@ -1,21 +1,14 @@
-import {
-  ProFormCheckbox,
-  ProFormInstance,
-  ProFormSelect,
-  StepsForm,
-} from "@ant-design/pro-form";
+import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
+import { useRequest } from "ahooks";
+import { notification } from "antd";
+import { UploadFile } from "antd/lib";
 import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
 import React, { useRef, useState } from "react";
-import Registration from "./registration";
+import credentials from "service/credentials";
+import file from "service/file";
 import RequestForm from "./request-form";
 import ResponsibilityType from "./responsibility-type";
-import { useRequest } from "ahooks";
-import file from "service/file";
-import { notification } from "antd";
-import register_form from "service/registration-form";
-import credentials from "service/credentials";
-import { UploadFile } from "antd/lib";
 
 const CredentailsForm: React.FC<any> = () => {
   const formRef = useRef<ProFormInstance>();
@@ -51,7 +44,6 @@ const CredentailsForm: React.FC<any> = () => {
         onFinish={async (values: any) => {
           if (!!values) {
             if (values.activity_report && values.activity_report.length > 0) {
-              console.log("sda1");
               values.activity_report = await uploadMulti
                 .runAsync({
                   names: values.activity_report?.map(
@@ -65,7 +57,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.company_certificate &&
               values.company_certificate.length > 0
             ) {
-              console.log("sda2");
               values.company_certificate = await uploadMulti
                 .runAsync({
                   names: values.company_certificate?.map(
@@ -76,7 +67,6 @@ const CredentailsForm: React.FC<any> = () => {
                 .then((el: any) => el.map((el: any) => el.id));
             }
             if (values.company_profile && values.company_profile.length > 0) {
-              console.log("sda3");
               values.company_profile = await uploadMulti
                 .runAsync({
                   names: values.company_profile?.map(
@@ -90,7 +80,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.conclusion_of_security &&
               values.conclusion_of_security.length > 0
             ) {
-              console.log("sda4");
               values.conclusion_of_security = await uploadMulti
                 .runAsync({
                   names: values.conclusion_of_security?.map(
@@ -104,7 +93,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.financial_statement &&
               values.financial_statement.length > 0
             ) {
-              console.log("sda5");
               values.financial_statement = await uploadMulti
                 .runAsync({
                   names: values.financial_statement?.map(
@@ -118,7 +106,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.further_improvement_plan &&
               values.further_improvement_plan.length > 0
             ) {
-              console.log("sda6");
               values.further_improvement_plan = await uploadMulti
                 .runAsync({
                   names: values.further_improvement_plan?.map(
@@ -132,7 +119,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.letter_of_request &&
               values.letter_of_request.length > 0
             ) {
-              console.log("sda7");
               values.letter_of_request = await uploadMulti
                 .runAsync({
                   names: values.letter_of_request?.map(
@@ -146,7 +132,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.resumes_of_employees &&
               values.resumes_of_employees.length > 0
             ) {
-              console.log("sda8");
               values.resumes_of_employees = await uploadMulti
                 .runAsync({
                   names: values.resumes_of_employees?.map(
@@ -160,7 +145,6 @@ const CredentailsForm: React.FC<any> = () => {
               values.standardized_report &&
               values.standardized_report.length > 0
             ) {
-              console.log("sda9");
               values.standardized_report = await uploadMulti
                 .runAsync({
                   names: values.standardized_report?.map(
@@ -170,7 +154,6 @@ const CredentailsForm: React.FC<any> = () => {
                 })
                 .then((el: any) => el.map((el: any) => el.id));
             }
-            console.log(values.activity_report, "sdava");
             await createAC11A.runAsync({
               activity_report: values.activity_report,
               company_certificate: values.company_certificate,

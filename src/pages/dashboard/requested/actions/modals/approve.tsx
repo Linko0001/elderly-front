@@ -4,19 +4,21 @@ import {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Checkbox, UploadFile, notification } from "antd";
+import { Button, Checkbox, Select, UploadFile, notification } from "antd";
+import { SelectProps } from "antd/lib";
 import {
   SectionContainer,
   SectionField,
   UploadDraggerButton,
 } from "components/index";
 import { IModalForm } from "components/modal";
-import { useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmark } from "react-icons/io";
 import file from "service/file";
 import requested from "service/requested";
 import { RequestItem } from "service/requested/types";
+import workers from "service/workers";
 
 type PropsApprove = ModalFormProps & {
   onCancel: () => void;
@@ -30,6 +32,30 @@ export const ApproveModal = ({
   onFinish,
   ...rest
 }: PropsApprove) => {
+  const [searchVal, setSearchVal] = useState("");
+  const workersList = useRequest(() => workers.getWorkers({}), {
+    onSuccess: (hello) => {
+      console.log(hello, "hello");
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+    ready: !!data,
+  });
+  const workersData = useMemo(() => {
+    const options = workersList.data?.items.map((el) => {
+      return {
+        label: `${el.last_name.substring(0, 1)}.${el.first_name}`,
+        value: el.id,
+      };
+    });
+    return searchVal === "" || searchVal === undefined
+      ? options
+      : options?.filter((el) => el.label.includes(searchVal));
+  }, [searchVal, workersList.data?.items]);
+
+  console.log(workersList, "workersList");
   const upload = useRequest(file.upload, {
     manual: true,
     onError: (err) =>
@@ -61,6 +87,9 @@ export const ApproveModal = ({
         onFinish && onFinish();
     },
   });
+
+  console.log("worker", workersData, searchVal);
+
   return (
     <ModalForm
       {...rest}
@@ -68,8 +97,8 @@ export const ApproveModal = ({
         onCancel,
         className: "max-w-lg custom-ant-modal-footer-remove rounded",
       }}
-      className="p-5"
-      width={550}
+      className="px-4 py-1"
+      width={750}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
       open={!!data}
@@ -147,14 +176,35 @@ export const ApproveModal = ({
       }}
     >
       <SectionContainer>
-        <SectionField label="3 талт гэрээ">
-          <UploadDraggerButton required={false} name={"three_way_contract"} />
-        </SectionField>
-        <SectionField label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл">
-          <UploadDraggerButton required={false} name={"jewelry_registry"} />
-        </SectionField>
+        <div className="bg-white rounded p-4 px-6">
+          <div className="mb-2 w-full">
+            <label className="text-gray-700 text-lg font-medium ">
+              Нүхэн жорлон
+            </label>
+          </div>
+          <Select
+            mode="multiple"
+            allowClear
+            style={{ width: "100%" }}
+            placeholder="Сонгох"
+            // onChange={handleChange}
+            options={workersData}
+            searchValue={searchVal}
+            onSearch={(val) => setSearchVal(val)}
+            size="small"
+            className="mb-3"
+            showSearch
+            filterOption={false}
+          />
+          <SectionField label="3 талт гэрээ">
+            <UploadDraggerButton required={false} name={"three_way_contract"} />
+          </SectionField>
+          <SectionField label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл">
+            <UploadDraggerButton required={false} name={"jewelry_registry"} />
+          </SectionField>
+          <Checkbox value="true">Дотоод дүрэм журамтай танилцсан эсэх</Checkbox>
+        </div>
       </SectionContainer>
-      <Checkbox value="true">Дотоод дүрэм журамтай танилцсан эсэх</Checkbox>
     </ModalForm>
   );
 };

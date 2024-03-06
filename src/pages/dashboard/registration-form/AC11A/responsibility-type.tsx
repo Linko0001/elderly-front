@@ -3,15 +3,9 @@ import {
   ProFormDigit,
   ProFormInstance,
   ProFormSelect,
-  ProFormText,
 } from "@ant-design/pro-form";
-import { Button, Card, Col, Form, Row } from "antd";
-import {
-  FORM_ITEM_RULE,
-  PRODUCT_CATEGORY_ARRAY,
-  PROPERTY_TYPE,
-  RESPONSIBILITY_TYPE,
-} from "config";
+import { Button, Card, Col, Row } from "antd";
+import { FORM_ITEM_RULE, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 const ResponsibilityType = ({

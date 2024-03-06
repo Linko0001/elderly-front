@@ -24,9 +24,7 @@ const AwardPage: FC = () => {
 
   const list = useRequest(award.getAward, {
     manual: true,
-    onSuccess: (hello) => {
-      // console.log(hello, "hello");
-    },
+
     onError: (err) =>
       notification.error({
         message: err.message,

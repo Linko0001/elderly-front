@@ -55,6 +55,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
       case "requested":
         result = "Ирсэн хүсэлтийн жагсаалт";
         break;
+      case "developer-plan":
+        result = "Хөгжлийн төлөвлөгөө";
+        break;
       default:
         break;
     }

@@ -1,67 +1,46 @@
-import { ITable } from "components/table";
-import React from "react";
-import offer from "service/report/A16";
-import { Offer } from "service/report/types";
-import { useEffect, useState } from "react";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Card, Avatar } from "antd";
-import { OfferCategory, OfferCategoryArray } from "service/report/types";
-import InitTableHeader from "components/table-header";
+import { Card, notification } from "antd";
 import { ExportButton } from "components/index";
+import { ITable } from "components/table";
+import InitTableHeader from "components/table-header";
+import React, { useEffect, useState } from "react";
 import { exportFromTable } from "utils/export";
 import {
-  RegisterID,
-  Gender,
-  ProductColumnLimitation,
-  FirstName,
-  LastName,
   FamilyName,
+  FirstName,
+  Gender,
+  LastName,
+  ProductColumnLimitation,
+  RegisterID,
 } from "../column";
-import { DetailService } from "./actions/detail";
 import { CreateService } from "./actions/create";
+import { DetailService } from "./actions/detail";
+import transictions from "service/transictions";
 
-const Died: React.FC = () => {
-  const [data, setData] = useState<any>();
+const Died = ({ form, setForm }: { form: any; setForm: Function }) => {
   const [create, setCreate] = useState<boolean>(false);
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
+
+  const list = useRequest(transictions.list, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
   });
+
+  const run = (values?: any) => {
+    list.run({
+      ...form,
+      ...values,
+      filter: {
+        status: 14,
+      },
+    });
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("https://dummyjson.com/products");
-        const jsonData = await response.json();
-        setData(jsonData?.products);
-        console.log(jsonData);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-  // const list = useRequest(offer.list, {
-  //   manual: true,
-  //   onError: (err) => notification.error({ message: err.message }),
-  // });
-
-  // const run = (values?: any) => {
-  //   list.run({
-  //     ...filter,
-  //     ...values,
-  //     limit: values?.pageSize,
-  //     created_at: filter.full_date,
-  //   });
-  // };
-
-  const debounceSet = useDebounceFn((values) => setFilter(values), {
-    wait: 500,
-  });
-
-  // useEffect(() => {
-  //   run();
-  // }, [filter]);
+    run();
+  }, [form]);
 
   return (
     <Card className="custom-ant-card-padding-remove">
@@ -70,6 +49,14 @@ const Died: React.FC = () => {
           customHeaderTitle="Нас барсан асруулагчдийн жагсаалт"
           setCreate={setCreate}
           searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+          refresh={() =>
+            list.run({
+              ...form,
+              filter: {
+                status: 14,
+              },
+            })
+          }
           toolbarItems={
             <div className="flex">
               <ExportButton
@@ -86,14 +73,15 @@ const Died: React.FC = () => {
         />
       </div>
       <ITable<any>
-        scroll={{ x: 1300 }}
-        dataSource={data}
-        // loading={list.loading}
-        total={data?.length}
-        // refresh={(values) => run(values)}
+        scroll={{ x: 2000 }}
+        total={list.data?.total}
+        loading={list.loading}
+        dataSource={list?.data?.items ?? []}
+        refresh={(values) => list.run({ ...form, ...values })}
         DetailComponent={DetailService}
         CreateComponent={CreateService}
         create={create as boolean}
+        setForm={setForm}
         setCreate={setCreate}
         columns={[
           FamilyName,
