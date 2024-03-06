@@ -509,3 +509,26 @@ export const PROPERTY_TYPE = Object.freeze([
     value: PROPERTY_TYPE_ENUM.personal_foreign_country,
   },
 ]);
+
+export const DevelopmentPlanOption = Object.freeze([
+  {
+    label: "Хуваарийн дагуу",
+    value: 1,
+  },
+  {
+    label: "Тухай бүр",
+    value: 2,
+  },
+  {
+    label: "Тогтмол",
+    value: 3,
+  },
+  {
+    label: "Сард нэг удаа",
+    value: 4,
+  },
+  {
+    label: "Хагас жилийн хугацаанд",
+    value: 5,
+  },
+]);
