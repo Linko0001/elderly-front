@@ -1,15 +1,12 @@
-import { Card, Steps, notification } from "antd";
-import React, { useRef, useState } from "react";
 import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
-import { IfCondition } from "components/index";
-import finishCircle from "assets/icons/finish-circle.svg";
-import checkSvg from "assets/icons/check1.svg";
-import BuildingsFacilities from "./buildings-facilities";
-import AddInformation from "./add-information";
-import Maintenance from "./is-maintenance";
 import { useRequest } from "ahooks";
+import { notification } from "antd";
+import checkSvg from "assets/icons/check1.svg";
+import finishCircle from "assets/icons/finish-circle.svg";
+import React, { useRef, useState } from "react";
 import register_form from "service/registration-form";
-import dayjs from "dayjs";
+import BuildingsFacilities from "./buildings-facilities";
+import Maintenance from "./is-maintenance";
 
 const AC11B: React.FC<any> = () => {
   const formRef = useRef<ProFormInstance>();
@@ -96,6 +93,7 @@ const AC11B: React.FC<any> = () => {
             ),
           }}
           onFinish={async (values) => {
+            console.log(values, "value1");
             return true;
           }}
         >
@@ -110,6 +108,7 @@ const AC11B: React.FC<any> = () => {
             ),
           }}
           onFinish={async (values) => {
+            console.log(values, "value2");
             return true;
           }}
         >

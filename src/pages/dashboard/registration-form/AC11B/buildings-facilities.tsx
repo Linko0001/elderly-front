@@ -109,6 +109,7 @@ const BuildingsFacilities = ({
       label: "6-с дээш",
     },
   ];
+
   const sourceWaterButtons: FilterSourceWaterButton[] = [
     {
       value: FilterSourceWaterLine.focused,

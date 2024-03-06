@@ -1,175 +1,54 @@
-import { Card } from "antd";
-import React, { useRef } from "react";
-import ProForm, {
-  ProFormDatePicker,
-  ProFormInstance,
-  ProFormSelect,
-  ProFormText,
-} from "@ant-design/pro-form";
-import { SectionField } from "components/index";
+import { ProFormInstance } from "@ant-design/pro-form";
+import { Button, Card } from "antd";
+import { SectionField, UploadDraggerButton } from "components/index";
+import React from "react";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import { SectionTwoField } from "components/modal/section";
-
-const ResponsibilityType: React.FC = () => {
-  const formRef = useRef<ProFormInstance>();
-
-  console.log("hello", formRef.current?.getFieldsValue());
-
+const ResponsibilityType = ({
+  formRef,
+  setCurrent,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  setCurrent: Function;
+}) => {
   return (
     <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8]">
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-        // submitter={}
-      >
-        <SectionField
-          label={"Асрамжид ирсэн огноо"}
-          children={
-            <>
-              <ProFormDatePicker
-                name={"start_date"}
-                rules={FORM_ITEM_RULE()}
-                width={300}
-                placeholder={"Огноо сонгох"}
-              />
-            </>
-          }
-        />
-        <div className="flex flex-row gap-2">
-          <SectionField
-            label="Хариуцлагын хэлбэр"
-            children={
-              <ProFormSelect
-                name={"category"}
-                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-                rules={FORM_ITEM_RULE()}
-                width={300}
-              />
-            }
-          />
-          <SectionField
-            label="Өмчийн хэлбэр"
-            children={
-              <ProFormSelect
-                name={"category"}
-                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-                rules={FORM_ITEM_RULE()}
-                width={300}
-              />
-            }
-          />
-        </div>
-        <div className="text-base font-semibold mb-4">
-          Хүчин чадлын үзүүлэлт
-        </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Хүлээн авах боломжтой хүний тоо"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Орны тоо"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Ширээ"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-        <div className="flex flex-row gap-2">
-          <SectionTwoField
-            label="Сандал"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эхэнд",
-                }}
-              />
-            }
-            children2={
-              <ProFormText
-                name={"description"}
-                placeholder={"Тоо хэмжээ"}
-                width={300}
-                fieldProps={{
-                  addonBefore: "Оны эцэст",
-                }}
-              />
-            }
-          />
-        </div>
-      </ProForm>
+      <SectionField
+        label="Асрамжийн газарт мөрдөгдөж буй стандартын шаардлагын хэрэгжилтийн дэлгэрэнгүй тайлан"
+        children={
+          <UploadDraggerButton name={"standardized_report"} required={false} />
+        }
+      />
+      <SectionField
+        label="Санхүүгийн баталгаажсан тайлан"
+        children={
+          <UploadDraggerButton name={"financial_statement"} required={false} />
+        }
+      />
+      <SectionField
+        label="Магадлан итгэмжлэл хүчинтэй хугацааны үйл ажиллагааны тайлан"
+        children={
+          <UploadDraggerButton name={"activity_report"} required={false} />
+        }
+      />
+      <div className="flex gap-2 justify-end">
+        <Button
+          type="default"
+          onClick={() => setCurrent(0)}
+          className="flex justify-center items-center gap-2"
+        >
+          <FaArrowLeft />
+          Буцах
+        </Button>
+        <Button
+          type="primary"
+          onClick={() => formRef.current?.submit()}
+          className="flex justify-center items-center gap-2"
+        >
+          Хадгалах
+          <FaArrowRight />
+        </Button>
+      </div>
     </Card>
   );
 };

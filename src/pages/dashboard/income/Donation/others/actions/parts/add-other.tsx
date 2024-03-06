@@ -1,19 +1,17 @@
 import { PlusOutlined } from "@ant-design/icons";
 import {
   FormListActionType,
-  ProFormItem,
   ProFormList,
   ProFormSelect,
   ProFormText,
-  ProFormTimePicker,
 } from "@ant-design/pro-form";
-import { Button, Divider, FormListOperation } from "antd";
-import { DeleteButton, SectionContainer, SectionField } from "components/index";
-import { FieldRequireMessage, WEEK_DAY_ARRAY } from "config";
+import { Button, FormListOperation } from "antd";
+import { DeleteButton, SectionField } from "components/index";
 import { useRef } from "react";
 
 export const AddOther = () => {
   const actionRef = useRef<FormListActionType<any>>();
+
   const toggleWeekDay = (
     action: FormListOperation & {
       getCurrentRowData: () => any;
@@ -42,7 +40,6 @@ export const AddOther = () => {
         actionRender={() => []}
       >
         {(_fields, _index, action, _count) => {
-          let rowData = action.getCurrentRowData();
           return (
             <div className={`${_index > 0 && "mt-3"}`}>
               <div className="flex items-center gap-2">

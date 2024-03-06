@@ -8,6 +8,11 @@ namespace register_form {
       hasAuth: true,
       body,
     });
+  export const documentAC11B = (body: any) =>
+    http.post<any>("/carecenter/document/ac_11_b", {
+      hasAuth: true,
+      body,
+    });
   export const documentAC12 = (body: any) =>
     http.post<AC12TYPE>("/carecenter/document/ac_12", {
       hasAuth: true,

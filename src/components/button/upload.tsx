@@ -67,7 +67,7 @@ export const UploadDraggerButton = ({
 type PropsUpload = ProFormUploadButtonProps & {};
 
 export const UploadButton = ({
-  title = "Logo upload",
+  title = "Upload to file",
   required = true,
   ...rest
 }: PropsUpload) => {
@@ -76,9 +76,10 @@ export const UploadButton = ({
       <ProFormUploadButton
         {...rest}
         title={title}
-        max={1}
+        // max={1}
         fieldProps={{
           beforeUpload: (_) => false,
+          multiple: true,
         }}
         rules={
           required

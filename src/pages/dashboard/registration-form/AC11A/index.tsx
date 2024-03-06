@@ -56,7 +56,6 @@ const AC11A: React.FC<any> = () => {
             blockSize: 350,
             width: "300px",
           },
-
           progressDot: (icon, { index, status }) => {
             switch (status) {
               case "finish":

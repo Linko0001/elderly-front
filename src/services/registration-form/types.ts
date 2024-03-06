@@ -16,9 +16,9 @@ export interface FilterPropertyFormButton {
 }
 
 export enum FilterPropertyFormLine {
-  state = 0,
-  locally = 1,
-  personal = 2,
+  state = 1,
+  locally = 2,
+  personal = 3,
 }
 
 export interface FilterOwnerShipButton {
@@ -27,9 +27,9 @@ export interface FilterOwnerShipButton {
 }
 
 export enum FilterOwnerShipFormLine {
-  locally = 0,
-  for_rent = 1,
-  rent_without_sweat = 2,
+  locally = 1,
+  for_rent = 2,
+  rent_without_sweat = 3,
 }
 
 export interface FilterRoomNumberButton {
@@ -38,9 +38,9 @@ export interface FilterRoomNumberButton {
 }
 
 export enum FilterRoomNumbersLine {
-  one_or_three = 0,
-  four_or_five = 1,
-  up_sex = 2,
+  one_or_three = 1,
+  four_or_five = 2,
+  up_sex = 3,
 }
 export interface FilterSourceWaterButton {
   value: FilterSourceWaterLine;
@@ -48,8 +48,8 @@ export interface FilterSourceWaterButton {
 }
 
 export enum FilterSourceWaterLine {
-  focused = 0,
-  decentralized = 1,
+  focused = 1,
+  decentralized = 2,
 }
 
 export interface FilterDisablityFromRoomButton {
@@ -68,8 +68,18 @@ export interface FilterMaintenanceDoneButton {
 }
 
 export enum FilterMaintenanceDoneLine {
-  yes = 1, // AC-1.3
-  no = 0, // AC-1.4",
+  yes = 1,
+  no = 0,
+}
+
+export interface FilterOperationsPossibleButton {
+  value: FilterMaintenanceDoneLine;
+  label: string;
+}
+
+export enum FilterOperationsPossibleLine {
+  yes = 1,
+  no = 0,
 }
 
 // export interface FilterRegistrationRoomButton {

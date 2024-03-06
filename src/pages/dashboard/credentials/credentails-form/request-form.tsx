@@ -1,97 +1,83 @@
-import { Card } from "antd";
-import React, { useRef } from "react";
-import ProForm, {
-  ProFormDatePicker,
-  ProFormInstance,
-  ProFormSelect,
-  ProFormText,
-} from "@ant-design/pro-form";
-import { SectionField } from "components/index";
-
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import { SectionTwoField } from "components/modal/section";
+import { ProFormInstance } from "@ant-design/pro-form";
+import { Button, Card } from "antd";
+import {
+  SectionField,
+  UploadButton,
+  UploadDraggerButton,
+} from "components/index";
+import React from "react";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 const RequestForm = ({
   formRef,
+  setCurrent,
 }: {
   formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  setCurrent: Function;
 }) => {
-  console.log("hello", formRef.current?.getFieldsValue());
-
   return (
     <Card
-      title={"Холбоо барих хүний талаарх мэдээлэл"}
+      title={"Магадлан итгэмжлэх хүсэлтийн маягт"}
       className="bg-[#F5F8F8] w-[100%]"
     >
-      <ProForm
-        formRef={formRef}
-        initialValues={{
-          firstName: "Test",
-        }}
-        onFinish={(formData: any) => {
-          console.log("e", formData);
-          return Promise.resolve(true);
-        }}
-      >
-        <div className="flex flex-row gap-2">
-          <SectionField
-            label="Овог"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Овог"}
-                // width={300}
-              />
-            }
+      <SectionField
+        label="Магадлан итгэмжлэлд орохыг хүссэн албан бичиг"
+        children={<UploadDraggerButton name={"logImage"} required={false} />}
+      />
+      <SectionField
+        label="Ажилтан, албан хаагчдын дэлгэрэнгүй анкет"
+        children={
+          <UploadDraggerButton name={"resumes_of_employees"} required={false} />
+        }
+      />
+      <SectionField
+        label="Байгууллагын танилцуулга"
+        children={
+          <UploadDraggerButton name={"company_profile"} required={false} />
+        }
+      />
+      <SectionField
+        label="Байгууллагын гэрчилгээний хуулбар"
+        children={
+          <UploadDraggerButton name={"company_certificate"} required={false} />
+        }
+      />
+      <SectionField
+        label="Цаашид үйл ажиллагаа сайжруулах чиглэсэн төлөвлөгөө"
+        children={
+          <UploadDraggerButton
+            name={"further_improvement_plan"}
+            required={false}
           />
-          <SectionField
-            label="Нэр"
-            children={
-              <ProFormText
-                name={"description"}
-                placeholder={"Нэр"}
-                // width={300}
-              />
-            }
+        }
+      />
+      <SectionField
+        label="Нийгмийн хамгааллын хяналтын улсын байцаагчийн дүгнэлт"
+        children={
+          <UploadDraggerButton
+            name={"conclusion_of_security"}
+            required={false}
           />
-          <SectionField
-            label="Албан тушаал"
-            children={
-              <ProFormSelect
-                name={"category"}
-                options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
-                rules={FORM_ITEM_RULE()}
-                // width={300}
-              />
-            }
-          />
-        </div>
-
-        <div className="flex gap-2">
-          <SectionField
-            label="Утас"
-            children={
-              <ProFormText
-                name={"firstname"}
-                placeholder={"Утас"}
-                fieldProps={{
-                  addonBefore: "+976",
-                }}
-                // width={270}
-              />
-            }
-          />
-          <SectionField
-            label="Цахим шуудан"
-            children={
-              <ProFormText
-                name={"firstname"}
-                placeholder={"sample@example.domain"}
-              />
-            }
-          />
-        </div>
-      </ProForm>
+        }
+      />
+      <div className="flex gap-2 justify-end">
+        <Button
+          type="default"
+          onClick={() => setCurrent(0)}
+          className="flex justify-center items-center gap-2"
+        >
+          <FaArrowLeft />
+          Буцах
+        </Button>
+        <Button
+          type="primary"
+          onClick={() => formRef.current?.submit()}
+          className="flex justify-center items-center gap-2"
+        >
+          Үргэжлүүлэх
+          <FaArrowRight />
+        </Button>
+      </div>
     </Card>
   );
 };
