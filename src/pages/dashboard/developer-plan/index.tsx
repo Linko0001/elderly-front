@@ -1,16 +1,16 @@
-import { Button, Card, notification } from "antd";
-import { ExportButton, ITable } from "components/index";
-import { IModalForm } from "components/modal";
-import InitTableHeader from "components/table-header";
-import { useEffect, useState } from "react";
-import { exportFromTable } from "utils/export";
-import { CreateForm } from "./action/create";
-import developerPlan from "service/developer-plan";
 import { useRequest } from "ahooks";
-import { EditForm } from "./action/edit";
-import { atomWorkersForm } from "utils/store";
+import { Card, notification } from "antd";
+import { ExportButton, ITable } from "components/index";
+import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
+import developerPlan from "service/developer-plan";
 import { PlanList } from "service/developer-plan/type";
+import { exportFromTable } from "utils/export";
+import { atomWorkersForm } from "utils/store";
+import { CreateForm } from "./action/create";
+import { EditForm } from "./action/edit";
+import { DevelopmentPlanOption } from "config";
 
 const DeveloperPlan: React.FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -77,7 +77,6 @@ const DeveloperPlan: React.FC = () => {
               title: "Бүтэц",
               dataIndex: "structure",
               key: "structure",
-              align: "center",
               render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
                   {value || "-"}
@@ -88,7 +87,6 @@ const DeveloperPlan: React.FC = () => {
               title: "Зорилт",
               dataIndex: "purpose",
               key: "purpose",
-              align: "center",
               render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
                   {value || "-"}
@@ -99,7 +97,6 @@ const DeveloperPlan: React.FC = () => {
               title: "Үйл ажиллагаа",
               dataIndex: "activity",
               key: "activity",
-              align: "center",
               render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
                   {value || "-"}
@@ -110,10 +107,9 @@ const DeveloperPlan: React.FC = () => {
               title: "Хугацаа",
               dataIndex: "duration",
               key: "duration",
-              align: "center",
               render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {value || "-"}
+                  {DevelopmentPlanOption?.find(x => x.value === value)?.label}
                 </span>
               ),
             },
@@ -122,6 +118,7 @@ const DeveloperPlan: React.FC = () => {
           setCreate={setCreate}
           form={form}
           create={create}
+          actionWidth={100}
           RemoveModelConfig={{
             action: developerPlan.deletePlan,
             config: (record) => ({

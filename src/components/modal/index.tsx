@@ -77,7 +77,7 @@ export const IModalForm = ({
         </div>
       }
       layout="vertical"
-      className="p-1 pt-4"
+      className="p-1"
       // labelCol={{
       //   span: 12,
       // }}

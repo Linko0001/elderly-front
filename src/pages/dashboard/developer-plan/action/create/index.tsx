@@ -20,54 +20,55 @@ export const CreateForm: React.FC<ActionComponentProps<PlanList>> = ({
       cancelText="Болих"
       modalProps={{ onCancel: rest?.onCancel }}
       onSuccess={rest?.onFinish}
+      initialValues={{
+        duration: 1
+      }}
     >
-      <div className="pt-6">
-        <ProFormTextArea
-          name="structure"
-          placeholder={"Дэлгэрэнгүй оруулна уу"}
-          label="Бүтэц"
-          rules={[
-            {
-              required: true,
-              message: "Энэ талбарийг оруулах шаардлагатай!",
-            },
-          ]}
-        />
-        <ProFormTextArea
-          name="purpose"
-          placeholder={"Дэлгэрэнгүй оруулна уу"}
-          label="Зорилт"
-          rules={[
-            {
-              required: true,
-              message: "Энэ талбарийг оруулах шаардлагатай!",
-            },
-          ]}
-        />
-        <ProFormTextArea
-          name="activity"
-          placeholder={"Дэлгэрэнгүй оруулна уу"}
-          label="Үйл ажиллагаа"
-          rules={[
-            {
-              required: true,
-              message: "Энэ талбарийг оруулах шаардлагатай!",
-            },
-          ]}
-        />
-        <ProFormSelect
-          name="duration"
-          placeholder={"Дэлгэрэнгүй оруулна уу"}
-          label="Хугацаа"
-          options={DevelopmentPlanOption?.map((el) => ({ ...el }))}
-          rules={[
-            {
-              required: true,
-              message: "Энэ талбарийг оруулах шаардлагатай!",
-            },
-          ]}
-        />
-      </div>
+      <ProFormTextArea
+        name="structure"
+        placeholder={"Дэлгэрэнгүй оруулна уу"}
+        label="Бүтэц"
+        rules={[
+          {
+            required: true,
+            message: "Энэ талбарийг оруулах шаардлагатай!",
+          },
+        ]}
+      />
+      <ProFormTextArea
+        name="purpose"
+        placeholder={"Дэлгэрэнгүй оруулна уу"}
+        label="Зорилт"
+        rules={[
+          {
+            required: true,
+            message: "Энэ талбарийг оруулах шаардлагатай!",
+          },
+        ]}
+      />
+      <ProFormTextArea
+        name="activity"
+        placeholder={"Дэлгэрэнгүй оруулна уу"}
+        label="Үйл ажиллагаа"
+        rules={[
+          {
+            required: true,
+            message: "Энэ талбарийг оруулах шаардлагатай!",
+          },
+        ]}
+      />
+      <ProFormSelect
+        name="duration"
+        placeholder={"Хугацаа"}
+        label="Хугацаа"
+        options={DevelopmentPlanOption?.map((el) => ({ ...el }))}
+        rules={[
+          {
+            required: true,
+            message: "Энэ талбарийг оруулах шаардлагатай!",
+          },
+        ]}
+      />
     </IModalForm>
   );
 };
