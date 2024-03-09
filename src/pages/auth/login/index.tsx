@@ -30,13 +30,14 @@ const Login: FC = () => {
       });
     },
     onError: (err) => {
-      notification.error({
-        message: err.message,
+      notification.warning({
+        message: "Алдаа гарлаа",
+        description: err.message
       });
     },
   });
   return (
-    <div style={{ maxWidth: 400 }} className="bg-white rounded-xl">
+    <div className="bg-white rounded-xl w-full px-16">
       <div className="align-left flex justify-start">
         <img src="/images/logo.jpg" alt="logo" style={{ borderRadius: 1000 }} />
       </div>
@@ -73,23 +74,22 @@ const Login: FC = () => {
         <div className="text-3xl font-semibold mb-3 ml-0 pl-0">Нэвтрэх</div>
         <div className="space-y-1">
           <ProFormText
-            width="md"
             name="email"
+            className="w-full"
             placeholder="И-мэйл"
             label="Нэвтрэх и-мэйл"
             fieldProps={{ size: "large" }}
             rules={
               (FORM_ITEM_RULE(),
-              [
-                {
-                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
-                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
-                },
-              ])
+                [
+                  {
+                    pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                    message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                  },
+                ])
             }
           />
           <ProFormText.Password
-            width="md"
             label="Нууц үг"
             name="password"
             placeholder="Нууц үг"
