@@ -57,9 +57,9 @@ export const IModalForm = ({
       style={{
         top: 1,
       }}
-      children={<div className="px-8">{rest.children}</div>}
+      children={<div className="">{rest.children}</div>}
       title={
-        <div className="flex items-center justify-between px-7 py-4">
+        <div className="flex items-center justify-between">
           <div className="text-base text-gray-800 font-semibold">{title}</div>
           <Button
             type="link"
@@ -77,7 +77,7 @@ export const IModalForm = ({
         </div>
       }
       layout="vertical"
-      className="p-1 pt-4"
+      // className="p-1"
       // labelCol={{
       //   span: 12,
       // }}
@@ -94,7 +94,7 @@ export const IModalForm = ({
         render: ({ submit: onSubmit }) => {
           return (
             (rest.submitter || rest.submitter === undefined) && (
-              <div className="flex items-center justify-between w-full px-10 border-t border-solid border-b-0 border-l-0 border-r-0 border-gray-300 py-5">
+              <div className="flex items-center justify-between w-full">
                 <div className="w-full flex">{footer}</div>
                 <div className="flex items-center gap-1">
                   <Button

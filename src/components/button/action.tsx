@@ -59,7 +59,7 @@ export const DeleteButton = ({ ...rest }: ButtonProps) => {
       <Button
         {...rest}
         color="red"
-        className="text-red-500 flex gap-1 items-center font-medium px-1"
+        className="text-red-500 flex gap-1 items-center font-medium p-0"
         type="link"
       >
         <FiTrash2 size={20} />
@@ -76,7 +76,7 @@ export const DetailButton = ({
     <Tooltip title="Дэлгэрэнгүй">
       <Button
         {...rest}
-        className="flex gap-1 items-center font-medium px-1"
+        className="flex gap-1 items-center font-medium p-0"
         type="link"
       >
         <AiOutlineEye size={20} className={color ? color : " text-gray-700"} />
@@ -91,7 +91,7 @@ export const EditButton = ({ ...rest }: ButtonProps) => {
       <Button
         {...rest}
         // type="primary"
-        className=" flex gap-1 items-center font-medium px-3 py-1"
+        className=" flex gap-1 items-center font-medium p-0"
         type="link"
       >
         <img src={EditIcon} />

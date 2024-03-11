@@ -157,7 +157,7 @@ export const ITable = <T extends {}>({
             render: (_, record) => {
               return (
                 <StopPagination>
-                  <div className="gap-3 flex items-center justify-center">
+                  <div className="gap-1 flex items-center justify-center">
                     {DetailComponent && (
                       <DetailButton
                         style={{

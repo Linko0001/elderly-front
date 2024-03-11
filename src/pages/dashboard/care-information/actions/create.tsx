@@ -1,225 +1,248 @@
-import { ProFormInstance } from "@ant-design/pro-form";
+import ProForm, {
+  ModalForm,
+  ProFormCheckbox,
+  ProFormDatePicker,
+  ProFormDateRangePicker,
+  ProFormInstance,
+  ProFormSelect,
+  ProFormText,
+  ProFormTextArea,
+  StepsForm,
+} from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { notification } from "antd";
-import { IModalForm } from "components/modal";
-import { useRef } from "react";
-import file from "service/file";
-import {
-  MerchantService,
-  ServiceStatusType,
-} from "service/merchantService/type";
+import { Button, message } from "antd";
+import { useEffect, useRef } from "react";
+import { CreateElderlyInput } from "service/elderly/types";
+import { default as file } from "service/file";
 import { ActionComponentProps } from "types";
-import { Tab } from "./parts/tab";
-import { Info } from "./parts/info";
-import { HealtInfo } from "./parts/healt-info";
-import { AddInfo } from "./parts/add-info";
-import { PaidService } from "./parts/paid-service";
-import { CareinformationService } from "service/care-information/types";
-import careInformation from "service/care-information";
-import { UploadFile } from "antd/lib";
-import fileService from "service/file";
-export const CreateService = ({
+import { FaRegSave } from "react-icons/fa";
+import { ArrowRightOutlined, SaveOutlined } from "@ant-design/icons";
+
+export const Create = ({
   ...rest
-}: ActionComponentProps<CareinformationService>) => {
-  const formRef = useRef<ProFormInstance>();
-  const upload = useRequest(fileService.upload, {
+}: ActionComponentProps<CreateElderlyInput>) => {
+  const formRef = useRef<ProFormInstance<CreateElderlyInput>>();
+
+  // const update = useRequest(user.update, {
+  //   manual: true,
+  //   onSuccess: () => message.success("Амжилттай хадгаллаа"),
+  //   onError: (err) => message.error(err.message),
+  // });
+
+  useEffect(() => {
+    formRef.current?.resetFields();
+  }, []);
+
+  const upload = useRequest(file.upload, {
     manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
+    onError: (err) => message.error(err.message),
   });
 
-  const uploadMulti = useRequest(file.uploads, {
-    manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
+  const waitTime = (time: number = 100) => {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(true);
+      }, time);
+    });
+  };
 
   return (
-    <IModalForm
+    <ModalForm
       open={rest.open}
-      title="Асруулагч нэмэх"
+      title="Ажилтан нэмэх"
+      width={1000}
       formRef={formRef}
-      onOpenChange={() => {
-        formRef.current?.resetFields();
-      }}
-      width={700}
-      cancelText={"Болих"}
-      okText={"Нэмэх"}
-      scrollToFirstError={true}
+      autoFocusFirstInput
       modalProps={{
+        destroyOnClose: true,
         onCancel: rest.onCancel,
       }}
-      // onRequest={async (values) => {
-      //   if (values.menuImages) {
-      //     values.menus = await uploadMulti
-      //       .runAsync({
-      //         names: values.menuImages?.map((el: UploadFile) => el.name),
-      //         files: values.menuImages,
-      //         bucket_name: BUCKET_NAMES.menus,
-      //       })
-      //       .then((el) => el.map((el) => el.path));
-      //   }
-      //   if (values.bannerImages && values.bannerImages.length > 0) {
-      //     values.banners = await uploadMulti
-      //       .runAsync({
-      //         names: values.bannerImages?.map((el: UploadFile) => el?.name),
-      //         files: values.bannerImages,
-      //         bucket_name: BUCKET_NAMES.banners,
-      //       })
-      //       .then((el) => el.map((el) => el.path));
-      //   }
-      //   return merchantService.create(values);
-      // }}
-      onRequest={async (values) => {
-        if (values.file_1 && values.file_1.length > 0) {
-          values.file_1 = await upload
-            .runAsync({
-              file: values.file_1[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_2 && values.file_2.length > 0) {
-          values.file_2 = await upload
-            .runAsync({
-              file: values.file_2[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_3 && values.file_3.length > 0) {
-          values.file_3 = await upload
-            .runAsync({
-              file: values.file_3[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_4 && values.file_4.length > 0) {
-          values.file_4 = await upload
-            .runAsync({
-              file: values.file_4[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_5 && values.file_5.length > 0) {
-          values.file_5 = await upload
-            .runAsync({
-              file: values.file_5[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_6 && values.file_6.length > 0) {
-          values.file_6 = await upload
-            .runAsync({
-              file: values.file_6[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_7 && values.file_7.length > 0) {
-          values.file_7 = await upload
-            .runAsync({
-              file: values.file_7[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_8 && values.file_8.length > 0) {
-          values.file_8 = await upload
-            .runAsync({
-              file: values.file_8[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_9 && values.file_9.length > 0) {
-          values.file_9 = await upload
-            .runAsync({
-              file: values.file_9[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        if (values.file_10 && values.file_10.length > 0) {
-          values.file_10 = await upload
-            .runAsync({
-              file: values.file_10[0].originFileObj,
-            })
-            .then((el: any) => el[0].id);
-        }
-        return careInformation.create({
-          laboratory_tests: [
-            {
-              file_ids: [values.file_1],
-              laboratory_test_id: 1,
-            },
-            {
-              file_ids: [values.file_2],
-              laboratory_test_id: 2,
-            },
-            {
-              file_ids: [values.file_3],
-              laboratory_test_id: 3,
-            },
-            {
-              file_ids: [values.file_4],
-              laboratory_test_id: 4,
-            },
-            {
-              file_ids: [values.file_5],
-              laboratory_test_id: 5,
-            },
-            {
-              file_ids: [values.file_6],
-              laboratory_test_id: 6,
-            },
-            {
-              file_ids: [values.file_7],
-              laboratory_test_id: 7,
-            },
-            {
-              file_ids: [values.file_8],
-              laboratory_test_id: 8,
-            },
-            {
-              file_ids: [values.file_9],
-              laboratory_test_id: 9,
-            },
-            {
-              file_ids: [values.file_10],
-              laboratory_test_id: 10,
-            },
-          ],
-          ...values,
-        });
+      onFinish={async (values) => {
+        await waitTime(2000);
+        console.log(values);
+        message.success("提交成功");
+        return true;
       }}
-      onSuccess={rest.onFinish}
+      submitter={false}
+      className="darkhaa"
     >
-      <div className="flex items-center justify-center">
-        {/* <Tab
-          companyItems={
-            <>
-              <Info />
-              <HealtInfo />
-              <AddInfo />
-            </>
-          }
-          settingsItems={
-            <>
-              {" "}
-              <div className="mb-2">
-                <PaidService />
-              </div>
-              <Info />
-              <HealtInfo />
-              <AddInfo />{" "}
-            </>
-          }
-        /> */}
-        <div className="flex flex-col">
-          <Info />
-          <HealtInfo open={rest.open} />
-          {/* <AddInfo /> */}
-        </div>
-      </div>
-    </IModalForm>
+      <StepsForm<{
+        name: string;
+      }>
+        stepsProps={{
+          progressDot: true,
+        }}
+        containerStyle={{
+          width: "100%",
+        }}
+        // stepsRender={(steps) => <div>aa</div>}
+        formRef={formRef}
+        onFinish={async () => {
+          await waitTime(1000);
+          message.success("提交成功");
+        }}
+        formProps={{
+          validateMessages: {
+            required: "此项为必填项",
+          },
+        }}
+        submitter={{
+          // Configure the button text
+          searchConfig: {
+            resetText: "reset",
+            submitText: "submit",
+          },
+          // Configure the properties of the button
+          resetButtonProps: {
+            style: {
+              // Hide the reset button
+              display: "none",
+            },
+          },
+          submitButtonProps: {},
+
+          // Fully customize the entire area
+          render: (props, doms) => {
+            console.log(props);
+            return [
+              <Button
+                key="rest"
+                type="default"
+                icon={<SaveOutlined rev={undefined} />}
+                onClick={() => props.form?.resetFields()}
+              >
+                Түр хадгалах
+              </Button>,
+              <Button
+                key="rest"
+                type="default"
+                icon={<SaveOutlined />}
+                onClick={() => props.form?.resetFields()}
+              >
+                Түр хадгалах
+              </Button>,
+              <Button
+                key="submit"
+                type="primary"
+                icon={<ArrowRightOutlined />}
+                onClick={() => props.form?.submit?.()}
+              >
+                Дараагийнх
+              </Button>,
+            ];
+          },
+        }}
+      >
+        <StepsForm.StepForm<{
+          name: string;
+        }>
+          name="base"
+          className="w-full"
+          title="Үйлчлүүлэгчийн хувийн мэдээлэл"
+          onFinish={async () => {
+            console.log(formRef.current?.getFieldsValue());
+            await waitTime(2000);
+            return true;
+          }}
+        >
+          <ProFormText
+            name="name"
+            label="实验名称"
+            width="md"
+            tooltip="最长为 24 位，用于标定的唯一 id"
+            placeholder="请输入名称"
+            rules={[{ required: true }]}
+          />
+          <ProFormDatePicker name="date" label="日期" />
+          <ProFormDateRangePicker name="dateTime" label="时间区间" />
+          <ProFormTextArea
+            name="remark"
+            label="备注"
+            width="lg"
+            placeholder="请输入备注"
+          />
+        </StepsForm.StepForm>
+        <StepsForm.StepForm<{
+          checkbox: string;
+        }>
+          name="checkbox"
+          title="设置参数"
+          stepProps={{
+            description: "这里填入运维参数",
+          }}
+          onFinish={async () => {
+            console.log(formRef.current?.getFieldsValue());
+            return true;
+          }}
+        >
+          <ProFormCheckbox.Group
+            name="checkbox"
+            label="迁移类型"
+            width="lg"
+            options={["结构迁移", "全量迁移", "增量迁移", "全量校验"]}
+          />
+          <ProForm.Group>
+            <ProFormText name="dbname" label="业务 DB 用户名" />
+            <ProFormDatePicker
+              name="datetime"
+              label="记录保存时间"
+              width="sm"
+            />
+            <ProFormCheckbox.Group
+              name="checkbox"
+              label="迁移类型"
+              options={["完整 LOB", "不同步 LOB", "受限制 LOB"]}
+            />
+          </ProForm.Group>
+        </StepsForm.StepForm>
+        <StepsForm.StepForm
+          name="time"
+          title="发布实验"
+          stepProps={{
+            description: "这里填入发布判断",
+          }}
+        >
+          <ProFormCheckbox.Group
+            name="checkbox"
+            label="部署单元"
+            rules={[
+              {
+                required: true,
+              },
+            ]}
+            options={["部署单元1", "部署单元2", "部署单元3"]}
+          />
+          <ProFormSelect
+            label="部署分组策略"
+            name="remark"
+            rules={[
+              {
+                required: true,
+              },
+            ]}
+            initialValue="1"
+            options={[
+              {
+                value: "1",
+                label: "策略一",
+              },
+              { value: "2", label: "策略二" },
+            ]}
+          />
+          <ProFormSelect
+            label="Pod 调度策略"
+            name="remark2"
+            initialValue="2"
+            options={[
+              {
+                value: "1",
+                label: "策略一",
+              },
+              { value: "2", label: "策略二" },
+            ]}
+          />
+        </StepsForm.StepForm>
+      </StepsForm>
+    </ModalForm>
   );
 };

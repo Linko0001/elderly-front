@@ -49,7 +49,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   };
 
   return (
-    <div className="flex justify-between pt-2 pr-6 pb-0 pl-6">
+    <div className="flex justify-between pt-2 pb-0">
       <>
         <div className="flex space-x-2 py-1.5">
           <span className="text-gray-900 text-lg font-medium ">
@@ -62,9 +62,8 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
           <div className="flex">
             <Button
               size="large"
-              className={`flex items-center  text-sm gap-2 font-semibold  relative ${
-                hideFilter && "hidden"
-              }`}
+              className={`flex items-center  text-sm gap-2 font-semibold  relative ${hideFilter && "hidden"
+                }`}
               type={selectedToggle === "list" ? "primary" : "text"}
               onClick={() => handleToggle?.("list")}
               icon={
