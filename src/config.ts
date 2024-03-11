@@ -31,6 +31,12 @@ export const BUCKET_NAMES = {
   avatars: "avatars",
   menus: "menus",
 };
+
+export const DrawerLayout = {
+  labelCol: { span: 8 },
+  wrapperCol: { span: 16 },
+};
+
 // Service
 
 export const SERVICE_OPERATION_TYPES = Object.freeze([

@@ -1,22 +1,17 @@
 import { useRequest } from "ahooks";
-import { Button, Card, notification } from "antd";
+import { Card, notification } from "antd";
 import { ExportButton, FilterForm, ITable } from "components/index";
+import CustomPagination from "components/pagination";
+import InitTableHeader from "components/table-header";
+import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
-import { exportFromTable } from "utils/export";
-import { Avatar } from "antd";
-import { atomProductForm } from "../products/store";
-import { divIcon } from "leaflet";
-import { UpdateService } from "./actions/update";
-import { DetailService } from "./actions/detail";
-import { CreateService } from "./actions/create";
-import InitTableHeader from "components/table-header";
-import List from "./grid";
-import CustomPagination from "components/pagination";
-import { atomWorkersForm } from "../../../utils/store";
-import workers from "service/workers";
-import dayjs from "dayjs";
 import careInformation from "service/care-information";
+import { exportFromTable } from "utils/export";
+import { atomWorkersForm } from "../../../utils/store";
+import { Create } from "./actions/create";
+import { DetailService } from "./actions/detail";
+import { UpdateService } from "./actions/update";
 // import { CreateEvent } from "./create";
 // import { UpdateEVent } from "./update";
 
@@ -67,7 +62,7 @@ const CareInformation: FC = () => {
           <InitTableHeader
             handleToggle={handleToggle}
             selectedToggle={selectedToggle}
-            customHeaderTitle="Асруулагчдын дэлгэрэнгүй мэдээлэл"
+            customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             hideToggle
             refresh={() => list.run({ ...form })}
             setCreate={setCreate}
@@ -198,7 +193,7 @@ const CareInformation: FC = () => {
               },
             ]}
             DetailComponent={DetailService}
-            CreateComponent={CreateService}
+            CreateComponent={Create}
             create={create as boolean}
             setCreate={setCreate}
             RemoveModelConfig={{

@@ -5,3 +5,13 @@ export interface Base {
   created_user_id: string;
   updated_user_id: string;
 }
+
+export interface AntdFile {
+  is_before: boolean;
+  uid: string;
+  name: string;
+  status: string;
+  response: string;
+  url: any;
+  originFileObj?: File;
+}

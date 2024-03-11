@@ -1,6 +1,6 @@
 // @import 'editor.less';
-@import (inline) "~braft-editor/dist/index.css";
-@import "~leaflet/dist/leaflet.css";
+@import (inline) '~braft-editor/dist/index.css';
+@import '~leaflet/dist/leaflet.css';
 
 .ant-upload .ant-upload-select {
   width: 100% !important;
@@ -138,19 +138,19 @@
   background: #416d74 !important;
 }
 
-.ant-modal-header {
-  border-bottom: 1px solid #d0d5dd;
-}
+// .ant-modal-header {
+//   border-bottom: 1px solid #d0d5dd;
+// }
 
-.ant-modal-content {
-  padding: 0px !important;
-}
+// .ant-modal-content {
+//   padding: 0px !important;
+// }
 
-.ant-modal-footer {
-  padding-bottom: 20px !important;
-  padding-right: 20px !important;
-  margin-top: 0px !important;
-}
+// .ant-modal-footer {
+//   padding-bottom: 20px !important;
+//   padding-right: 20px !important;
+//   margin-top: 0px !important;
+// }
 
 .ant-badge-count {
   font-size: 14px !important;
@@ -175,7 +175,7 @@
 }
 
 .marker_icon::after {
-  content: "";
+  content: '';
   width: 14px;
   height: 14px;
   top: -23px;
@@ -187,7 +187,7 @@
 }
 
 .marker_icon::before {
-  content: "";
+  content: '';
   width: 30px !important;
   height: 30px !important;
   border-radius: 50% 50% 50% 0%;
@@ -318,6 +318,15 @@
   top: 40px !important;
 }
 
-@import "editor.less";
-@import "custom.less";
-@import "step-form.less";
+.darkhaa {
+  .ant-steps-item-title {
+    font-size: 14px;
+    color: #144e5a;
+    line-height: 20px;
+    font-weight: 600;
+  }
+}
+
+@import 'editor.less';
+@import 'custom.less';
+@import 'step-form.less';
