@@ -24,7 +24,6 @@ const AwardPage: FC = () => {
 
   const list = useRequest(award.getAward, {
     manual: true,
-
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -154,7 +153,6 @@ const AwardPage: FC = () => {
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}
-          // UpdateComponent={UpdateMerchant}
           RemoveModelConfig={{
             action: award.deletereward,
             config: (record) => ({
@@ -163,7 +161,6 @@ const AwardPage: FC = () => {
               title: "Remove",
             }),
           }}
-          // hideAction
         />
       </Card>
     </div>

@@ -12,7 +12,6 @@ export const DetailService = ({
   ...rest
 }: ActionComponentProps<WorkerList>) => {
   const formRef = useRef<ProFormInstance>();
-  console.log(rest, "res");
   useEffect(() => {
     if (rest.open) {
       formRef.current?.setFieldsValue({

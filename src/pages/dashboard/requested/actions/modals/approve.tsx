@@ -1,20 +1,23 @@
 import {
   ModalForm,
   ModalFormProps,
+  ProFormCheckbox,
+  ProFormDatePicker,
   ProFormInstance,
+  ProFormSelect,
+  ProFormText,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Checkbox, Select, UploadFile, notification } from "antd";
-import { SelectProps } from "antd/lib";
-import {
-  SectionContainer,
-  SectionField,
-  UploadDraggerButton,
-} from "components/index";
-import { IModalForm } from "components/modal";
-import { useMemo, useRef, useState } from "react";
+import { Button, Checkbox, Col, Row, UploadFile, notification } from "antd";
+import { SectionContainer, SectionField, UploadButton } from "components/index";
+import { IProFormSelect } from "components/select";
+import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
+import dayjs from "dayjs";
+import moment from "moment";
+import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmark } from "react-icons/io";
+import Address from "service/address";
 import file from "service/file";
 import requested from "service/requested";
 import { RequestItem } from "service/requested/types";
@@ -32,30 +35,15 @@ export const ApproveModal = ({
   onFinish,
   ...rest
 }: PropsApprove) => {
-  const [searchVal, setSearchVal] = useState("");
-  const workersList = useRequest(() => workers.getWorkers({}), {
-    onSuccess: (hello) => {
-      console.log(hello, "hello");
-    },
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-    ready: !!data,
+  const city = useRequest(Address.city, {
+    manual: true,
   });
-  const workersData = useMemo(() => {
-    const options = workersList.data?.items.map((el) => {
-      return {
-        label: `${el.last_name.substring(0, 1)}.${el.first_name}`,
-        value: el.id,
-      };
-    });
-    return searchVal === "" || searchVal === undefined
-      ? options
-      : options?.filter((el) => el.label.includes(searchVal));
-  }, [searchVal, workersList.data?.items]);
-
-  console.log(workersList, "workersList");
+  const district = useRequest(Address.district, {
+    manual: true,
+  });
+  const khoroo = useRequest(Address.khoroo, {
+    manual: true,
+  });
   const upload = useRequest(file.upload, {
     manual: true,
     onError: (err) =>
@@ -71,7 +59,9 @@ export const ApproveModal = ({
         message: err.message,
       }),
   });
+
   const formRef = useRef<ProFormInstance>();
+
   const approveRequest = useRequest(requested.approveRequest, {
     manual: true,
     onSuccess: () => {
@@ -88,17 +78,15 @@ export const ApproveModal = ({
     },
   });
 
-  console.log("worker", workersData, searchVal);
-
   return (
     <ModalForm
       {...rest}
       modalProps={{
         onCancel,
-        className: "max-w-lg custom-ant-modal-footer-remove rounded",
+        className: "custom-ant-modal-footer-remove rounded",
       }}
-      className="px-4 py-1"
-      width={750}
+      className="px-4 py-1 pb-3"
+      // width={750}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
       open={!!data}
@@ -145,11 +133,14 @@ export const ApproveModal = ({
             values.three_way_contract &&
             values.three_way_contract.length > 0
           ) {
-            values.three_way_contract = await upload
+            values.three_way_contract = await uploadMulti
               .runAsync({
-                file: values.three_way_contract[0].originFileObj,
+                names: values.jewelry_registry?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.jewelry_registry,
               })
-              .then((el: any) => el[0].id);
+              .then((el: any) => el.map((el: any) => el.id));
           }
           if (values.jewelry_registry && values.jewelry_registry.length > 0) {
             values.jewelry_registry = await uploadMulti
@@ -162,10 +153,25 @@ export const ApproveModal = ({
               .then((el: any) => el.map((el: any) => el.id));
           }
           if (
+            values.social_worker_situational &&
+            values.social_worker_situational.length > 0
+          ) {
+            values.social_worker_situational = await uploadMulti
+              .runAsync({
+                names: values.social_worker_situational?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.social_worker_situational,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
             await approveRequest.runAsync(data.id, {
               ...values,
               three_way_contract: values.three_way_contract,
               jewelry_registry: values.jewelry_registry,
+              received_date: moment(values.received_date).toDate(),
+              social_worker_situational: values.social_worker_situational,
               status: 5,
             })
           ) {
@@ -177,32 +183,159 @@ export const ApproveModal = ({
     >
       <SectionContainer>
         <div className="bg-white rounded p-4 px-6">
-          <div className="mb-2 w-full">
-            <label className="text-gray-700 text-lg font-medium ">
-              Нүхэн жорлон
-            </label>
-          </div>
-          <Select
-            mode="multiple"
-            allowClear
-            style={{ width: "100%" }}
-            placeholder="Сонгох"
-            // onChange={handleChange}
-            options={workersData}
-            searchValue={searchVal}
-            onSearch={(val) => setSearchVal(val)}
-            size="small"
-            className="mb-3"
-            showSearch
-            filterOption={false}
-          />
-          <SectionField label="3 талт гэрээ">
-            <UploadDraggerButton required={false} name={"three_way_contract"} />
-          </SectionField>
-          <SectionField label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл">
-            <UploadDraggerButton required={false} name={"jewelry_registry"} />
-          </SectionField>
-          <Checkbox value="true">Дотоод дүрэм журамтай танилцсан эсэх</Checkbox>
+          <SectionContainer label="Нүхэн жорлон">
+            <IProFormSelect
+              label="Хүлээж авсан"
+              fieldNameForLabel="last_name"
+              name="received_employees"
+              request={workers.getWorkers}
+              placeholder={"Select Service"}
+              renderItem={(record: any) => ({
+                key: record?.id,
+                label: (
+                  <div className="flex items-center gap-2">
+                    {record?.last_name.substring(0, 1)}.{record.first_name}
+                  </div>
+                ),
+              })}
+            />
+
+            <ProFormDatePicker
+              name={"received_date"}
+              label="Хүлээж авсан огноо"
+              // rules={FORM_ITEM_RULE()}
+              placeholder={"Огноо сонгох"}
+            />
+
+            <Row gutter={[24, 24]}>
+              <Col span={12}>
+                <UploadButton
+                  required={false}
+                  name={"three_way_contract"}
+                  label="3 талт гэрээ"
+                />
+              </Col>
+              <Col span={12}>
+                <UploadButton
+                  required={false}
+                  name={"jewelry_registry"}
+                  label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл"
+                />
+              </Col>
+            </Row>
+            <Row gutter={[24, 24]}>
+              <Col span={24}>
+                <UploadButton
+                  required={false}
+                  name={"social_worker_situational"}
+                  label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
+                  // itemRender={items => (
+                  //   retirm
+                  // )}
+                />
+              </Col>
+            </Row>
+            <ProFormCheckbox
+              className="mb-3"
+              name="is_see_internal_regulations"
+            >
+              Дотоод дүрэм журамтай танилцсан эсэх
+            </ProFormCheckbox>
+            <ProFormText
+              name={"received_document_items"}
+              // rules={FORM_ITEM_RULE()}
+              label="Биетээр хүлээлгэж өгсөн бичиг баримт"
+              placeholder="Сонгох"
+              // className="custom-antd-selecter"
+            />
+            <SectionContainer label="Хүлээлгэж өгсөн">
+              <Row gutter={[24, 24]}>
+                <Col span={8}>
+                  <ProFormSelect
+                    name={["delivered_person", "city_id"]}
+                    // rules={FORM_ITEM_RULE()}
+                    label="Аймаг / Нийслэл"
+                    onChange={(val) => {
+                      district.run(val);
+                    }}
+                    request={async () => {
+                      const data = await city.runAsync();
+                      return data?.map((item: any) => {
+                        return {
+                          label: item.name,
+                          value: item.id,
+                        };
+                      });
+                    }}
+                  />
+                </Col>
+                <Col span={8} className="w-full">
+                  <ProFormSelect
+                    name={["delivered_person", "district_id"]}
+                    // rules={FORM_ITEM_RULE()}
+                    label="Сум / Дүүрэг"
+                    onChange={(value) => {
+                      khoroo.run(value);
+                    }}
+                    options={district.data?.map((item: any) => {
+                      return {
+                        label: item?.name,
+                        value: item?.id,
+                      };
+                    })}
+                  />
+                </Col>
+                <Col span={8} className="w-full">
+                  <ProFormSelect
+                    name={["delivered_person", "khoroo_id"]}
+                    // rules={FORM_ITEM_RULE()}
+                    label="Баг / Хороо"
+                    placeholder="Баг / Хороо"
+                    options={khoroo?.data?.map((item: any) => {
+                      return {
+                        label: item?.name,
+                        value: item?.id,
+                      };
+                    })}
+                  />
+                </Col>
+              </Row>
+              <Row gutter={[24, 24]}>
+                <Col span={8}>
+                  <ProFormText
+                    name={["delivered_person", "first_name"]}
+                    placeholder={"Нэр оруулна уу"}
+                    label={"Нэр"}
+                    // rules={FORM_ITEM_RULE()}
+                  />
+                </Col>
+                <Col span={8} className="w-full">
+                  <ProFormText
+                    name={["delivered_person", "position"]}
+                    placeholder={"Албан тушаал"}
+                    label={"Албан тушаал"}
+                    // rules={FORM_ITEM_RULE()}
+                  />
+                </Col>
+                <Col span={8} className="w-full">
+                  <ProFormText
+                    name={["delivered_person", "phone_number"]}
+                    placeholder={"94112725"}
+                    label={"Холбоо барих утасны дугаар"}
+                    rules={
+                      (FORM_ITEM_RULE(),
+                      [
+                        {
+                          pattern: /^[1-9]{1}[0-9]{7}$/g,
+                          message: "Энэ талбар утасны дугаар байх ёстой",
+                        },
+                      ])
+                    }
+                  />
+                </Col>
+              </Row>
+            </SectionContainer>
+          </SectionContainer>
         </div>
       </SectionContainer>
     </ModalForm>

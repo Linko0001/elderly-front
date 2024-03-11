@@ -7,8 +7,11 @@ export interface Props extends ProFormSelectProps {
   request: (body: any) => Promise<any>;
   filter?: any;
   onChange?: (value: any) => void;
-  fieldNameForLabel?: string;
+  fieldNameForLabel?: any;
   afterLoaded?: () => void;
+  label?: string;
+  option?: any;
+  renderItem?: (item: any) => { label: React.ReactNode; key: any };
 }
 export const IProFormSelect = ({
   request,
@@ -18,6 +21,9 @@ export const IProFormSelect = ({
   afterLoaded,
   fieldProps,
   initialValue,
+  label,
+  option,
+  renderItem,
   ...rest
 }: Props) => {
   const [selectPage, setSelectPage] = useState(0);
@@ -25,6 +31,7 @@ export const IProFormSelect = ({
   const [searchValue, setSearchValue] = useState<string | undefined>();
 
   const [total, setTotal] = useState(0);
+
   const { loading: loadingInitial, run: initialRun } = useRequest(request, {
     manual: true,
     onError: (err) =>
@@ -32,6 +39,8 @@ export const IProFormSelect = ({
         message: err.message,
       }),
     onSuccess: (res: any) => {
+      // const nameOptions = res?.items?.map((el: any) => renderItem?.(el));
+
       const nameOptions = res?.items?.map((x: any) => ({
         label: x[fieldNameForLabel],
         value: x.id,
@@ -40,6 +49,7 @@ export const IProFormSelect = ({
       setTotal(res.total);
     },
   });
+
   const { loading: loadingSearch, run: runSearch } = useRequest(request, {
     manual: true,
     onError: (err) =>
@@ -47,6 +57,7 @@ export const IProFormSelect = ({
         message: err.message,
       }),
     onSuccess: (res: any) => {
+      // const nameOptions = res?.items?.map((el: any) => renderItem?.(el));
       const nameOptions = res?.items?.map((x: any) => ({
         label: x[fieldNameForLabel],
         value: x.id,
@@ -54,6 +65,7 @@ export const IProFormSelect = ({
       setSelectOptions(nameOptions);
     },
   });
+
   const { loading: loadingPagination, run: runPagination } = useRequest(
     request,
     {
@@ -67,6 +79,7 @@ export const IProFormSelect = ({
           label: x[fieldNameForLabel],
           value: x.id,
         }));
+        // const nameOptions = res?.items?.map((el: any) => renderItem?.(el));
         setSelectOptions((prev) => [...prev, ...nameOptions]);
       },
     }
@@ -77,17 +90,22 @@ export const IProFormSelect = ({
       ...filter,
       page: 0,
       limit: 20,
-      is_all: true,
+      // is_all: true,
     });
   }, []);
 
   return (
     <ProFormSelect
       {...rest}
+      mode="multiple"
+      label={label}
       options={selectOptions}
+      placeholder="Сонгох"
       showSearch
+      className="custom-antd-selecter"
       fieldProps={{
         ...fieldProps,
+        // size: "small",
         onSelect: () => setSearchValue(undefined),
         filterOption: false,
         loading: loadingPagination || loadingSearch || loadingInitial,
@@ -100,20 +118,20 @@ export const IProFormSelect = ({
               ...filter,
               page: selectPage,
               limit: 20,
-              search: value,
+              query: value,
             });
           }
         },
-        onFocus: () => {
-          setSelectOptions([]);
-          setSelectPage(0);
-          initialRun({
-            ...filter,
-            page: 0,
-            limit: 20,
-            search: searchValue,
-          });
-        },
+        // onFocus: () => {
+        //   setSelectOptions([]);
+        //   setSelectPage(0);
+        //   initialRun({
+        //     ...filter,
+        //     page: 0,
+        //     limit: 20,
+        //     search: searchValue,
+        //   });
+        // },
         onBlur: () => {
           setSearchValue(undefined);
         },
@@ -127,7 +145,7 @@ export const IProFormSelect = ({
               ...filter,
               page: selectPage + 1,
               limit: 20,
-              search: searchValue,
+              query: searchValue,
             });
           }
         },

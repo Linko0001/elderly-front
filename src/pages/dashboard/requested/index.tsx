@@ -80,7 +80,6 @@ const DeceasedCitizensPage: React.FC = () => {
     },
   ];
 
-  console.log(form, "listsda");
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
@@ -118,6 +117,8 @@ const DeceasedCitizensPage: React.FC = () => {
             hideCreate
             refresh={() => list.run({ ...form })}
             hideFormFilter={true}
+            // form={form}
+            // setForm={setForm}
           />
         </div>
         <ITable<RequestItem>

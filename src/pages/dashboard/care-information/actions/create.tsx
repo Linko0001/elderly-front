@@ -75,7 +75,6 @@ export const CreateService = ({
       //   return merchantService.create(values);
       // }}
       onRequest={async (values) => {
-        console.log(values, "values");
         if (values.file_1 && values.file_1.length > 0) {
           values.file_1 = await upload
             .runAsync({

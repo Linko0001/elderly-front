@@ -93,7 +93,6 @@ const AC11B: React.FC<any> = () => {
             ),
           }}
           onFinish={async (values) => {
-            console.log(values, "value1");
             return true;
           }}
         >
@@ -108,7 +107,6 @@ const AC11B: React.FC<any> = () => {
             ),
           }}
           onFinish={async (values) => {
-            console.log(values, "value2");
             return true;
           }}
         >
