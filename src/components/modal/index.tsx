@@ -5,8 +5,11 @@ import {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Card, Typography, notification } from "antd";
+import { Button, Typography, notification } from "antd";
 import { useRef } from "react";
+import { FaArrowLeft } from "react-icons/fa";
+import { IoMdAddCircleOutline } from "react-icons/io";
+import { IoAddCircleOutline } from "react-icons/io5";
 
 type Props = ModalFormProps & {
   onRequest?: (body?: any) => Promise<any>;
@@ -16,6 +19,7 @@ type Props = ModalFormProps & {
   footer?: React.ReactNode;
   cancelText?: string;
   okText?: string;
+  width?: number;
   customSubmitter?: React.ReactNode;
 };
 
@@ -25,6 +29,7 @@ export const IModalForm = ({
   title,
   footer,
   cancelText,
+  width,
   okText,
   customSubmitter,
   ...rest
@@ -49,55 +54,53 @@ export const IModalForm = ({
       onFinishFailed={(err) => {
         notification.info({ message: "Please, fill the require fields." });
       }}
+      width={width}
       scrollToFirstError={{
         behavior: "smooth",
         block: "center",
         inline: "center",
       }}
-      style={{
-        top: 1,
-      }}
       children={<div className="">{rest.children}</div>}
       title={
-        <div className="flex items-center justify-between">
-          <div className="text-base text-gray-800 font-semibold">{title}</div>
-          <Button
-            type="link"
-            onClick={() =>
-              rest.modalProps?.onCancel && rest.modalProps.onCancel(null as any)
-            }
-            icon={
-              <CloseOutlined
-                className="text-gray-500"
-                size={12}
-                rev={undefined}
-              />
-            }
-          />
-        </div>
+        <>
+          <div className="flex items-center justify-between">
+            <div className="text-base text-gray-800 font-semibold">{title}</div>
+            <Button
+              type="link"
+              onClick={() =>
+                rest.modalProps?.onCancel &&
+                rest.modalProps.onCancel(null as any)
+              }
+              icon={
+                <CloseOutlined
+                  className="text-gray-500"
+                  size={12}
+                  rev={undefined}
+                />
+              }
+            />
+          </div>
+          <div className="h-px bg-[#EAECF0] my-2"></div>
+        </>
       }
       layout="vertical"
-      // className="p-1"
-      // labelCol={{
-      //   span: 12,
-      // }}
       labelAlign="left"
-      colProps={{
-        span: 12,
-      }}
       modalProps={{
         ...rest.modalProps,
         closable: false,
-        className: `${rest.className} custom-ant-modal-footer-remove `,
+        className: `${rest.className} rounded`,
       }}
       submitter={{
         render: ({ submit: onSubmit }) => {
           return (
             (rest.submitter || rest.submitter === undefined) && (
-              <div className="flex items-center justify-between w-full">
-                <div className="w-full flex">{footer}</div>
-                <div className="flex items-center gap-1">
+              <>
+                <div className="h-px bg-[#EAECF0] my-2"></div>
+                <div className="flex justify-between w-full rounded-xl">
                   <Button
+                    size="large"
+                    className="w-1/2 text-sm  items-center"
+                    icon={<FaArrowLeft size={12} />}
                     onClick={() =>
                       rest.modalProps?.onCancel &&
                       rest.modalProps?.onCancel(null as any)
@@ -106,14 +109,25 @@ export const IModalForm = ({
                     {cancelText}
                   </Button>
                   <Button
+                    size="large"
+                    className="w-1/2 text-sm flex items-center gap-2 justify-center"
                     type="primary"
                     onClick={onSubmit}
                     loading={submit.loading}
                   >
-                    {okText}
+                    <IoMdAddCircleOutline size={18} />
+                    <p>{okText}</p>
                   </Button>
+                  {/* <Button
+                  {...rest}
+                  className={`flex items-center   font-medium gap-1 ${rest.className}`}
+                  icon={<IoAddCircleOutline size={20} />}
+                  type="primary"
+                >
+                  {addButtonName || "Бүртгэх"}
+                </Button> */}
                 </div>
-              </div>
+              </>
             )
           );
         },

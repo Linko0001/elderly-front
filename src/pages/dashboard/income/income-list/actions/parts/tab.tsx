@@ -1,8 +1,8 @@
 import React from "react";
 import { ProFormRadio } from "@ant-design/pro-form";
 import {
-  FilterCrudButton,
-  FilterCrudline,
+  FilterServicingButton,
+  FilterServecingline,
 } from "service/care-information/types";
 
 type Props = {
@@ -12,14 +12,15 @@ type Props = {
   setTab?: (value: string) => void;
 };
 export const Tab = ({ settingsItems, companyItems }: Props) => {
-  const [tab, setTab] = React.useState<any>(FilterCrudline.Pension);
-  const Moneybuttons: FilterCrudButton[] = [
+  const [tab, setTab] = React.useState<any>(FilterServecingline.Serving);
+
+  const Moneybuttons: FilterServicingButton[] = [
     {
-      value: FilterCrudline.Pension,
+      value: FilterServecingline.Serving,
       label: "Тэтгэврийн 30%",
     },
     {
-      value: FilterCrudline.Paid,
+      value: FilterServecingline.Waiting,
       label: "Төлбөртэй үйлчилгээ",
     },
   ];
@@ -42,7 +43,7 @@ export const Tab = ({ settingsItems, companyItems }: Props) => {
             setTab(e);
           },
         }))}
-        initialValue={FilterCrudline.Pension}
+        initialValue={FilterServecingline.Waiting}
       />
       {tab === "pension" ? (
         <div className="mb-5"> {companyItems}</div>

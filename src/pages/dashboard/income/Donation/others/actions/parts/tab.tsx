@@ -1,10 +1,5 @@
-import React from "react";
-import { Tabs } from "antd";
 import { ProFormRadio } from "@ant-design/pro-form";
-import {
-  FilterCrudButton,
-  FilterCrudline,
-} from "service/care-information/types";
+import React from "react";
 import { FilterMoneyButton, FilterMoneyline } from "service/income/types";
 
 type Props = {

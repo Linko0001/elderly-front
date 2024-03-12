@@ -53,10 +53,15 @@ export const GroupedMenu: GroupedMenuProps[] = [
         name: "Магадлан итгэмжлэл",
         path: "/dashboard/credentials",
       },
+      // {
+      //   icon: <img src={Currency} />,
+      //   name: "Орлого",
+      //   path: "/dashboard/income",
+      // },
       {
         icon: <img src={Currency} />,
-        name: "Орлого",
-        path: "/dashboard/income",
+        name: "Санхүү",
+        path: "/dashboard/donation",
       },
     ],
   },
@@ -94,7 +99,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
     children: [
       {
         icon: <img src={List} />,
-        name: "Үйлчлүүлэгчийн жагсаалт",
+        name: "Үйлчлүүлэгчдийн жагсаалт",
         path: "/dashboard/care-information",
       },
       {
@@ -104,7 +109,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
       },
       {
         icon: <img src={Requested} />,
-        name: "Хүсэлтүүд",
+        name: "Хүсэлт",
         path: "/dashboard/requested",
       },
     ],

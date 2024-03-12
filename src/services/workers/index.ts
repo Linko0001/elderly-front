@@ -3,7 +3,7 @@ import http from "..";
 import { WorkerList } from "./type";
 
 namespace workers {
-  export const create = (body: any) =>
+  export const createWorkers = (body: any) =>
     http.post("/carecenter/employee", {
       hasAuth: true,
       body,

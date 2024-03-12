@@ -1,42 +1,29 @@
-import { ITable } from "components/table";
-import React from "react";
-import { useEffect, useState } from "react";
 import { useRequest } from "ahooks";
 import { Avatar, Card, Tag, Tooltip, notification } from "antd";
-import InitTableHeader from "components/table-header";
 import { FilterForm } from "components/index";
+import { ITable } from "components/table";
+import InitTableHeader from "components/table-header";
+import { ElderlyWaitStatus } from "config";
+import dayjs from "dayjs";
 import { useAtom } from "jotai";
-import {
-  FilterBeedbackButton,
-  FilterFeedbackline,
-  RequestItem,
-} from "service/requested/types";
-import { ProFormRadio } from "@ant-design/pro-form";
-import { DetailService } from "./actions/detail";
-import Approve from "assets/icons/approve.png";
+import React, { useEffect, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import { MdAccessTime } from "react-icons/md";
-import { CancelModal } from "./actions/modals/cancel";
-import workers from "service/workers";
-import { WaitModal } from "./actions/modals/wait";
-import { ApproveModal } from "./actions/modals/approve";
-import requested from "service/requested";
-import { atomWorkersForm } from "utils/store";
-import dayjs from "dayjs";
-import { ElderlyWaitStatus } from "config";
 import file from "service/file";
+import requested from "service/requested";
+import { RequestItem } from "service/requested/types";
+import { atomWorkersForm } from "utils/store";
+import { DetailService } from "./actions/detail";
+import { CancelModal } from "./actions/modals/cancel";
+import { WaitModal } from "./actions/modals/wait";
 
 const DeceasedCitizensPage: React.FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
   const [closeAction, setCloseAction] = useState<RequestItem>();
   const [waitAction, setWaitAction] = useState<RequestItem>();
-  const [approveAction, setApproveAction] = useState<RequestItem>();
-  const [feedBackTab, setfeedBackTab] = useState<any>(FilterFeedbackline.Come);
+
   const list = useRequest(requested.getRequested, {
     manual: true,
-    onSuccess: (hello) => {
-      console.log(hello, "hello");
-    },
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -69,17 +56,6 @@ const DeceasedCitizensPage: React.FC = () => {
     run();
   }, [form]);
 
-  const feedBackButtons: FilterBeedbackButton[] = [
-    {
-      value: FilterFeedbackline.Come,
-      label: "Ирсэн хүсэлтүүд",
-    },
-    {
-      value: FilterFeedbackline.Send,
-      label: "Илгээсэн хүсэлтүүд",
-    },
-  ];
-
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
@@ -87,28 +63,6 @@ const DeceasedCitizensPage: React.FC = () => {
           ...form,
         }}
         hideFilters
-        others={
-          <>
-            <ProFormRadio.Group
-              name={"feedback"}
-              radioType="button"
-              fieldProps={{
-                size: "large",
-                value: feedBackTab,
-                onChange: (e) => {
-                  setfeedBackTab(e.target.value);
-                },
-              }}
-              options={feedBackButtons?.map((el) => ({
-                ...el,
-                onChange: (e) => {
-                  setfeedBackTab(e);
-                },
-              }))}
-              initialValue={FilterFeedbackline.Come}
-            />
-          </>
-        }
       />
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
@@ -117,8 +71,6 @@ const DeceasedCitizensPage: React.FC = () => {
             hideCreate
             refresh={() => list.run({ ...form })}
             hideFormFilter={true}
-            // form={form}
-            // setForm={setForm}
           />
         </div>
         <ITable<RequestItem>
@@ -126,7 +78,7 @@ const DeceasedCitizensPage: React.FC = () => {
           dataSource={list?.data?.items ?? []}
           total={list.data?.total}
           loading={list.loading}
-          actionWidth={180}
+          actionWidth={120}
           form={form}
           setForm={setForm}
           columns={[
@@ -140,7 +92,7 @@ const DeceasedCitizensPage: React.FC = () => {
                   shape="circle"
                   size={25}
                   src={file.fileToUrl(
-                    record.elderly.profile.physical_path || "AS"
+                    record?.elderly?.profile?.physical_path || "AS"
                   )}
                 />
               ),
@@ -198,7 +150,7 @@ const DeceasedCitizensPage: React.FC = () => {
               dataIndex: "elderly",
               title: "Хүйс",
               align: "center",
-              render: (value, record) => (
+              render: (_, record) => (
                 <span className="text-xs text-[#475467] font-normal">
                   {record.elderly.gender === 0 ? "Эр" : "Эм"}
                 </span>
@@ -207,7 +159,7 @@ const DeceasedCitizensPage: React.FC = () => {
             {
               dataIndex: ["elderly", "birth_date"],
               title: "Төрсөн огноо",
-              render: (value, record) => (
+              render: (_, record) => (
                 <span className="text-xs text-[#475467] font-normal">
                   {dayjs(record.elderly.birth_date).format("YYYY-MM-DD")}
                 </span>
@@ -244,9 +196,6 @@ const DeceasedCitizensPage: React.FC = () => {
           setWaitModal={(record) => {
             setWaitAction(record);
           }}
-          setApproveModal={(record) => {
-            setApproveAction(record);
-          }}
           DetailComponent={DetailService}
           customActions={(record) => {
             return (
@@ -269,9 +218,6 @@ const DeceasedCitizensPage: React.FC = () => {
                     }}
                   />
                 </Tooltip>
-                <Tooltip title="Зөвшөөрөх">
-                  <img src={Approve} onClick={() => setApproveAction(record)} />
-                </Tooltip>
               </div>
             );
           }}
@@ -284,22 +230,12 @@ const DeceasedCitizensPage: React.FC = () => {
             setCloseAction(undefined);
           }}
         />
-
         <WaitModal
           data={waitAction}
           onCancel={() => setWaitAction(undefined)}
           onFinish={async () => {
             run();
             setWaitAction(undefined);
-          }}
-        />
-
-        <ApproveModal
-          data={approveAction}
-          onCancel={() => setApproveAction(undefined)}
-          onFinish={async () => {
-            run();
-            setApproveAction(undefined);
           }}
         />
       </Card>

@@ -44,6 +44,7 @@ type Props<T> = ProTableProps<T, any, any> & {
   setWaitModal?: (record: T) => void;
   setApproveModal?: (record: T) => void;
   actionWidth?: number;
+  hidePagination?: boolean;
   // customListType? : (records) => void
 };
 
@@ -52,6 +53,7 @@ export const ITable = <T extends {}>({
   UpdateComponent,
   DetailComponent,
   RemoveComponent,
+  hidePagination,
   create,
   setCreate,
   columns,
@@ -90,7 +92,6 @@ export const ITable = <T extends {}>({
   return (
     <>
       <ProTable
-        // className="remove-padding-table"
         className="p-0 m-0 remove-padding-table "
         id="main-table"
         {...rest}
@@ -104,34 +105,36 @@ export const ITable = <T extends {}>({
         scroll={scroll}
         size="small"
         search={false}
-        pagination={{
-          className: "px-6 font-semibold text-gray-500",
-          pageSize: form?.pageSize,
-          pageSizeOptions: [20, 50, 100, 200, 500],
-          showSizeChanger: true,
-          onChange: (page, size) => {
-            // setPageData({ page, limit: size });
-            // atomServiceProductForm()
-            setForm({
-              ...form,
-              current: page ? page - 1 : 0,
-              pageSize: size,
-            });
-          },
-          showTotal: (total, range) => {
-            return (
-              <div className="font-semibold text-gray-500">
-                {range[0]}-{range[1]} of {total} items
-              </div>
-            );
-          },
-          total,
-          showLessItems: true,
-          onShowSizeChange: (page, size) => {
-            setForm({ current: page, pageSize: size });
-          },
-          responsive: true,
-        }}
+        pagination={
+          !hidePagination && {
+            className: "px-6 font-semibold text-gray-500",
+            pageSize: form?.pageSize,
+            pageSizeOptions: [20, 50, 100, 200, 500],
+            showSizeChanger: true,
+            onChange: (page, size) => {
+              // setPageData({ page, limit: size });
+              // atomServiceProductForm()
+              setForm({
+                ...form,
+                current: page ? page - 1 : 0,
+                pageSize: size,
+              });
+            },
+            showTotal: (total, range) => {
+              return (
+                <div className="font-semibold text-gray-500">
+                  {range[0]}-{range[1]} of {total} items
+                </div>
+              );
+            },
+            total,
+            showLessItems: true,
+            onShowSizeChange: (page, size) => {
+              setForm({ current: page, pageSize: size });
+            },
+            responsive: true,
+          }
+        }
         columns={[
           {
             title: "№",
@@ -157,7 +160,7 @@ export const ITable = <T extends {}>({
             render: (_, record) => {
               return (
                 <StopPagination>
-                  <div className="gap-1 flex items-center justify-center">
+                  <div className="gap-3 flex items-center justify-end mr-2">
                     {DetailComponent && (
                       <DetailButton
                         style={{

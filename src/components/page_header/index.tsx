@@ -23,7 +23,7 @@ export const PageHeader = ({ title, subTitle }: Props) => {
         result = "Нүүр хуудас";
         break;
       case "care-information":
-        result = "Асруулагчийн жагсаалт";
+        result = "Үйлчлүүлэгчдийн жагсаалт";
         break;
       case "report":
         result = "Тайлан";
@@ -45,6 +45,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
         break;
       case "income":
         result = "Орлого";
+        break;
+      case "donation":
+        result = "Хандив";
         break;
       case "workers":
         result = "Ажилчдын жагсаалт";

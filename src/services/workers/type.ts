@@ -20,21 +20,34 @@ export enum GenderType {
 
 export interface WorkerList {
   id: number;
-  created_at: Date;
-  updated_at: Date;
-  DeletedAt?: Date;
-  year?: string;
-  type?: string;
+  created_at: string;
+  updated_at: string;
+  profile_id: number;
+  profile: Profile;
   family_name: string;
   rd: string;
-  birth_date: Date;
-  gender: string;
+  birth_date: string;
+  gender: number;
   is_disability: boolean;
   salary: number;
   first_name: string;
   last_name: string;
   email: string;
+  is_active: boolean;
   phone: string;
   position: string;
   care_center_id: number;
+  total_worked_year: number;
+  worker_year: number;
+}
+
+export interface Profile {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  file_name: string;
+  original_name: string;
+  physical_path: string;
+  extention: string;
+  file_size: number;
 }

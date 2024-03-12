@@ -26,12 +26,8 @@ interface TableHeaderProps {
 
 const InitTableHeader: React.FC<TableHeaderProps> = ({
   customHeaderTitle,
-  hideToggle,
-  hideFilter,
-  selectedToggle,
   addButtonName,
   searchPlaceHolder,
-  handleToggle,
   hideSearch,
   hideFormFilter: hideFormFilter = false,
   hideCreate,
@@ -58,31 +54,6 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
         </div>
       </>
       <div className="flex gap-2 flex-wrap">
-        {hideToggle ? (
-          <div className="flex">
-            <Button
-              size="large"
-              className={`flex items-center  text-sm gap-2 font-semibold  relative ${hideFilter && "hidden"
-                }`}
-              type={selectedToggle === "list" ? "primary" : "text"}
-              onClick={() => handleToggle?.("list")}
-              icon={
-                <FaListUl className="text-lg text-primary items-center flex ml-2.5" />
-              }
-            ></Button>
-            <Button
-              size="large"
-              className={`flex items-center  text-sm gap-2 font-semibold  relative `}
-              type={selectedToggle === "grid" ? "primary" : "text"}
-              onClick={() => handleToggle?.("grid")}
-              icon={
-                <CiGrid41 className="text-lg text-primary items-center flex ml-2.5" />
-              }
-            ></Button>
-          </div>
-        ) : (
-          ""
-        )}
         {!hideFormFilter ? (
           <Button
             size="large"

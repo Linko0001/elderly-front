@@ -1,26 +1,25 @@
 import { useRequest } from "ahooks";
-import { Card, notification } from "antd";
+import { Avatar, Card, notification } from "antd";
 import { ExportButton, FilterForm, ITable } from "components/index";
+import InitTableHeader from "components/table-header";
+import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
-import { exportFromTable } from "utils/export";
-import InitTableHeader from "components/table-header";
-import { UpdateService } from "./actons/update";
-import { DetailService } from "./actons/detail/index";
-import { CreateService } from "./actons/create";
+import file from "service/file";
 import workers from "service/workers";
 import { WorkerList } from "service/workers/type";
+import { exportFromTable } from "utils/export";
 import { atomWorkersForm } from "../../../utils/store";
-import dayjs from "dayjs";
+import { CreateService } from "./actons/create";
+import { UpdateService } from "./actons/update";
+import { moneyFormat } from "utils/index";
 
 const WorkersPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
+
   const list = useRequest(workers.getWorkers, {
     manual: true,
-    onSuccess: (hello) => {
-      console.log(hello, "hello");
-    },
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -80,7 +79,21 @@ const WorkersPage: FC = () => {
           UpdateComponent={UpdateService}
           form={form}
           setForm={setForm}
+          actionWidth={100}
           columns={[
+            {
+              dataIndex: ["elderly", "profile", "physical_path"],
+              title: "",
+              align: "center",
+              width: 40,
+              render: (_, record) => (
+                <Avatar
+                  shape="circle"
+                  size={25}
+                  src={file.fileToUrl(record?.profile.physical_path || "AS")}
+                />
+              ),
+            },
             {
               dataIndex: "family_name",
               title: "Ургийн овог",
@@ -94,28 +107,38 @@ const WorkersPage: FC = () => {
               ),
             },
             {
-              dataIndex: "first_name",
+              dataIndex: "last_name",
               title: "Овог",
               align: "left",
-              render: (_, record) => (
+              render: (value) => (
                 <div className="flex gap-2">
                   <span className="text-xs text-[#475467] font-normal">
-                    {record.last_name}
+                    {value || "-"}
                   </span>
                 </div>
               ),
             },
             {
-              dataIndex: "last_name",
+              dataIndex: "first_name",
               title: "Нэр",
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record.first_name}
+              align: "left",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: "email",
+              dataIndex: "rd",
+              title: "Регистрийн дугаар",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "birth_date",
               title: "Төрсөн огноо",
               render: (_, record) => (
                 <span className="text-xs text-[#475467] font-normal">
@@ -124,62 +147,119 @@ const WorkersPage: FC = () => {
               ),
             },
             {
-              dataIndex: "rd",
-              title: "Регистрийн дугаар",
-              render: (_, record) => (
+              dataIndex: "gender",
+              title: "Хүйс",
+              align: "center",
+              width: 50,
+              render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {record.rd}
+                  {value === 0 ? "Эр" : "Эм"}
                 </span>
               ),
             },
             {
-              dataIndex: "gender",
-              title: "Хүйс",
-              width: 80,
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record.gender === "male" ? "Эр" : "Эм"}
+              dataIndex: "email",
+              title: "Цахим хаяг",
+              width: "150px",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
                 </span>
               ),
             },
             {
               dataIndex: "phone",
               title: "Утасны дугаар",
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record.phone}
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
                 </span>
               ),
             },
             {
               dataIndex: "position",
               title: "Албан тушаал",
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record.position}
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
                 </span>
               ),
             },
+            // {
+            //   dataIndex: "email",
+            //   title: "Ажилтны төрөл",
+            //   render: (_, record) => (
+            //     <span className="text-xs text-[#475467] font-normal">
+            //       {record?.type || "-"}
+            //     </span>
+            //   ),
+            // },
+            // {
+            //   dataIndex: "email",
+            //   title: "Ажилд орсон огноо",
+            //   render: (_, record) => (
+            //     <span className="text-xs text-[#475467] font-normal">
+            //       {record?.type || "-"}
+            //     </span>
+            //   ),
+            // },
             {
-              dataIndex: "email",
-              title: "Ажилтны төрөл",
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record?.type || "-"}
-                </span>
-              ),
-            },
-            {
-              dataIndex: "phone",
+              dataIndex: "worker_year",
               title: "Ажилласан жил",
-              render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {record?.year || "-"}
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
                 </span>
               ),
             },
+            {
+              dataIndex: "total_worked_year",
+              title: "Нийт ажилласан жил",
+              width: 120,
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "salary",
+              title: "Үндсэн цалин",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {moneyFormat(value as number) + " ₮" || "-"}
+                </span>
+              ),
+            },
+            // {
+            //   dataIndex: "phone",
+            //   title: "Нэмэгдэл цалин",
+            //   render: (_, record) => (
+            //     <span className="text-xs text-[#475467] font-normal">
+            //       {record?.year || "-"}
+            //     </span>
+            //   ),
+            // },
+            // {
+            //   dataIndex: "phone",
+            //   title: "Нийгмийн даатгалын шимтгэл",
+            //   width: 160,
+            //   render: (_, record) => (
+            //     <span className="text-xs text-[#475467] font-normal">
+            //       {record?.year || "-"}
+            //     </span>
+            //   ),
+            // },
+            // {
+            //   dataIndex: "phone",
+            //   title: "Бүгд",
+            //   render: (_, record) => (
+            //     <span className="text-xs text-[#475467] font-normal">
+            //       {record?.year || "-"}
+            //     </span>
+            //   ),
+            // },
           ]}
-          DetailComponent={DetailService}
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}

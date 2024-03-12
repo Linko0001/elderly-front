@@ -192,9 +192,9 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
       open={rest.open}
       width={1330}
       title={
-        <div className="flex items-center gap-4 px-7 py-4">
+        <div className="flex items-center gap-4 px-1 py-2">
           <div className="text-base text-gray-800 font-semibold">
-            {"Ажилтны дэлгэрэнгүй мэдээлэл"} {"(РБ02292919)"}
+            {"Ажилтны дэлгэрэнгүй мэдээлэл"} {`(${rest.detail?.elderly?.rd})`}
           </div>
           <div>
             <Badge title="Хүсэлт гаргасан" color="yellow" />
@@ -210,19 +210,17 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
         top: 1,
       }}
       layout="vertical"
-      className="p-1 pt-4"
       labelAlign="left"
       colProps={{
         span: 12,
       }}
       modalProps={{
         onCancel: rest.onCancel,
-        className: "custom-ant-modal-footer-remove",
       }}
       submitter={{
         render: ({ submit }) => {
           return (
-            <div className="flex items-center justify-end w-full px-10 border-t border-solid border-b-0 border-l-0 border-r-0 border-gray-300 py-5">
+            <div className="flex items-center justify-end w-full px-5 border-t border-solid border-b-0 border-l-0 border-r-0 border-gray-300 pt-3">
               <div className="flex items-center gap-1">
                 <Button
                   size="large"
@@ -238,7 +236,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                     size={13}
                     className="mx-2"
                   />
-                  Татгалзах
+                  Цуцлах
                 </Button>
                 <Button
                   size="large"
@@ -250,15 +248,6 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                 >
                   <IoMdCheckmark color="#fff" size={13} className="mx-2" />
                   Хүлээлэгт оруулах
-                </Button>
-                <Button
-                  size="large"
-                  className="w-1/2 text-sm flex items-center justify-center"
-                  type="primary"
-                  onClick={() => rest.setApproveModal(rest.detail)}
-                >
-                  <IoMdCheckmark color="#fff" size={13} className="mx-2" />
-                  Хүлээж авах
                 </Button>
               </div>
             </div>

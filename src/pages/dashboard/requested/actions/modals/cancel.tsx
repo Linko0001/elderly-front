@@ -48,19 +48,18 @@ export const CancelModal = ({
       {...rest}
       modalProps={{
         onCancel,
-        className: "max-w-lg custom-ant-modal-footer-remove rounded",
+        className: "rounded ",
       }}
-      className="p-5 pt-4"
       labelAlign="left"
       layout="vertical"
-      width={450}
+      width={550}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
       open={!!data}
       submitter={{
         render: ({ submit: cancelRequest }) => {
           return (
-            <div className="flex  justify-between  w-full px-6  pb-6 rounded-xl">
+            <div className="flex justify-between w-full rounded-xl">
               <Button
                 size="large"
                 className="w-1/2 text-sm  items-center"
@@ -86,7 +85,7 @@ export const CancelModal = ({
                   size={13}
                   className="mx-2"
                 />
-                Татгалзах
+                Цуцлах
               </Button>
             </div>
           );
@@ -102,11 +101,11 @@ export const CancelModal = ({
         return false;
       }}
     >
-      <SectionContainer label="Татгалзах шалтгаан">
+      <SectionContainer label="Цуцлах шалтгаан">
         <ProFormTextArea
           name="description"
           placeholder="Шалтгаан дэлгэрэнгүй"
-          label={"Татгалзсан мэдээллийг шалтгааны хамт нэгдсэн санруу явуулна."}
+          label={"Цуцалсан мэдээллийг шалтгааны хамт нэгдсэн санруу явуулна."}
         />
       </SectionContainer>
     </ModalForm>

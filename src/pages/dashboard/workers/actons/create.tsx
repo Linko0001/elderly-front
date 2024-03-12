@@ -6,11 +6,31 @@ import { Info } from "./parts/info";
 import workers from "service/workers";
 import dayjs from "dayjs";
 import { WorkerList } from "service/workers/type";
+import { useRequest } from "ahooks";
+import file from "service/file";
+import { notification } from "antd";
 
 export const CreateService = ({
   ...rest
 }: ActionComponentProps<WorkerList>) => {
   const formRef = useRef<ProFormInstance>();
+
+  const upload = useRequest(file.upload, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const createEmployee = useRequest(workers.createWorkers, {
+    manual: true,
+    onError: (err) => {
+      notification.error({
+        message: err.message,
+      });
+    },
+  });
 
   return (
     <IModalForm
@@ -20,18 +40,34 @@ export const CreateService = ({
       onOpenChange={() => {
         formRef.current?.resetFields();
       }}
-      width={700}
+      width={1000}
       scrollToFirstError={true}
       modalProps={{
         onCancel: rest.onCancel,
       }}
       cancelText={"Болих"}
-      okText={"Нэмэх"}
+      okText={"Бүртгэх"}
+      className="px-3"
       onRequest={async (values) => {
-        return workers.create({
-          ...values,
-          birth_date: dayjs(values.birth_date).toDate(),
-        });
+        console.log(values, "values");
+        if (!!values) {
+          if (values.profile_id && values.profile_id.length > 0) {
+            values.profile_id = await upload
+              .runAsync({
+                file: values.profile_id[0].originFileObj,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
+            await createEmployee.runAsync({
+              ...values,
+              profile_id: values.profile_id[0],
+              birth_date: dayjs(values.birth_date).toDate(),
+            })
+          ) {
+            return true;
+          }
+        }
       }}
       onSuccess={rest.onFinish}
     >

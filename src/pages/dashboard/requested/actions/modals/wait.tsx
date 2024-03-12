@@ -42,9 +42,8 @@ export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
       {...rest}
       modalProps={{
         onCancel,
-        className: "max-w-lg custom-ant-modal-footer-remove rounded",
+        className: "rounded",
       }}
-      className="p-5"
       width={450}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
@@ -52,7 +51,7 @@ export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
       submitter={{
         render: ({ submit: waitRequest }) => {
           return (
-            <div className="flex  justify-between  w-full px-6  pb-6 rounded-xl">
+            <div className="flex  justify-between  w-full rounded-xl">
               <Button
                 size="large"
                 className="w-1/2 text-sm  items-center"
@@ -87,10 +86,7 @@ export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
       }}
     >
       <SectionContainer label="Үйлчлүүлэгчийг хүлээлэгт оруулах?">
-        <p className="text-sm font-normal text-[#475467]">
-          Үйлчлүүлэгчийг хүлээн авсан тохиолдолд уг мэдээллийг нэгдсэн санруу
-          явуулна.
-        </p>
+        <ProFormTextArea name="description" placeholder="Тайлбар оруулах" />
       </SectionContainer>
     </ModalForm>
   );

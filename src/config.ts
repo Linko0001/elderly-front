@@ -425,8 +425,8 @@ export const LANGUAGES = Object.freeze([
 // requested
 export const ElderlyWaitStatus = {
   0: "No",
-  1: "Waiting",
-  3: "Хүлээгдэж байгаа",
+  4: "Waiting",
+  5: "Хүлээгдэж байгаа",
 };
 
 // registration-form

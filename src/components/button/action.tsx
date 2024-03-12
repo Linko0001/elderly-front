@@ -59,7 +59,7 @@ export const DeleteButton = ({ ...rest }: ButtonProps) => {
       <Button
         {...rest}
         color="red"
-        className="text-red-500 flex gap-1 items-center font-medium p-0"
+        className="text-red-500 flex gap-1 items-center font-medium p-0 justify-center"
         type="link"
       >
         <FiTrash2 size={20} />

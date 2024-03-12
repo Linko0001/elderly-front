@@ -1,25 +1,27 @@
+import { ProFormRadio } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Card, notification } from "antd";
+import { Avatar, Card, Tooltip, notification } from "antd";
+import Approve from "assets/icons/approve.png";
 import { ExportButton, FilterForm, ITable } from "components/index";
-import CustomPagination from "components/pagination";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
 import careInformation from "service/care-information";
+import {
+  ElderlyList,
+  FilterServecingline,
+  FilterServicingButton,
+} from "service/care-information/types";
+import file from "service/file";
 import { exportFromTable } from "utils/export";
 import { atomWorkersForm } from "../../../utils/store";
-import { Create } from "./actions/create";
 import { DetailService } from "./actions/detail";
-import { UpdateService } from "./actions/update";
-// import { CreateEvent } from "./create";
-// import { UpdateEVent } from "./update";
+import { ApproveModal } from "./modals/approve";
 
 const CareInformation: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
-  const [selectedToggle, setSelectedToggle] = useState<string>("list");
-  const [create, setCreate] = useState<boolean>(false);
-
+  const [approveAction, setApproveAction] = useState<ElderlyList>();
   const list = useRequest(careInformation.getElderlyList, {
     manual: true,
     onError: (err) =>
@@ -28,20 +30,29 @@ const CareInformation: FC = () => {
       }),
   });
 
-  useEffect(() => {
-    run();
-  }, [form]);
+  const [tab, setTab] = useState<any>(FilterServecingline.Serving);
 
-  const run = (values?: any) => {
+  const servicingButtons: FilterServicingButton[] = [
+    {
+      value: FilterServecingline.Serving,
+      label: "Үйлчлүүлж байгаа",
+    },
+    {
+      value: FilterServecingline.Waiting,
+      label: "Хүлээлэгт байгаа",
+    },
+  ];
+
+  const run = (tab: number) => {
     list.run({
       ...form,
-      ...values,
+      status: tab === FilterServecingline.Waiting ? 4 : 6,
     });
   };
 
-  const handleToggle = (value: string) => {
-    setSelectedToggle(value);
-  };
+  useEffect(() => {
+    run(tab);
+  }, [form, tab]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -50,22 +61,33 @@ const CareInformation: FC = () => {
           ...form,
         }}
         setselecteddate={setForm}
-      />
-      <Card
-        className={
-          selectedToggle === "list"
-            ? "custom-ant-card-padding-remove"
-            : "custom-ant-card-padding-top-remove"
+        customHeadFilters={
+          <ProFormRadio.Group
+            name={"serviceLine"}
+            radioType="button"
+            fieldProps={{
+              size: "large",
+              value: tab,
+              onChange: (e) => {
+                setTab(e.target.value);
+              },
+            }}
+            options={servicingButtons?.map((el) => ({
+              ...el,
+              onChange: (e) => {
+                setTab(e);
+              },
+            }))}
+            initialValue={FilterServecingline.Serving}
+          />
         }
-      >
-        <div className={selectedToggle === "list" ? "p-4 pb-0" : "py-4 pb-0"}>
+      />
+      <Card className="custom-ant-card-padding-remove">
+        <div className="p-4 pb-0">
           <InitTableHeader
-            handleToggle={handleToggle}
-            selectedToggle={selectedToggle}
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
-            hideToggle
-            refresh={() => list.run({ ...form })}
-            setCreate={setCreate}
+            refresh={() => list.run({ ...form, status: tab })}
+            hideCreate
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -83,146 +105,131 @@ const CareInformation: FC = () => {
             }
           />
         </div>
-        {selectedToggle === "list" ? (
-          <ITable<any>
-            total={list.data?.total}
-            loading={list.loading}
-            dataSource={list?.data?.items ?? []}
-            refresh={(values) => list.run({ ...form, ...values })}
-            scroll={{ x: 1300 }}
-            UpdateComponent={UpdateService}
-            form={form}
-            setForm={setForm}
-            columns={[
-              {
-                dataIndex: "family_name",
-                title: "Ургийн овог",
-                align: "left",
-                render: (_, record) => (
-                  <div className="flex gap-2">
-                    <span className="text-xs text-[#475467] font-normal">
-                      {record.family_name}
-                    </span>
-                  </div>
-                ),
-              },
-              {
-                dataIndex: "first_name",
-                title: "Овог",
-                align: "left",
-                render: (_, record) => (
-                  <div className="flex gap-2">
-                    <span className="text-xs text-[#475467] font-normal">
-                      {record.last_name}
-                    </span>
-                  </div>
-                ),
-              },
-              {
-                dataIndex: "last_name",
-                title: "Нэр",
-                render: (_, record) => (
+        <ITable<ElderlyList>
+          scroll={{ x: 1300 }}
+          dataSource={list?.data?.items ?? []}
+          total={list.data?.total}
+          loading={list.loading}
+          actionWidth={100}
+          form={form}
+          setForm={setForm}
+          refresh={(values) => list.run({ ...form, ...values })}
+          columns={[
+            {
+              dataIndex: ["elderly", "profile", "physical_path"],
+              title: "",
+              align: "center",
+              width: 40,
+              render: (_, record) => (
+                <Avatar
+                  shape="circle"
+                  size={25}
+                  src={file.fileToUrl(
+                    record?.elderly?.profile?.physical_path || "AS"
+                  )}
+                />
+              ),
+            },
+            {
+              dataIndex: ["elderly", "family_name"],
+              title: "Ургийн овог",
+              align: "left",
+              render: (value) => (
+                <div className="flex gap-2">
                   <span className="text-xs text-[#475467] font-normal">
-                    {record.first_name}
+                    {value || "-"}
                   </span>
-                ),
-              },
-              {
-                dataIndex: "email",
-                title: "Төрсөн огноо",
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {dayjs(record.birth_date).format("YYYY-MM-DD")}
-                  </span>
-                ),
-              },
-              {
-                dataIndex: "rd",
-                title: "Регистрийн дугаар",
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {record.rd}
-                  </span>
-                ),
-              },
-              {
-                dataIndex: "gender",
-                title: "Хүйс",
-                width: 80,
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {record.gender === "male" ? "Эр" : "Эм"}
-                  </span>
-                ),
-              },
-              {
-                dataIndex: "phone",
-                title: "Утасны дугаар",
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {record.phone}
-                  </span>
-                ),
-              },
-              {
-                dataIndex: "position",
-                title: "Албан тушаал",
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {record.position}
-                  </span>
-                ),
-              },
-              {
-                dataIndex: "email",
-                title: "Ажилтны төрөл",
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {record?.type || "-"}
-                  </span>
-                ),
-              },
-              {
-                dataIndex: "phone",
-                title: "Ажилласан жил",
-                render: (_, record) => (
-                  <span className="text-xs text-[#475467] font-normal">
-                    {record?.year || "-"}
-                  </span>
-                ),
-              },
-            ]}
-            DetailComponent={DetailService}
-            CreateComponent={Create}
-            create={create as boolean}
-            setCreate={setCreate}
-            RemoveModelConfig={{
-              action: careInformation.deleteElderly,
-              config: (record) => ({
-                uniqueKey: record?.id,
-                display: record?.first_name,
-                title: "Remove",
-              }),
-            }}
-          />
-        ) : (
-          <>
-            <div className="flex gap-5">
-              <div className="grid xl:grid-cols-7 lg:grid-cols-5 gap-4 md:grid-cols-4 grid-cols-1">
-                {/* {list?.items?.map(
-                  (el: { images: any[][]; title: string; brand: string }) => (
-                    <List
-                      image={el.images[0]}
-                      name={el?.title}
-                      brand={el.brand}
-                    />
-                  )
-                )} */}
+                </div>
+              ),
+            },
+            {
+              dataIndex: ["elderly", "last_name"],
+              title: "Овог",
+              align: "left",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: ["elderly", "first_name"],
+              title: "Нэр",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal flex text-center">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: ["elderly", "rd"],
+              title: "Регистрийн дугаар",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: ["elderly", "age"],
+              title: "Нас",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "elderly",
+              title: "Хүйс",
+              align: "center",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: ["elderly", "birth_date"],
+              title: "Төрсөн огноо",
+              render: (_, record) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {dayjs(record?.elderly?.updated_at).format("YYYY-MM-DD")}
+                </span>
+              ),
+            },
+            {
+              dataIndex: ["elderly", "education"],
+              title: "Боловсрол",
+              render: (value) => (
+                <span className="text-xs text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+          ]}
+          DetailComponent={DetailService}
+          customActions={(record) =>
+            tab === FilterServecingline.Waiting && (
+              <div className="flex items-center gap-4">
+                <Tooltip title="Зөвшөөрөх">
+                  <img src={Approve} onClick={() => setApproveAction(record)} />
+                </Tooltip>
               </div>
-            </div>
-            <CustomPagination />
-          </>
-        )}
+            )
+          }
+          setApproveModal={(record) => {
+            setApproveAction(record);
+          }}
+        />
+        <ApproveModal
+          data={approveAction}
+          onCancel={() => setApproveAction(undefined)}
+          onFinish={async () => {
+            run(tab);
+            setApproveAction(undefined);
+          }}
+        />
       </Card>
     </div>
   );
