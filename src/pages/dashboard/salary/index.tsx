@@ -93,7 +93,7 @@ const SalaryPage: FC = () => {
           //   list.run({ ...form, created_at: form.full_date, ...values })
           // }
           scroll={{ x: 1300 }}
-          UpdateComponent={UpdateService}
+          // UpdateComponent={UpdateService}
           columns={[
             {
               dataIndex: "email",
@@ -195,7 +195,7 @@ const SalaryPage: FC = () => {
               ),
             },
           ]}
-          DetailComponent={DetailService}
+          // DetailComponent={DetailService}
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}
