@@ -1,18 +1,9 @@
-import { ProFormInstance, ProFormText } from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
-import React from "react";
+import { ProFormText } from "@ant-design/pro-form";
+import { Card, Col, Row } from "antd";
 
 import { FORM_ITEM_RULE } from "config";
-import { FaArrowLeft } from "react-icons/fa";
-import { IoIosSave } from "react-icons/io";
 
-const ContactPerson = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const ContactPerson = () => {
   return (
     <div>
       <Card
@@ -81,24 +72,6 @@ const ContactPerson = ({
             />
           </Col>
         </Row>
-        <div className="flex gap-2 justify-end">
-          <Button
-            type="default"
-            onClick={() => setCurrent(1)}
-            className="flex justify-center items-center gap-2"
-          >
-            <FaArrowLeft />
-            Буцах
-          </Button>
-          <Button
-            type="primary"
-            onClick={() => formRef.current?.submit()}
-            className="flex justify-center items-center gap-2"
-          >
-            <IoIosSave />
-            Хадгалах
-          </Button>
-        </div>
       </Card>
     </div>
   );

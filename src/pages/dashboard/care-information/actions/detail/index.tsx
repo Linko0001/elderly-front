@@ -172,7 +172,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
         <div className="flex items-center gap-4 px-1 py-2">
           <div className="text-base text-gray-800 font-semibold">
             {"Үйлчлүүлэгчийн дэлгэрэнгүй мэдээлэл"}
-            {`(${rest.detail?.elderly?.rd})`}
+            {`(${rest?.detail?.elderly?.rd})`}
           </div>
           <div>
             <Badge title="Үйлчлүүлж байгаа" color="green" />
@@ -204,7 +204,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                   size="large"
                   className="w-1/2 text-sm flex items-center justify-center"
                   onClick={() => {
-                    rest.setWaitModal(rest.detail);
+                    rest.setWaitModal(rest?.detail);
                   }}
                 >
                   <IoMdCheckmark color="#fff" size={13} className="mx-2" />
@@ -229,9 +229,9 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
         <div className="w-[35%]">
           <LeftDetail
             items={leftitems}
-            last_name={rest.detail?.elderly?.last_name}
-            first_name={rest.detail?.elderly?.first_name}
-            avatar={rest.detail?.elderly?.profile?.physical_path}
+            last_name={rest?.detail?.elderly?.last_name}
+            first_name={rest?.detail?.elderly?.first_name}
+            avatar={rest?.detail?.elderly?.profile?.physical_path}
           />
         </div>
         <div className="w-[65%]">

@@ -3,20 +3,21 @@ import {
   ProFormSelect,
   ProFormText,
 } from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
-import React from "react";
+import { Card, Col, Row } from "antd";
+import React, { useEffect, useState } from "react";
 
 import { useRequest } from "ahooks";
+import { SectionContainer } from "components/index";
+import LeafletMap from "components/map";
 import { FORM_ITEM_RULE } from "config";
-import { FaArrowRight } from "react-icons/fa";
 import Address from "service/address";
 
 const AddressOfEnterprise = ({
   formRef,
-  setCurrent,
+  detail,
 }: {
   formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
+  detail: any;
 }) => {
   const city = useRequest(Address.city, {
     manual: true,
@@ -28,82 +29,121 @@ const AddressOfEnterprise = ({
     manual: true,
   });
 
+  const [location, setLocation] = useState<[number, number]>(
+    formRef.current?.getFieldValue("location") || [0, 0]
+  );
+
+  useEffect(() => {
+    if (detail?.location) {
+      setLocation([detail?.location[0], detail?.location[1]]);
+    }
+  }, [detail]);
+
   return (
     <div className="h-full">
       <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">
+        <div className="grid grid-cols-2 gap-5">
+          <div className="w-full col-span-1">
+            <Row gutter={[24, 24]}>
+              <Col span={24}>
+                <ProFormText
+                  name={"company_rd"}
+                  placeholder={"Регистр"}
+                  label={"Регистрийн дугаар"}
+                  fieldProps={{
+                    addonBefore: "РД",
+                  }}
+                  rules={
+                    (FORM_ITEM_RULE(),
+                    [
+                      {
+                        pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
+                        message: "Энэ талбар РД байх ёстой",
+                      },
+                    ])
+                  }
+                />
+              </Col>
+            </Row>
+            <Row gutter={[24, 24]}>
+              <Col span={24}>
+                <ProFormSelect
+                  name={"city_id"}
+                  rules={FORM_ITEM_RULE()}
+                  label="Аймаг / Нийслэл"
+                  onChange={(val) => {
+                    district.run(val);
+                  }}
+                  request={async () => {
+                    const data = await city.runAsync();
+                    return data?.map((item: any) => {
+                      return {
+                        label: item.name,
+                        value: item.id,
+                      };
+                    });
+                  }}
+                />
+              </Col>
+            </Row>
+            <Row gutter={[24, 24]}>
+              <Col span={24} className="w-full">
+                <ProFormSelect
+                  name={"district_id"}
+                  rules={FORM_ITEM_RULE()}
+                  label="Сум / Дүүрэг"
+                  onChange={(value) => {
+                    khoroo.run(value);
+                  }}
+                  options={district.data?.map((item: any) => {
+                    return {
+                      label: item?.name,
+                      value: item?.id,
+                    };
+                  })}
+                />
+              </Col>
+            </Row>
+            <Row gutter={[24, 24]}>
+              <Col span={24} className="w-full">
+                <ProFormSelect
+                  name={"khoroo_id"}
+                  rules={FORM_ITEM_RULE()}
+                  label="Баг / Хороо"
+                  placeholder="Баг / Хороо"
+                  options={khoroo?.data?.map((item: any) => {
+                    return {
+                      label: item?.name,
+                      value: item?.id,
+                    };
+                  })}
+                />
+              </Col>
+            </Row>
+          </div>
+          <div className="col-span-1 mt-3">
+            <SectionContainer>
+              <div
+                style={{
+                  height: "300px",
+                  width: "100%",
+                  marginBottom: "20px",
+                  position: "relative",
+                }}
+              >
+                <LeafletMap
+                  position={{ val: location, set: setLocation }}
+                  onPositionChange={(lat: number, long: number) => {
+                    formRef.current?.setFieldValue("location", [lat, long]);
+                  }}
+                />
+              </div>
+              <ProFormText hidden name="location" />
+              {/* <ProFormText name={"address"} rules={FORM_ITEM_RULE()} /> */}
+            </SectionContainer>
+          </div>
+        </div>
         <Row gutter={[24, 24]}>
-          <Col span={24}>
-            <ProFormText
-              name={"company_rd"}
-              placeholder={"Регистр"}
-              label={"Регистрийн дугаар"}
-              fieldProps={{
-                addonBefore: "РД",
-              }}
-              rules={
-                (FORM_ITEM_RULE(),
-                [
-                  {
-                    pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
-                    message: "Энэ талбар РД байх ёстой",
-                  },
-                ])
-              }
-            />
-          </Col>
-        </Row>
-        <Row gutter={[24, 24]}>
-          <Col span={12}>
-            <ProFormSelect
-              name={"city_id"}
-              rules={FORM_ITEM_RULE()}
-              label="Аймаг / Нийслэл"
-              onChange={(val) => {
-                district.run(val);
-              }}
-              request={async () => {
-                const data = await city.runAsync();
-                return data?.map((item: any) => {
-                  return {
-                    label: item.name,
-                    value: item.id,
-                  };
-                });
-              }}
-            />
-          </Col>
-          <Col span={12} className="w-full">
-            <ProFormSelect
-              name={"district_id"}
-              rules={FORM_ITEM_RULE()}
-              label="Сум / Дүүрэг"
-              onChange={(value) => {
-                khoroo.run(value);
-              }}
-              options={district.data?.map((item: any) => {
-                return {
-                  label: item?.name,
-                  value: item?.id,
-                };
-              })}
-            />
-          </Col>
-        </Row>
-        <Row gutter={[24, 24]}>
-          <Col span={12} className="w-full">
-            <ProFormSelect
-              name={"khoroo_id"}
-              rules={FORM_ITEM_RULE()}
-              label="Баг / Хороо"
-              placeholder="Баг / Хороо"
-              options={khoroo?.data?.map((item: any) => {
-                return {
-                  label: item?.name,
-                  value: item?.id,
-                };
-              })}
-            />
-          </Col>
           <Col span={12} className="w-full">
             <ProFormText
               name={"street"}
@@ -112,8 +152,6 @@ const AddressOfEnterprise = ({
               placeholder="Гудамж / Хороолол"
             />
           </Col>
-        </Row>
-        <Row gutter={[24, 24]}>
           <Col span={12} className="w-full">
             <ProFormText
               name={"building"}
@@ -122,6 +160,8 @@ const AddressOfEnterprise = ({
               placeholder="Байшин / Байр"
             />
           </Col>
+        </Row>
+        <Row gutter={[24, 24]}>
           <Col span={12} className="w-full">
             <ProFormText
               name={"door_number"}
@@ -130,8 +170,6 @@ const AddressOfEnterprise = ({
               placeholder="Хашаа / Хаалганы  дугаар"
             />
           </Col>
-        </Row>
-        <Row gutter={[24, 24]}>
           <Col span={12} className="w-full">
             <ProFormText
               name={"phone_number"}
@@ -182,7 +220,7 @@ const AddressOfEnterprise = ({
           </Col>
         </Row>
         <Row gutter={[24, 24]}>
-          <Col span={24} className="w-full">
+          <Col span={12} className="w-full">
             <ProFormText
               name={"facebook"}
               placeholder={"https://www.facebook.com/test"}
@@ -190,17 +228,6 @@ const AddressOfEnterprise = ({
             />
           </Col>
         </Row>
-
-        <div className="flex justify-end ">
-          <Button
-            type="primary"
-            onClick={() => formRef.current?.submit()}
-            className="flex justify-center items-center gap-2"
-          >
-            Үргэжлүүлэх
-            <FaArrowRight />
-          </Button>
-        </div>
       </Card>
     </div>
   );

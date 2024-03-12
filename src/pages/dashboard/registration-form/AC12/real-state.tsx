@@ -1,19 +1,15 @@
-import { ProFormDigit, ProFormInstance } from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
-import React from "react";
+import { ProFormDigit } from "@ant-design/pro-form";
+import { Card, Col, Row } from "antd";
 
 import { FORM_ITEM_RULE } from "config";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { moneyFormat } from "utils/index";
 
-const RealState = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const RealState = () => {
   return (
-    <Card title="Үл хөдлөх хөрөнгө" className="bg-[#F5F8F8] justify-center">
+    <Card
+      title="Үл хөдлөх хөрөнгө (Төгрөгөөр)"
+      className="bg-[#F5F8F8] justify-center"
+    >
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDigit
@@ -21,6 +17,7 @@ const RealState = ({
             placeholder={"Үнийн дүн"}
             label="Орон сууцны барилга"
             rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
           />
         </Col>
         <Col span={12}>
@@ -29,6 +26,7 @@ const RealState = ({
             placeholder={"Үнийн дүн"}
             label="Орон сууцны бус барилга"
             rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
           />
         </Col>
       </Row>
@@ -39,35 +37,38 @@ const RealState = ({
             placeholder={"Үнийн дүн"}
             label="Газар"
             rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
           />
         </Col>
         <Col span={12}>
           <ProFormDigit
             name={["real_estate", "equipment"]}
             placeholder={"Үнийн дүн"}
+            convertValue={(value) => moneyFormat(value)}
             label="Тоног төхөөрөмж"
             rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>
-      <div className="flex gap-2 justify-end">
-        <Button
-          type="default"
-          onClick={() => setCurrent(1)}
-          className="flex justify-center items-center gap-2"
-        >
-          <FaArrowLeft />
-          Буцах
-        </Button>
-        <Button
-          type="primary"
-          onClick={() => formRef.current?.submit()}
-          className="flex justify-center items-center gap-2"
-        >
-          Үргэжлүүлэх
-          <FaArrowRight />
-        </Button>
-      </div>
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormDigit
+            name={["real_estate", "furniture"]}
+            placeholder={"Үнийн дүн"}
+            label="Тавилга, эд хогшил"
+            rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
+          />
+        </Col>
+        <Col span={12}>
+          <ProFormDigit
+            placeholder={"Үнийн дүн"}
+            convertValue={(value) => moneyFormat(value)}
+            label="Нийт"
+            disabled
+          />
+        </Col>
+      </Row>
     </Card>
   );
 };

@@ -1,17 +1,9 @@
-import { ProFormDigit, ProFormInstance } from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
-import React from "react";
-
+import { ProFormDigit } from "@ant-design/pro-form";
+import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE } from "config";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { moneyFormat } from "utils/index";
 
-const Expense = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const Expense = () => {
   return (
     <Card title="Зардал" className="bg-[#F5F8F8] justify-center">
       <Row gutter={[24, 24]}>
@@ -21,6 +13,7 @@ const Expense = ({
             placeholder={"Үнийн дүн"}
             label="Түүхий эд, материалын зардал"
             rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
           />
         </Col>
         <Col span={12}>
@@ -29,6 +22,7 @@ const Expense = ({
             placeholder={"Үнийн дүн"}
             label="Дахин борлуулахаар худалдан авсан барааны өртөг"
             rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
           />
         </Col>
       </Row>
@@ -39,6 +33,7 @@ const Expense = ({
             placeholder={"Үнийн дүн"}
             label="Үйлчилгээний зардал"
             rules={FORM_ITEM_RULE()}
+            convertValue={(value) => moneyFormat(value)}
           />
         </Col>
         <Col span={12}>
@@ -46,6 +41,7 @@ const Expense = ({
             name={["expenses", "salary"]}
             placeholder={"Үнийн дүн"}
             label="Нийт цалин хөлс"
+            convertValue={(value) => moneyFormat(value)}
             rules={FORM_ITEM_RULE()}
           />
         </Col>
@@ -56,6 +52,7 @@ const Expense = ({
             name={["expenses", "other"]}
             placeholder={"Үнийн дүн"}
             label="Бусад зардал"
+            convertValue={(value) => moneyFormat(value)}
             rules={FORM_ITEM_RULE()}
           />
         </Col>
@@ -64,6 +61,7 @@ const Expense = ({
             name={["expenses", "taxes_and_fees"]}
             placeholder={"Үнийн дүн"}
             label="Татвар, хураамж"
+            convertValue={(value) => moneyFormat(value)}
             rules={FORM_ITEM_RULE()}
           />
         </Col>
@@ -73,6 +71,7 @@ const Expense = ({
           <ProFormDigit
             name={["expenses", "total"]}
             placeholder={"Үнийн дүн"}
+            convertValue={(value) => moneyFormat(value)}
             label="Нийт зардал"
             rules={FORM_ITEM_RULE()}
           />
@@ -82,28 +81,11 @@ const Expense = ({
             name={["expenses", "profit_and_loss"]}
             placeholder={"Үнийн дүн"}
             label="Ашиг/ алдагдал"
+            convertValue={(value) => moneyFormat(value)}
             rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>
-      <div className="flex gap-2 justify-end">
-        <Button
-          type="default"
-          onClick={() => setCurrent(0)}
-          className="flex justify-center items-center gap-2"
-        >
-          <FaArrowLeft />
-          Буцах
-        </Button>
-        <Button
-          type="primary"
-          onClick={() => formRef.current?.submit()}
-          className="flex justify-center items-center gap-2"
-        >
-          Үргэжлүүлэх
-          <FaArrowRight />
-        </Button>
-      </div>
     </Card>
   );
 };

@@ -1,17 +1,9 @@
-import { ProFormDigit, ProFormInstance } from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
+import { ProFormDigit } from "@ant-design/pro-form";
+import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE } from "config";
-import React from "react";
-import { FaArrowLeft } from "react-icons/fa";
-import { IoIosSave } from "react-icons/io";
+import { moneyFormat } from "utils/index";
 
-const MovingProperty = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const MovingProperty = () => {
   return (
     <Card
       title="Хөдлөх хөрөнгө (Төгрөгөөр)"
@@ -23,12 +15,14 @@ const MovingProperty = ({
             label="Машин, тээврийн хэрэгсэл, тоног төхөөрөмж"
             name={["movable_assets", "vehicles_equipment"]}
             placeholder={"Үнийн дүн"}
+            convertValue={(value) => moneyFormat(value)}
             rules={FORM_ITEM_RULE()}
           />
         </Col>
         <Col span={12}>
           <ProFormDigit
             label="Хангамжийн материал"
+            convertValue={(value) => moneyFormat(value)}
             name={["movable_assets", "supply_materials"]}
             placeholder={"Үнийн дүн"}
             rules={FORM_ITEM_RULE()}
@@ -39,6 +33,7 @@ const MovingProperty = ({
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDigit
+            convertValue={(value) => moneyFormat(value)}
             name={["movable_assets", "bed"]}
             label="Ор"
             placeholder={"Үнийн дүн"}
@@ -47,6 +42,7 @@ const MovingProperty = ({
         </Col>
         <Col span={12}>
           <ProFormDigit
+            convertValue={(value) => moneyFormat(value)}
             label="Ширээ"
             name={["movable_assets", "table"]}
             placeholder={"Үнийн дүн"}
@@ -57,6 +53,7 @@ const MovingProperty = ({
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDigit
+            convertValue={(value) => moneyFormat(value)}
             label="Сандал"
             name={["movable_assets", "chair"]}
             placeholder={"Үнийн дүн"}
@@ -65,6 +62,7 @@ const MovingProperty = ({
         </Col>
         <Col span={12}>
           <ProFormDigit
+            convertValue={(value) => moneyFormat(value)}
             label="Мал, амьтад"
             name={["movable_assets", "animal"]}
             placeholder={"Үнийн дүн"}
@@ -72,24 +70,16 @@ const MovingProperty = ({
           />
         </Col>
       </Row>
-      <div className="flex gap-2 justify-end">
-        <Button
-          type="default"
-          onClick={() => setCurrent(2)}
-          className="flex justify-center items-center gap-2"
-        >
-          <FaArrowLeft />
-          Буцах
-        </Button>
-        <Button
-          type="primary"
-          onClick={() => formRef.current?.submit()}
-          className="flex justify-center items-center gap-2"
-        >
-          <IoIosSave />
-          Хадгалах
-        </Button>
-      </div>
+      <Row gutter={[24, 24]}>
+        <Col span={12}>
+          <ProFormDigit
+            convertValue={(value) => moneyFormat(value)}
+            label="Нийт"
+            placeholder={"Үнийн дүн"}
+            disabled
+          />
+        </Col>
+      </Row>
     </Card>
   );
 };

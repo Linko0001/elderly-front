@@ -40,12 +40,12 @@ const DashboardLayout: FC<Props> = ({}) => {
     );
   };
 
-  // const ModifiedMenu = GroupedMenu.map((item) => {
-  //   return {
-  //     ...item,
-  //     disabled: user?.care_center?.status !== 3,
-  //   };
-  // });
+  const ModifiedMenu = GroupedMenu.map((item) => {
+    return {
+      ...item,
+      disabled: user?.care_center?.status !== 3,
+    };
+  });
 
   return (
     <div id="pro-layout">
@@ -54,8 +54,8 @@ const DashboardLayout: FC<Props> = ({}) => {
         collapsedButtonRender={false}
         menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any) => {
-          // const itemDisabled =
-          //   item.name === "Хөгжлийн төлөвлөгөө" ? false : item.disabled;
+          const itemDisabled =
+            item.name === "Байгууллагын мэдээлэл" ? false : item.disabled;
           return (
             <Link
               to={item.path || "/dashboard/dashboard"}

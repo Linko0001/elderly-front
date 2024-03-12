@@ -40,7 +40,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
     children: [
       {
         icon: <img src={File04} />,
-        name: "Бүртгэлийн маягт",
+        name: "Байгууллагын мэдээлэл",
         path: "/dashboard/registration",
       },
       {
@@ -85,11 +85,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
       //   name: "Шагнал",
       //   path: "/dashboard/reward",
       // },
-      // {
-      //   icon: <img src={Currency} />,
-      //   name: "Цалин хөлс",
-      //   path: "/dashboard/salary",
-      // },
+      {
+        icon: <img src={Currency} />,
+        name: "Цалин хөлс",
+        path: "/dashboard/salary",
+      },
     ],
   },
   {

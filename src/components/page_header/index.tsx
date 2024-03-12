@@ -35,7 +35,7 @@ export const PageHeader = ({ title, subTitle }: Props) => {
         result = "Сургалт";
         break;
       case "registration":
-        result = "Бүртгэлийн маягт";
+        result = "Байгууллагын мэдээлэл";
         break;
       case "reward":
         result = "Шагнал";

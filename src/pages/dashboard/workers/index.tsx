@@ -90,7 +90,7 @@ const WorkersPage: FC = () => {
                 <Avatar
                   shape="circle"
                   size={25}
-                  src={file.fileToUrl(record?.profile.physical_path || "AS")}
+                  src={file.fileToUrl(record?.profile?.physical_path || "AS")}
                 />
               ),
             },

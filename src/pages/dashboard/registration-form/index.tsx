@@ -1,118 +1,50 @@
-import { ProFormRadio } from "@ant-design/pro-form";
-import { SendButton } from "components/button/action";
-import { FilterForm } from "components/filter";
-import { ExportButton, IfCondition } from "components/index";
-import React, { useState } from "react";
-import {
-  FilterRegistrationButton,
-  FilterRegistrationline,
-} from "service/registration-form/types";
-import { exportFromTable } from "utils/export";
-import { calculateDeadlineDate } from "utils/index";
+import { Collapse } from "antd";
+import { CollapseProps } from "antd/lib";
+import React from "react";
 import AC11A from "./AC11A";
-import AC11B from "./AC11B";
 import AC12 from "./AC12";
 
 const RegistrationForm: React.FC = () => {
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
-  });
-  const [tab, setTab] = useState<any>(FilterRegistrationline.AC11B);
-
-  const buttons: FilterRegistrationButton[] = [
+  const items: CollapseProps["items"] = [
     {
-      value: FilterRegistrationline.AC11A,
-      label: "Б-АС-1.1А",
+      key: "1",
+      label: (
+        <div className="text-lg font-semibold text-gray-7000 ml-4">
+          Алхам 1 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          байгууллагын мэдээ
+        </div>
+      ),
+      children: <AC11A />,
     },
     {
-      value: FilterRegistrationline.AC11B,
-      label: "Б-АС-1.1Б",
+      key: "2",
+      label: (
+        <div className="text-lg font-semibold text-gray-7000 ml-4">
+          Алхам 2 - Барилга байгууламжийн мэдээлэл
+        </div>
+      ),
+      children: <AC12 />,
     },
     {
-      value: FilterRegistrationline.AC12,
-      label: "Б-АС-1.2",
+      key: "3",
+      label: (
+        <div className="text-lg font-semibold text-gray-7000 ml-4">
+          "Алхам 3 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          байгууллагын орлого, зарлага, хөрөнгийн мэдээ",
+        </div>
+      ),
+      children: <AC11A />,
     },
   ];
 
   return (
     <div>
-      <div className="space-y-3">
-        <FilterForm
-          initialValues={{
-            ...filter,
-          }}
-          hideFilters
-          onValuesChange={(curr) => {
-            if (curr.full_date) {
-              curr.deadline = undefined;
-            }
-            if (curr.deadline >= 0) {
-              curr.full_date = calculateDeadlineDate(curr.deadline)?.map((el) =>
-                el.format("YYYY/MM/DD")
-              );
-            }
-            if (!curr.full_date) curr.full_date = undefined;
-            else setFilter({ ...filter, ...curr });
-          }}
-          others={
-            <ProFormRadio.Group
-              name={"typeline"}
-              radioType="button"
-              fieldProps={{
-                size: "large",
-                value: tab,
-                onChange: (e) => {
-                  setTab(e.target.value);
-                },
-              }}
-              options={buttons?.map((el) => ({
-                ...el,
-                onChange: (e) => {
-                  setTab(e);
-                },
-              }))}
-              initialValue={FilterRegistrationline.AC11A}
-            />
-          }
-          customState={
-            <div className="flex gap-2">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-              <SendButton />
-            </div>
-          }
-        />
-        <div className="text-lg font-semibold mt-10 mb-10 pb-5 pt-5">
-          {tab === FilterRegistrationline.AC11A
-            ? "Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын мэдээ"
-            : tab === FilterRegistrationline.AC11B
-            ? "Барилга байгууламжийн мэдээлэл"
-            : "Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж, байгууллагын орлого, зарлага, хөрөнгийн мэдээ"}
-        </div>
-
-        <div className="flex w-full">
-          <IfCondition
-            condition={tab === FilterRegistrationline.AC11A}
-            whenTrue={<AC11A />}
-          />
-          <IfCondition
-            condition={tab === FilterRegistrationline.AC11B}
-            whenTrue={<AC11B />}
-          />
-          <IfCondition
-            condition={tab === FilterRegistrationline.AC12}
-            whenTrue={<AC12 />}
-          />
-        </div>
-      </div>
+      <Collapse
+        items={items}
+        defaultActiveKey={["1"]}
+        expandIconPosition="end"
+        style={{ background: "red !important" }}
+      />
     </div>
   );
 };

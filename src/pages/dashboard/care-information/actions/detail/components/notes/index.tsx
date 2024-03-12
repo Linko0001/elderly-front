@@ -94,7 +94,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
                     (noteFile, index) => {
                       return (
                         <Link
-                          to={file.fileToUrl(noteFile.physical_path)}
+                          to={file.fileToUrl(noteFile?.physical_path)}
                           className="cursor-pointer  text-gray-700"
                           target="blank"
                           download

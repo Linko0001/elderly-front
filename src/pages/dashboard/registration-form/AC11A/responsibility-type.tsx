@@ -1,20 +1,12 @@
 import {
   ProFormDatePicker,
   ProFormDigit,
-  ProFormInstance,
   ProFormSelect,
 } from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
+import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-const ResponsibilityType = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const ResponsibilityType = () => {
   return (
     <div>
       <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8] ">
@@ -81,25 +73,6 @@ const ResponsibilityType = ({
             />
           </Col>
         </Row>
-
-        <div className="flex gap-2 justify-end">
-          <Button
-            type="default"
-            onClick={() => setCurrent(0)}
-            className="flex justify-center items-center gap-2"
-          >
-            <FaArrowLeft />
-            Буцах
-          </Button>
-          <Button
-            type="primary"
-            onClick={() => formRef.current?.submit()}
-            className="flex justify-center items-center gap-2"
-          >
-            Үргэжлүүлэх
-            <FaArrowRight />
-          </Button>
-        </div>
       </Card>
     </div>
   );

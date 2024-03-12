@@ -4,7 +4,7 @@ import LeafletMap from "components/map";
 import { FORM_ITEM_RULE } from "config";
 import { useEffect, useState } from "react";
 
-export const Location = ({
+export const wLocation = ({
   formRef,
   detail,
 }: {
