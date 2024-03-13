@@ -14,9 +14,12 @@ import { exportFromTable } from "utils/export";
 import { atomTransictionAllForm } from "utils/store";
 import { getColor } from "..";
 import { DetailService } from "../actions/detail";
+import { UserOutlined } from "@ant-design/icons";
+import { CreateService } from "../actions/create";
 
 const All = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);
+  const [create, setCreate] = useState<boolean>(false);
   const [filter, setFilter] = useState<any>({
     page: 0,
     pageSize: 20,
@@ -55,7 +58,7 @@ const All = () => {
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() => list.run({ ...form })}
-            hideCreate
+            setCreate={setCreate}
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -83,17 +86,25 @@ const All = () => {
           form={form}
           setForm={setForm}
           actionWidth={80}
+          CreateComponent={CreateService}
+          create={create as boolean}
+          setCreate={setCreate}
           columns={[
             {
               dataIndex: ["elderly", "profile", "physical_path"],
               title: "",
               align: "center",
-              width: 40,
+              width: 30,
               render: (_, record) => (
+                // <Avatar
+                //   shape="circle"
+                //   size={25}
+                //   src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+                // />
                 <Avatar
                   shape="circle"
                   size={25}
-                  src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+                  icon={<UserOutlined rev={undefined} />}
                 />
               ),
             },
@@ -187,7 +198,6 @@ const All = () => {
                 </span>
               ),
             },
-
             {
               dataIndex: "received_employees",
               title: "Бүртгэсэн ажилтан",

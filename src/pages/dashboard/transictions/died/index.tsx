@@ -14,6 +14,7 @@ import file from "service/file";
 import { getColor } from "..";
 import { TransictionsStatus } from "config";
 import { DetailService } from "../actions/detail";
+import { UserOutlined } from "@ant-design/icons";
 
 const Died = () => {
   const [form, setForm] = useAtom(atomTransictionDiedForm);
@@ -82,10 +83,15 @@ const Died = () => {
             align: "center",
             width: 40,
             render: (_, record) => (
+              // <Avatar
+              //   shape="circle"
+              //   size={25}
+              //   src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+              // />
               <Avatar
                 shape="circle"
                 size={25}
-                src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+                icon={<UserOutlined rev={undefined} />}
               />
             ),
           },

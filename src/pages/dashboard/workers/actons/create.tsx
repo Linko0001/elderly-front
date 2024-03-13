@@ -49,7 +49,6 @@ export const CreateService = ({
       okText={"Бүртгэх"}
       className="px-3"
       onRequest={async (values) => {
-        console.log(values, "values");
         if (!!values) {
           if (values.profile_id && values.profile_id.length > 0) {
             values.profile_id = await upload

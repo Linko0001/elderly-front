@@ -11,6 +11,11 @@ namespace transictions {
         body,
       }
     );
+  export const getTransictionUserDetail = (id: number) =>
+    http.get<any>(`/carecenter/movement/${id}`, {
+      hasAuth: true,
+    });
+
   export const create = (body: any) =>
     http.post<SuccessResponse>("/ministry/developer_plan", {
       hasAuth: true,

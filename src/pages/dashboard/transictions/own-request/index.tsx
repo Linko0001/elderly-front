@@ -14,6 +14,7 @@ import { getColor } from "..";
 import { TransictionsStatus } from "config";
 import { TransictiontypeList } from "service/transictions/types";
 import { DetailService } from "../actions/detail";
+import { UserOutlined } from "@ant-design/icons";
 
 const OwnRequest = () => {
   const [form, setForm] = useAtom(atomTransictionOwnRequestForm);
@@ -80,10 +81,15 @@ const OwnRequest = () => {
             align: "center",
             width: 40,
             render: (_, record) => (
+              // <Avatar
+              //   shape="circle"
+              //   size={25}
+              //   src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+              // />
               <Avatar
                 shape="circle"
                 size={25}
-                src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+                icon={<UserOutlined rev={undefined} />}
               />
             ),
           },

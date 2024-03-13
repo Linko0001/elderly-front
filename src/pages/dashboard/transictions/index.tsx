@@ -88,13 +88,13 @@ export default TransictionsPage;
 export const getColor = (status: number) => {
   switch (status) {
     case 11:
-      return "#FFFAEB";
+      return "green";
     case 14:
-      return "#B42318";
+      return "red";
     case 13:
-      return "#FFFAEB";
+      return "yellow";
     case 12:
-      return "#50A1FF";
+      return "blue";
     default:
       return "#FFFAEB";
   }

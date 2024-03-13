@@ -1,3 +1,4 @@
+import { UserOutlined } from "@ant-design/icons";
 import { ProFormRadio } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Avatar, Card, Tooltip, notification } from "antd";
@@ -13,7 +14,6 @@ import {
   FilterServecingline,
   FilterServicingButton,
 } from "service/care-information/types";
-import file from "service/file";
 import { exportFromTable } from "utils/export";
 import { atomWorkersForm } from "../../../utils/store";
 import { DetailService } from "./actions/detail";
@@ -124,9 +124,7 @@ const CareInformation: FC = () => {
                 <Avatar
                   shape="circle"
                   size={25}
-                  src={file.fileToUrl(
-                    record?.elderly?.profile?.physical_path || "AS"
-                  )}
+                  icon={<UserOutlined rev={undefined} />}
                 />
               ),
             },

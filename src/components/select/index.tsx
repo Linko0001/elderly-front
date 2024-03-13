@@ -8,6 +8,7 @@ export interface Props extends ProFormSelectProps {
   filter?: any;
   onChange?: (value: any) => void;
   fieldNameForLabel?: any;
+  fieldNameForLabelObject?: any;
   afterLoaded?: () => void;
   label?: string;
   option?: any;
@@ -23,6 +24,7 @@ export const IProFormSelect = ({
   initialValue,
   label,
   option,
+  fieldNameForLabelObject,
   renderItem,
   ...rest
 }: Props) => {
@@ -31,7 +33,7 @@ export const IProFormSelect = ({
   const [searchValue, setSearchValue] = useState<string | undefined>();
 
   const [total, setTotal] = useState(0);
-
+  console.log("fieldNameForLabelObject", fieldNameForLabelObject);
   const { loading: loadingInitial, run: initialRun } = useRequest(request, {
     manual: true,
     onError: (err) =>
@@ -39,8 +41,6 @@ export const IProFormSelect = ({
         message: err.message,
       }),
     onSuccess: (res: any) => {
-      // const nameOptions = res?.items?.map((el: any) => renderItem?.(el));
-
       const nameOptions = res?.items?.map((x: any) => ({
         label: x[fieldNameForLabel],
         value: x.id,
@@ -57,12 +57,17 @@ export const IProFormSelect = ({
         message: err.message,
       }),
     onSuccess: (res: any) => {
+      const objectPreeze = res.items.map((x: any) => ({
+        label: x.fieldNameForLabelObject[fieldNameForLabel],
+        value: x.id,
+      }));
+      console.log("objectPreeze", objectPreeze);
       // const nameOptions = res?.items?.map((el: any) => renderItem?.(el));
       const nameOptions = res?.items?.map((x: any) => ({
         label: x[fieldNameForLabel],
         value: x.id,
       }));
-      setSelectOptions(nameOptions);
+      setSelectOptions(nameOptions || objectPreeze);
     },
   });
 
@@ -88,8 +93,8 @@ export const IProFormSelect = ({
   useEffect(() => {
     initialRun({
       ...filter,
-      page: 0,
-      limit: 20,
+      limit: 0,
+      pageSize: 20,
       // is_all: true,
     });
   }, []);
@@ -116,8 +121,8 @@ export const IProFormSelect = ({
             setSearchValue(value);
             runSearch({
               ...filter,
-              page: selectPage,
-              limit: 20,
+              limit: selectPage,
+              pageSize: 20,
               query: value,
             });
           }
@@ -127,8 +132,8 @@ export const IProFormSelect = ({
         //   setSelectPage(0);
         //   initialRun({
         //     ...filter,
-        //     page: 0,
-        //     limit: 20,
+        //     limit: 0,
+        //     pageSize: 20,
         //     search: searchValue,
         //   });
         // },
@@ -143,8 +148,8 @@ export const IProFormSelect = ({
             setSelectPage(selectPage + 1);
             runPagination({
               ...filter,
-              page: selectPage + 1,
-              limit: 20,
+              limit: selectPage + 1,
+              pageSize: 20,
               query: searchValue,
             });
           }

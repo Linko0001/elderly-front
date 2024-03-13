@@ -1,23 +1,24 @@
-import { ModalForm, ProFormInstance } from "@ant-design/pro-form";
+import { ModalForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import Badge from "components/badge";
 import LeftDetail from "components/detail-modal/left-detail";
 import RightDetail from "components/detail-modal/right-detail";
-import { useRef } from "react";
 import { IoMdCheckmark } from "react-icons/io";
-import requested from "service/requested";
+import transictions from "service/transictions";
 import { ActionComponentProps } from "types";
 import { CreatedDocument } from "./components/created-document";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
+import { getColor } from "../..";
+import { TransictionsStatus } from "config";
+import { TbSwitchHorizontal } from "react-icons/tb";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
-  const formRef = useRef<ProFormInstance>();
-
+  console.log(rest?.detail, "rest");
   const list = useRequest(
-    () => requested.getUserDetail(rest.detail?.elderly?.id),
+    () => transictions.getTransictionUserDetail(rest?.detail?.id),
     {
       ready: rest.open,
       onError: (err) =>
@@ -175,7 +176,14 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
             {`(${rest?.detail?.elderly?.rd})`}
           </div>
           <div>
-            <Badge title="Үйлчлүүлж байгаа" color="green" />
+            <Badge
+              color={getColor(rest?.detail?.movement_type as number)}
+              title={
+                (TransictionsStatus as { [key: string]: string })[
+                  rest?.detail?.movement_type as number
+                ]
+              }
+            />
           </div>
         </div>
       }
@@ -207,16 +215,16 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                     rest.setWaitModal(rest?.detail);
                   }}
                 >
-                  <IoMdCheckmark color="#fff" size={13} className="mx-2" />
+                  <IoMdCheckmark color="" size={15} className="mx-2" />
                   Мэдээлэл засах
                 </Button>
                 <Button
                   size="large"
-                  className="w-1/2 text-sm flex items-center justify-center"
+                  className="text-sm flex items-center justify-center"
                   type="primary"
+                  icon={<TbSwitchHorizontal size={15} />}
                   onClick={() => rest.setApproveModal(rest.detail)}
                 >
-                  <IoMdCheckmark color="#fff" size={13} className="mx-2" />
                   Шилжилт хөдөлгөөн хийх
                 </Button>
               </div>

@@ -1,10 +1,9 @@
-import { ModalForm, ProFormInstance } from "@ant-design/pro-form";
+import { ModalForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import Badge from "components/badge";
 import LeftDetail from "components/detail-modal/left-detail";
 import RightDetail from "components/detail-modal/right-detail";
-import { useRef } from "react";
 import { IoMdCheckmark } from "react-icons/io";
 import requested from "service/requested";
 import { ActionComponentProps } from "types";
@@ -14,8 +13,6 @@ import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
-  const formRef = useRef<ProFormInstance>();
-
   const list = useRequest(
     () => requested.getUserDetail(rest.detail?.elderly?.id),
     {

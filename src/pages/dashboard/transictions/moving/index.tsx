@@ -14,6 +14,7 @@ import { exportFromTable } from "utils/export";
 import { atomTransictionMovingForm } from "utils/store";
 import { getColor } from "..";
 import { DetailService } from "../actions/detail";
+import { UserOutlined } from "@ant-design/icons";
 
 const Moving = () => {
   const [form, setForm] = useAtom(atomTransictionMovingForm);
@@ -86,7 +87,7 @@ const Moving = () => {
               <Avatar
                 shape="circle"
                 size={25}
-                src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+                icon={<UserOutlined rev={undefined} />}
               />
             ),
           },

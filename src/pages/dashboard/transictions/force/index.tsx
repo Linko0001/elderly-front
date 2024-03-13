@@ -14,6 +14,7 @@ import { TransictionsStatus } from "config";
 import { getColor } from "..";
 import { TransictiontypeList } from "service/transictions/types";
 import { DetailService } from "../actions/detail";
+import { UserOutlined } from "@ant-design/icons";
 
 const Force = () => {
   const [form, setForm] = useAtom(atomTransictionForceForm);
@@ -82,10 +83,15 @@ const Force = () => {
             align: "center",
             width: 40,
             render: (_, record) => (
+              // <Avatar
+              //   shape="circle"
+              //   size={25}
+              //   src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+              // />
               <Avatar
                 shape="circle"
                 size={25}
-                src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+                icon={<UserOutlined rev={undefined} />}
               />
             ),
           },
