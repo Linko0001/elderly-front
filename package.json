@@ -18,6 +18,7 @@
     "@ant-design/pro-descriptions": "2.5.27",
     "@ant-design/pro-form": "2.23.1",
     "@ant-design/pro-layout": "^7.17.16",
+    "@ant-design/pro-list": "^2.5.48",
     "@ant-design/pro-skeleton": "2.1.10",
     "@ant-design/pro-table": "3.13.11",
     "@ant-design/pro-utils": "2.15.2",
