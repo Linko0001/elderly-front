@@ -1,11 +1,11 @@
 import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, notification } from "antd";
+import { Button, Spin, notification } from "antd";
 import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
 import waitCircle from "assets/icons/wait-circle.svg";
 import dayjs from "dayjs";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
 import register_form from "service/registration-form";
@@ -17,6 +17,9 @@ import ResponsibilityType from "./responsibility-type";
 const AC11A: React.FC<any> = () => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
+  const [stepOneValue, setStepOneValue] = useState<any>();
+  const [stepTwoValue, setStepTwoValue] = useState<any>();
+  const [stepThreeValue, setStepThreeValue] = useState<any>();
   const createAC11A = useRequest(register_form.documentAC11A, {
     manual: true,
     onSuccess() {
@@ -31,277 +34,212 @@ const AC11A: React.FC<any> = () => {
     },
   });
 
+  const getAC11A = useRequest(register_form.getDocumentAC11A, {
+    manual: true,
+    onError(err) {
+      notification.error({
+        message: err.message,
+      });
+    },
+  });
+
+  useEffect(() => {
+    getAC11A.runAsync();
+  }, [current]);
+
   return (
     <div className="custom-antd-step-form w-full">
-      {/* <StepsForm
-        formRef={formRef}
-        onFinish={async (value) => {
-          createAC11A.runAsync({
-            ...value,
-            start_date: dayjs(value?.start_date).toDate(),
-          });
-        }}
-        formProps={{
-          validateMessages: {
-            required: "Заавал бөглөх хэрэгтэй",
-          },
-        }}
-        current={current}
-        onCurrentChange={(current: number) => {
-          setCurrent(current);
-        }}
-        submitter={false}
-        stepsProps={{
-          direction: "vertical",
-          responsive: true,
-          className: "tailCss pt-10",
-          style: {
-            blockSize: 350,
-            width: "300px",
-          },
-          progressDot: (icon, { index, status }) => {
-            switch (status) {
-              case "finish":
-                return (
-                  <div className="bg-[#144E5A] rounded-full w-14 h-14 p-1">
-                    <img src={checkSvg} alt="check" />
-                  </div>
-                );
-              case "wait":
-                return (
-                  <div className="bg-[#fff] rounded-full p-1 w-14 h-14">
-                    <div className="bg-[#fff] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
+      {getAC11A.loading ? (
+        <Spin />
+      ) : (
+        <StepsForm
+          formProps={{
+            validateMessages: {
+              required: "Заавал бөглөх хэрэгтэй",
+            },
+          }}
+          formRef={formRef}
+          onFinish={async (value) => {
+            createAC11A.runAsync({
+              ...value,
+              start_date: dayjs(value?.start_date).toDate(),
+              latitude: value?.location[0].toString(),
+              longitude: value?.location[1].toString(),
+            });
+          }}
+          stepsProps={{
+            progressDot: (icon, { index, status }) => {
+              switch (status) {
+                case "finish":
+                  return (
+                    <div className="bg-[#F5F8F8] rounded-full w-6 h-6 ">
+                      <img src={checkSvg} alt="check" />
                     </div>
-                  </div>
-                );
-              case "process":
-                return (
-                  <div className="bg-gray-400 rounded-full p-1 w-14 h-14">
-                    <div className="bg-[#fff] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
+                  );
+                case "wait":
+                  return (
+                    <div className="bg-[#F9FAFB] rounded-full w-6 h-6">
+                      <div className="bg-[#F9FAFB] rounded-full w-full h-full">
+                        <img src={waitCircle} alt="finishCircle" />
+                      </div>
                     </div>
-                  </div>
-                );
-            }
-          },
-        }}
-      >
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold">
-                Аж ахуйн нэгж, байгууллагын хаяг
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
-          }}
-        >
-          <AddressOfEnterprise formRef={formRef} setCurrent={setCurrent} />
-        </StepsForm.StepForm>
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold">
-                Хариуцлагын хэлбэр
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
-          }}
-        >
-          <ResponsibilityType formRef={formRef} setCurrent={setCurrent} />
-        </StepsForm.StepForm>
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold">
-                Холбоо барих хүний талаарх мэдээлэл
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
-          }}
-        >
-          <ContactPerson formRef={formRef} setCurrent={setCurrent} />
-        </StepsForm.StepForm>
-      </StepsForm> */}
-      <StepsForm
-        formProps={{
-          validateMessages: {
-            required: "Заавал бөглөх хэрэгтэй",
-          },
-        }}
-        formRef={formRef}
-        onFinish={async (value) => {
-          createAC11A.runAsync({
-            ...value,
-            start_date: dayjs(value?.start_date).toDate(),
-            latitude: value?.location[0].toString(),
-            longitude: value?.location[1].toString(),
-          });
-        }}
-        current={current}
-        onCurrentChange={(current: number) => {
-          setCurrent(current);
-        }}
-        stepsProps={{
-          progressDot: (icon, { index, status }) => {
-            switch (status) {
-              case "finish":
-                return (
-                  <div className="bg-[#F5F8F8] rounded-full w-6 h-6 ">
-                    <img src={checkSvg} alt="check" />
-                  </div>
-                );
-              case "wait":
-                return (
-                  <div className="bg-[#F9FAFB] rounded-full w-6 h-6">
-                    <div className="bg-[#F9FAFB] rounded-full w-full h-full">
-                      <img src={waitCircle} alt="finishCircle" />
+                  );
+                case "process":
+                  return (
+                    <div className="bg-[#F5F8F8] rounded-full w-6 h-6">
+                      <div className="bg-[#F5F8F8] rounded-full w-full h-full">
+                        <img src={finishCircle} alt="finishCircle" />
+                      </div>
                     </div>
-                  </div>
-                );
-              case "process":
-                return (
-                  <div className="bg-[#F5F8F8] rounded-full w-6 h-6">
-                    <div className="bg-[#F5F8F8] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
+                  );
+              }
+            },
+          }}
+          submitter={{
+            submitButtonProps: {
+              className: "flex justify-end items-center gap-2 w-full",
+            },
+            render: ({ step, onSubmit, onPre }) => {
+              return (
+                <div className="flex justify-end mt-3 gap-2 text-end">
+                  {step === 0 && (
+                    <div className="flex justify-end">
+                      <Button
+                        type="primary"
+                        onClick={() => {
+                          if (onSubmit) {
+                            onSubmit();
+                          }
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        Үргэжлүүлэх
+                        <FaArrowRight />
+                      </Button>
                     </div>
-                  </div>
-                );
-            }
-          },
-        }}
-        submitter={{
-          submitButtonProps: {
-            className: "flex justify-end items-center gap-2 w-full",
-          },
-          render: ({ step, onSubmit, onPre }) => {
-            return (
-              <div className="flex justify-end mt-3 gap-2 text-end">
-                {step === 0 && (
-                  <div className="flex justify-end">
-                    <Button
-                      type="primary"
-                      onClick={() => {
-                        // setCurrent(1);
-                        if (onSubmit) {
-                          onSubmit();
-                        }
-                      }}
-                      className="flex justify-center items-center gap-2"
-                    >
-                      Үргэжлүүлэх
-                      <FaArrowRight />
-                    </Button>
-                  </div>
-                )}
+                  )}
 
-                {step === 1 && (
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      type="default"
-                      onClick={() => {
-                        onPre();
-                      }}
-                      className="flex justify-center items-center gap-2"
-                    >
-                      <FaArrowLeft />
-                      Буцах
-                    </Button>
-                    <Button
-                      type="primary"
-                      onClick={() => {
-                        if (onSubmit) {
-                          onSubmit();
-                        }
-                      }}
-                      className="flex justify-center items-center gap-2"
-                    >
-                      Үргэжлүүлэх
-                      <FaArrowRight />
-                    </Button>
-                  </div>
-                )}
-                {step === 2 && (
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      type="default"
-                      onClick={() => {
-                        onPre();
-                      }}
-                      className="flex justify-center items-center gap-2"
-                    >
-                      <FaArrowLeft />
-                      Буцах
-                    </Button>
-                    <Button
-                      type="primary"
-                      onClick={() => {
-                        if (onSubmit) {
-                          onSubmit();
-                        }
-                      }}
-                      className="flex justify-center items-center gap-2"
-                    >
-                      <IoIosSave />
-                      Хадгалах
-                    </Button>
-                  </div>
-                )}
-              </div>
-            );
-          },
-        }}
-      >
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold ">
-                Аж ахуйн нэгж, байгууллагын хаяг
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
+                  {step === 1 && (
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        type="default"
+                        onClick={() => {
+                          onPre();
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        <FaArrowLeft />
+                        Буцах
+                      </Button>
+                      <Button
+                        type="primary"
+                        onClick={() => {
+                          if (onSubmit) {
+                            onSubmit();
+                          }
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        Үргэжлүүлэх
+                        <FaArrowRight />
+                      </Button>
+                    </div>
+                  )}
+                  {step === 2 && (
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        type="default"
+                        onClick={() => {
+                          onPre();
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        <FaArrowLeft />
+                        Буцах
+                      </Button>
+                      <Button
+                        type="primary"
+                        onClick={onSubmit}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        <IoIosSave />
+                        Хадгалах
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              );
+            },
           }}
         >
-          <AddressOfEnterprise formRef={formRef} detail={undefined} />
-        </StepsForm.StepForm>
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold ">
-                Хариуцлагын хэлбэр
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
-          }}
-        >
-          <ResponsibilityType />
-        </StepsForm.StepForm>
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold ">
-                Холбоо барих хүний талаарх мэдээлэл
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
-          }}
-        >
-          <ContactPerson />
-        </StepsForm.StepForm>
-      </StepsForm>
+          <StepsForm.StepForm
+            initialValues={{
+              ...getAC11A,
+              location: [47.92123, 106.918556],
+              company_rd: getAC11A?.data?.company_rd,
+              city_id: getAC11A?.data?.city_id,
+              district_id: getAC11A?.data?.district_id,
+              khoroo_id: getAC11A?.data?.khoroo_id,
+              street: getAC11A?.data?.street,
+              building: getAC11A?.data?.building,
+              door_number: getAC11A?.data?.door_number,
+              phone_number: getAC11A?.data?.phone_number,
+              email: getAC11A?.data?.email,
+              website: getAC11A?.data?.website,
+              facebook: getAC11A?.data?.facebook,
+            }}
+            stepProps={{
+              description: (
+                <div className="mt-2 text-base font-semibold ">
+                  Аж ахуйн нэгж, байгууллагын хаяг
+                </div>
+              ),
+            }}
+          >
+            <AddressOfEnterprise formRef={formRef} detail={undefined} />
+          </StepsForm.StepForm>
+          <StepsForm.StepForm
+            initialValues={{
+              ...getAC11A,
+              start_date: getAC11A?.data?.start_date,
+              responsibility_type: getAC11A?.data?.responsibility_type,
+              property_type: getAC11A?.data?.property_type,
+              possible_people_number: getAC11A?.data?.possible_people_number,
+              bed_count: getAC11A?.data?.bed_count,
+              table_count: getAC11A?.data?.table_count,
+              chair_count: getAC11A?.data?.chair_count,
+            }}
+            stepProps={{
+              description: (
+                <div className="mt-2 text-base font-semibold mr-6">
+                  Хариуцлагын хэлбэр
+                </div>
+              ),
+            }}
+          >
+            <ResponsibilityType />
+          </StepsForm.StepForm>
+          <StepsForm.StepForm
+            initialValues={{
+              // ...getAC11A,
+              contact_last_name: getAC11A?.data?.contact_last_name,
+              contact_first_name: getAC11A?.data?.contact_first_name,
+              contact_position: getAC11A?.data?.contact_position,
+              contact_phone_number: getAC11A?.data?.contact_phone_number,
+              contact_email: getAC11A?.data?.contact_email,
+            }}
+            stepProps={{
+              description: (
+                <div className="mt-2 text-base font-semibold ">
+                  Холбоо барих хүний талаарх мэдээлэл
+                </div>
+              ),
+            }}
+          >
+            <ContactPerson />
+          </StepsForm.StepForm>
+        </StepsForm>
+      )}
     </div>
   );
 };

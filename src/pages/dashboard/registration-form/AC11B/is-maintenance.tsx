@@ -1,28 +1,16 @@
-import {
-  ProFormDigit,
-  ProFormInstance,
-  ProFormRadio,
-} from "@ant-design/pro-form";
-import { Button, Card, Col, Row } from "antd";
+import { ProFormDigit, ProFormRadio } from "@ant-design/pro-form";
+import { Card, Col, Row } from "antd";
 import { SectionField } from "components/index";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { FORM_ITEM_RULE } from "config";
 
-import { FaArrowLeft } from "react-icons/fa";
-import { IoIosSave } from "react-icons/io";
 import {
   FilterDisablityFromRoomButton,
   FilterDisablityFromRoomLine,
 } from "service/registration-form/types";
 
-const Maintenance = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const Maintenance = () => {
   const [carTab, setCarTab] = useState<any>(FilterDisablityFromRoomLine.have);
 
   const carButtons: FilterDisablityFromRoomButton[] = [
@@ -42,7 +30,7 @@ const Maintenance = ({
         label="Машин, тээврийн хэрэгсэл"
         children={
           <ProFormRadio.Group
-            name={["equipment", "moneyline"]}
+            name={["equipment", "car"]}
             radioType="button"
             fieldProps={{
               size: "large",
@@ -61,12 +49,12 @@ const Maintenance = ({
           />
         }
       />
-      {carTab === "have" && (
+      {carTab === true && (
         <>
           <Row gutter={[24, 24]}>
-            <Col span={12}>
+            <Col span={6}>
               <ProFormDigit
-                name={"description"}
+                name={["equipment", "car_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Суудлын",
@@ -74,9 +62,9 @@ const Maintenance = ({
                 rules={FORM_ITEM_RULE()}
               />
             </Col>
-            <Col span={12}>
+            <Col span={6}>
               <ProFormDigit
-                name={"description"}
+                name={["equipment", "truck_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Ачааны",
@@ -84,11 +72,9 @@ const Maintenance = ({
                 rules={FORM_ITEM_RULE()}
               />
             </Col>
-          </Row>
-          <Row gutter={[24, 24]}>
-            <Col span={12}>
+            <Col span={6}>
               <ProFormDigit
-                name={"description"}
+                name={["equipment", "bus_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Автобус",
@@ -96,9 +82,9 @@ const Maintenance = ({
                 rules={FORM_ITEM_RULE()}
               />
             </Col>
-            <Col span={12}>
+            <Col span={6}>
               <ProFormDigit
-                name={"description"}
+                name={["equipment", "motorcycle_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Мотоцикл",
@@ -108,9 +94,9 @@ const Maintenance = ({
             </Col>
           </Row>
           <Row gutter={[24, 24]}>
-            <Col span={24}>
+            <Col span={8}>
               <ProFormDigit
-                name={"firstname"}
+                name={["equipment", "special_purpose_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Тусгай зориулалтын",
@@ -118,11 +104,9 @@ const Maintenance = ({
                 rules={FORM_ITEM_RULE()}
               />
             </Col>
-          </Row>
-          <Row gutter={[24, 24]}>
-            <Col span={24}>
+            <Col span={8}>
               <ProFormDigit
-                name={"firstname"}
+                name={["equipment", "company_owned_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Байгууллагын эзэмшлийн",
@@ -130,11 +114,9 @@ const Maintenance = ({
                 rules={FORM_ITEM_RULE()}
               />
             </Col>
-          </Row>
-          <Row gutter={[24, 24]}>
-            <Col span={24}>
+            <Col span={8}>
               <ProFormDigit
-                name={"firstname"}
+                name={["equipment", "other_owned_count"]}
                 placeholder={"Тоо хэмжээ"}
                 fieldProps={{
                   addonBefore: "Бусдын эзэмшлийн",
@@ -145,10 +127,13 @@ const Maintenance = ({
           </Row>
         </>
       )}
+      <div className="mb-2 w-full">
+        <label className="text-gray-700 text-sm font-medium ">Бусад</label>
+      </div>
       <Row gutter={[24, 24]}>
         <Col span={8}>
           <ProFormDigit
-            name={"description"}
+            name={"bed_count"}
             placeholder={"Тоо хэмжээ"}
             fieldProps={{
               addonBefore: "Ор",
@@ -158,7 +143,7 @@ const Maintenance = ({
 
         <Col span={8}>
           <ProFormDigit
-            name={"description"}
+            name={"table_count"}
             placeholder={"Тоо хэмжээ"}
             fieldProps={{
               addonBefore: "Ширээ",
@@ -168,7 +153,7 @@ const Maintenance = ({
 
         <Col span={8}>
           <ProFormDigit
-            name={"description"}
+            name={"chair_count"}
             placeholder={"Тоо хэмжээ"}
             fieldProps={{
               addonBefore: "Сандал",
@@ -177,20 +162,18 @@ const Maintenance = ({
         </Col>
       </Row>
       <Row gutter={[24, 24]}>
-        <Col span={24}>
+        <Col span={12}>
           <ProFormDigit
-            name={"firstname"}
+            name={"computer_count"}
             placeholder={"Тоо хэмжээ"}
             fieldProps={{
               addonBefore: "Компьютер, тоног төхөөрөмж",
             }}
           />
         </Col>
-      </Row>
-      <Row gutter={[24, 24]}>
-        <Col span={24}>
+        <Col span={12}>
           <ProFormDigit
-            name={"firstname"}
+            name={"animal_count"}
             placeholder={"Тоо хэмжээ"}
             fieldProps={{
               addonBefore: "Мал, амьтад",
@@ -198,24 +181,6 @@ const Maintenance = ({
           />
         </Col>
       </Row>
-      <div className="flex gap-2 justify-end">
-        <Button
-          type="default"
-          onClick={() => setCurrent(0)}
-          className="flex justify-center items-center gap-2"
-        >
-          <FaArrowLeft />
-          Буцах
-        </Button>
-        <Button
-          type="primary"
-          onClick={() => formRef.current?.submit()}
-          className="flex justify-center items-center gap-2"
-        >
-          <IoIosSave />
-          Хадгалах
-        </Button>
-      </div>
     </Card>
   );
 };

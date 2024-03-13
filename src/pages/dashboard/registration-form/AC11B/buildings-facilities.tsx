@@ -1,21 +1,27 @@
-import { Button, Card, Col, Row } from "antd";
-import React, { useRef, useState } from "react";
-import ProForm, {
+import {
   FormListActionType,
   ProFormDatePicker,
   ProFormDigit,
-  ProFormInstance,
   ProFormList,
   ProFormRadio,
   ProFormSelect,
   ProFormText,
 } from "@ant-design/pro-form";
-import { DeleteButton, SectionField } from "components/index";
+import { Button, Col, Row } from "antd";
+import { DeleteButton } from "components/index";
+import { useRef, useState } from "react";
 
-import { FORM_ITEM_RULE, RESPONSIBILITY_TYPE } from "config";
+import { PlusOutlined } from "@ant-design/icons";
+import {
+  FORM_ITEM_RULE,
+  HOT_WATERSUPPLY_TYPE,
+  RESPONSIBILITY_TYPE,
+} from "config";
 import {
   FilterDisablityFromRoomButton,
   FilterDisablityFromRoomLine,
+  FilterHeatingSourceButton,
+  FilterHeatingSourceLine,
   FilterMaintenanceDoneButton,
   FilterMaintenanceDoneLine,
   FilterOwnerShipButton,
@@ -27,16 +33,9 @@ import {
   FilterSourceWaterButton,
   FilterSourceWaterLine,
 } from "service/registration-form/types";
-import { PlusOutlined } from "@ant-design/icons";
-import { FaArrowRight } from "react-icons/fa";
+import { moneyFormat } from "utils/index";
 
-const BuildingsFacilities = ({
-  formRef,
-  setCurrent,
-}: {
-  formRef: React.MutableRefObject<ProFormInstance | undefined>;
-  setCurrent: Function;
-}) => {
+const BuildingsFacilities = () => {
   const actionRef = useRef<FormListActionType<any>>();
   const [propertyForm, setPropertyForm] = useState<any>(
     FilterPropertyFormLine.state
@@ -53,7 +52,15 @@ const BuildingsFacilities = ({
     FilterSourceWaterLine.focused
   );
 
+  const [specialTrainingRoom, setSpecialTrainingRoom] = useState<any>(
+    FilterDisablityFromRoomLine.have
+  );
+
   const [disablityFromRoom, setDisablityFromRoom] = useState<any>(
+    FilterDisablityFromRoomLine.have
+  );
+
+  const [disablityFromElevator, setDisablityFromElevator] = useState<any>(
     FilterDisablityFromRoomLine.have
   );
 
@@ -63,6 +70,10 @@ const BuildingsFacilities = ({
 
   const [operationsPossible, setOperationsPossible] = useState<any>(
     FilterMaintenanceDoneLine.yes
+  );
+
+  const [heatingSource, setHeatingSource] = useState<any>(
+    FilterHeatingSourceLine.focused
   );
 
   const propertyFormButtons: FilterPropertyFormButton[] = [
@@ -132,6 +143,17 @@ const BuildingsFacilities = ({
     },
   ];
 
+  const disablityFromElevetarbuttons: FilterDisablityFromRoomButton[] = [
+    {
+      value: FilterDisablityFromRoomLine.have,
+      label: "Байгаа",
+    },
+    {
+      value: FilterDisablityFromRoomLine.none,
+      label: "Байхгүй",
+    },
+  ];
+
   const maintenanceDonebuttons: FilterMaintenanceDoneButton[] = [
     {
       value: FilterMaintenanceDoneLine.yes,
@@ -143,402 +165,528 @@ const BuildingsFacilities = ({
     },
   ];
 
+  const specialTrainingRoombuttons: FilterDisablityFromRoomButton[] = [
+    {
+      value: FilterDisablityFromRoomLine.have,
+      label: "Байгаа",
+    },
+    {
+      value: FilterDisablityFromRoomLine.none,
+      label: "Байхгүй",
+    },
+  ];
+
+  const heatingSourcebuttons: FilterHeatingSourceButton[] = [
+    {
+      value: FilterHeatingSourceLine.focused,
+      label: "Төвлөрсөн",
+    },
+    {
+      value: FilterHeatingSourceLine.decentralized,
+      label: "Төвлөрсөн бус",
+    },
+    {
+      value: FilterHeatingSourceLine.state,
+      label: "Бие даасан",
+    },
+  ];
+
   return (
     <>
-      <Card title={"Барилга, байгууламжийн үзүүлэлт"} className="bg-[#F5F8F8] ">
-        <ProFormList
-          name={"timeTable"}
-          creatorButtonProps={{
-            className: " hidden",
-          }}
-          alwaysShowItemLabel
-          actionRef={actionRef}
-          actionRender={() => []}
-          initialValue={[{}]}
-        >
-          {(_fields, _index, action, _count) => {
-            return (
-              <>
-                <div
-                  className={`bg-[#E7EDEE] rounded p-8 ${
-                    _index > 0 ? "mt-3" : ""
-                  }`}
-                >
-                  <div className="flex justify-between">
-                    <h1 className="text-[#1D2939] text-xl ml-1">
-                      Барилга байгууламж {`- ${_index + 1}`}
-                    </h1>
-                    {_index > 0 && (
-                      <DeleteButton
-                        onClick={() => actionRef?.current?.remove(_index)}
-                      />
-                    )}
-                  </div>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormDatePicker
-                        label={"Барилга ашиглалтанд орсон огноо"}
-                        name={"date_of_construction"}
-                        rules={FORM_ITEM_RULE()}
-                        placeholder={"Огноо сонгох"}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormSelect
-                        label="Халуун усны хангамж"
-                        name={"hot_water_supply"}
-                        options={RESPONSIBILITY_TYPE.map((el) => ({ ...el }))}
-                        rules={FORM_ITEM_RULE()}
-                      />
-                    </Col>
-                  </Row>
-                  <div className="mb-2 w-full">
-                    <label className="text-gray-700 text-sm font-medium ">
-                      Барилгын нийт талбайн хэмжээ
-                    </label>
-                  </div>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormText
-                        name={["area", "total"]}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Нийт",
-                        }}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormText
-                        name={["area", "residential"]}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Сууц",
-                        }}
-                      />
-                    </Col>
-                  </Row>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormText
-                        name={["area", "for_service"]}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Үйлчилгээ",
-                        }}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormText
-                        name={["area", "other"]}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Бусад",
-                        }}
-                      />
-                    </Col>
-                  </Row>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <div className="mb-2 w-full">
-                        <label className="text-gray-700 text-sm font-medium ">
-                          Өмчийн хэлбэр
-                        </label>
-                      </div>
-                      <ProFormRadio.Group
-                        name={"property_type"}
-                        radioType="button"
-                        fieldProps={{
-                          size: "large",
-                          value: propertyForm,
-                          onChange: (e) => {
-                            setPropertyForm(e.target.value);
-                          },
-                        }}
-                        options={propertyFormButtons?.map((el) => ({
-                          ...el,
-                          onChange: (e) => {
-                            setPropertyForm(e);
-                          },
-                        }))}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <div className="mb-2 w-full">
-                        <label className="text-gray-700 text-sm font-medium ">
-                          Эзэмшлийн хэлбэр
-                        </label>
-                      </div>
-                      <ProFormRadio.Group
-                        name={"possession_type"}
-                        radioType="button"
-                        fieldProps={{
-                          size: "large",
-                          value: ownershipForm,
-                          onChange: (e) => {
-                            setOwnershipForm(e.target.value);
-                          },
-                        }}
-                        options={ownershipFormButtons?.map((el) => ({
-                          ...el,
-                          onChange: (e) => {
-                            setOwnershipForm(e);
-                          },
-                        }))}
-                      />
-                    </Col>
-                  </Row>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <div className="mb-2 w-full">
-                        <label className="text-gray-700 text-sm font-medium ">
-                          Өрөөний тоо
-                        </label>
-                      </div>
-                      <ProFormRadio.Group
-                        name={"room_count_type"}
-                        radioType="button"
-                        fieldProps={{
-                          size: "large",
-                          value: roomNumber,
-                          onChange: (e) => {
-                            setRoomNumber(e.target.value);
-                          },
-                        }}
-                        options={roomNumberButtons?.map((el) => ({
-                          ...el,
-                          onChange: (e) => {
-                            setRoomNumber(e);
-                          },
-                        }))}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <div className="mb-2 w-full">
-                        <label className="text-gray-700 text-sm font-medium ">
-                          Ундны усны эх үүсвэр
-                        </label>
-                      </div>
-                      <ProFormRadio.Group
-                        name={"source_of_water"}
-                        radioType="button"
-                        fieldProps={{
-                          size: "large",
-                          value: sourceWater,
-                          onChange: (e) => {
-                            setSourceWater(e.target.value);
-                          },
-                        }}
-                        options={sourceWaterButtons?.map((el) => ({
-                          ...el,
-                          onChange: (e) => {
-                            setSourceWater(e);
-                          },
-                        }))}
-                      />
-                    </Col>
-                  </Row>
+      <ProFormList
+        name={"buildings"}
+        creatorButtonProps={{
+          className: "hidden",
+        }}
+        alwaysShowItemLabel
+        actionRef={actionRef}
+        actionRender={() => []}
+        initialValue={[{}]}
+      >
+        {(_fields, _index, action, _count) => {
+          return (
+            <>
+              <div
+                className={`bg-[#E7EDEE] rounded p-8 ${
+                  _index > 0 ? "mt-3" : ""
+                }`}
+              >
+                <div className="flex justify-between">
                   <h1 className="text-[#1D2939] text-xl ml-1">
-                    Бие засах газрын төрөл
+                    Барилга байгууламж {`- ${_index + 1}`}
                   </h1>
-                  <SectionField
-                    label="Ус татуургын бие засах газар"
-                    children={
-                      <>
-                        <ProFormText
-                          name={"is_special"}
-                          placeholder={"Тоо хэмжээ"}
-                          fieldProps={{
-                            addonBefore: "Төвлөрсөн системд холбогдсон",
-                          }}
-                        />
-                        <ProFormText
-                          name={"drainage"}
-                          placeholder={"Тоо хэмжээ"}
-                          fieldProps={{
-                            addonBefore: "Битүү тунгаагуур руу урсдаг",
-                          }}
-                        />
-                        <ProFormText
-                          name={"pit"}
-                          placeholder={"Тоо хэмжээ"}
-                          fieldProps={{
-                            addonBefore: "Нүхэн жорлон руу урсдаг",
-                          }}
-                        />
-                      </>
-                    }
-                  />
-                  <div className="mb-2 w-full">
-                    <label className="text-gray-700 text-sm font-medium ">
-                      Нүхэн жорлон
-                    </label>
-                  </div>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormText
-                        name={"description"}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Сайжруулсан",
-                        }}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormText
-                        name={"description"}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Энгийн",
-                        }}
-                      />
-                    </Col>
-                  </Row>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormText
-                        name={"description"}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Задгай нүх",
-                        }}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormText
-                        name={"description"}
-                        placeholder={"Тоо хэмжээ"}
-                        fieldProps={{
-                          addonBefore: "Био жорлон",
-                        }}
-                      />
-                    </Col>
-                  </Row>
-                  <div className="mb-2 w-full">
-                    <label className="text-gray-700 text-sm font-medium ">
-                      Хөгжлийн бэрхшээлтэй иргэнд тусгайлан тохижуулсан (налуу
-                      зам, цахилгаан шат) ариун цэврийн байгууламж
-                    </label>
-                  </div>
-
-                  <ProFormRadio.Group
-                    name={"hot_water_supply"}
-                    radioType="button"
-                    fieldProps={{
-                      size: "large",
-                      value: disablityFromRoom,
-                      onChange: (e) => {
-                        setDisablityFromRoom(e.target.value);
-                      },
-                    }}
-                    options={disablityFromRoombuttons?.map((el) => ({
-                      ...el,
-                      onChange: (e) => {
-                        setDisablityFromRoom(e);
-                      },
-                    }))}
-                  />
-
-                  <h1 className="text-[#1D2939] text-xl ml-1">
-                    Засвар үйлчилгээний мэдээлэл
-                  </h1>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <div className="mb-2 w-full">
-                        <label className="text-gray-700 text-sm font-medium ">
-                          Засвар үйлчилгээ хийсэн эсэх
-                        </label>
-                      </div>
-                      <ProFormRadio.Group
-                        name={["maintenance", "is_done"]}
-                        radioType="button"
-                        fieldProps={{
-                          size: "large",
-                          value: maintenanceDone,
-                          onChange: (e) => {
-                            setMaintenanceDone(e.target.value);
-                          },
-                        }}
-                        options={maintenanceDonebuttons?.map((el) => ({
-                          ...el,
-                          onChange: (e) => {
-                            setMaintenanceDone(e);
-                          },
-                        }))}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <div className="mb-2 w-full">
-                        <label className="text-gray-700 text-sm font-medium ">
-                          Цаашид үйл ажиллагаа явуулах боломжтой эсэх
-                        </label>
-                      </div>
-                      <ProFormRadio.Group
-                        name={["maintenance", "is_further_possible"]}
-                        radioType="button"
-                        fieldProps={{
-                          size: "large",
-                          value: operationsPossible,
-                          onChange: (e) => {
-                            setOperationsPossible(e.target.value);
-                          },
-                        }}
-                        options={maintenanceDonebuttons?.map((el) => ({
-                          ...el,
-                          onChange: (e) => {
-                            setOperationsPossible(e);
-                          },
-                        }))}
-                      />
-                    </Col>
-                  </Row>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormDatePicker
-                        label={"Их засвар хийсэн огнооо"}
-                        name={["maintenance", "date_of_major_renovation"]}
-                        rules={FORM_ITEM_RULE()}
-                        placeholder={"Огноо сонгох"}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormDigit
-                        label="Мөнгөн дүн"
-                        name={["maintenance", "major_renovation_amount"]}
-                        placeholder={"1'000'000"}
-                        fieldProps={{
-                          addonAfter: "₮",
-                        }}
-                        rules={FORM_ITEM_RULE()}
-                      />
-                    </Col>
-                  </Row>
-                  <Row gutter={[24, 24]}>
-                    <Col span={12}>
-                      <ProFormDatePicker
-                        label={"Урсгал засвар хийсэн огноо"}
-                        name={["maintenance", "date_of_maintenance"]}
-                        rules={FORM_ITEM_RULE()}
-                        placeholder={"Огноо сонгох"}
-                      />
-                    </Col>
-                    <Col span={12}>
-                      <ProFormDigit
-                        label="Мөнгөн дүн"
-                        name={["maintenance", "date_of_maintenance_amount"]}
-                        placeholder={"1'000'000"}
-                        fieldProps={{
-                          addonAfter: "₮",
-                        }}
-                        rules={FORM_ITEM_RULE()}
-                      />
-                    </Col>
-                  </Row>
+                  {_index > 0 && (
+                    <DeleteButton
+                      onClick={() => actionRef?.current?.remove(_index)}
+                    />
+                  )}
                 </div>
-              </>
-            );
-          }}
-        </ProFormList>
-      </Card>
+                <Row gutter={[24, 24]}>
+                  <Col span={24}>
+                    <ProFormText
+                      label="Барилга байгууламжийн хаяг байршил"
+                      name={"full_address"}
+                      rules={FORM_ITEM_RULE()}
+                      placeholder={"Хаягаа бүтэн бичнэ үү..."}
+                    />
+                  </Col>
+                </Row>
+                <Row gutter={[24, 24]}>
+                  <Col span={12}>
+                    <ProFormDatePicker
+                      label={"Барилга ашиглалтанд орсон огноо"}
+                      name={"date_of_construction"}
+                      rules={FORM_ITEM_RULE()}
+                      placeholder={"Огноо сонгох"}
+                      width="lg"
+                    />
+                  </Col>
+                  <Col span={12}>
+                    <ProFormSelect
+                      label="Халуун усны хангамж"
+                      name={"hot_water_supply"}
+                      options={HOT_WATERSUPPLY_TYPE.map((el) => ({ ...el }))}
+                      rules={FORM_ITEM_RULE()}
+                    />
+                  </Col>
+                </Row>
+                <div className="mb-2 w-full">
+                  <label className="text-gray-700 text-sm font-medium ">
+                    Барилгын нийт талбайн хэмжээ
+                  </label>
+                </div>
+                <Row gutter={[24, 24]}>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["area", "total"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Нийт",
+                      }}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["area", "residential"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Сууц",
+                      }}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["area", "for_service"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Үйлчилгээ",
+                      }}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["area", "other"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Бусад",
+                      }}
+                    />
+                  </Col>
+                </Row>
+                <Row gutter={[24, 24]} className="flex gap-6 ml-1">
+                  <div>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Өмчийн хэлбэр
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={"property_type"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: propertyForm,
+                        onChange: (e) => {
+                          setPropertyForm(e.target.value);
+                        },
+                      }}
+                      options={propertyFormButtons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setPropertyForm(e);
+                        },
+                      }))}
+                      initialValue={FilterPropertyFormLine.state}
+                    />
+                  </div>
+                  <div>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Эзэмшлийн хэлбэр
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={"possession_type"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: ownershipForm,
+                        onChange: (e) => {
+                          setOwnershipForm(e.target.value);
+                        },
+                      }}
+                      options={ownershipFormButtons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setOwnershipForm(e);
+                        },
+                      }))}
+                      initialValue={FilterOwnerShipFormLine.locally}
+                    />
+                  </div>
+                  <div>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Өрөөний тоо
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={"room_count_type"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: roomNumber,
+                        onChange: (e) => {
+                          setRoomNumber(e.target.value);
+                        },
+                      }}
+                      options={roomNumberButtons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setRoomNumber(e);
+                        },
+                      }))}
+                      initialValue={FilterRoomNumbersLine.one_or_three}
+                    />
+                  </div>
+                  <div>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Ундны усны эх үүсвэр
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={"source_of_water"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: sourceWater,
+                        onChange: (e) => {
+                          setSourceWater(e.target.value);
+                        },
+                      }}
+                      options={sourceWaterButtons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setSourceWater(e);
+                        },
+                      }))}
+                      initialValue={FilterSourceWaterLine.focused}
+                    />
+                  </div>
+                  <div>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Сургалт, хүмүүжлийн тусгай өрөө
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={"is_have_train_room"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: specialTrainingRoom,
+                        onChange: (e) => {
+                          setSpecialTrainingRoom(e.target.value);
+                        },
+                      }}
+                      options={specialTrainingRoombuttons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setSpecialTrainingRoom(e);
+                        },
+                      }))}
+                      initialValue={FilterDisablityFromRoomLine.have}
+                    />
+                  </div>
+                </Row>
+
+                <h1 className="text-[#1D2939] text-xl ml-1">
+                  Бие засах газрын төрөл
+                </h1>
+                <div className="mb-2 w-full">
+                  <label className="text-gray-700 text-sm font-medium ">
+                    Ус татуургын бие засах газар
+                  </label>
+                </div>
+                <Row gutter={[24, 24]}>
+                  <Col span={8}>
+                    <ProFormDigit
+                      name={["toilet", "connected_centralized"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Төвлөрсөн системд холбогдсон",
+                      }}
+                    />
+                  </Col>
+                  <Col span={8}>
+                    <ProFormDigit
+                      name={["toilet", "flow"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Битүү тунгаагуур руу урсдаг",
+                      }}
+                    />
+                  </Col>
+                  <Col span={8}>
+                    <ProFormDigit
+                      name={["toilet", "flow_pit"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Нүхэн жорлон руу урсдаг",
+                      }}
+                    />
+                  </Col>
+                </Row>
+
+                <div className="mb-2 w-full">
+                  <label className="text-gray-700 text-sm font-medium ">
+                    Нүхэн жорлон
+                  </label>
+                </div>
+                <Row gutter={[24, 24]}>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["pit_toilet", "improved"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Сайжруулсан",
+                      }}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["pit_toilet", "simple"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Энгийн",
+                      }}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["pit_toilet", "open_hole"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Задгай нүх",
+                      }}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      name={["pit_toilet", "bio"]}
+                      placeholder={"Тоо хэмжээ"}
+                      fieldProps={{
+                        addonBefore: "Био жорлон",
+                      }}
+                    />
+                  </Col>
+                </Row>
+
+                <Row gutter={[24, 24]}>
+                  <Col span={8}>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Хөгжлийн бэрхшээлтэй хүнд зориулсан ариун цэврийн өрөө
+                      </label>
+                    </div>
+
+                    <ProFormRadio.Group
+                      name={"is_have_disable_person_toilet"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: disablityFromRoom,
+                        onChange: (e) => {
+                          setDisablityFromRoom(e.target.value);
+                        },
+                      }}
+                      options={disablityFromRoombuttons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setDisablityFromRoom(e);
+                        },
+                      }))}
+                      initialValue={FilterDisablityFromRoomLine.have}
+                    />
+                  </Col>
+                  <Col span={14}>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Хөгжлийн бэрхшээлтэй иргэнд тусгайлан тохижуулсан (налуу
+                        зам, цахилгаан шат) ариун цэврийн байгууламж
+                      </label>
+                    </div>
+
+                    <ProFormRadio.Group
+                      name={"is_have_disable_person_sanitary_facilities"}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: disablityFromElevator,
+                        onChange: (e) => {
+                          setDisablityFromElevator(e.target.value);
+                        },
+                      }}
+                      options={disablityFromElevetarbuttons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setDisablityFromElevator(e);
+                        },
+                      }))}
+                      initialValue={FilterDisablityFromRoomLine.have}
+                    />
+                  </Col>
+                </Row>
+
+                <h1 className="text-[#1D2939] text-xl ml-1">
+                  Засвар үйлчилгээний мэдээлэл
+                </h1>
+                <Row gutter={[15, 15]}>
+                  <Col span={7}>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Засвар үйлчилгээ хийсэн эсэх
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={["maintenance", "is_done"]}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: maintenanceDone,
+                        onChange: (e) => {
+                          setMaintenanceDone(e.target.value);
+                        },
+                      }}
+                      options={maintenanceDonebuttons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setMaintenanceDone(e);
+                        },
+                      }))}
+                      initialValue={FilterMaintenanceDoneLine.yes}
+                    />
+                  </Col>
+                  <Col span={8}>
+                    <div className="mb-2 w-full">
+                      <label className="text-gray-700 text-sm font-medium ">
+                        Цаашид үйл ажиллагаа явуулах боломжтой эсэх
+                      </label>
+                    </div>
+                    <ProFormRadio.Group
+                      name={["maintenance", "is_further_possible"]}
+                      radioType="button"
+                      fieldProps={{
+                        size: "middle",
+                        value: operationsPossible,
+                        onChange: (e) => {
+                          setOperationsPossible(e.target.value);
+                        },
+                      }}
+                      options={maintenanceDonebuttons?.map((el) => ({
+                        ...el,
+                        onChange: (e) => {
+                          setOperationsPossible(e);
+                        },
+                      }))}
+                      initialValue={FilterMaintenanceDoneLine.yes}
+                    />
+                  </Col>
+                </Row>
+                <div className="mb-2 w-full">
+                  <label className="text-gray-700 text-sm font-medium ">
+                    Халаалтын эх үүсвэр
+                  </label>
+                </div>
+                <ProFormRadio.Group
+                  name={"heat_source"}
+                  radioType="button"
+                  fieldProps={{
+                    size: "middle",
+                    value: heatingSource,
+                    onChange: (e) => {
+                      setHeatingSource(e.target.value);
+                    },
+                  }}
+                  options={heatingSourcebuttons?.map((el) => ({
+                    ...el,
+                    onChange: (e) => {
+                      setHeatingSource(e);
+                    },
+                  }))}
+                  initialValue={FilterHeatingSourceLine.focused}
+                />
+                <Row gutter={[24, 24]}>
+                  <Col span={6}>
+                    <ProFormDatePicker
+                      label={"Их засвар хийсэн огнооо"}
+                      name={["maintenance", "date_of_major_renovation"]}
+                      rules={FORM_ITEM_RULE()}
+                      placeholder={"Огноо сонгох"}
+                      width={"md"}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      label="Мөнгөн дүн"
+                      name={["maintenance", "major_renovation_amount"]}
+                      placeholder={"1'000'000"}
+                      fieldProps={{
+                        addonAfter: "₮",
+                      }}
+                      convertValue={(value) => moneyFormat(value)}
+                      rules={FORM_ITEM_RULE()}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDatePicker
+                      label={"Урсгал засвар хийсэн огноо"}
+                      name={["maintenance", "date_of_maintenance"]}
+                      rules={FORM_ITEM_RULE()}
+                      placeholder={"Огноо сонгох"}
+                      width={"md"}
+                    />
+                  </Col>
+                  <Col span={6}>
+                    <ProFormDigit
+                      label="Мөнгөн дүн"
+                      name={["maintenance", "date_of_maintenance_amount"]}
+                      placeholder={"1'000'000"}
+                      convertValue={(value) => moneyFormat(value)}
+                      fieldProps={{
+                        addonAfter: "₮",
+                      }}
+                      rules={FORM_ITEM_RULE()}
+                    />
+                  </Col>
+                </Row>
+              </div>
+            </>
+          );
+        }}
+      </ProFormList>
+
       <Button
         icon={<PlusOutlined rev={undefined} />}
         type="default"
@@ -547,16 +695,6 @@ const BuildingsFacilities = ({
       >
         Барилга байгууламжийн мэдээлэл нэмэх
       </Button>
-      <div className="flex justify-end">
-        <Button
-          type="primary"
-          onClick={() => formRef.current?.submit()}
-          className="flex justify-center items-center gap-2 mt-2"
-        >
-          Үргэжлүүлэх
-          <FaArrowRight />
-        </Button>
-      </div>
     </>
   );
 };
