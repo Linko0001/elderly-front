@@ -1,118 +1,243 @@
 import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { notification } from "antd";
+import { Button, Spin, notification } from "antd";
 import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import register_form from "service/registration-form";
 import BuildingsFacilities from "./buildings-facilities";
 import Maintenance from "./is-maintenance";
+import dayjs from "dayjs";
+import waitCircle from "assets/icons/wait-circle.svg";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { IoIosSave } from "react-icons/io";
+import { AC11B } from "service/registration-form/types";
 
-const AC11B: React.FC<any> = () => {
+const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
 
-  const createAC11A = useRequest(register_form.documentAC11A, {
+  const createAC11B = useRequest(register_form.documentAC11B, {
     manual: true,
     onSuccess() {
       notification.success({
         message: "Амжилттай",
       });
     },
-    onError() {
-      notification.success({
-        message: "Алдаа гарлаа",
+    onError(err) {
+      notification.error({
+        message: err.message,
       });
     },
   });
 
+  const getAC11B = useRequest(register_form.getDocumentAC11B, {
+    manual: true,
+    onError(err) {
+      notification.error({
+        message: err.message,
+      });
+    },
+  });
+
+  useEffect(() => {
+    getAC11B.runAsync();
+  }, [current]);
+
   return (
     <div className="custom-antd-step-form w-full">
-      <StepsForm<{
-        name: string;
-      }>
-        formRef={formRef}
-        onFinish={async (value: any) => {
-          createAC11A.runAsync({
-            ...value,
-          });
-        }}
-        formProps={{
-          validateMessages: {
-            required: "Заавал бөглөх хэрэгтэй",
-          },
-        }}
-        current={current}
-        onCurrentChange={(current: number) => {
-          setCurrent(current);
-        }}
-        submitter={false}
-        stepsProps={{
-          direction: "vertical",
-          responsive: true,
-          className: "tailCss pt-10",
-          style: {
-            blockSize: 250,
-            width: "300px",
-          },
+      {getAC11B.loading ? (
+        <Spin />
+      ) : (
+        <StepsForm
+          formProps={{
+            validateMessages: {
+              required: "Заавал бөглөх хэрэгтэй",
+            },
+          }}
+          formRef={formRef}
+          onFinish={async (value: AC11B) => {
+            const date_of_construction = value.buildings.map(
+              (el) => el.date_of_construction
+            );
+            const date_of_major_renovation = value.buildings.map(
+              (el) => el.maintenance.date_of_major_renovation
+            );
+            const date_of_maintenance = value.buildings.map(
+              (el) => el.maintenance.date_of_maintenance
+            );
+            createAC11B.runAsync({
+              ...value,
+              date_of_construction: dayjs(date_of_construction.join()).toDate(),
+              date_of_major_renovation: dayjs(
+                date_of_major_renovation.join()
+              ).toDate(),
+              date_of_maintenance: dayjs(date_of_maintenance.join()).toDate(),
+            });
+          }}
+          stepsProps={{
+            progressDot: (icon, { index, status }) => {
+              switch (status) {
+                case "finish":
+                  return (
+                    <div className="bg-[#F5F8F8] rounded-full w-6 h-6 ">
+                      <img src={checkSvg} alt="check" />
+                    </div>
+                  );
+                case "wait":
+                  return (
+                    <div className="bg-[#F9FAFB] rounded-full w-6 h-6">
+                      <div className="bg-[#F9FAFB] rounded-full w-full h-full">
+                        <img src={waitCircle} alt="finishCircle" />
+                      </div>
+                    </div>
+                  );
+                case "process":
+                  return (
+                    <div className="bg-[#F5F8F8] rounded-full w-6 h-6">
+                      <div className="bg-[#F5F8F8] rounded-full w-full h-full">
+                        <img src={finishCircle} alt="finishCircle" />
+                      </div>
+                    </div>
+                  );
+              }
+            },
+          }}
+          stepsFormRender={(form, submitter) => {
+            return (
+              <div className="">
+                {form}
+                <div className="">{submitter}</div>
+              </div>
+            );
+          }}
+          submitter={{
+            submitButtonProps: {
+              className: "flex justify-end items-center gap-2 w-full",
+            },
+            render: ({ step, onSubmit, onPre }) => {
+              return (
+                <div className="flex justify-end mt-3 gap-2 text-end">
+                  {step === 0 && (
+                    <div className="flex justify-end">
+                      <Button
+                        type="primary"
+                        onClick={() => {
+                          if (onSubmit) {
+                            onSubmit();
+                          }
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        Үргэжлүүлэх
+                        <FaArrowRight />
+                      </Button>
+                    </div>
+                  )}
 
-          progressDot: (icon, { index, status }) => {
-            switch (status) {
-              case "finish":
-                return (
-                  <div className="bg-[#144E5A] rounded-full w-14 h-14 p-1">
-                    <img src={checkSvg} alt="check" />
-                  </div>
-                );
-              case "wait":
-                return (
-                  <div className="bg-[#fff] rounded-full p-1 w-14 h-14">
-                    <div className="bg-[#fff] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
+                  {step === 1 && (
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        type="default"
+                        onClick={() => {
+                          onPre();
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        <FaArrowLeft />
+                        Буцах
+                      </Button>
+                      <Button
+                        type="primary"
+                        onClick={() => {
+                          if (onSubmit) {
+                            onSubmit();
+                            setCurrentAdd("3");
+                          }
+                        }}
+                        className="flex justify-center items-center gap-2"
+                      >
+                        <IoIosSave />
+                        Хадгалах
+                      </Button>
                     </div>
-                  </div>
-                );
-              case "process":
-                return (
-                  <div className="bg-gray-400 rounded-full p-1 w-14 h-14">
-                    <div className="bg-[#fff] rounded-full w-full h-full">
-                      <img src={finishCircle} alt="finishCircle" />
-                    </div>
-                  </div>
-                );
-            }
-          },
-        }}
-      >
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold">
-                Барилга байгууламжийн үзүүлэлт
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
+                  )}
+                </div>
+              );
+            },
           }}
         >
-          <BuildingsFacilities formRef={formRef} setCurrent={setCurrent} />
-        </StepsForm.StepForm>
-        <StepsForm.StepForm
-          stepProps={{
-            description: (
-              <div className="mt-2 text-base font-semibold">
-                Тоног төхөөрөмж
-              </div>
-            ),
-          }}
-          onFinish={async (values) => {
-            return true;
-          }}
-        >
-          <Maintenance formRef={formRef} setCurrent={setCurrent} />
-        </StepsForm.StepForm>
-      </StepsForm>
+          <StepsForm.StepForm
+            initialValues={{
+              ...getAC11B,
+              buildings: getAC11B?.data?.buildings?.map((building) => {
+                return {
+                  ...building,
+                  full_address: building?.full_address || "ss",
+                  date_of_construction: building?.date_of_construction,
+                  area: {
+                    ...building?.area,
+                  },
+                  toilet: {
+                    ...building?.toilet,
+                  },
+                  pit_toilet: {
+                    ...building?.pit_toilet,
+                  },
+                  maintenance: {
+                    ...building.maintenance,
+                  },
+                };
+              }),
+            }}
+            stepProps={{
+              description: (
+                <div className="mt-2 text-base font-semibold">
+                  Барилга байгууламжийн үзүүлэлт
+                </div>
+              ),
+            }}
+            onFinish={async (values) => {
+              return true;
+            }}
+          >
+            <BuildingsFacilities />
+          </StepsForm.StepForm>
+          <StepsForm.StepForm
+            initialValues={{
+              equipment: {
+                bus_count: getAC11B?.data?.equipment?.bus_count,
+                car_count: getAC11B?.data?.equipment?.car_count,
+                company_owned_count:
+                  getAC11B?.data?.equipment?.company_owned_count,
+                is_have_vehicles: getAC11B?.data?.equipment?.is_have_vehicles,
+                motorcycle_count: getAC11B?.data?.equipment?.motorcycle_count,
+                other_owned_count: getAC11B?.data?.equipment?.other_owned_count,
+                special_purpose_count:
+                  getAC11B?.data?.equipment?.special_purpose_count,
+                truck_count: getAC11B?.data?.equipment?.truck_count,
+              },
+              bed_count: getAC11B?.data?.bed_count,
+              table_count: getAC11B?.data?.table_count,
+              chair_count: getAC11B?.data?.chair_count,
+              computer_count: getAC11B?.data?.computer_count,
+              animal_count: getAC11B?.data?.animal_count,
+            }}
+            stepProps={{
+              description: (
+                <div className="mt-2 text-base font-semibold">
+                  Тоног төхөөрөмж
+                </div>
+              ),
+            }}
+            onFinish={async (values) => {
+              return true;
+            }}
+          >
+            <Maintenance />
+          </StepsForm.StepForm>
+        </StepsForm>
+      )}
     </div>
   );
 };

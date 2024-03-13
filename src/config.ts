@@ -539,3 +539,18 @@ export const DevelopmentPlanOption = Object.freeze([
     value: 5,
   },
 ]);
+
+export const HOT_WATERSUPPLY_TYPE = Object.freeze([
+  {
+    label: "Төвлөрсөн",
+    value: 1,
+  },
+  {
+    label: "Бие даасан",
+    value: 2,
+  },
+  {
+    label: "Халуун усгүй",
+    value: 3,
+  },
+]);

@@ -6,6 +6,7 @@ import AC12 from "./AC12";
 import AC11B from "./AC11B";
 
 const RegistrationForm: React.FC = () => {
+  const [current, setCurrent] = React.useState("1");
   const items: CollapseProps["items"] = [
     {
       key: "1",
@@ -15,7 +16,7 @@ const RegistrationForm: React.FC = () => {
           байгууллагын мэдээ
         </div>
       ),
-      children: <AC11A />,
+      children: <AC11A setCurrentAdd={setCurrent} />,
     },
     {
       key: "2",
@@ -24,14 +25,14 @@ const RegistrationForm: React.FC = () => {
           Алхам 2 - Барилга байгууламжийн мэдээлэл
         </div>
       ),
-      children: <AC11B />,
+      children: <AC11B setCurrentAdd={setCurrent} />,
     },
     {
       key: "3",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          "Алхам 3 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
-          байгууллагын орлого, зарлага, хөрөнгийн мэдээ",
+          Алхам 3 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          байгууллагын орлого, зарлага, хөрөнгийн мэдээ,
         </div>
       ),
       children: <AC12 />,
@@ -42,7 +43,10 @@ const RegistrationForm: React.FC = () => {
     <div>
       <Collapse
         items={items}
-        defaultActiveKey={["1"]}
+        activeKey={current}
+        onChange={(key) => {
+          setCurrent(key as string);
+        }}
         expandIconPosition="end"
         style={{ background: "red !important" }}
       />

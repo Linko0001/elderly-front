@@ -41,7 +41,7 @@ const ResponsibilityType = () => {
           <Col span={12} className="w-full">
             <ProFormDigit
               label="Хүлээн авах боломжтой хүний тоо"
-              name={"possible_peaople_number"}
+              name={"possible_people_number"}
               placeholder={"Тоо хэмжээ"}
               rules={FORM_ITEM_RULE()}
             />
