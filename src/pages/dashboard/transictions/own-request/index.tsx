@@ -16,10 +16,12 @@ import {
 } from "../column";
 import { CreateService } from "./actions/create";
 import { DetailService } from "./actions/detail";
+import { atomTransictionOwnRequestForm } from "utils/store";
+import { useAtom } from "jotai";
 
-const OwnRequest = ({ form, setForm }: { form: any; setForm: Function }) => {
+const OwnRequest = () => {
   const [create, setCreate] = useState<boolean>(false);
-
+  const [form, setForm] = useAtom(atomTransictionOwnRequestForm);
   const list = useRequest(transictions.list, {
     manual: true,
     onError: (err) =>
@@ -32,9 +34,7 @@ const OwnRequest = ({ form, setForm }: { form: any; setForm: Function }) => {
     list.run({
       ...form,
       ...values,
-      filter: {
-        status: 12,
-      },
+      movement_type: 12,
     });
   };
 
@@ -52,9 +52,7 @@ const OwnRequest = ({ form, setForm }: { form: any; setForm: Function }) => {
           refresh={() =>
             list.run({
               ...form,
-              filter: {
-                status: 12,
-              },
+              movement_type: 12,
             })
           }
           toolbarItems={

@@ -70,6 +70,7 @@ const WorkersPage: FC = () => {
             }
           />
         </div>
+
         <ITable<WorkerList>
           total={list.data?.total}
           loading={list.loading}
@@ -101,7 +102,7 @@ const WorkersPage: FC = () => {
               render: (_, record) => (
                 <div className="flex gap-2">
                   <span className="text-xs text-[#475467] font-normal">
-                    {record.family_name}
+                    {record?.family_name}
                   </span>
                 </div>
               ),

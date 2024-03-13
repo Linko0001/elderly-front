@@ -16,8 +16,11 @@ import {
 } from "../column";
 import { CreateService } from "./actions/create";
 import { DetailService } from "./actions/detail";
+import { useAtom } from "jotai";
+import { atomTransictionMovingForm } from "utils/store";
 
-const Moving = ({ form, setForm }: { form: any; setForm: Function }) => {
+const Moving = () => {
+  const [form, setForm] = useAtom(atomTransictionMovingForm);
   const [create, setCreate] = useState<boolean>(false);
 
   const list = useRequest(transictions.list, {
@@ -32,9 +35,7 @@ const Moving = ({ form, setForm }: { form: any; setForm: Function }) => {
     list.run({
       ...form,
       ...values,
-      filter: {
-        status: 11,
-      },
+      movement_type: 11,
     });
   };
 
@@ -51,9 +52,7 @@ const Moving = ({ form, setForm }: { form: any; setForm: Function }) => {
           refresh={() =>
             list.run({
               ...form,
-              filter: {
-                status: 11,
-              },
+              movement_type: 11,
             })
           }
           searchPlaceHolder="Овог, нэр , регистрийн дугаар "

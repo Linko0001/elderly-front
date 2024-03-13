@@ -1,10 +1,13 @@
-import { useDebounceFn, useRequest } from "ahooks";
+import { useRequest } from "ahooks";
 import { Card, notification } from "antd";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import React, { useEffect, useState } from "react";
+import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
+import transictions from "service/transictions";
 import { exportFromTable } from "utils/export";
+import { atomTransictionDiedForm } from "utils/store";
 import {
   FamilyName,
   FirstName,
@@ -15,9 +18,9 @@ import {
 } from "../column";
 import { CreateService } from "./actions/create";
 import { DetailService } from "./actions/detail";
-import transictions from "service/transictions";
 
-const Died = ({ form, setForm }: { form: any; setForm: Function }) => {
+const Died = () => {
+  const [form, setForm] = useAtom(atomTransictionDiedForm);
   const [create, setCreate] = useState<boolean>(false);
 
   const list = useRequest(transictions.list, {
@@ -32,9 +35,7 @@ const Died = ({ form, setForm }: { form: any; setForm: Function }) => {
     list.run({
       ...form,
       ...values,
-      filter: {
-        status: 14,
-      },
+      movement_type: 14,
     });
   };
 
@@ -52,9 +53,7 @@ const Died = ({ form, setForm }: { form: any; setForm: Function }) => {
           refresh={() =>
             list.run({
               ...form,
-              filter: {
-                status: 14,
-              },
+              movement_type: 14,
             })
           }
           toolbarItems={

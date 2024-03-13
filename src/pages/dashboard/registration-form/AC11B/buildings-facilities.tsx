@@ -9,14 +9,9 @@ import {
 } from "@ant-design/pro-form";
 import { Button, Col, Row } from "antd";
 import { DeleteButton } from "components/index";
-import { useRef, useState } from "react";
-
+import { useRef } from "react";
 import { PlusOutlined } from "@ant-design/icons";
-import {
-  FORM_ITEM_RULE,
-  HOT_WATERSUPPLY_TYPE,
-  RESPONSIBILITY_TYPE,
-} from "config";
+import { FORM_ITEM_RULE, HOT_WATERSUPPLY_TYPE } from "config";
 import {
   FilterDisablityFromRoomButton,
   FilterDisablityFromRoomLine,
@@ -37,44 +32,6 @@ import { moneyFormat } from "utils/index";
 
 const BuildingsFacilities = () => {
   const actionRef = useRef<FormListActionType<any>>();
-  const [propertyForm, setPropertyForm] = useState<any>(
-    FilterPropertyFormLine.state
-  );
-  const [ownershipForm, setOwnershipForm] = useState<any>(
-    FilterOwnerShipFormLine.locally
-  );
-
-  const [roomNumber, setRoomNumber] = useState<any>(
-    FilterRoomNumbersLine.one_or_three
-  );
-
-  const [sourceWater, setSourceWater] = useState<any>(
-    FilterSourceWaterLine.focused
-  );
-
-  const [specialTrainingRoom, setSpecialTrainingRoom] = useState<any>(
-    FilterDisablityFromRoomLine.have
-  );
-
-  const [disablityFromRoom, setDisablityFromRoom] = useState<any>(
-    FilterDisablityFromRoomLine.have
-  );
-
-  const [disablityFromElevator, setDisablityFromElevator] = useState<any>(
-    FilterDisablityFromRoomLine.have
-  );
-
-  const [maintenanceDone, setMaintenanceDone] = useState<any>(
-    FilterMaintenanceDoneLine.yes
-  );
-
-  const [operationsPossible, setOperationsPossible] = useState<any>(
-    FilterMaintenanceDoneLine.yes
-  );
-
-  const [heatingSource, setHeatingSource] = useState<any>(
-    FilterHeatingSourceLine.focused
-  );
 
   const propertyFormButtons: FilterPropertyFormButton[] = [
     {
@@ -305,18 +262,10 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: propertyForm,
-                        onChange: (e) => {
-                          setPropertyForm(e.target.value);
-                        },
                       }}
                       options={propertyFormButtons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setPropertyForm(e);
-                        },
                       }))}
-                      initialValue={FilterPropertyFormLine.state}
                     />
                   </div>
                   <div>
@@ -330,16 +279,9 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: ownershipForm,
-                        onChange: (e) => {
-                          setOwnershipForm(e.target.value);
-                        },
                       }}
                       options={ownershipFormButtons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setOwnershipForm(e);
-                        },
                       }))}
                       initialValue={FilterOwnerShipFormLine.locally}
                     />
@@ -355,16 +297,9 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: roomNumber,
-                        onChange: (e) => {
-                          setRoomNumber(e.target.value);
-                        },
                       }}
                       options={roomNumberButtons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setRoomNumber(e);
-                        },
                       }))}
                       initialValue={FilterRoomNumbersLine.one_or_three}
                     />
@@ -380,18 +315,10 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: sourceWater,
-                        onChange: (e) => {
-                          setSourceWater(e.target.value);
-                        },
                       }}
                       options={sourceWaterButtons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setSourceWater(e);
-                        },
                       }))}
-                      initialValue={FilterSourceWaterLine.focused}
                     />
                   </div>
                   <div>
@@ -405,18 +332,10 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: specialTrainingRoom,
-                        onChange: (e) => {
-                          setSpecialTrainingRoom(e.target.value);
-                        },
                       }}
                       options={specialTrainingRoombuttons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setSpecialTrainingRoom(e);
-                        },
                       }))}
-                      initialValue={FilterDisablityFromRoomLine.have}
                     />
                   </div>
                 </Row>
@@ -516,18 +435,10 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: disablityFromRoom,
-                        onChange: (e) => {
-                          setDisablityFromRoom(e.target.value);
-                        },
                       }}
                       options={disablityFromRoombuttons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setDisablityFromRoom(e);
-                        },
                       }))}
-                      initialValue={FilterDisablityFromRoomLine.have}
                     />
                   </Col>
                   <Col span={14}>
@@ -543,18 +454,10 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: disablityFromElevator,
-                        onChange: (e) => {
-                          setDisablityFromElevator(e.target.value);
-                        },
                       }}
                       options={disablityFromElevetarbuttons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setDisablityFromElevator(e);
-                        },
                       }))}
-                      initialValue={FilterDisablityFromRoomLine.have}
                     />
                   </Col>
                 </Row>
@@ -574,18 +477,11 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: maintenanceDone,
-                        onChange: (e) => {
-                          setMaintenanceDone(e.target.value);
-                        },
                       }}
                       options={maintenanceDonebuttons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setMaintenanceDone(e);
-                        },
                       }))}
-                      initialValue={FilterMaintenanceDoneLine.yes}
+                      // initialValue={FilterMaintenanceDoneLine.yes}
                     />
                   </Col>
                   <Col span={8}>
@@ -599,18 +495,12 @@ const BuildingsFacilities = () => {
                       radioType="button"
                       fieldProps={{
                         size: "middle",
-                        value: operationsPossible,
-                        onChange: (e) => {
-                          setOperationsPossible(e.target.value);
-                        },
+                        // value: operationsPossible,
                       }}
                       options={maintenanceDonebuttons?.map((el) => ({
                         ...el,
-                        onChange: (e) => {
-                          setOperationsPossible(e);
-                        },
                       }))}
-                      initialValue={FilterMaintenanceDoneLine.yes}
+                      // initialValue={FilterMaintenanceDoneLine.yes}
                     />
                   </Col>
                 </Row>
@@ -624,18 +514,11 @@ const BuildingsFacilities = () => {
                   radioType="button"
                   fieldProps={{
                     size: "middle",
-                    value: heatingSource,
-                    onChange: (e) => {
-                      setHeatingSource(e.target.value);
-                    },
                   }}
                   options={heatingSourcebuttons?.map((el) => ({
                     ...el,
-                    onChange: (e) => {
-                      setHeatingSource(e);
-                    },
                   }))}
-                  initialValue={FilterHeatingSourceLine.focused}
+                  // initialValue={FilterHeatingSourceLine.focused}
                 />
                 <Row gutter={[24, 24]}>
                   <Col span={6}>

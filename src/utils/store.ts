@@ -8,8 +8,10 @@ export interface FilterFormType {
   service_ids?: number[];
   pageSize: number;
   current: number;
+  query?: string;
 }
-export const atomWorkersForm = atom<FilterFormType>({
+
+const defualtAtom = {
   pageSize: 20,
   current: 0,
   sortDate: {
@@ -20,4 +22,11 @@ export const atomWorkersForm = atom<FilterFormType>({
       el.format("YYYY-MM-DD")
     )[1],
   },
-});
+};
+
+export const atomWorkersForm = atom<FilterFormType>(defualtAtom);
+export const atomTransictionAllForm = atom<FilterFormType>(defualtAtom);
+export const atomTransictionMovingForm = atom<FilterFormType>(defualtAtom);
+export const atomTransictionForceForm = atom<FilterFormType>(defualtAtom);
+export const atomTransictionOwnRequestForm = atom<FilterFormType>(defualtAtom);
+export const atomTransictionDiedForm = atom<FilterFormType>(defualtAtom);

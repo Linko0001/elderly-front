@@ -1,11 +1,10 @@
 import { ProColumns } from "@ant-design/pro-table";
 import { Avatar } from "antd";
 import { ITag } from "components/index";
-import {
-  tableCellFixed
-} from "utils/index";
+import { Transictionstypelist } from "service/transictions/types";
+import { tableCellFixed } from "utils/index";
 
-export const FamilyName: ProColumns<Offer, any> = {
+export const FamilyName: ProColumns<Transictionstypelist, any> = {
   ...tableCellFixed(150),
 
   dataIndex: "title",
@@ -26,21 +25,21 @@ export const FamilyName: ProColumns<Offer, any> = {
   ),
 };
 
-export const LastName: ProColumns<Offer, any> = {
+export const LastName: ProColumns<Transictionstypelist, any> = {
   ...tableCellFixed(100),
   dataIndex: "price",
   title: "Овог",
   render: (_, record) => record.price,
 };
 
-export const FirstName: ProColumns<Offer, any> = {
+export const FirstName: ProColumns<Transictionstypelist, any> = {
   ...tableCellFixed(150),
   dataIndex: "title",
   title: "Нэр",
   render: (_, record) => <span className="">{record.title}</span>,
 };
 
-export const RegisterID: ProColumns<Offer, any> = {
+export const RegisterID: ProColumns<Transictionstypelist, any> = {
   ...tableCellFixed(150),
   dataIndex: "stock",
   align: "center",
@@ -48,14 +47,14 @@ export const RegisterID: ProColumns<Offer, any> = {
   render: (_, record) => <span className="">{record.stock}</span>,
 };
 
-export const Gender: ProColumns<Offer, any> = {
+export const Gender: ProColumns<Transictionstypelist, any> = {
   ...tableCellFixed(100),
   dataIndex: "service",
   title: "Хүйс",
   render: (_, record) => `${record.discountPercentage || "-"}`,
 };
 
-export const ProductColumnLimitation: ProColumns<Offer, any> = {
+export const ProductColumnLimitation: ProColumns<Transictionstypelist, any> = {
   ...tableCellFixed(150),
   dataIndex: "has_limit",
   title: "Limitation",

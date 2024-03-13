@@ -16,6 +16,7 @@ import {
 } from "service/merchantService/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import { Transictionstypelist } from "service/transictions/types";
 // import { formatTimeToDate } from "utils/index";
 // import { Details } from "../../products/modal/parts/details";
 // import { Contact } from "pages/dashboard/merchant/service/modals/parts/contact";
@@ -34,7 +35,7 @@ import { Info } from "./parts/info";
 
 export const CreateService = ({
   ...rest
-}: ActionComponentProps<MerchantService>) => {
+}: ActionComponentProps<Transictionstypelist>) => {
   const formRef = useRef<ProFormInstance>();
   const upload = useRequest(file.upload, {
     manual: true,

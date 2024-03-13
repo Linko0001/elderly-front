@@ -16,9 +16,12 @@ import {
 } from "../column";
 import { CreateService } from "./actions/create";
 import { DetailService } from "./actions/detail";
+import { atomTransictionForceForm } from "utils/store";
+import { useAtom } from "jotai";
 
-const Force = ({ form, setForm }: { form: any; setForm: Function }) => {
+const Force = () => {
   const [create, setCreate] = useState<boolean>(false);
+  const [form, setForm] = useAtom(atomTransictionForceForm);
 
   const list = useRequest(transictions.list, {
     manual: true,
@@ -32,9 +35,7 @@ const Force = ({ form, setForm }: { form: any; setForm: Function }) => {
     list.run({
       ...form,
       ...values,
-      filter: {
-        status: 13,
-      },
+      movement_type: 13,
     });
   };
 
@@ -52,9 +53,7 @@ const Force = ({ form, setForm }: { form: any; setForm: Function }) => {
           refresh={() =>
             list.run({
               ...form,
-              filter: {
-                status: 13,
-              },
+              movement_type: 13,
             })
           }
           toolbarItems={

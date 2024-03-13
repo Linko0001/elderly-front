@@ -1,3 +1,4 @@
+import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
 import {
   ProFormDatePicker,
   ProFormDigit,
@@ -5,19 +6,13 @@ import {
   ProFormSwitch,
   ProFormText,
   ProFormUploadButton,
-  ProFormUploadDragger,
 } from "@ant-design/pro-form";
-import { Col, Modal, Row, Switch, Upload } from "antd";
-import { SectionContainer, SectionField } from "components/index";
-import { SectionInlineField } from "components/modal/section";
-import {
-  FORM_ITEM_RULE,
-  PRODUCT_CATEGORY_ARRAY,
-  workersGenderArray,
-} from "config";
-import { useState } from "react";
 import type { UploadFile } from "antd";
-import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { Col, Modal, Row } from "antd";
+import { SectionContainer } from "components/index";
+import { SectionInlineField } from "components/modal/section";
+import { FORM_ITEM_RULE, workersGenderArray } from "config";
+import { useState } from "react";
 import { moneyFormat } from "utils/index";
 
 // type FileType = Parameters<GetProp<UploadProps, "beforeUpload">>[0];

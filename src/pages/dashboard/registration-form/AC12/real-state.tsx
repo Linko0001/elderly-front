@@ -8,7 +8,6 @@ import { moneyFormat } from "utils/index";
 const RealState = () => {
   const [total, setTotal] = useState([0, 0, 0, 0, 0]);
   const add = moneyFormat(total.reduce((a, b) => a + b, 0));
-  console.log(total, "sda");
   return (
     <Card
       title="Үл хөдлөх хөрөнгө (Төгрөгөөр)"
@@ -108,7 +107,6 @@ const RealState = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[4] = newValue;
                   return newTotal;

@@ -12,6 +12,7 @@ import FilesImage from "assets/icons/files.svg";
 import Trash from "assets/icons/trash.svg";
 import { formatKB, formatMB } from "utils/index";
 import { Link } from "react-router-dom";
+import file from "service/file";
 type PropsDragger = ProFormUploadDraggerProps & {
   validator?: (value: any) => Promise<any>;
   required?: boolean;
@@ -50,19 +51,19 @@ export const UploadDraggerButton = ({
           required
             ? validator
               ? [
-                {
-                  required: true,
-                  validator: (_, value) => {
-                    return validator(value);
+                  {
+                    required: true,
+                    validator: (_, value) => {
+                      return validator(value);
+                    },
                   },
-                },
-              ]
+                ]
               : [
-                {
-                  message: FieldRequireMessage,
-                  required: true,
-                },
-              ]
+                  {
+                    message: FieldRequireMessage,
+                    required: true,
+                  },
+                ]
             : undefined
         }
       />
@@ -89,23 +90,28 @@ export const UploadButton = ({
         fieldProps={{
           beforeUpload: (_) => false,
           multiple: true,
-          itemRender: (originNode, file, fileList, actions) => {
-            console.log(file)
+          itemRender: (originNode, files, fileList, actions) => {
+            console.log(files, "sd");
             return (
-              <Link to={file.url || '#'} target="_blank">
-                <div className="flex justify-between items-center bg-[#E7EDEE] rounded-xl p-4 my-2">
+              <div className="bg-[#E7EDEE] flex justify-between items-center   rounded-xl p-4 my-2">
+                <Link
+                  to={file.fileToUrl(files.url || "") || "#"}
+                  target="_blank"
+                >
                   <div className="flex gap-3 items-center justify-center">
                     <img src={FilesImage} alt="file image" />
                     <div className="flex flex-col">
-                      <p className="text-sm font-medium m-0 p-0">{file.name}</p>
+                      <p className="text-sm font-medium m-0 p-0">
+                        {files.name}
+                      </p>
                       <p className="text-[#475467] font-normal text-sm p-0 m-0">
-                        {formatMB(file.size!, 1)}
+                        {formatMB(files.size!, 1)}
                       </p>
                     </div>
                   </div>
-                  <img src={Trash} alt="trash" onClick={() => actions.remove()} />
-                </div>
-              </Link>
+                </Link>
+                <img src={Trash} alt="trash" onClick={() => actions.remove()} />
+              </div>
             );
           },
         }}
@@ -114,11 +120,11 @@ export const UploadButton = ({
         rules={
           required
             ? [
-              {
-                message: FieldRequireMessage,
-                required: true,
-              },
-            ]
+                {
+                  message: FieldRequireMessage,
+                  required: true,
+                },
+              ]
             : undefined
         }
       />

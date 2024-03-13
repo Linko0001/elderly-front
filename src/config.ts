@@ -1,26 +1,35 @@
-import { Rule } from 'antd/lib/form';
-import { MerchantRole } from 'service/merchant/type';
-import { ServiceOperationType, ServiceCategory, ServiceStatusType } from 'service/merchantService/type';
-import { NotificationType } from 'service/notifications/types';
-import { ProductCategoryType } from 'service/product/type';
-import { PROPERTY_TYPE_ENUM, RESPONSIBILITY_TYPE_ENUM } from 'service/registration-form/types';
-import { GenderType } from 'service/workers/type';
-import { Week } from 'types';
-export const deleteConfirm = 'delete me';
+import { Rule } from "antd/lib/form";
+import { MerchantRole } from "service/merchant/type";
+import {
+  ServiceOperationType,
+  ServiceCategory,
+  ServiceStatusType,
+} from "service/merchantService/type";
+import { NotificationType } from "service/notifications/types";
+import { ProductCategoryType } from "service/product/type";
+import {
+  PROPERTY_TYPE_ENUM,
+  RESPONSIBILITY_TYPE_ENUM,
+} from "service/registration-form/types";
+import { GenderType } from "service/workers/type";
+import { Week } from "types";
+export const deleteConfirm = "delete me";
 export const deleteConfirmReg = /^delete me$/g;
-export const FieldRequireMessage = 'Заавал бөглөх шаардлагтай';
+export const FieldRequireMessage = "Заавал бөглөх шаардлагтай";
 
-export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [{ message: FieldRequireMessage, required: true, ...value }];
+export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [
+  { message: FieldRequireMessage, required: true, ...value },
+];
 
 export const BUCKET_NAMES = {
-  photos: 'photos',
-  banners: 'banners',
-  logo: 'logo',
-  productBanner: 'productbanner',
-  productPhotos: 'productphotos',
-  notifications: 'notifications',
-  avatars: 'avatars',
-  menus: 'menus',
+  photos: "photos",
+  banners: "banners",
+  logo: "logo",
+  productBanner: "productbanner",
+  productPhotos: "productphotos",
+  notifications: "notifications",
+  avatars: "avatars",
+  menus: "menus",
 };
 
 export const DrawerLayout = {
@@ -33,185 +42,185 @@ export const DrawerLayout = {
 export const SERVICE_OPERATION_TYPES = Object.freeze([
   {
     value: ServiceOperationType.food,
-    label: 'Food & Dining',
+    label: "Food & Dining",
   },
   {
     value: ServiceOperationType.night,
-    label: 'Night Life',
+    label: "Night Life",
   },
   {
     value: ServiceOperationType.event,
-    label: 'Event & Ticket',
+    label: "Event & Ticket",
   },
   {
     value: ServiceOperationType.thing,
-    label: 'Things To Do',
+    label: "Things To Do",
   },
 ]);
 export const SERVICE_CATEGORY_TYPES = Object.freeze([
   {
     value: ServiceCategory.cocktail,
-    label: 'Cocktail Bar',
+    label: "Cocktail Bar",
   },
   {
     value: ServiceCategory.museum,
-    label: 'Museum',
+    label: "Museum",
   },
   {
     value: ServiceCategory.gallery,
-    label: 'Gallery',
+    label: "Gallery",
   },
   {
     value: ServiceCategory.health,
-    label: 'Health food restaurant',
+    label: "Health food restaurant",
   },
   {
     value: ServiceCategory.cafe,
-    label: 'Cafe',
+    label: "Cafe",
   },
   {
     value: ServiceCategory.dessert,
-    label: 'Dessert Shop',
+    label: "Dessert Shop",
   },
   {
     value: ServiceCategory.sushi,
-    label: 'Sushi Restaurant',
+    label: "Sushi Restaurant",
   },
   {
     value: ServiceCategory.ramen,
-    label: 'Ramen Restaurant',
+    label: "Ramen Restaurant",
   },
   {
     value: ServiceCategory.steak,
-    label: 'Steak Houset',
+    label: "Steak Houset",
   },
   {
     value: ServiceCategory.wine,
-    label: 'Wine Bar',
+    label: "Wine Bar",
   },
   {
     value: ServiceCategory.asian,
-    label: 'Asian Restaurant',
+    label: "Asian Restaurant",
   },
   {
     value: ServiceCategory.jazz,
-    label: 'Jazz Club',
+    label: "Jazz Club",
   },
   {
     value: ServiceCategory.chinese,
-    label: 'Chinese',
+    label: "Chinese",
   },
   {
     value: ServiceCategory.coffee,
-    label: 'Coffee shop',
+    label: "Coffee shop",
   },
   {
     value: ServiceCategory.european,
-    label: 'European Restaurant',
+    label: "European Restaurant",
   },
   {
     value: ServiceCategory.fastfood,
-    label: 'Fast Food',
+    label: "Fast Food",
   },
   {
     value: ServiceCategory.korean,
-    label: 'Korean Restaurant',
+    label: "Korean Restaurant",
   },
   {
     value: ServiceCategory.karaoke,
-    label: 'Karaoke',
+    label: "Karaoke",
   },
   {
     value: ServiceCategory.lounge,
-    label: 'Lounge',
+    label: "Lounge",
   },
   {
     value: ServiceCategory.night,
-    label: 'Night Club',
+    label: "Night Club",
   },
   {
     value: ServiceCategory.pizza,
-    label: 'Pizza',
+    label: "Pizza",
   },
   {
     value: ServiceCategory.pub,
-    label: 'Pub',
+    label: "Pub",
   },
   {
     value: ServiceCategory.restaurant,
-    label: 'Restaurant',
+    label: "Restaurant",
   },
   {
     value: ServiceCategory.russian,
-    label: 'Russian',
+    label: "Russian",
   },
   {
     value: ServiceCategory.hot_pot,
-    label: 'Hot Pot',
+    label: "Hot Pot",
   },
   {
     value: ServiceCategory.backery,
-    label: 'Backery',
+    label: "Backery",
   },
   {
     value: ServiceCategory.buffet,
-    label: 'Buffet Restaurant',
+    label: "Buffet Restaurant",
   },
   {
     value: ServiceCategory.restaurant_lounge,
-    label: 'Restaurant & Lounge',
+    label: "Restaurant & Lounge",
   },
   {
     value: ServiceCategory.sushi_hot_pot,
-    label: 'Sushi & Hot Pot Restaurant',
+    label: "Sushi & Hot Pot Restaurant",
   },
   {
     value: ServiceCategory.restaurant_pub,
-    label: 'Restaurant & Pub',
+    label: "Restaurant & Pub",
   },
   {
     value: ServiceCategory.service,
-    label: 'Service',
+    label: "Service",
   },
   {
     value: ServiceCategory.bar,
-    label: 'Bar',
+    label: "Bar",
   },
   {
     value: ServiceCategory.vegan,
-    label: 'Vegan Restaurant',
+    label: "Vegan Restaurant",
   },
   {
     value: ServiceCategory.italian,
-    label: 'Italian Restaurant',
+    label: "Italian Restaurant",
   },
 ]);
 export const SERVICE_STATUS_ARRAY = Object.freeze([
   {
     value: ServiceStatusType.initial,
-    label: 'Request',
+    label: "Request",
   },
   {
     value: ServiceStatusType.manual,
-    label: 'Manually Added',
+    label: "Manually Added",
   },
   {
     value: ServiceStatusType.sponsored,
-    label: 'Sponsored',
+    label: "Sponsored",
   },
   {
     value: ServiceStatusType.verified,
-    label: 'Verified',
+    label: "Verified",
   },
 ]);
 
 export const workersGenderArray = Object.freeze([
   {
-    label: 'Эр',
+    label: "Эр",
     value: GenderType.male,
   },
   {
-    label: 'эм',
+    label: "эм",
     value: GenderType.female,
   },
 ]);
@@ -219,44 +228,44 @@ export const workersGenderArray = Object.freeze([
 
 export const PRODUCT_CATEGORY_ARRAY = Object.freeze([
   {
-    label: 'Club',
+    label: "Club",
     value: ProductCategoryType.club,
   },
   {
-    label: 'Event',
+    label: "Event",
     value: ProductCategoryType.event,
   },
   {
-    label: 'Activity',
+    label: "Activity",
     value: ProductCategoryType.activity,
   },
   {
-    label: 'Massage',
+    label: "Massage",
     value: ProductCategoryType.massage,
   },
   {
-    label: 'Cultural',
+    label: "Cultural",
     value: ProductCategoryType.cultural,
   },
   {
-    label: 'Food',
+    label: "Food",
     value: ProductCategoryType.food,
   },
 
   {
-    label: 'Beauty',
+    label: "Beauty",
     value: ProductCategoryType.beauty,
   },
   {
-    label: 'Sport',
+    label: "Sport",
     value: ProductCategoryType.sport,
   },
   {
-    label: 'Relax',
+    label: "Relax",
     value: ProductCategoryType.relax,
   },
   {
-    label: 'Drink',
+    label: "Drink",
     value: ProductCategoryType.drink,
   },
 ]);
@@ -265,49 +274,53 @@ export const PRODUCT_CATEGORY_ARRAY = Object.freeze([
 export const PRICE_RANGE_ARRAY = Object.freeze([
   {
     value: 1,
-    label: '$',
+    label: "$",
   },
   {
     value: 2,
-    label: '$$',
+    label: "$$",
   },
   {
     value: 3,
-    label: '$$$',
+    label: "$$$",
   },
 ]);
 
 export const WEEK_DAY_ARRAY = Object.freeze([
   {
     value: Week.Monday,
-    label: 'Mon',
+    label: "Mon",
   },
   {
     value: Week.Tuesday,
-    label: 'Tue',
+    label: "Tue",
   },
   {
     value: Week.Wednesday,
-    label: 'Wed',
+    label: "Wed",
   },
   {
     value: Week.Thursday,
-    label: 'Thu',
+    label: "Thu",
   },
   {
     value: Week.Friday,
-    label: 'Fri',
+    label: "Fri",
   },
   {
     value: Week.Saturday,
-    label: 'Sat',
+    label: "Sat",
   },
   {
     value: Week.Sunday,
-    label: 'Sun',
+    label: "Sun",
   },
 ]);
-export const COMMISSION_ARRAY = Object.freeze(new Array(101).fill(1).map((_, index) => ({ label: index + ' %', value: index })));
+export const COMMISSION_ARRAY = Object.freeze(
+  new Array(101)
+    .fill(1)
+    .map((_, index) => ({ label: index + " %", value: index }))
+);
 
 export const AccreditationStatus = {
   Temprary: 1,
@@ -338,53 +351,66 @@ export const AccreditationStatus = {
 
 export const BANK_ARRAY = Object.freeze([
   {
-    value: 'tdb',
-    label: 'Trade and Development bank',
+    value: "tdb",
+    label: "Trade and Development bank",
   },
   {
-    value: 'khaan',
-    label: 'Khan bank',
+    value: "khaan",
+    label: "Khan bank",
   },
   {
-    value: 'golomt',
-    label: 'Golomt bank',
+    value: "golomt",
+    label: "Golomt bank",
   },
   {
-    value: 'khas',
-    label: 'Xac bank',
+    value: "khas",
+    label: "Xac bank",
   },
   {
-    value: 'state',
-    label: 'State bank',
+    value: "state",
+    label: "State bank",
   },
   {
-    value: 'capitron',
-    label: 'Capitron bank',
+    value: "capitron",
+    label: "Capitron bank",
   },
 ]);
 
 export const CURRENCY_ARRAY = Object.freeze([
   {
-    label: 'MNT',
-    value: 'mnt',
-    symbol: '₮',
+    label: "MNT",
+    value: "mnt",
+    symbol: "₮",
   },
   {
-    label: 'USD',
-    value: 'usd',
-    symbol: '$',
+    label: "USD",
+    value: "usd",
+    symbol: "$",
   },
 ]);
 
-export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 
 export const MERCHANT_ROLES = Object.freeze([
   {
     value: MerchantRole.owner,
-    label: 'Owner',
+    label: "Owner",
   },
   {
-    label: 'Manager',
+    label: "Manager",
     value: MerchantRole.manager,
   },
 ]);
@@ -392,150 +418,158 @@ export const MERCHANT_ROLES = Object.freeze([
 export const NOTIFICATION_TYPES = Object.freeze([
   {
     value: NotificationType.customer,
-    label: 'Customer',
+    label: "Customer",
   },
   {
     value: NotificationType.merchant,
-    label: 'Merchant',
+    label: "Merchant",
   },
 ]);
 
 export const LANGUAGES = Object.freeze([
   {
-    label: 'Mongolia',
-    value: 'mn',
+    label: "Mongolia",
+    value: "mn",
   },
   {
-    label: 'English',
-    value: 'en',
+    label: "English",
+    value: "en",
   },
   {
-    label: 'Korea',
-    value: 'kr',
+    label: "Korea",
+    value: "kr",
   },
   {
-    label: 'China',
-    value: 'cn',
+    label: "China",
+    value: "cn",
   },
   {
-    label: 'Russia',
-    value: 'ru',
+    label: "Russia",
+    value: "ru",
   },
 ]);
 
 // requested
 export const ElderlyWaitStatus = {
-  0: 'No',
-  4: 'Waiting',
-  5: 'Хүлээгдэж байгаа',
+  0: "No",
+  4: "Waiting",
+  5: "Хүлээгдэж байгаа",
+};
+
+// transictions
+export const TransictionsStatus = {
+  11: "Шилжсэн",
+  13: "Албадан гаргасан",
+  12: "Өөрийн хүсэлтээр гарсан",
+  14: "Нас барсан",
 };
 
 // registration-form
 export const RESPONSIBILITY_TYPE = Object.freeze([
   {
-    label: 'Хувьцаат компани',
+    label: "Хувьцаат компани",
     value: RESPONSIBILITY_TYPE_ENUM.joint_stock_company,
   },
   {
-    label: 'Хязгаарлагдмал хариуцлагатай компани',
+    label: "Хязгаарлагдмал хариуцлагатай компани",
     value: RESPONSIBILITY_TYPE_ENUM.limited_liability_Company,
   },
   {
-    label: 'Бүх гишүүд нь хариуцлагатай нөхөрлөл',
+    label: "Бүх гишүүд нь хариуцлагатай нөхөрлөл",
     value: RESPONSIBILITY_TYPE_ENUM.all_members_responsible_partnership,
   },
   {
-    label: 'Зарим гишүүд нь хариуцлагатай нөхөрлөл',
+    label: "Зарим гишүүд нь хариуцлагатай нөхөрлөл",
     value: RESPONSIBILITY_TYPE_ENUM.some_members_responsible_partnership,
   },
   {
-    label: 'Хоршоо',
+    label: "Хоршоо",
     value: RESPONSIBILITY_TYPE_ENUM.cooperative,
   },
   {
-    label: 'Төрийн өмчит үйлдвэрийн газар',
+    label: "Төрийн өмчит үйлдвэрийн газар",
     value: RESPONSIBILITY_TYPE_ENUM.state_owned_industrial_estate,
   },
   {
-    label: 'Орон нутгийн өмчит үйлдвэрийн газар',
+    label: "Орон нутгийн өмчит үйлдвэрийн газар",
     value: RESPONSIBILITY_TYPE_ENUM.localle_owned_industrial_estate,
   },
   {
-    label: 'Төсөвт байгууллага',
+    label: "Төсөвт байгууллага",
     value: RESPONSIBILITY_TYPE_ENUM.budgetary_organization,
   },
   {
-    label: 'Төрийн бус байгууллага',
+    label: "Төрийн бус байгууллага",
     value: RESPONSIBILITY_TYPE_ENUM.non_governmental_organization,
   },
   {
-    label: 'Сан',
+    label: "Сан",
     value: RESPONSIBILITY_TYPE_ENUM.San,
   },
   {
-    label: 'Бусад',
+    label: "Бусад",
     value: RESPONSIBILITY_TYPE_ENUM.others,
   },
 ]);
 
 export const PROPERTY_TYPE = Object.freeze([
   {
-    label: 'Төрийн өмчийн',
+    label: "Төрийн өмчийн",
     value: PROPERTY_TYPE_ENUM.state_owned,
   },
   {
-    label: 'Төрийн өмчийн оролцоотой',
+    label: "Төрийн өмчийн оролцоотой",
     value: PROPERTY_TYPE_ENUM.state_equity_participation,
   },
   {
-    label: 'Төрийн хамтарсан',
+    label: "Төрийн хамтарсан",
     value: PROPERTY_TYPE_ENUM.state_joind,
   },
   {
-    label: 'Орон нутгийн өмчийн',
+    label: "Орон нутгийн өмчийн",
     value: PROPERTY_TYPE_ENUM.local_owned,
   },
   {
-    label: 'Орон нутгийн өмчийн оролцоотой',
+    label: "Орон нутгийн өмчийн оролцоотой",
     value: PROPERTY_TYPE_ENUM.local_equity_participation,
   },
   {
-    label: 'Орон нутгийн хамтарсан',
+    label: "Орон нутгийн хамтарсан",
     value: PROPERTY_TYPE_ENUM.local_joind,
   },
   {
-    label: 'Хувийн Монгол Улсын',
+    label: "Хувийн Монгол Улсын",
     value: PROPERTY_TYPE_ENUM.personal_mongolia,
   },
   {
-    label: 'Хувийн гадаадтай хамтарсан',
+    label: "Хувийн гадаадтай хамтарсан",
     value: PROPERTY_TYPE_ENUM.personal_joint_country,
   },
   {
-    label: 'Хувийн гадаад улсын',
+    label: "Хувийн гадаад улсын",
     value: PROPERTY_TYPE_ENUM.personal_foreign_country,
   },
 ]);
 
 export const DevelopmentPlanOption = Object.freeze([
   {
-    label: 'Хуваарийн дагуу',
+    label: "Хуваарийн дагуу",
     value: 1,
   },
   {
-    label: 'Тухай бүр',
+    label: "Тухай бүр",
     value: 2,
   },
   {
-    label: 'Тогтмол',
+    label: "Тогтмол",
     value: 3,
   },
   {
-    label: 'Сард нэг удаа',
+    label: "Сард нэг удаа",
     value: 4,
   },
   {
-    label: 'Хагас жилийн хугацаанд',
+    label: "Хагас жилийн хугацаанд",
     value: 5,
   },
 ]);

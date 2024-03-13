@@ -24,7 +24,6 @@ const MovingProperty = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[0] = newValue;
                   return newTotal;
@@ -44,7 +43,6 @@ const MovingProperty = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[1] = newValue;
                   return newTotal;
@@ -67,7 +65,6 @@ const MovingProperty = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[2] = newValue;
                   return newTotal;
@@ -87,7 +84,6 @@ const MovingProperty = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[3] = newValue;
                   return newTotal;
@@ -109,7 +105,6 @@ const MovingProperty = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[4] = newValue;
                   return newTotal;
@@ -129,7 +124,6 @@ const MovingProperty = () => {
               onChange: (e) => {
                 const newValue = e === null ? 0 : e;
                 setTotal((prevTotal) => {
-                  // Add or update the value at index 0
                   const newTotal = [...prevTotal];
                   newTotal[5] = newValue;
                   return newTotal;

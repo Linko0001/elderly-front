@@ -1,13 +1,10 @@
 import { ProFormRadio } from "@ant-design/pro-form";
-import { FilterForm } from "components/filter";
 import { IfCondition } from "components/index";
-import { useAtom } from "jotai";
 import { useState } from "react";
 import {
   FilterTransictionsButton,
   FilterTransictionsline,
 } from "service/transictions/types";
-import { atomWorkersForm } from "utils/store";
 import All from "./all";
 import Died from "./died";
 import Force from "./force";
@@ -15,12 +12,6 @@ import Moving from "./moving";
 import OwnRequest from "./own-request";
 
 const TransictionsPage = () => {
-  const [form, setForm] = useAtom(atomWorkersForm);
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
-  });
-
   const [tab, setTab] = useState<any>(FilterTransictionsline.All);
 
   const Incomebuttons: FilterTransictionsButton[] = [
@@ -48,52 +39,45 @@ const TransictionsPage = () => {
 
   return (
     <div className="space-y-3">
-      <FilterForm
-        initialValues={{
-          ...filter,
+      <ProFormRadio.Group
+        name={"incomeline"}
+        radioType="button"
+        fieldProps={{
+          size: "large",
+          value: tab,
+          onChange: (e) => {
+            setTab(e.target.value);
+          },
         }}
-        setselecteddate={setForm}
-        customHeadFilters={
-          <ProFormRadio.Group
-            name={"incomeline"}
-            radioType="button"
-            fieldProps={{
-              size: "large",
-              value: tab,
-              onChange: (e) => {
-                setTab(e.target.value);
-              },
-            }}
-            options={Incomebuttons?.map((el) => ({
-              ...el,
-              onChange: (e) => {
-                setTab(e);
-              },
-            }))}
-            initialValue={FilterTransictionsline.OwnRequest}
-          />
-        }
+        options={Incomebuttons?.map((el) => ({
+          ...el,
+          onChange: (e) => {
+            setTab(e);
+          },
+        }))}
+        initialValue={FilterTransictionsline.All}
       />
+
       <IfCondition
         condition={tab === FilterTransictionsline.All}
-        whenTrue={<All form={form} setForm={setForm} />}
+        whenTrue={<All />}
       />
       <IfCondition
         condition={tab === FilterTransictionsline.Moving}
-        whenTrue={<Moving form={form} setForm={setForm} />}
+        whenTrue={<Moving />}
       />
       <IfCondition
         condition={tab === FilterTransictionsline.Force}
-        whenTrue={<Force form={form} setForm={setForm} />}
+        whenTrue={<Force />}
       />
       <IfCondition
         condition={tab === FilterTransictionsline.OwnRequest}
-        whenTrue={<OwnRequest form={form} setForm={setForm} />}
+        whenTrue={<OwnRequest />}
       />
 
       <IfCondition
         condition={tab === FilterTransictionsline.Died}
-        whenTrue={<Died form={form} setForm={setForm} />}
+        whenTrue={<Died />}
       />
     </div>
   );

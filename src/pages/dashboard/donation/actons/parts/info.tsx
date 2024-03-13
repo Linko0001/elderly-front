@@ -64,6 +64,7 @@ export const Info = ({}) => {
             newTotal[_index] = quantity * unit_amount;
             setAddingMoney(newTotal);
           }, [quantity, unit_amount]);
+
           return (
             <div className={`${_index >= 0 && "mt-0"}`}>
               <div className="flex items-center gap-2">
