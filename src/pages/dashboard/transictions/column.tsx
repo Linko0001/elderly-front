@@ -1,17 +1,9 @@
 import { ProColumns } from "@ant-design/pro-table";
-import Badge from "components/badge";
-import { IProgress, ITag, RenderProductStatus } from "components/index";
-import dayjs from "dayjs";
-import { Product } from "service/product/type";
-import {
-  capitalizate,
-  diffDates,
-  isValidDate,
-  moneyFormat,
-  tableCellFixed,
-} from "utils/index";
 import { Avatar } from "antd";
-import { Offer } from "service/report/types";
+import { ITag } from "components/index";
+import {
+  tableCellFixed
+} from "utils/index";
 
 export const FamilyName: ProColumns<Offer, any> = {
   ...tableCellFixed(150),
@@ -25,7 +17,7 @@ export const FamilyName: ProColumns<Offer, any> = {
         shape="circle"
         style={{ backgroundColor: "" }}
         size={25}
-        src={record.images[0]}
+        src={record?.images ? record?.images[0] : "-"}
       >
         {/* {record.images[0]} */}
       </Avatar>

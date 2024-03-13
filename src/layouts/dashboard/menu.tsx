@@ -43,11 +43,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
         name: "Байгууллагын мэдээлэл",
         path: "/dashboard/registration",
       },
-      {
-        icon: <img src={File03} />,
-        name: "Тайлан",
-        path: "/dashboard/report",
-      },
+      // {
+      //   icon: <img src={File03} />,
+      //   name: "Тайлан",
+      //   path: "/dashboard/report",
+      // },
       {
         icon: <img src={Credentials} />,
         name: "Магадлан итгэмжлэл",

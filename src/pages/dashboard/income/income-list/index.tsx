@@ -97,7 +97,7 @@ const IncomeListPage: FC = () => {
                     shape="circle"
                     style={{ backgroundColor: "" }}
                     size={25}
-                    src={record.images[0]}
+                    src={record?.images ? record?.images[0] : "-"}
                   >
                     {/* {record.images[0]} */}
                   </Avatar>
