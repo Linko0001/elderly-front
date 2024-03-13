@@ -464,6 +464,24 @@ export const TransictionsStatus = {
   14: "Нас барсан",
 };
 
+export const TransictionsStatusArray = Object.freeze([
+  {
+    label: "Асрамжийн газар хооронд шилжих",
+    value: 11,
+  },
+  {
+    label: "Албадан гаргасан",
+    value: 13,
+  },
+  {
+    label: "Өөрийн хүсэлтээр гарсан",
+    value: 12,
+  },
+  {
+    label: "Нас барсан",
+    value: 14,
+  },
+]);
 // registration-form
 export const RESPONSIBILITY_TYPE = Object.freeze([
   {

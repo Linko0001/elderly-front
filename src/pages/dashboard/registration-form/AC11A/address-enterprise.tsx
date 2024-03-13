@@ -48,20 +48,12 @@ const AddressOfEnterprise = ({
               <Col span={24}>
                 <ProFormText
                   name={"company_rd"}
-                  placeholder={"Регистр"}
+                  placeholder={"1234567"}
                   label={"Регистрийн дугаар"}
                   fieldProps={{
-                    addonBefore: "РД",
+                    addonAfter: "Байгууллагын нэр",
                   }}
-                  rules={
-                    (FORM_ITEM_RULE(),
-                    [
-                      {
-                        pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
-                        message: "Энэ талбар РД байх ёстой",
-                      },
-                    ])
-                  }
+                  rules={FORM_ITEM_RULE()}
                 />
               </Col>
             </Row>
