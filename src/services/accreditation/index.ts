@@ -25,8 +25,9 @@ namespace accreditation {
     http.get<Accreditation>(`carecenter/accreditation/${id}`, {
       hasAuth: true,
     });
-  export const update = (id: number) =>
-    http.put<Accreditation>(`carecenter/accreditation/update/${id}`, {
+  export const update = (body: any, id: number) =>
+    http.put<Accreditation>(`carecenter/accreditation/${id}`, {
+      body,
       hasAuth: true,
     });
   export const sendRequest = (id: number) =>
