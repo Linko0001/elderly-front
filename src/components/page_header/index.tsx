@@ -74,7 +74,7 @@ export const PageHeader = ({ title, subTitle }: Props) => {
           size={20}
           color="#667085"
           className="cursor-pointer"
-          onClick={() => navigate("/dashboard/dashboard")}
+          onClick={() => navigate("/asramj/dashboard/dashboard")}
         />
 
         <div className="text-lg text-gray-300">/</div>
