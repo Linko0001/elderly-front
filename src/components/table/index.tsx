@@ -112,11 +112,9 @@ export const ITable = <T extends {}>({
             pageSizeOptions: [20, 50, 100, 200, 500],
             showSizeChanger: true,
             onChange: (page, size) => {
-              // setPageData({ page, limit: size });
-              // atomServiceProductForm()
               setForm({
                 ...form,
-                current: page ? page - 1 : 0,
+                current: page,
                 pageSize: size,
               });
             },
