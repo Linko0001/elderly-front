@@ -1,26 +1,23 @@
 import { useRequest } from "ahooks";
-import { Card, notification } from "antd";
+import { Avatar, Card, Tag, notification } from "antd";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useEffect, useState } from "react";
 import transictions from "service/transictions";
 import { exportFromTable } from "utils/export";
-import {
-  FamilyName,
-  FirstName,
-  Gender,
-  LastName,
-  ProductColumnLimitation,
-  RegisterID,
-} from "../column";
+
 import { CreateService } from "./actions/create";
 import { DetailService } from "./actions/detail";
 import { atomTransictionForceForm } from "utils/store";
 import { useAtom } from "jotai";
+import file from "service/file";
+import moment from "moment";
+import { TransictionsStatus } from "config";
+import { getColor } from "..";
+import { TransictiontypeList } from "service/transictions/types";
 
 const Force = () => {
-  const [create, setCreate] = useState<boolean>(false);
   const [form, setForm] = useAtom(atomTransictionForceForm);
 
   const list = useRequest(transictions.list, {
@@ -48,8 +45,8 @@ const Force = () => {
       <div className="p-4 pb-0">
         <InitTableHeader
           customHeaderTitle="Албадан гаргасан асруулагчдийн жагсаалт"
-          setCreate={setCreate}
           searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+          hideCreate
           refresh={() =>
             list.run({
               ...form,
@@ -71,37 +68,148 @@ const Force = () => {
           }
         />
       </div>
-      <ITable<any>
-        scroll={{ x: 2000 }}
+      <ITable<TransictiontypeList>
+        scroll={{ x: 1500 }}
         total={list.data?.total}
         loading={list.loading}
         dataSource={list?.data?.items ?? []}
         refresh={(values) => list.run({ ...form, ...values })}
         setForm={setForm}
+        actionWidth={80}
         DetailComponent={DetailService}
-        CreateComponent={CreateService}
-        create={create as boolean}
-        setCreate={setCreate}
         columns={[
-          FamilyName,
-          LastName,
-          FirstName,
-          RegisterID,
-          Gender,
-          ProductColumnLimitation,
           {
-            dataIndex: "list_order",
-            title: "Үйлчилгээний төрөл",
+            dataIndex: ["elderly", "profile", "physical_path"],
+            title: "",
+            align: "center",
+            width: 40,
+            render: (_, record) => (
+              <Avatar
+                shape="circle"
+                size={25}
+                src={file.fileToUrl(record?.profile?.physical_path || "AS")}
+              />
+            ),
           },
           {
-            width: 100,
-            dataIndex: "list_order",
-            title: "Шалтгаан",
+            dataIndex: ["elderly", "family_name"],
+            title: "Ургийн овог",
+            align: "left",
+            render: (value) => (
+              <div className="flex gap-2">
+                <span className="text-xs text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              </div>
+            ),
           },
           {
-            // width: 130,
-            dataIndex: "list_order",
-            title: "Гаргасан огноо",
+            dataIndex: ["elderly", "first_name"],
+            title: "Нэр",
+            align: "left",
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal flex text-center">
+                {value || "-"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: ["elderly", "rd"],
+            title: "Регистрийн дугаар",
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal flex text-center">
+                {value || "-"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: ["elderly", "age"],
+            title: "Нас",
+            width: 50,
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal">
+                {value || "-"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: ["elderly", "gender"],
+            title: "Хүйс",
+            width: 50,
+            align: "center",
+            render: (_, record) => (
+              <span className="text-xs text-[#475467] font-normal">
+                {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: ["elderly", "education"],
+            title: "Боловсрол",
+            align: "center",
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal">
+                {value || "-"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: "movement_type",
+            title: "Төрөл",
+            align: "center",
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal">
+                <Tag color={getColor(value as number)}>
+                  <span className="text-xs text-[#black] font-normal">
+                    {
+                      (TransictionsStatus as { [key: string]: string })[
+                        value as number
+                      ]
+                    }
+                  </span>
+                </Tag>
+              </span>
+            ),
+          },
+          {
+            dataIndex: "unique_number",
+            title: "Дугаар",
+            align: "center",
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal">
+                {value || "-"}
+              </span>
+            ),
+          },
+
+          {
+            dataIndex: "received_employees",
+            title: "Бүртгэсэн ажилтан",
+            align: "center",
+            render: (value, record) => (
+              <div className="flex gap-2">
+                <Avatar
+                  shape="circle"
+                  size={25}
+                  src={file.fileToUrl(
+                    record?.created_employee?.profile.physical_path || "AS"
+                  )}
+                />
+                <span className="text-xs text-[#475467] font-normal">
+                  {record?.created_employee?.first_name || "-"}
+                </span>
+              </div>
+            ),
+          },
+          {
+            dataIndex: ["elderly", "updated_at"],
+            title: "Бүртгэсэн огноо",
+            align: "center",
+            render: (value) => (
+              <span className="text-xs text-[#475467] font-normal">
+                {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
+              </span>
+            ),
           },
         ]}
       />

@@ -9,34 +9,18 @@ import moment from "moment";
 import { useEffect, useState } from "react";
 import file from "service/file";
 import transictions from "service/transictions";
-import { Transictionstypelist } from "service/transictions/types";
+import { TransictiontypeList } from "service/transictions/types";
 import { exportFromTable } from "utils/export";
 import { atomTransictionAllForm } from "utils/store";
-import { CreateService } from "./actions/create";
 import { DetailService } from "./actions/detail";
+import { getColor } from "..";
 
 const All = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);
-  const [create, setCreate] = useState<boolean>(false);
   const [filter, setFilter] = useState<any>({
     page: 0,
     pageSize: 20,
   });
-
-  const getColor = (status: number) => {
-    switch (status) {
-      case 11:
-        return "#FFFAEB";
-      case 14:
-        return "#B42318";
-      case 13:
-        return "#FFFAEB";
-      case 12:
-        return "#50A1FF";
-      default:
-        return "#FFFAEB";
-    }
-  };
 
   const list = useRequest(transictions.list, {
     manual: true,
@@ -69,9 +53,9 @@ const All = () => {
         <div className="p-4 pb-0">
           <InitTableHeader
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
-            setCreate={setCreate}
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() => list.run({ ...form })}
+            hideCreate
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -89,18 +73,15 @@ const All = () => {
             }
           />
         </div>
-        <ITable<Transictionstypelist>
+        <ITable<TransictiontypeList>
           scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
           refresh={(values) => list.run({ ...form, ...values })}
           DetailComponent={DetailService}
-          CreateComponent={CreateService}
           form={form}
           setForm={setForm}
-          create={create as boolean}
-          setCreate={setCreate}
           actionWidth={80}
           columns={[
             {
@@ -206,14 +187,24 @@ const All = () => {
                 </span>
               ),
             },
+
             {
               dataIndex: "received_employees",
               title: "Бүртгэсэн ажилтан",
               align: "center",
-              render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
+              render: (value, record) => (
+                <div className="flex gap-2">
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    src={file.fileToUrl(
+                      record?.created_employee?.profile.physical_path || "AS"
+                    )}
+                  />
+                  <span className="text-xs text-[#475467] font-normal">
+                    {record?.created_employee?.first_name || "-"}
+                  </span>
+                </div>
               ),
             },
             {

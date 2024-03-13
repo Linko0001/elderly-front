@@ -17,14 +17,14 @@ import {
   MerchantService,
   ServiceStatusType,
 } from "service/merchantService/type";
-import { Transictionstypelist } from "service/transictions/types";
+import { TransictiontypeList } from "service/transictions/types";
 import { ActionComponentProps } from "types";
 
 export const DetailService = ({
   onCancel,
   detail,
   open,
-}: ActionComponentProps<Transictionstypelist>) => {
+}: ActionComponentProps<TransictiontypeList>) => {
   return (
     <IModalForm
       title="Асруулагчийн дэлгэрэнгүй мэдээлэл"

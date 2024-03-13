@@ -1,4 +1,8 @@
-import { CloudDownloadOutlined, DeleteTwoTone, EyeOutlined } from "@ant-design/icons";
+import {
+  CloudDownloadOutlined,
+  DeleteTwoTone,
+  EyeOutlined,
+} from "@ant-design/icons";
 import {
   ProFormUploadButton,
   ProFormUploadButtonProps,
@@ -49,19 +53,19 @@ export const UploadDraggerButton = ({
           required
             ? validator
               ? [
-                {
-                  required: true,
-                  validator: (_, value) => {
-                    return validator(value);
+                  {
+                    required: true,
+                    validator: (_, value) => {
+                      return validator(value);
+                    },
                   },
-                },
-              ]
+                ]
               : [
-                {
-                  message: FieldRequireMessage,
-                  required: true,
-                },
-              ]
+                  {
+                    message: FieldRequireMessage,
+                    required: true,
+                  },
+                ]
             : undefined
         }
       />
@@ -90,7 +94,6 @@ export const UploadButton = ({
           multiple: true,
           itemRender: (originNode, file, fileList, actions) => {
             return (
-
               <div className="flex justify-between items-center bg-[#E7EDEE] rounded-xl p-4 my-2">
                 <div className="flex gap-3 items-center justify-center">
                   <img src={FilesImage} alt="file image" />
@@ -102,13 +105,22 @@ export const UploadButton = ({
                   </div>
                 </div>
                 <div className="flex flex-row gap-1">
-                  <Link to={file.url || '#'} target="_blank">
-                    <Button icon={<EyeOutlined rev={undefined} />} type="default" className="px-2 border-none"></Button>
+                  <Link to={file.url || "#"} target="_blank">
+                    <Button
+                      icon={<EyeOutlined rev={undefined} />}
+                      type="default"
+                      className="px-2 border-none"
+                    ></Button>
                   </Link>
-                  <Button onClick={() => actions.remove()} className="px-2 border-none" icon={<DeleteTwoTone twoToneColor="#DD695C" rev={undefined} />}></Button>
+                  <Button
+                    onClick={() => actions.remove()}
+                    className="px-2 border-none"
+                    icon={
+                      <DeleteTwoTone twoToneColor="#DD695C" rev={undefined} />
+                    }
+                  ></Button>
                 </div>
               </div>
-
             );
           },
         }}
@@ -117,11 +129,11 @@ export const UploadButton = ({
         rules={
           required
             ? [
-              {
-                message: FieldRequireMessage,
-                required: true,
-              },
-            ]
+                {
+                  message: FieldRequireMessage,
+                  required: true,
+                },
+              ]
             : undefined
         }
       />
