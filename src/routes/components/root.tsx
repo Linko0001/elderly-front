@@ -14,7 +14,7 @@ const Root: FC = () => {
   }
   return (
     <>
-      <Navigate to={"/asramj/dashboard/dashboard"} replace={true} />
+      <Navigate to={"/dashboard/dashboard"} replace={true} />
     </>
   );
 };
