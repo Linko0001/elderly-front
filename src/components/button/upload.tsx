@@ -1,23 +1,20 @@
 import {
+  CloudDownloadOutlined,
+  DeleteTwoTone,
+  EyeOutlined,
+} from "@ant-design/icons";
+import {
   ProFormUploadButton,
   ProFormUploadButtonProps,
   ProFormUploadDragger,
   ProFormUploadDraggerProps,
 } from "@ant-design/pro-form";
-import { FieldRequireMessage } from "config";
+import { Button } from "antd";
 import EditIcon from "assets/icons/featured-icon.svg";
-import { ExportButton } from "./import_export";
-import {
-  CloudDownloadOutlined,
-  DeleteTwoTone,
-  EyeFilled,
-  EyeOutlined,
-} from "@ant-design/icons";
 import FilesImage from "assets/icons/files.svg";
-import Trash from "assets/icons/trash.svg";
-import { formatKB, formatMB } from "utils/index";
+import { FieldRequireMessage } from "config";
 import { Link } from "react-router-dom";
-import file from "service/file";
+import { formatKB } from "utils/index";
 type PropsDragger = ProFormUploadDraggerProps & {
   validator?: (value: any) => Promise<any>;
   required?: boolean;
@@ -95,26 +92,34 @@ export const UploadButton = ({
         fieldProps={{
           beforeUpload: (_) => false,
           multiple: true,
-          itemRender: (originNode, files, fileList, actions) => {
+          itemRender: (originNode, file, fileList, actions) => {
             return (
-              <div className="bg-[#E7EDEE] flex justify-between items-center   rounded-xl p-4 my-2">
-                <Link
-                  to={file.fileToUrl(files.url || "") || "#"}
-                  target="_blank"
-                >
-                  <div className="flex gap-3 items-center justify-center">
-                    <img src={FilesImage} alt="file image" />
-                    <div className="flex flex-col">
-                      <p className="text-sm font-medium m-0 p-0">
-                        {files.name}
-                      </p>
-                      <p className="text-[#475467] font-normal text-sm p-0 m-0">
-                        {formatMB(files.size!, 1)}
-                      </p>
-                    </div>
+              <div className="flex justify-between items-center bg-[#E7EDEE] rounded-xl p-4 my-2">
+                <div className="flex gap-3 items-center justify-center">
+                  <img src={FilesImage} alt="file image" />
+                  <div className="flex flex-col">
+                    <p className="text-sm font-medium m-0 p-0">{file.name}</p>
+                    <p className="text-[#475467] font-normal text-sm p-0 m-0">
+                      {formatKB(file.size!, 1)}
+                    </p>
                   </div>
-                </Link>
-                <img src={Trash} alt="trash" onClick={() => actions.remove()} />
+                </div>
+                <div className="flex flex-row gap-1">
+                  <Link to={file.url || "#"} target="_blank">
+                    <Button
+                      icon={<EyeOutlined rev={undefined} />}
+                      type="default"
+                      className="px-2 border-none"
+                    ></Button>
+                  </Link>
+                  <Button
+                    onClick={() => actions.remove()}
+                    className="px-2 border-none"
+                    icon={
+                      <DeleteTwoTone twoToneColor="#DD695C" rev={undefined} />
+                    }
+                  ></Button>
+                </div>
               </div>
             );
           },
