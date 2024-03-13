@@ -1,19 +1,18 @@
 import { ProFormRadio } from "@ant-design/pro-form";
 import { FilterForm } from "components/filter";
 import { IfCondition } from "components/index";
+import { useAtom } from "jotai";
 import { useState } from "react";
 import {
   FilterTransictionsButton,
   FilterTransictionsline,
 } from "service/transictions/types";
-import { calculateDeadlineDate } from "utils/index";
+import { atomWorkersForm } from "utils/store";
 import All from "./all";
+import Died from "./died";
 import Force from "./force";
 import Moving from "./moving";
 import OwnRequest from "./own-request";
-import { useAtom } from "jotai";
-import { atomWorkersForm } from "utils/store";
-import Died from "./died";
 
 const TransictionsPage = () => {
   const [form, setForm] = useAtom(atomWorkersForm);

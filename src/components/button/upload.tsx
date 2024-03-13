@@ -11,6 +11,7 @@ import { CloudDownloadOutlined } from "@ant-design/icons";
 import FilesImage from "assets/icons/files.svg";
 import Trash from "assets/icons/trash.svg";
 import { formatKB, formatMB } from "utils/index";
+import { Link } from "react-router-dom";
 type PropsDragger = ProFormUploadDraggerProps & {
   validator?: (value: any) => Promise<any>;
   required?: boolean;
@@ -49,19 +50,19 @@ export const UploadDraggerButton = ({
           required
             ? validator
               ? [
-                  {
-                    required: true,
-                    validator: (_, value) => {
-                      return validator(value);
-                    },
+                {
+                  required: true,
+                  validator: (_, value) => {
+                    return validator(value);
                   },
-                ]
+                },
+              ]
               : [
-                  {
-                    message: FieldRequireMessage,
-                    required: true,
-                  },
-                ]
+                {
+                  message: FieldRequireMessage,
+                  required: true,
+                },
+              ]
             : undefined
         }
       />
@@ -86,23 +87,25 @@ export const UploadButton = ({
         // max={1}
         width={400}
         fieldProps={{
-        
           beforeUpload: (_) => false,
           multiple: true,
           itemRender: (originNode, file, fileList, actions) => {
+            console.log(file)
             return (
-              <div className="flex justify-between items-center bg-[#E7EDEE] rounded-xl p-4 my-2">
-                <div className="flex gap-3 items-center justify-center">
-                  <img src={FilesImage} alt="file image" />
-                  <div className="flex flex-col">
-                    <p className="text-sm font-medium m-0 p-0">{file.name}</p>
-                    <p className="text-[#475467] font-normal text-sm p-0 m-0">
-                      {formatMB(file.size!, 1)}
-                    </p>
+              <Link to={file.url || '#'} target="_blank">
+                <div className="flex justify-between items-center bg-[#E7EDEE] rounded-xl p-4 my-2">
+                  <div className="flex gap-3 items-center justify-center">
+                    <img src={FilesImage} alt="file image" />
+                    <div className="flex flex-col">
+                      <p className="text-sm font-medium m-0 p-0">{file.name}</p>
+                      <p className="text-[#475467] font-normal text-sm p-0 m-0">
+                        {formatMB(file.size!, 1)}
+                      </p>
+                    </div>
                   </div>
+                  <img src={Trash} alt="trash" onClick={() => actions.remove()} />
                 </div>
-                <img src={Trash} alt="trash" onClick={() => actions.remove()} />
-              </div>
+              </Link>
             );
           },
         }}
@@ -111,11 +114,11 @@ export const UploadButton = ({
         rules={
           required
             ? [
-                {
-                  message: FieldRequireMessage,
-                  required: true,
-                },
-              ]
+              {
+                message: FieldRequireMessage,
+                required: true,
+              },
+            ]
             : undefined
         }
       />

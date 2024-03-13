@@ -23,3 +23,14 @@ export interface MultiFileUpload {
   files: any[];
   onUploadProgress?: (progressEvent: any) => void;
 }
+
+export interface FileInterface {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  file_name: string;
+  original_name: string;
+  physical_path: string;
+  extention: string;
+  file_size: number;
+}
