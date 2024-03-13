@@ -167,6 +167,14 @@ const AC12: React.FC<any> = () => {
               );
             },
           }}
+          stepsFormRender={(form, submitter) => {
+            return (
+              <div className="">
+                {form}
+                <div className="">{submitter}</div>
+              </div>
+            );
+          }}
           stepsProps={{
             progressDot: (icon, { index, status }) => {
               switch (status) {

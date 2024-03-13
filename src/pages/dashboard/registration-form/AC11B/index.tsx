@@ -13,7 +13,7 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
 import { AC11B } from "service/registration-form/types";
 
-const AC11B: React.FC<any> = () => {
+const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
 
@@ -103,6 +103,14 @@ const AC11B: React.FC<any> = () => {
               }
             },
           }}
+          stepsFormRender={(form, submitter) => {
+            return (
+              <div className="">
+                {form}
+                <div className="">{submitter}</div>
+              </div>
+            );
+          }}
           submitter={{
             submitButtonProps: {
               className: "flex justify-end items-center gap-2 w-full",
@@ -141,7 +149,12 @@ const AC11B: React.FC<any> = () => {
                       </Button>
                       <Button
                         type="primary"
-                        onClick={onSubmit}
+                        onClick={() => {
+                          if (onSubmit) {
+                            onSubmit();
+                            setCurrentAdd("3");
+                          }
+                        }}
                         className="flex justify-center items-center gap-2"
                       >
                         <IoIosSave />

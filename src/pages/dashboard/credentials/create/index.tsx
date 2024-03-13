@@ -1,7 +1,16 @@
 import { ArrowLeftOutlined } from "@ant-design/icons";
 import ProForm, { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Card, Col, Row, Typography, UploadFile, message, notification } from "antd";
+import {
+  Button,
+  Card,
+  Col,
+  Row,
+  Typography,
+  UploadFile,
+  message,
+  notification,
+} from "antd";
 import { UploadButton } from "components/index";
 import dayjs from "dayjs";
 import React, { useRef } from "react";
@@ -20,16 +29,16 @@ const waitTime = (time: number = 100) => {
 const AccreditationCreate: React.FC<any> = () => {
   const formRef = useRef<
     ProFormInstance<{
-      letter_of_request: any
-      resumes_of_employees: any
-      company_profile: any
-      company_certificate: any
-      further_improvement_plan: any
-      conclusion_of_security: any
-      standardized_report: any
-      financial_statement: any
-      activity_report: any
-      year_end_report: any
+      letter_of_request: any;
+      resumes_of_employees: any;
+      company_profile: any;
+      company_certificate: any;
+      further_improvement_plan: any;
+      conclusion_of_security: any;
+      standardized_report: any;
+      financial_statement: any;
+      activity_report: any;
+      year_end_report: any;
     }>
   >();
 
@@ -46,7 +55,7 @@ const AccreditationCreate: React.FC<any> = () => {
     onSuccess: (res) => {
       notification.success({
         message: "Амжилттай хадгалллаа",
-      })
+      });
     },
     onError: (err) =>
       notification.error({
@@ -59,28 +68,39 @@ const AccreditationCreate: React.FC<any> = () => {
       <Card>
         <div className="flex gap-5 items-center">
           <Link to="/dashboard/credentials">
-            <Button className="font-semibold" icon={<ArrowLeftOutlined rev="" />} type="default">Буцах</Button>
+            <Button
+              className="font-semibold"
+              icon={<ArrowLeftOutlined rev="" />}
+              type="default"
+            >
+              Буцах
+            </Button>
           </Link>
-          <span className="font-base text-black font-semibold">{dayjs().year()} он</span>
+          <span className="font-base text-black font-semibold">
+            {dayjs().year()} он
+          </span>
         </div>
       </Card>
 
       <ProForm<{
-        letter_of_request: any
-        resumes_of_employees: any
-        company_profile: any
-        company_certificate: any
-        further_improvement_plan: any
-        conclusion_of_security: any
-        standardized_report: any
-        financial_statement: any
-        activity_report: any
-        year_end_report: any
+        letter_of_request: any;
+        resumes_of_employees: any;
+        company_profile: any;
+        company_certificate: any;
+        further_improvement_plan: any;
+        conclusion_of_security: any;
+        standardized_report: any;
+        financial_statement: any;
+        activity_report: any;
+        year_end_report: any;
       }>
         onFinish={async (values) => {
           console.log(values);
 
-          if (values.letter_of_request && values.letter_of_request?.length > 0) {
+          if (
+            values.letter_of_request &&
+            values.letter_of_request?.length > 0
+          ) {
             values.letter_of_request = await uploadMulti
               .runAsync({
                 names: values.letter_of_request?.map(
@@ -90,7 +110,10 @@ const AccreditationCreate: React.FC<any> = () => {
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          if (values.resumes_of_employees && values.resumes_of_employees?.length > 0) {
+          if (
+            values.resumes_of_employees &&
+            values.resumes_of_employees?.length > 0
+          ) {
             values.resumes_of_employees = await uploadMulti
               .runAsync({
                 names: values.resumes_of_employees?.map(
@@ -110,7 +133,10 @@ const AccreditationCreate: React.FC<any> = () => {
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          if (values.company_certificate && values.company_certificate?.length > 0) {
+          if (
+            values.company_certificate &&
+            values.company_certificate?.length > 0
+          ) {
             values.company_certificate = await uploadMulti
               .runAsync({
                 names: values.company_certificate?.map(
@@ -120,7 +146,10 @@ const AccreditationCreate: React.FC<any> = () => {
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          if (values.further_improvement_plan && values.further_improvement_plan?.length > 0) {
+          if (
+            values.further_improvement_plan &&
+            values.further_improvement_plan?.length > 0
+          ) {
             values.further_improvement_plan = await uploadMulti
               .runAsync({
                 names: values.further_improvement_plan?.map(
@@ -130,7 +159,10 @@ const AccreditationCreate: React.FC<any> = () => {
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          if (values.conclusion_of_security && values.conclusion_of_security?.length > 0) {
+          if (
+            values.conclusion_of_security &&
+            values.conclusion_of_security?.length > 0
+          ) {
             values.conclusion_of_security = await uploadMulti
               .runAsync({
                 names: values.conclusion_of_security?.map(
@@ -140,7 +172,10 @@ const AccreditationCreate: React.FC<any> = () => {
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          if (values.standardized_report && values.standardized_report?.length > 0) {
+          if (
+            values.standardized_report &&
+            values.standardized_report?.length > 0
+          ) {
             values.standardized_report = await uploadMulti
               .runAsync({
                 names: values.standardized_report?.map(
@@ -150,7 +185,10 @@ const AccreditationCreate: React.FC<any> = () => {
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          if (values.financial_statement && values.financial_statement?.length > 0) {
+          if (
+            values.financial_statement &&
+            values.financial_statement?.length > 0
+          ) {
             values.financial_statement = await uploadMulti
               .runAsync({
                 names: values.financial_statement?.map(
@@ -181,10 +219,10 @@ const AccreditationCreate: React.FC<any> = () => {
               .then((el: any) => el.map((el: any) => el.id));
           }
 
-          create.run(values)
+          create.run(values);
         }}
         formRef={formRef}
-        params={{ id: '100' }}
+        params={{ id: "100" }}
         formKey="base-form-use-demo"
         title="Магадлан итгэмжлэх хүсэлтийн маягт"
         autoFocusFirstInput
@@ -192,7 +230,7 @@ const AccreditationCreate: React.FC<any> = () => {
           render: ({ submit }) => {
             return (
               <div className="mt-5 float-right	">
-                <div className="flex items-center gap-1" >
+                <div className="flex items-center gap-1">
                   <Button
                     size="large"
                     type="primary"
@@ -201,13 +239,15 @@ const AccreditationCreate: React.FC<any> = () => {
                     Түр хадгалах
                   </Button>
                 </div>
-              </div >
+              </div>
             );
           },
         }}
       >
         <Card className="mt-5">
-          <span className="text-[20px] font-semibold">Магадлан итгэмжлэх хүсэлтийн маягт</span>
+          <span className="text-[20px] font-semibold">
+            Магадлан итгэмжлэх хүсэлтийн маягт
+          </span>
 
           <Row gutter={10} className="mt-5">
             <Col span={12}>
@@ -225,7 +265,6 @@ const AccreditationCreate: React.FC<any> = () => {
                 label="Ажилтан, албан хаагчдын дэлгэрэнгүй анкет"
                 extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
               />
-
             </Col>
             <Col span={12}>
               <UploadButton
@@ -282,7 +321,6 @@ const AccreditationCreate: React.FC<any> = () => {
                 label="Санхүүгийн баталгаажсан тайлан"
                 extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
               />
-
             </Col>
             <Col span={12}>
               <UploadButton
@@ -303,10 +341,8 @@ const AccreditationCreate: React.FC<any> = () => {
             </Col>
           </Row>
         </Card>
-      </ProForm >
-
-    </div >
-
+      </ProForm>
+    </div>
   );
 };
 

@@ -14,12 +14,9 @@ import AddressOfEnterprise from "./address-enterprise";
 import ContactPerson from "./contact-person";
 import ResponsibilityType from "./responsibility-type";
 
-const AC11A: React.FC<any> = () => {
+const AC11A: React.FC<any> = ({ setCurrentAdd }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
-  const [stepOneValue, setStepOneValue] = useState<any>();
-  const [stepTwoValue, setStepTwoValue] = useState<any>();
-  const [stepThreeValue, setStepThreeValue] = useState<any>();
   const createAC11A = useRequest(register_form.documentAC11A, {
     manual: true,
     onSuccess() {
@@ -95,15 +92,20 @@ const AC11A: React.FC<any> = () => {
               }
             },
           }}
+          stepsFormRender={(form, submitter) => {
+            return (
+              <div className="">
+                {form}
+                <div className=" mb-10">{submitter}</div>
+              </div>
+            );
+          }}
           submitter={{
-            submitButtonProps: {
-              className: "flex justify-end items-center gap-2 w-full",
-            },
             render: ({ step, onSubmit, onPre }) => {
               return (
-                <div className="flex justify-end mt-3 gap-2 text-end">
+                <div className="w-full flex justify-end mt-3 gap-2 text-end float-right">
                   {step === 0 && (
-                    <div className="flex justify-end">
+                    <div className="flex justify-end ">
                       <Button
                         type="primary"
                         onClick={() => {
@@ -159,7 +161,12 @@ const AC11A: React.FC<any> = () => {
                       </Button>
                       <Button
                         type="primary"
-                        onClick={onSubmit}
+                        onClick={() => {
+                          if (onSubmit) {
+                            onSubmit();
+                            setCurrentAdd("2");
+                          }
+                        }}
                         className="flex justify-center items-center gap-2"
                       >
                         <IoIosSave />
