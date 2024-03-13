@@ -85,11 +85,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
       //   name: "Шагнал",
       //   path: "/dashboard/reward",
       // },
-      {
-        icon: <img src={Currency} />,
-        name: "Цалин хөлс",
-        path: "/dashboard/salary",
-      },
+      // {
+      //   icon: <img src={Currency} />,
+      //   name: "Цалин хөлс",
+      //   path: "/dashboard/salary",
+      // },
     ],
   },
   {

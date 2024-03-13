@@ -11,7 +11,7 @@ type Props = {
   children?: any;
   props?: any;
 };
-const DashboardLayout: FC<Props> = ({}) => {
+const DashboardLayout: FC<Props> = ({ }) => {
   const [state, setState] = useContext(AuthContext);
   const [{ authorized, user }] = useAuthContext();
   const navigate = useNavigate();
@@ -59,10 +59,10 @@ const DashboardLayout: FC<Props> = ({}) => {
           return (
             <Link
               to={item.path || "/dashboard/dashboard"}
-              // style={{
-              //   pointerEvents: itemDisabled ? "none" : "auto",
-              //   opacity: itemDisabled ? 0.5 : 1,
-              // }}
+            // style={{
+            //   pointerEvents: itemDisabled ? "none" : "auto",
+            //   opacity: itemDisabled ? 0.5 : 1,
+            // }}
             >
               <div
                 className={`text-white flex font-semibold items-center gap-4 rounded-lg px-1 `}
