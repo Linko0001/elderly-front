@@ -9,6 +9,7 @@ import React, { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import accreditation from "service/accreditation";
 import file from "service/file";
+import { FileInterface } from "service/file/types";
 import { AntdFile } from "types";
 import { AccreditationStatusTag } from "utils/utils_func";
 
@@ -52,13 +53,56 @@ const AccreditationUpdate: React.FC<any> = () => {
       }),
   });
 
+  const update = useRequest(accreditation.update, {
+    manual: true,
+    onSuccess: (res) => {
+      notification.success({
+        message: "Амжилттай хадгалллаа",
+      })
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   const { id } = useParams();
   useEffect(() => {
     if (id) {
       accreditationData.run(parseInt(id))
     }
   }, [id]);
-  console.log(accreditationData)
+
+  const newFileUploads = async (files: any[]) => {
+    const oldFileIDs: number[] = []
+
+    files.map(file => {
+      if (!file?.uid.includes("rc-upload")) {
+        oldFileIDs.push(parseInt(file.uid))
+      }
+    })
+
+    const ids = await uploadMulti
+      .runAsync({
+        names: files?.reduce<string[]>((acc, record) => {
+          if (record?.uid.includes("rc-upload")) {
+            acc.push(record.fileName || '')
+            return acc
+          }
+          return acc
+        }, []),
+        files: files?.reduce<string[]>((acc, record) => {
+          if (record?.uid.includes("rc-upload")) {
+            acc.push(record)
+            return acc
+          }
+          return acc
+        }, []),
+      })
+      .then((el: any) => el.map((el: any) => el.id));
+
+    return oldFileIDs.concat(ids)
+  }
 
   return (
     <div>
@@ -94,110 +138,22 @@ const AccreditationUpdate: React.FC<any> = () => {
             onFinish={async (values) => {
               console.log(values);
 
-              if (values.letter_of_request && values.letter_of_request?.length > 0) {
-                values.letter_of_request = await uploadMulti
-                  .runAsync({
-                    names: values.letter_of_request?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.letter_of_request,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.resumes_of_employees && values.resumes_of_employees?.length > 0) {
-                values.resumes_of_employees = await uploadMulti
-                  .runAsync({
-                    names: values.resumes_of_employees?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.resumes_of_employees,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.company_profile && values.company_profile?.length > 0) {
-                values.company_profile = await uploadMulti
-                  .runAsync({
-                    names: values.company_profile?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.company_profile,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.company_certificate && values.company_certificate?.length > 0) {
-                values.company_certificate = await uploadMulti
-                  .runAsync({
-                    names: values.company_certificate?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.company_certificate,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.further_improvement_plan && values.further_improvement_plan?.length > 0) {
-                values.further_improvement_plan = await uploadMulti
-                  .runAsync({
-                    names: values.further_improvement_plan?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.further_improvement_plan,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.conclusion_of_security && values.conclusion_of_security?.length > 0) {
-                values.conclusion_of_security = await uploadMulti
-                  .runAsync({
-                    names: values.conclusion_of_security?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.conclusion_of_security,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.standardized_report && values.standardized_report?.length > 0) {
-                values.standardized_report = await uploadMulti
-                  .runAsync({
-                    names: values.standardized_report?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.standardized_report,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.financial_statement && values.financial_statement?.length > 0) {
-                values.financial_statement = await uploadMulti
-                  .runAsync({
-                    names: values.financial_statement?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.financial_statement,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.activity_report && values.activity_report?.length > 0) {
-                values.activity_report = await uploadMulti
-                  .runAsync({
-                    names: values.activity_report?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.activity_report,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
-              if (values.year_end_report && values.year_end_report?.length > 0) {
-                values.year_end_report = await uploadMulti
-                  .runAsync({
-                    names: values.year_end_report?.map(
-                      (el: UploadFile) => el?.name
-                    ),
-                    files: values.year_end_report,
-                  })
-                  .then((el: any) => el.map((el: any) => el.id));
-              }
+              values.letter_of_request = await newFileUploads(values.letter_of_request)
+              values.resumes_of_employees = await newFileUploads(values.resumes_of_employees)
+              values.company_profile = await newFileUploads(values.company_profile)
+              values.company_certificate = await newFileUploads(values.company_certificate)
+              values.further_improvement_plan = await newFileUploads(values.further_improvement_plan)
+              values.conclusion_of_security = await newFileUploads(values.conclusion_of_security)
+              values.standardized_report = await newFileUploads(values.standardized_report)
+              values.financial_statement = await newFileUploads(values.financial_statement)
+              values.activity_report = await newFileUploads(values.activity_report)
+              values.year_end_report = await newFileUploads(values.year_end_report)
 
               console.log(values)
-              message.success('提交成功');
-              // create.run(values)
+
+              if (accreditationData?.data?.id) {
+                update.run(values, accreditationData?.data?.id)
+              }
             }}
             loading={accreditationData.loading}
             formRef={formRef}
@@ -206,9 +162,9 @@ const AccreditationUpdate: React.FC<any> = () => {
             initialValues={{
               company_certificate: accreditationData.data?.company_certificate.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -218,9 +174,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               company_profile: accreditationData.data?.company_profile.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -230,9 +186,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               conclusion_of_security: accreditationData.data?.conclusion_of_security.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -242,9 +198,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               financial_statement: accreditationData.data?.financial_statement.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -254,9 +210,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               further_improvement_plan: accreditationData.data?.further_improvement_plan.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -266,9 +222,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               letter_of_request: accreditationData.data?.letter_of_request.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -278,9 +234,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               resumes_of_employees: accreditationData.data?.resumes_of_employees.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -290,9 +246,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               standardized_report: accreditationData.data?.standardized_report.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -302,9 +258,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               year_end_report: accreditationData.data?.year_end_report.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
@@ -314,9 +270,9 @@ const AccreditationUpdate: React.FC<any> = () => {
               }, []),
               activity_report: accreditationData.data?.activity_report.reduce<AntdFile[]>((acc, record) => {
                 acc.push({
-                  uid: record.file_name,
-                  name: record.file_name,
-                  fileName: record.file_name,
+                  uid: record?.id.toString(),
+                  name: record.original_name,
+                  fileName: record.original_name,
                   status: "done",
                   url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
                   response: "done",
