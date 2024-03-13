@@ -24,7 +24,7 @@ import { Contact } from "pages/dashboard/merchant/service/modals/parts/contact";
 import { TimeTable } from "pages/dashboard/merchant/service/modals/parts/timeTable";
 // import { Images } from "../../products/modal/parts/images";
 import { DetailService } from "pages/dashboard/merchant/service/modals/detail";
-import { Location } from "pages/dashboard/merchant/service/modals/parts/location";
+// import { Location } from "pages/dashboard/merchant/service/modals/parts/location";
 import { Settings } from "pages/dashboard/merchant/service/modals/parts/settings";
 
 export const UpdateService = ({
@@ -181,7 +181,7 @@ export const UpdateService = ({
             <Info />
             {/* <DetailService /> */}
             <Contact />
-            <Location formRef={formRef} detail={detail} />
+            {/* <Location formRef={formRef} detail={detail} /> */}
             <TimeTable />
             {/* <Images /> */}
           </>

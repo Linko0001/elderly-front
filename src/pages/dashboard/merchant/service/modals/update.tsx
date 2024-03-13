@@ -21,7 +21,7 @@ import { Contact } from "./parts/contact";
 import { Details } from "./parts/details";
 import { Images } from "./parts/images";
 import { Info } from "./parts/info";
-import { Location } from "./parts/location";
+// import { Location } from "./parts/location";
 import { Settings } from "./parts/settings";
 import { ServiceTab } from "./parts/tab";
 import { TimeTable } from "./parts/timeTable";
@@ -180,7 +180,7 @@ export const UpdateService = ({
             <Info />
             <Details />
             <Contact />
-            <Location formRef={formRef} detail={detail} />
+            {/* <Location formRef={formRef} detail={detail} /> */}
             <TimeTable />
             <Images />
           </>

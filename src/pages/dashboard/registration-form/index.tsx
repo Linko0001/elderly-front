@@ -3,6 +3,7 @@ import { CollapseProps } from "antd/lib";
 import React from "react";
 import AC11A from "./AC11A";
 import AC12 from "./AC12";
+import AC11B from "./AC11B";
 
 const RegistrationForm: React.FC = () => {
   const items: CollapseProps["items"] = [
@@ -23,7 +24,7 @@ const RegistrationForm: React.FC = () => {
           Алхам 2 - Барилга байгууламжийн мэдээлэл
         </div>
       ),
-      children: <AC12 />,
+      children: <AC11B />,
     },
     {
       key: "3",
@@ -33,7 +34,7 @@ const RegistrationForm: React.FC = () => {
           байгууллагын орлого, зарлага, хөрөнгийн мэдээ",
         </div>
       ),
-      children: <AC11A />,
+      children: <AC12 />,
     },
   ];
 

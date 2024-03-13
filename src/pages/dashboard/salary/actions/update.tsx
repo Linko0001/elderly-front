@@ -24,7 +24,7 @@ import { Contact } from "pages/dashboard/merchant/service/modals/parts/contact";
 import { TimeTable } from "pages/dashboard/merchant/service/modals/parts/timeTable";
 import { Images } from "../../products/modal/parts/images";
 import { DetailService } from "pages/dashboard/merchant/service/modals/detail";
-import { Location } from "pages/dashboard/merchant/service/modals/parts/location";
+// import { Location } from "pages/dashboard/merchant/service/modals/parts/location";
 import { Settings } from "pages/dashboard/merchant/service/modals/parts/settings";
 
 export const UpdateService = ({
@@ -91,82 +91,82 @@ export const UpdateService = ({
       modalProps={{
         onCancel,
       }}
-      onRequest={async (values) => {
-        values.location = formRef.current?.getFieldValue("location");
-        if (values.menuImages) {
-          let menus = getImageSeperate(values.menuImages);
-          values.menus = menus.unChangedImages;
-          if (menus.changedImages && (menus.changedImages?.length || 0) > 0) {
-            let newImages = await uploadMulti
-              .runAsync({
-                files: menus.changedImages,
-                names: menus.changedImages.map((el) => el.name),
-                bucket_name: BUCKET_NAMES.menus,
-              })
-              .then((el) => el.map((el) => el.path));
-            values.menus = [...values.menus, ...newImages];
-          }
-        }
-        if (values.logoImage && !values.logoImage[0]?.isBefore) {
-          values.logo = await upload
-            .runAsync({
-              file: values.logoImage[0].originFileObj,
-              name: values.logoImage[0].name,
-              bucket_name: BUCKET_NAMES.logo,
-            })
-            .then((el) => el.path);
-        }
-        if (values.bannerImages && values.bannerImages.length > 0) {
-          let banners = getImageSeperate(values.bannerImages);
-          values.banners = banners.unChangedImages;
-          if (
-            banners.changedImages &&
-            (banners.changedImages?.length || 0) > 0
-          ) {
-            let newImages = await uploadMulti
-              .runAsync({
-                files: banners.changedImages,
-                names: banners.changedImages.map((el) => el.name),
-                bucket_name: BUCKET_NAMES.banners,
-              })
-              .then((el) => el.map((el) => el.path));
-            values.banners = [...newImages, ...values.banners];
-          }
-        }
-        if (values.photoImages && values.photoImages.length > 0) {
-          let photos = getImageSeperate(values.photoImages);
-          values.photos = photos.unChangedImages;
-          if (photos.changedImages && (photos.changedImages.length || 0) > 0) {
-            let newImages = await uploadMulti
-              .runAsync({
-                names: photos.changedImages.map((el) => el.name),
-                files: photos.changedImages,
-                bucket_name: BUCKET_NAMES.photos,
-              })
-              .then((el) => el.map((el) => el.path));
-            values.photos = [...newImages, ...values.photos];
-          }
-        }
-        if (values.timeTable) {
-          values.hours = values.timeTable.map((el: any) => ({
-            ...el,
-            opening: formatTimeToDate(el.opening),
-            closing: formatTimeToDate(el.closing),
-            service_id: detail?.id,
-          }));
-        }
-        if (!values.status) {
-          values.status = ServiceStatusType.manual;
-        }
-        if (values.commission_start_date) {
-          values.commission_start_date = dayjs(values.commission_start_date);
-        }
-        if (values.commission_end_date) {
-          values.commission_end_date = dayjs(values.commission_end_date);
-        }
+      // onRequest={async (values) => {
+      //   values.location = formRef.current?.getFieldValue("location");
+      //   if (values.menuImages) {
+      //     let menus = getImageSeperate(values.menuImages);
+      //     values.menus = menus.unChangedImages;
+      //     if (menus.changedImages && (menus.changedImages?.length || 0) > 0) {
+      //       let newImages = await uploadMulti
+      //         .runAsync({
+      //           files: menus.changedImages,
+      //           names: menus.changedImages.map((el) => el.name),
+      //           bucket_name: BUCKET_NAMES.menus,
+      //         })
+      //         .then((el) => el.map((el) => el.path));
+      //       values.menus = [...values.menus, ...newImages];
+      //     }
+      //   }
+      //   if (values.logoImage && !values.logoImage[0]?.isBefore) {
+      //     values.logo = await upload
+      //       .runAsync({
+      //         file: values.logoImage[0].originFileObj,
+      //         name: values.logoImage[0].name,
+      //         bucket_name: BUCKET_NAMES.logo,
+      //       })
+      //       .then((el) => el.path);
+      //   }
+      //   if (values.bannerImages && values.bannerImages.length > 0) {
+      //     let banners = getImageSeperate(values.bannerImages);
+      //     values.banners = banners.unChangedImages;
+      //     if (
+      //       banners.changedImages &&
+      //       (banners.changedImages?.length || 0) > 0
+      //     ) {
+      //       let newImages = await uploadMulti
+      //         .runAsync({
+      //           files: banners.changedImages,
+      //           names: banners.changedImages.map((el) => el.name),
+      //           bucket_name: BUCKET_NAMES.banners,
+      //         })
+      //         .then((el) => el.map((el) => el.path));
+      //       values.banners = [...newImages, ...values.banners];
+      //     }
+      //   }
+      //   if (values.photoImages && values.photoImages.length > 0) {
+      //     let photos = getImageSeperate(values.photoImages);
+      //     values.photos = photos.unChangedImages;
+      //     if (photos.changedImages && (photos.changedImages.length || 0) > 0) {
+      //       let newImages = await uploadMulti
+      //         .runAsync({
+      //           names: photos.changedImages.map((el) => el.name),
+      //           files: photos.changedImages,
+      //           bucket_name: BUCKET_NAMES.photos,
+      //         })
+      //         .then((el) => el.map((el) => el.path));
+      //       values.photos = [...newImages, ...values.photos];
+      //     }
+      //   }
+      //   if (values.timeTable) {
+      //     values.hours = values.timeTable.map((el: any) => ({
+      //       ...el,
+      //       opening: formatTimeToDate(el.opening),
+      //       closing: formatTimeToDate(el.closing),
+      //       service_id: detail?.id,
+      //     }));
+      //   }
+      //   if (!values.status) {
+      //     values.status = ServiceStatusType.manual;
+      //   }
+      //   if (values.commission_start_date) {
+      //     values.commission_start_date = dayjs(values.commission_start_date);
+      //   }
+      //   if (values.commission_end_date) {
+      //     values.commission_end_date = dayjs(values.commission_end_date);
+      //   }
 
-        return merchantService.update(detail?.id || 0, values);
-      }}
+      //   return merchantService.update(detail?.id || 0, values);
+      // }}
       onSuccess={onFinish}
     >
       <ProFormText name={"id"} hidden />
@@ -179,11 +179,11 @@ export const UpdateService = ({
         companyItems={
           <>
             <Info />
-            <DetailService />
+            {/* <DetailService />
             <Contact />
             <Location formRef={formRef} detail={detail} />
             <TimeTable />
-            <Images />
+            <Images /> */}
           </>
         }
         settingsItems={<Settings detail={detail} />}

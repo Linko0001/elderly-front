@@ -13,7 +13,7 @@ import { convertFileToUploadFile, getImageSeperate } from "utils/index";
 import { BannerImages } from "./parts/banner";
 import { Details } from "./parts/details";
 import { Images } from "./parts/images";
-import { Location } from "./parts/location";
+// import { Location } from "./parts/location";
 import { Price } from "./parts/price";
 
 type Props = ActionComponentProps<Product> & {
@@ -103,7 +103,7 @@ export const Update = ({ onCancel, onFinish, open, detail, type }: Props) => {
       <BannerImages />
       <Details type={type} />
       <Images />
-      <Location formRef={formRef} />
+      {/* <Location formRef={formRef} /> */}
       <Price />
     </IModalForm>
   );
