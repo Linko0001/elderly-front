@@ -1,11 +1,8 @@
-import React, { useRef } from "react";
-import { Button } from "antd"; // Import your component library
-import { BiSearch } from "react-icons/bi";
-import { CiGrid41 } from "react-icons/ci";
-import { FaListUl } from "react-icons/fa6";
-import refreshIcon from "assets/icons/Button.svg";
+import { FilterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ProFormInstance, ProFormText } from "@ant-design/pro-form";
-import { RiFilter3Fill } from "react-icons/ri";
+import { Button } from "antd"; // Import your component library
+import React, { useRef } from "react";
+import { BiSearch } from "react-icons/bi";
 import { CreateButton } from "..";
 
 interface TableHeaderProps {
@@ -57,9 +54,8 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
         {!hideFormFilter ? (
           <Button
             size="large"
-            className={`flex items-center  text-sm gap-2 font-semibold  relative`}
             icon={
-              <RiFilter3Fill className="text-lg text-primary items-center flex ml-2.5" />
+              <FilterOutlined />
             }
           >
             {checkIfChanged() && (
@@ -75,13 +71,14 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
           hidden={hideSearch}
           fieldProps={{
             size: "large",
-            className: "text-sm flex",
             prefix: <BiSearch color="#66708066" size={20} />, // Add the icon as a prefix here
           }}
         />
-        <div className="">
+        {/* <div className="">
           <img src={refreshIcon} alt="refresh" onClick={() => refresh?.()} />
-        </div>
+        </div> */}
+        <Button icon={<ReloadOutlined />} onClick={refresh} size="large" />
+
         {toolbarItems}
         {!hideCreate ? (
           <CreateButton
