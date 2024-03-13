@@ -24,7 +24,7 @@ const Login: FC = () => {
     onSuccess: (data) => {
       auth.saveToken(data.token);
       setAuth([Action.SIGN_IN, data?.employee]);
-      navigate("/dashboard/dashboard");
+      navigate("/asramj/dashboard/dashboard");
       notification.success({
         message: "Амжилттай нэвтэрлээ",
       });
