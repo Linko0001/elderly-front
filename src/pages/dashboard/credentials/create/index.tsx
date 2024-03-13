@@ -1,83 +1,313 @@
-import { Card, Steps } from "antd";
-import React, { useRef, useState } from "react";
-import { ProFormInstance } from "@ant-design/pro-form";
-import { IfCondition } from "components/index";
-import finishCircle from "assets/icons/finish-circle.svg";
-import checkSvg from "assets/icons/check1.svg";
-import BuildingsFacilities from "./buildings-facilities";
-import AddInformation from "./add-information";
-import Maintenance from "./is-maintenance";
+import { ArrowLeftOutlined } from "@ant-design/icons";
+import ProForm, { ProFormInstance } from "@ant-design/pro-form";
+import { useRequest } from "ahooks";
+import { Button, Card, Col, Row, Typography, UploadFile, message, notification } from "antd";
+import { UploadButton } from "components/index";
+import dayjs from "dayjs";
+import React, { useRef } from "react";
+import { Link } from "react-router-dom";
+import accreditation from "service/accreditation";
+import file from "service/file";
 
-const AC11B: React.FC<any> = () => {
-  const formRef = useRef<ProFormInstance>();
-  console.log("hello", formRef.current?.getFieldsValue());
-  const [current, setCurrent] = useState(0);
+const waitTime = (time: number = 100) => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(true);
+    }, time);
+  });
+};
 
-  const onChange = (value: number) => {
-    console.log("onChange:", value);
-    setCurrent(value);
-  };
+const AccreditationCreate: React.FC<any> = () => {
+  const formRef = useRef<
+    ProFormInstance<{
+      letter_of_request: any
+      resumes_of_employees: any
+      company_profile: any
+      company_certificate: any
+      further_improvement_plan: any
+      conclusion_of_security: any
+      standardized_report: any
+      financial_statement: any
+      activity_report: any
+      year_end_report: any
+    }>
+  >();
+
+  const uploadMulti = useRequest(file.uploads, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const create = useRequest(accreditation.create, {
+    manual: true,
+    onSuccess: (res) => {
+      notification.success({
+        message: "Амжилттай хадгалллаа",
+      })
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   return (
-    <>
-      <Steps
-        current={current}
-        onChange={onChange}
-        direction="vertical"
-        className={"tailCss pt-10"}
-        style={{
-          blockSize: 300,
-          width: "30%",
-        }}
-        progressDot={(icon, { index, status }) => {
-          switch (status) {
-            case "finish":
-              return (
-                <div className="bg-[#144E5A] rounded-full w-14 h-14 p-1">
-                  <img src={checkSvg} alt="check" />
-                </div>
-              );
-            case "wait":
-              return (
-                <div className="bg-[#fff] rounded-full p-1 w-14 h-14">
-                  <div className="bg-[#fff] rounded-full w-full h-full">
-                    <img src={finishCircle} alt="finishCircle" />
-                  </div>
-                </div>
-              );
-            case "process":
-              return (
-                <div className="bg-gray-400 rounded-full p-1 w-14 h-14">
-                  <div className="bg-[#fff] rounded-full w-full h-full">
-                    <img src={finishCircle} alt="finishCircle" />
-                  </div>
-                </div>
-              );
+    <div>
+      <Card>
+        <div className="flex gap-5 items-center">
+          <Link to="/dashboard/credentials">
+            <Button className="font-semibold" icon={<ArrowLeftOutlined rev="" />} type="default">Буцах</Button>
+          </Link>
+          <span className="font-base text-black font-semibold">{dayjs().year()} он</span>
+        </div>
+      </Card>
+
+      <ProForm<{
+        letter_of_request: any
+        resumes_of_employees: any
+        company_profile: any
+        company_certificate: any
+        further_improvement_plan: any
+        conclusion_of_security: any
+        standardized_report: any
+        financial_statement: any
+        activity_report: any
+        year_end_report: any
+      }>
+        onFinish={async (values) => {
+          console.log(values);
+
+          if (values.letter_of_request && values.letter_of_request?.length > 0) {
+            values.letter_of_request = await uploadMulti
+              .runAsync({
+                names: values.letter_of_request?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.letter_of_request,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
           }
+          if (values.resumes_of_employees && values.resumes_of_employees?.length > 0) {
+            values.resumes_of_employees = await uploadMulti
+              .runAsync({
+                names: values.resumes_of_employees?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.resumes_of_employees,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.company_profile && values.company_profile?.length > 0) {
+            values.company_profile = await uploadMulti
+              .runAsync({
+                names: values.company_profile?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.company_profile,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.company_certificate && values.company_certificate?.length > 0) {
+            values.company_certificate = await uploadMulti
+              .runAsync({
+                names: values.company_certificate?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.company_certificate,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.further_improvement_plan && values.further_improvement_plan?.length > 0) {
+            values.further_improvement_plan = await uploadMulti
+              .runAsync({
+                names: values.further_improvement_plan?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.further_improvement_plan,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.conclusion_of_security && values.conclusion_of_security?.length > 0) {
+            values.conclusion_of_security = await uploadMulti
+              .runAsync({
+                names: values.conclusion_of_security?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.conclusion_of_security,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.standardized_report && values.standardized_report?.length > 0) {
+            values.standardized_report = await uploadMulti
+              .runAsync({
+                names: values.standardized_report?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.standardized_report,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.financial_statement && values.financial_statement?.length > 0) {
+            values.financial_statement = await uploadMulti
+              .runAsync({
+                names: values.financial_statement?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.financial_statement,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.activity_report && values.activity_report?.length > 0) {
+            values.activity_report = await uploadMulti
+              .runAsync({
+                names: values.activity_report?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.activity_report,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.year_end_report && values.year_end_report?.length > 0) {
+            values.year_end_report = await uploadMulti
+              .runAsync({
+                names: values.year_end_report?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.year_end_report,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+
+          create.run(values)
         }}
-        items={[
-          {
-            title: "Барилга байгууламжийн үзүүлэлт",
-            className: `${
-              current === 1 || current === 2 ? "font-semibold" : ""
-            }`,
+        formRef={formRef}
+        params={{ id: '100' }}
+        formKey="base-form-use-demo"
+        title="Магадлан итгэмжлэх хүсэлтийн маягт"
+        autoFocusFirstInput
+        submitter={{
+          render: ({ submit }) => {
+            return (
+              <div className="mt-5 float-right	">
+                <div className="flex items-center gap-1" >
+                  <Button
+                    size="large"
+                    type="primary"
+                    onClick={() => formRef.current?.submit()}
+                  >
+                    Түр хадгалах
+                  </Button>
+                </div>
+              </div >
+            );
           },
-          {
-            title: "Нэмэлт мэдээлэл",
-            className: `${current === 2 ? "font-semibold" : ""}`,
-          },
-          {
-            title: "Засвар үйлчилгээ",
-          },
-        ]}
-      />
-      <IfCondition
-        condition={current === 0}
-        whenTrue={<BuildingsFacilities />}
-      />
-      <IfCondition condition={current === 1} whenTrue={<AddInformation />} />
-      <IfCondition condition={current === 2} whenTrue={<Maintenance />} />
-    </>
+        }}
+      >
+        <Card className="mt-5">
+          <span className="text-[20px] font-semibold">Магадлан итгэмжлэх хүсэлтийн маягт</span>
+
+          <Row gutter={10} className="mt-5">
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"letter_of_request"}
+                label="Магадлан итгэмжлэлд орохыг хүссэн албан бичиг"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"resumes_of_employees"}
+                label="Ажилтан, албан хаагчдын дэлгэрэнгүй анкет"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+
+            </Col>
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"company_profile"}
+                label="Байгууллагын танилцуулга"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"company_certificate"}
+                label="Байгууллагын гэрчилгээний хуулбар"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"further_improvement_plan"}
+                label="Цаашид үйл ажиллагаа сайжруулах чиглэсэн төлөвлөгөө"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"conclusion_of_security"}
+                label="Нийгмийн хамгааллын хяналтын улсын байцаагчийн дүгнэлт"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+          </Row>
+        </Card>
+
+        <Card className="mt-5">
+          <span className="text-[20px] font-semibold">Тайлан</span>
+
+          <Row gutter={10} className="mt-5">
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"standardized_report"}
+                label="Асрамжийн газарт мөрдөгдөж буй стандартын шаардлагын хэрэгжилтийн тайлан"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"financial_statement"}
+                label="Санхүүгийн баталгаажсан тайлан"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+
+            </Col>
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"activity_report"}
+                label="Магадлан итгэмжлэл хүчинтэй хугацааны үйл ажиллагааны тайлан"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+
+            <Col span={12}>
+              <UploadButton
+                required
+                name={"year_end_report"}
+                label="Жилийн эцсийн тайлан"
+                extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+              />
+            </Col>
+          </Row>
+        </Card>
+      </ProForm >
+
+    </div >
+
   );
 };
 
-export default AC11B;
+export default AccreditationCreate;

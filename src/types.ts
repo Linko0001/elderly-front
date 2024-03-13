@@ -1,5 +1,5 @@
-import { RadioChangeEvent } from "antd";
-import { Merchant } from "service/merchant/type";
+import { RadioChangeEvent } from 'antd';
+import { Merchant } from 'service/merchant/type';
 
 export interface FilterFormButton {
   value: FilterDeadline;
@@ -40,22 +40,24 @@ export enum FilterDeadline {
 }
 
 export enum Week {
-  Monday = "mon",
-  Tuesday = "tue",
-  Wednesday = "wed",
-  Thursday = "thu",
-  Friday = "fri",
-  Saturday = "sat",
-  Sunday = "sun",
+  Monday = 'mon',
+  Tuesday = 'tue',
+  Wednesday = 'wed',
+  Thursday = 'thu',
+  Friday = 'fri',
+  Saturday = 'sat',
+  Sunday = 'sun',
 }
 
 export interface AntdFile {
   uid: string;
   name?: string;
+  fileName: string;
   status: string;
   response: string;
   url: any;
   originFileObj?: File;
+  size: number;
 }
 
 export interface StringInterface {
@@ -125,52 +127,52 @@ export interface BaseRecord extends Base, BaseModifier {}
 export type SuccessResponse = { success: boolean };
 
 export const IsBoolEnum = {
-  "1": {
-    text: "Тийм",
+  '1': {
+    text: 'Тийм',
   },
-  "0": {
-    text: "Үгүй",
+  '0': {
+    text: 'Үгүй',
   },
 };
 
 export const ActiveBool = {
-  "0": {
-    text: "Идэвхгүй",
+  '0': {
+    text: 'Идэвхгүй',
   },
-  "1": {
-    text: "Идэвхтэй",
+  '1': {
+    text: 'Идэвхтэй',
   },
 };
 
 export const LocaleEnum = {
   mn: {
-    text: "Монгол",
+    text: 'Монгол',
   },
   en: {
-    text: "Ангил",
+    text: 'Ангил',
   },
 };
 
 export const IsPaidBool = {
-  "0": {
-    text: "Төлөөгүй",
+  '0': {
+    text: 'Төлөөгүй',
   },
-  "1": {
-    text: "Төлсөн",
+  '1': {
+    text: 'Төлсөн',
   },
 };
 
 export const PublicBool = {
-  "0": {
-    text: "Бүртгэлтэй хэрэглэгчид",
+  '0': {
+    text: 'Бүртгэлтэй хэрэглэгчид',
   },
-  "1": {
-    text: "Нийтэд",
+  '1': {
+    text: 'Нийтэд',
   },
 };
 
 export const DefaultPagination = {
   showSizeChanger: true,
-  size: "small",
+  size: 'small',
   pageSizeOptions: [20, 100, 500, 1000, 5000, 10000, 50000],
 };

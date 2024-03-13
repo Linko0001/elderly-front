@@ -16,8 +16,13 @@ namespace accreditation {
       body,
       hasAuth: true,
     });
+  export const create = (body: any) =>
+    http.post<Accreditation[]>(`carecenter/accreditation`, {
+      body,
+      hasAuth: true,
+    });
   export const get = (id: number) =>
-    http.get<Accreditation>(`carecenter/accreditation/get/${id}`, {
+    http.get<Accreditation>(`carecenter/accreditation/${id}`, {
       hasAuth: true,
     });
   export const update = (id: number) =>
