@@ -24,7 +24,7 @@ export const GroupedMenu: GroupedMenuProps[] = [
   {
     icon: <img src={HomeIcon} />,
     name: "Нүүр хуудас",
-    path: "/asramj/dashboard/dashboard",
+    path: "/dashboard/dashboard",
     children: [],
   },
   // {

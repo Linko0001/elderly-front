@@ -28,7 +28,7 @@ const DashboardLayout: FC<Props> = ({ }) => {
             src={imgSrc}
             alt="logo"
             className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
-            onClick={() => navigate("/asramj/dashboard/dashboard")}
+            onClick={() => navigate("/dashboard/dashboard")}
           />
           <div
             className={`hidden lg:block text-sm text-[#FFF] font-medium ml-2 `}
@@ -58,7 +58,7 @@ const DashboardLayout: FC<Props> = ({ }) => {
             item.name === "Байгууллагын мэдээлэл" ? false : item.disabled;
           return (
             <Link
-              to={item.path || "/asramj/dashboard/dashboard"}
+              to={item.path || "/dashboard/dashboard"}
             // style={{
             //   pointerEvents: itemDisabled ? "none" : "auto",
             //   opacity: itemDisabled ? 0.5 : 1,
@@ -74,7 +74,7 @@ const DashboardLayout: FC<Props> = ({ }) => {
           );
         }}
         disableMobile={false}
-        onMenuHeaderClick={() => navigate("/asramj/dashboard/dashboard")}
+        onMenuHeaderClick={() => navigate("/dashboard/dashboard")}
         menuProps={{}}
         menu={{
           defaultOpenAll: true,
