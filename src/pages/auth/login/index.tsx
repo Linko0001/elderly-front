@@ -32,7 +32,7 @@ const Login: FC = () => {
     onError: (err) => {
       notification.warning({
         message: "Алдаа гарлаа",
-        description: err.message
+        description: err.message,
       });
     },
   });
@@ -81,12 +81,12 @@ const Login: FC = () => {
             fieldProps={{ size: "large" }}
             rules={
               (FORM_ITEM_RULE(),
-                [
-                  {
-                    pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
-                    message: "Энэ талбар и-мэйл хаяг байх ёстой",
-                  },
-                ])
+              [
+                {
+                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                },
+              ])
             }
           />
           <ProFormText.Password
