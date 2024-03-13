@@ -8,14 +8,12 @@ import { useEffect, useState } from "react";
 import transictions from "service/transictions";
 import { exportFromTable } from "utils/export";
 import { atomTransictionDiedForm } from "utils/store";
-
-import { CreateService } from "./actions/create";
-import { DetailService } from "./actions/detail";
 import { TransictiontypeList } from "service/transictions/types";
 import moment from "moment";
 import file from "service/file";
 import { getColor } from "..";
 import { TransictionsStatus } from "config";
+import { DetailService } from "../actions/detail";
 
 const Died = () => {
   const [form, setForm] = useAtom(atomTransictionDiedForm);

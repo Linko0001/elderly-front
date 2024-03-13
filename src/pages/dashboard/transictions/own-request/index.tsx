@@ -6,7 +6,6 @@ import InitTableHeader from "components/table-header";
 import { useEffect, useState } from "react";
 import transictions from "service/transictions";
 import { exportFromTable } from "utils/export";
-import { DetailService } from "./actions/detail";
 import { atomTransictionOwnRequestForm } from "utils/store";
 import { useAtom } from "jotai";
 import file from "service/file";
@@ -14,6 +13,7 @@ import moment from "moment";
 import { getColor } from "..";
 import { TransictionsStatus } from "config";
 import { TransictiontypeList } from "service/transictions/types";
+import { DetailService } from "../actions/detail";
 
 const OwnRequest = () => {
   const [form, setForm] = useAtom(atomTransictionOwnRequestForm);

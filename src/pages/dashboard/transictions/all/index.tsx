@@ -12,8 +12,8 @@ import transictions from "service/transictions";
 import { TransictiontypeList } from "service/transictions/types";
 import { exportFromTable } from "utils/export";
 import { atomTransictionAllForm } from "utils/store";
-import { DetailService } from "./actions/detail";
 import { getColor } from "..";
+import { DetailService } from "../actions/detail";
 
 const All = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);

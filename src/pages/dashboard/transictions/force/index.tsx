@@ -6,9 +6,6 @@ import InitTableHeader from "components/table-header";
 import { useEffect, useState } from "react";
 import transictions from "service/transictions";
 import { exportFromTable } from "utils/export";
-
-import { CreateService } from "./actions/create";
-import { DetailService } from "./actions/detail";
 import { atomTransictionForceForm } from "utils/store";
 import { useAtom } from "jotai";
 import file from "service/file";
@@ -16,6 +13,7 @@ import moment from "moment";
 import { TransictionsStatus } from "config";
 import { getColor } from "..";
 import { TransictiontypeList } from "service/transictions/types";
+import { DetailService } from "../actions/detail";
 
 const Force = () => {
   const [form, setForm] = useAtom(atomTransictionForceForm);
