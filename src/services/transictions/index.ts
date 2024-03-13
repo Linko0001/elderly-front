@@ -1,10 +1,10 @@
 import { PaginationResponse, SuccessResponse } from "types";
 import http from "..";
-import { Transictionstypelist } from "./types";
+import { TransictiontypeList } from "./types";
 
 namespace transictions {
   export const list = (body: any) =>
-    http.post<PaginationResponse<Transictionstypelist>>(
+    http.post<PaginationResponse<TransictiontypeList>>(
       `/carecenter/movement/list`,
       {
         hasAuth: true,
