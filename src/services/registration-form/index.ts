@@ -1,8 +1,11 @@
-import { SuccessResponse } from "types";
 import http from "..";
 import { AC11A, AC12TYPE, GETAC11A, GETAC11TYPE, GETAC12TYPE } from "./types";
 
 namespace register_form {
+  export const sendRequest = () =>
+    http.post("/carecenter/document/send_request", {
+      hasAuth: true,
+    });
   export const documentAC11A = (body: any) =>
     http.post<AC11A>("/carecenter/document/ac_11_a", {
       hasAuth: true,

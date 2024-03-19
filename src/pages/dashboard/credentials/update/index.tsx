@@ -1,7 +1,7 @@
-import { ArrowLeftOutlined, ArrowRightOutlined, DatabaseFilled, RightCircleFilled } from "@ant-design/icons";
+import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import ProForm, { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Card, Col, Row, Spin, Typography, UploadFile, message, notification } from "antd";
+import { Button, Card, Col, Row, Spin, notification } from "antd";
 import { UploadButton } from "components/index";
 import { AccreditationStatus } from "config";
 import dayjs from "dayjs";
@@ -9,9 +9,7 @@ import React, { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import accreditation from "service/accreditation";
 import file from "service/file";
-import { FileInterface } from "service/file/types";
 import { AntdFile } from "types";
-import { AccreditationStatusTag } from "utils/utils_func";
 
 const waitTime = (time: number = 100) => {
   return new Promise((resolve) => {
@@ -24,16 +22,16 @@ const waitTime = (time: number = 100) => {
 const AccreditationUpdate: React.FC<any> = () => {
   const formRef = useRef<
     ProFormInstance<{
-      letter_of_request: any
-      resumes_of_employees: any
-      company_profile: any
-      company_certificate: any
-      further_improvement_plan: any
-      conclusion_of_security: any
-      standardized_report: any
-      financial_statement: any
-      activity_report: any
-      year_end_report: any
+      letter_of_request: any;
+      resumes_of_employees: any;
+      company_profile: any;
+      company_certificate: any;
+      further_improvement_plan: any;
+      conclusion_of_security: any;
+      standardized_report: any;
+      financial_statement: any;
+      activity_report: any;
+      year_end_report: any;
     }>
   >();
 
@@ -58,7 +56,7 @@ const AccreditationUpdate: React.FC<any> = () => {
     onSuccess: (res) => {
       notification.success({
         message: "Амжилттай хадгалллаа",
-      })
+      });
     },
     onError: (err) =>
       notification.error({
@@ -69,216 +67,313 @@ const AccreditationUpdate: React.FC<any> = () => {
   const { id } = useParams();
   useEffect(() => {
     if (id) {
-      accreditationData.run(parseInt(id))
+      accreditationData.run(parseInt(id));
     }
   }, [id]);
 
   const newFileUploads = async (files: any[]) => {
-    const oldFileIDs: number[] = []
+    const oldFileIDs: number[] = [];
 
-    files.map(file => {
+    files.map((file) => {
       if (!file?.uid.includes("rc-upload")) {
-        oldFileIDs.push(parseInt(file.uid))
+        oldFileIDs.push(parseInt(file.uid));
       }
-    })
+    });
 
     const ids = await uploadMulti
       .runAsync({
         names: files?.reduce<string[]>((acc, record) => {
           if (record?.uid.includes("rc-upload")) {
-            acc.push(record.fileName || '')
-            return acc
+            acc.push(record.fileName || "");
+            return acc;
           }
-          return acc
+          return acc;
         }, []),
         files: files?.reduce<string[]>((acc, record) => {
           if (record?.uid.includes("rc-upload")) {
-            acc.push(record)
-            return acc
+            acc.push(record);
+            return acc;
           }
-          return acc
+          return acc;
         }, []),
       })
       .then((el: any) => el.map((el: any) => el.id));
 
-    return oldFileIDs.concat(ids)
-  }
+    return oldFileIDs.concat(ids);
+  };
 
   return (
     <div>
-      {accreditationData.loading ? <Spin /> :
+      {accreditationData.loading ? (
+        <Spin />
+      ) : (
         <>
           <Card>
             <div className="flex justify-between">
               <div className="flex gap-5 items-center">
                 <Link to="/dashboard/credentials">
-                  <Button className="font-semibold" icon={<ArrowLeftOutlined rev="" />} type="default">Буцах</Button>
+                  <Button
+                    className="font-semibold"
+                    icon={<ArrowLeftOutlined rev="" />}
+                    type="default"
+                  >
+                    Буцах
+                  </Button>
                 </Link>
-                <span className="font-base text-black font-semibold">{accreditationData?.data?.year} он</span>
+                <span className="font-base text-black font-semibold">
+                  {accreditationData?.data?.year} он
+                </span>
               </div>
               <div>
-                Хадгалсан: <span className="font-base text-black font-semibold"> {dayjs(accreditationData?.data?.updated_at).format("YYYY-MM-DD")}</span>
-                {accreditationData.data?.status === AccreditationStatus.Temprary ? <Button className="ml-4" icon={<ArrowRightOutlined rev="" />} type="primary">Хүсэлт илгээх</Button> : null}
+                Хадгалсан:{" "}
+                <span className="font-base text-black font-semibold">
+                  {" "}
+                  {dayjs(accreditationData?.data?.updated_at).format(
+                    "YYYY-MM-DD"
+                  )}
+                </span>
+                {accreditationData.data?.status ===
+                AccreditationStatus.Temprary ? (
+                  <Button
+                    className="ml-4"
+                    icon={<ArrowRightOutlined rev="" />}
+                    type="primary"
+                  >
+                    Хүсэлт илгээх
+                  </Button>
+                ) : null}
               </div>
             </div>
           </Card>
 
           <ProForm<{
-            letter_of_request: any
-            resumes_of_employees: any
-            company_profile: any
-            company_certificate: any
-            further_improvement_plan: any
-            conclusion_of_security: any
-            standardized_report: any
-            financial_statement: any
-            activity_report: any
-            year_end_report: any
+            letter_of_request: any;
+            resumes_of_employees: any;
+            company_profile: any;
+            company_certificate: any;
+            further_improvement_plan: any;
+            conclusion_of_security: any;
+            standardized_report: any;
+            financial_statement: any;
+            activity_report: any;
+            year_end_report: any;
           }>
             onFinish={async (values) => {
               console.log(values);
 
-              values.letter_of_request = await newFileUploads(values.letter_of_request)
-              values.resumes_of_employees = await newFileUploads(values.resumes_of_employees)
-              values.company_profile = await newFileUploads(values.company_profile)
-              values.company_certificate = await newFileUploads(values.company_certificate)
-              values.further_improvement_plan = await newFileUploads(values.further_improvement_plan)
-              values.conclusion_of_security = await newFileUploads(values.conclusion_of_security)
-              values.standardized_report = await newFileUploads(values.standardized_report)
-              values.financial_statement = await newFileUploads(values.financial_statement)
-              values.activity_report = await newFileUploads(values.activity_report)
-              values.year_end_report = await newFileUploads(values.year_end_report)
+              values.letter_of_request = await newFileUploads(
+                values.letter_of_request
+              );
+              values.resumes_of_employees = await newFileUploads(
+                values.resumes_of_employees
+              );
+              values.company_profile = await newFileUploads(
+                values.company_profile
+              );
+              values.company_certificate = await newFileUploads(
+                values.company_certificate
+              );
+              values.further_improvement_plan = await newFileUploads(
+                values.further_improvement_plan
+              );
+              values.conclusion_of_security = await newFileUploads(
+                values.conclusion_of_security
+              );
+              values.standardized_report = await newFileUploads(
+                values.standardized_report
+              );
+              values.financial_statement = await newFileUploads(
+                values.financial_statement
+              );
+              values.activity_report = await newFileUploads(
+                values.activity_report
+              );
+              values.year_end_report = await newFileUploads(
+                values.year_end_report
+              );
 
-              console.log(values)
+              console.log(values);
 
               if (accreditationData?.data?.id) {
-                update.run(values, accreditationData?.data?.id)
+                update.run(values, accreditationData?.data?.id);
               }
             }}
             loading={accreditationData.loading}
             formRef={formRef}
-            params={{ id: '100' }}
+            params={{ id: "100" }}
             formKey="base-form-use-demo"
             initialValues={{
-              company_certificate: accreditationData.data?.company_certificate.reduce<AntdFile[]>((acc, record) => {
+              company_certificate:
+                accreditationData.data?.company_certificate.reduce<AntdFile[]>(
+                  (acc, record) => {
+                    acc.push({
+                      uid: record?.id.toString(),
+                      name: record.original_name,
+                      fileName: record.original_name,
+                      status: "done",
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${
+                        record.physical_path
+                      }`,
+                      response: "done",
+                      size: record.file_size,
+                    });
+                    return acc;
+                  },
+                  []
+                ),
+              company_profile: accreditationData.data?.company_profile.reduce<
+                AntdFile[]
+              >((acc, record) => {
                 acc.push({
                   uid: record?.id.toString(),
                   name: record.original_name,
                   fileName: record.original_name,
                   status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
+                  url: `${import.meta.env.VITE_FILE_GET_URL}${
+                    record.physical_path
+                  }`,
                   response: "done",
-                  size: record.file_size
-                })
-                return acc
+                  size: record.file_size,
+                });
+                return acc;
               }, []),
-              company_profile: accreditationData.data?.company_profile.reduce<AntdFile[]>((acc, record) => {
+              conclusion_of_security:
+                accreditationData.data?.conclusion_of_security.reduce<
+                  AntdFile[]
+                >((acc, record) => {
+                  acc.push({
+                    uid: record?.id.toString(),
+                    name: record.original_name,
+                    fileName: record.original_name,
+                    status: "done",
+                    url: `${import.meta.env.VITE_FILE_GET_URL}${
+                      record.physical_path
+                    }`,
+                    response: "done",
+                    size: record.file_size,
+                  });
+                  return acc;
+                }, []),
+              financial_statement:
+                accreditationData.data?.financial_statement.reduce<AntdFile[]>(
+                  (acc, record) => {
+                    acc.push({
+                      uid: record?.id.toString(),
+                      name: record.original_name,
+                      fileName: record.original_name,
+                      status: "done",
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${
+                        record.physical_path
+                      }`,
+                      response: "done",
+                      size: record.file_size,
+                    });
+                    return acc;
+                  },
+                  []
+                ),
+              further_improvement_plan:
+                accreditationData.data?.further_improvement_plan.reduce<
+                  AntdFile[]
+                >((acc, record) => {
+                  acc.push({
+                    uid: record?.id.toString(),
+                    name: record.original_name,
+                    fileName: record.original_name,
+                    status: "done",
+                    url: `${import.meta.env.VITE_FILE_GET_URL}${
+                      record.physical_path
+                    }`,
+                    response: "done",
+                    size: record.file_size,
+                  });
+                  return acc;
+                }, []),
+              letter_of_request:
+                accreditationData.data?.letter_of_request.reduce<AntdFile[]>(
+                  (acc, record) => {
+                    acc.push({
+                      uid: record?.id.toString(),
+                      name: record.original_name,
+                      fileName: record.original_name,
+                      status: "done",
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${
+                        record.physical_path
+                      }`,
+                      response: "done",
+                      size: record.file_size,
+                    });
+                    return acc;
+                  },
+                  []
+                ),
+              resumes_of_employees:
+                accreditationData.data?.resumes_of_employees.reduce<AntdFile[]>(
+                  (acc, record) => {
+                    acc.push({
+                      uid: record?.id.toString(),
+                      name: record.original_name,
+                      fileName: record.original_name,
+                      status: "done",
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${
+                        record.physical_path
+                      }`,
+                      response: "done",
+                      size: record.file_size,
+                    });
+                    return acc;
+                  },
+                  []
+                ),
+              standardized_report:
+                accreditationData.data?.standardized_report.reduce<AntdFile[]>(
+                  (acc, record) => {
+                    acc.push({
+                      uid: record?.id.toString(),
+                      name: record.original_name,
+                      fileName: record.original_name,
+                      status: "done",
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${
+                        record.physical_path
+                      }`,
+                      response: "done",
+                      size: record.file_size,
+                    });
+                    return acc;
+                  },
+                  []
+                ),
+              year_end_report: accreditationData.data?.year_end_report.reduce<
+                AntdFile[]
+              >((acc, record) => {
                 acc.push({
                   uid: record?.id.toString(),
                   name: record.original_name,
                   fileName: record.original_name,
                   status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
+                  url: `${import.meta.env.VITE_FILE_GET_URL}${
+                    record.physical_path
+                  }`,
                   response: "done",
-                  size: record.file_size
-                })
-                return acc
+                  size: record.file_size,
+                });
+                return acc;
               }, []),
-              conclusion_of_security: accreditationData.data?.conclusion_of_security.reduce<AntdFile[]>((acc, record) => {
+              activity_report: accreditationData.data?.activity_report.reduce<
+                AntdFile[]
+              >((acc, record) => {
                 acc.push({
                   uid: record?.id.toString(),
                   name: record.original_name,
                   fileName: record.original_name,
                   status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
+                  url: `${import.meta.env.VITE_FILE_GET_URL}${
+                    record.physical_path
+                  }`,
                   response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              financial_statement: accreditationData.data?.financial_statement.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              further_improvement_plan: accreditationData.data?.further_improvement_plan.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              letter_of_request: accreditationData.data?.letter_of_request.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              resumes_of_employees: accreditationData.data?.resumes_of_employees.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              standardized_report: accreditationData.data?.standardized_report.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              year_end_report: accreditationData.data?.year_end_report.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
-              }, []),
-              activity_report: accreditationData.data?.activity_report.reduce<AntdFile[]>((acc, record) => {
-                acc.push({
-                  uid: record?.id.toString(),
-                  name: record.original_name,
-                  fileName: record.original_name,
-                  status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
-                  response: "done",
-                  size: record.file_size
-                })
-                return acc
+                  size: record.file_size,
+                });
+                return acc;
               }, []),
             }}
             title="Магадлан итгэмжлэх хүсэлтийн маягт"
@@ -287,7 +382,7 @@ const AccreditationUpdate: React.FC<any> = () => {
               render: ({ submit }) => {
                 return (
                   <div className="mt-5 float-right	">
-                    <div className="flex items-center gap-1" >
+                    <div className="flex items-center gap-1">
                       <Button
                         size="large"
                         type="primary"
@@ -296,13 +391,15 @@ const AccreditationUpdate: React.FC<any> = () => {
                         Түр хадгалах
                       </Button>
                     </div>
-                  </div >
+                  </div>
                 );
               },
             }}
           >
             <Card className="mt-5">
-              <span className="text-[20px] font-semibold">Магадлан итгэмжлэх хүсэлтийн маягт</span>
+              <span className="text-[20px] font-semibold">
+                Магадлан итгэмжлэх хүсэлтийн маягт
+              </span>
 
               <Row gutter={10} className="mt-5">
                 <Col span={12}>
@@ -320,7 +417,6 @@ const AccreditationUpdate: React.FC<any> = () => {
                     label="Ажилтан, албан хаагчдын дэлгэрэнгүй анкет"
                     extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
                   />
-
                 </Col>
                 <Col span={12}>
                   <UploadButton
@@ -377,7 +473,6 @@ const AccreditationUpdate: React.FC<any> = () => {
                     label="Санхүүгийн баталгаажсан тайлан"
                     extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
                   />
-
                 </Col>
                 <Col span={12}>
                   <UploadButton
@@ -398,10 +493,10 @@ const AccreditationUpdate: React.FC<any> = () => {
                 </Col>
               </Row>
             </Card>
-          </ProForm >
-        </>}
-    </div >
-
+          </ProForm>
+        </>
+      )}
+    </div>
   );
 };
 

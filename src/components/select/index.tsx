@@ -33,7 +33,6 @@ export const IProFormSelect = ({
   const [searchValue, setSearchValue] = useState<string | undefined>();
 
   const [total, setTotal] = useState(0);
-  console.log("fieldNameForLabelObject", fieldNameForLabelObject);
   const { loading: loadingInitial, run: initialRun } = useRequest(request, {
     manual: true,
     onError: (err) =>
@@ -61,8 +60,6 @@ export const IProFormSelect = ({
         label: x.fieldNameForLabelObject[fieldNameForLabel],
         value: x.id,
       }));
-      console.log("objectPreeze", objectPreeze);
-      // const nameOptions = res?.items?.map((el: any) => renderItem?.(el));
       const nameOptions = res?.items?.map((x: any) => ({
         label: x[fieldNameForLabel],
         value: x.id,

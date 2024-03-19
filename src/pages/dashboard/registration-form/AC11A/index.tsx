@@ -14,9 +14,10 @@ import AddressOfEnterprise from "./address-enterprise";
 import ContactPerson from "./contact-person";
 import ResponsibilityType from "./responsibility-type";
 
-const AC11A: React.FC<any> = ({ setCurrentAdd }) => {
+const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
+
   const createAC11A = useRequest(register_form.documentAC11A, {
     manual: true,
     onSuccess() {

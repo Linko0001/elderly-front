@@ -1,64 +1,96 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
 import { Button, Modal } from "antd";
-import PowerIcon from "assets/icons/powerpoint.svg";
+import { ITable } from "components/table";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaCheck } from "react-icons/fa";
+import { IoAddCircleOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import file from "service/file";
-import { Documents, Elderlys } from "service/requested/types";
+import { LaboratoryTest } from "service/requested/types";
 import { formatMB } from "utils/index";
+
 type DocumentsType = {
-  data?: Elderlys;
+  data?: LaboratoryTest[];
 };
 
 interface DocumentList {
   name?: String;
   size?: number;
   path?: String;
+  isHave?: any;
 }
 
-export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
+export const HealthDoc: React.FC<DocumentsType> = ({ data }) => {
   const [isFileOpen, setFileOpen] = useState<any | undefined>(undefined);
-  const documentList = data?.laboratory_tests?.map((value) => {
+
+  const documentList = data?.map((value) => {
     return {
       name: value?.laboratory_test?.name,
       size: value?.files[0]?.file_size,
       path: value?.files[0]?.physical_path,
+      isHave: value.files.length > 0,
     };
   });
 
   return (
     <div className="mt-5">
-      {documentList?.map((value, key) => {
-        return (
-          <div
-            key={key}
-            className="text-gray-700 p-4 flex items-center justify-between"
-            style={{ borderBottom: "1px solid #EAECF0" }}
-          >
-            <div className="flex gap-3 items-center">
-              <img src={PowerIcon} alt="power_point" />
-              <div className="flex flex-col gap-1">
-                <div className="font-bold text-base">{value?.name}</div>
-                <div>
-                  Хэмжээ
-                  <span className="font-bold ml-1">
-                    {formatMB(value?.size, 2)}
-                  </span>
-                </div>
+      <ITable<DocumentList>
+        scroll={false}
+        dataSource={documentList ?? []}
+        actionWidth={10}
+        hidePagination
+        columns={[
+          {
+            dataIndex: ["name"],
+            title: "Нэр",
+            align: "left",
+            render: (value, record) => (
+              <div className="flex flex-col justify-center">
+                <span
+                  className={`text-base font-bold flex text-center ${
+                    record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                  }`}
+                >
+                  {value || "-"}
+                </span>
+
+                <span className="font-normal text-sm text-gray-600">
+                  Хэмжээ :{" "}
+                  <span className="font-bold">{formatMB(record?.size, 2)}</span>
+                </span>
               </div>
-            </div>
+            ),
+          },
+          {
+            dataIndex: ["isHave"],
+            title: "Байгаа эсэх",
+            align: "start",
+            render: (value) => (
+              <div className="flex flex-col justify-center">
+                <span className="text-base text-[#344054] font-bold flex text-center">
+                  {value ? (
+                    <FaCheck size={14} color="green" className="ml-1" />
+                  ) : (
+                    <IoAddCircleOutline size={20} color="gray" />
+                  )}
+                </span>
+              </div>
+            ),
+          },
+        ]}
+        customActions={(record) => {
+          return (
             <div className="flex gap-2 items-center">
               <div className="p-4 cursor-pointer">
                 <AiOutlineEye
                   size={20}
                   className={" text-gray-700"}
-                  onClick={() => setFileOpen(value)}
+                  onClick={() => setFileOpen(record)}
                 />
               </div>
               <Link
-                to={file.fileToUrl(value?.path as string)}
+                to={file.fileToUrl(record?.path as string)}
                 className="p-4 cursor-pointer  text-gray-700"
                 target="blank"
                 download
@@ -71,9 +103,9 @@ export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
                 />
               </Link>
             </div>
-          </div>
-        );
-      })}
+          );
+        }}
+      />
       {isFileOpen && (
         <Modal
           title={

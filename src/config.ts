@@ -453,7 +453,7 @@ export const LANGUAGES = Object.freeze([
 export const ElderlyWaitStatus = {
   0: "No",
   4: "Waiting",
-  5: "Хүлээгдэж байгаа",
+  3: "Хүлээгдэж байгаа",
 };
 
 // transictions

@@ -173,7 +173,7 @@ const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
               buildings: getAC11B?.data?.buildings?.map((building) => {
                 return {
                   ...building,
-                  full_address: building?.full_address || "ss",
+                  full_address: building?.full_address,
                   date_of_construction: building?.date_of_construction,
                   area: {
                     ...building?.area,

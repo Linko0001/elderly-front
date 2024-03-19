@@ -5,11 +5,11 @@ import {
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Typography, notification } from "antd";
+import { Button, notification } from "antd";
 import { SectionContainer } from "components/index";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
-import { IoMdCheckmark } from "react-icons/io";
+import { MdAccessTime } from "react-icons/md";
 import requested from "service/requested";
 import { RequestItem } from "service/requested/types";
 
@@ -71,7 +71,7 @@ export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
                 type="primary"
                 onClick={waitRequest}
               >
-                <IoMdCheckmark color="#fff" size={13} className="mx-2" />
+                <MdAccessTime color="#fff" size={18} className="mx-2" />
                 Хүлээлэгт оруулах
               </Button>
             </div>

@@ -14,12 +14,13 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
 import { AC12TYPE } from "service/registration-form/types";
 
-const AC12: React.FC<any> = () => {
+const AC12: React.FC<any> = ({ setOnSendRequest }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
   const createAC12 = useRequest(register_form.documentAC12, {
     manual: true,
     onSuccess() {
+      setOnSendRequest(true);
       notification.success({
         message: "Амжилттай",
       });

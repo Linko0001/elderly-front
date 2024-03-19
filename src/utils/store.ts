@@ -25,6 +25,10 @@ const defualtAtom = {
 };
 
 export const atomWorkersForm = atom<FilterFormType>(defualtAtom);
+export const atomDeveloperPlan = atom<FilterFormType>(defualtAtom);
+export const atomElderlysWaitingForm = atom<FilterFormType>(defualtAtom);
+export const atomElderlysServicingForm = atom<FilterFormType>(defualtAtom);
+export const atomRequestedForm = atom<FilterFormType>(defualtAtom);
 export const atomTransictionAllForm = atom<FilterFormType>(defualtAtom);
 export const atomTransictionMovingForm = atom<FilterFormType>(defualtAtom);
 export const atomTransictionForceForm = atom<FilterFormType>(defualtAtom);

@@ -16,14 +16,24 @@ import { getColor } from "..";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 import { CreateService } from "../actions/create";
+import { useLocation, useParams } from "react-router-dom";
 
 const All = () => {
+  // const params = useLocation();
+  // console.log("params", params);
+  // const isModalOpen = params?.search?.includes("?openModal=true");
   const [form, setForm] = useAtom(atomTransictionAllForm);
   const [create, setCreate] = useState<boolean>(false);
   const [filter, setFilter] = useState<any>({
     page: 0,
     pageSize: 20,
   });
+
+  // useEffect(() => {
+  //   if (isModalOpen) {
+  //     setCreate(true);
+  //   }
+  // }, [isModalOpen]);
 
   const list = useRequest(transictions.list, {
     manual: true,
@@ -59,6 +69,7 @@ const All = () => {
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() => list.run({ ...form })}
             setCreate={setCreate}
+            addButtonName={"Нэмэх"}
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -77,6 +88,7 @@ const All = () => {
           />
         </div>
         <ITable<TransictiontypeList>
+          // createModalOpen={isModalOpen}
           scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}

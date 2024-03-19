@@ -26,6 +26,7 @@ export const CancelModal = ({
   ...rest
 }: PropsCancel) => {
   const formRef = useRef<ProFormInstance>();
+
   const cancelRequest = useRequest(requested.cancelRequest, {
     manual: true,
     onSuccess: () => {
@@ -85,7 +86,7 @@ export const CancelModal = ({
                   size={13}
                   className="mx-2"
                 />
-                Цуцлах
+                Татгалзах
               </Button>
             </div>
           );

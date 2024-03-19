@@ -1,16 +1,17 @@
 import { ModalForm, ProFormInstance } from "@ant-design/pro-form";
-import { useEffect, useRef, useState } from "react";
-import { ActionComponentProps } from "types";
+import { useRequest } from "ahooks";
+import { Button, notification } from "antd";
+import Badge from "components/badge";
 import LeftDetail from "components/detail-modal/left-detail";
 import RightDetail from "components/detail-modal/right-detail";
-import { Button, notification } from "antd";
-import { IoMdCheckmark, IoMdClose } from "react-icons/io";
-import Badge from "components/badge";
-import { Migration } from "./components/migration";
-import { CreatedDocument } from "./components/created-document";
-import { useRequest } from "ahooks";
+import { useEffect, useRef } from "react";
+import { IoMdClose } from "react-icons/io";
+import { MdAccessTime } from "react-icons/md";
 import requested from "service/requested";
-import { HealthConditionDocument } from "./components/health_condition";
+import { ActionComponentProps } from "types";
+import { Documents } from "./components/documents";
+import { Migration } from "./components/migration";
+import { LeftItemsDetail } from "components/left-modal";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const formRef = useRef<ProFormInstance>();
@@ -25,22 +26,6 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
         }),
     }
   );
-
-  // const khorooAPI = useRequest(() => Address.getKhoroo(list?.data?.khoroo_id), {
-  //   manual: true,
-  //   onError: (err) =>
-  //     notification.error({
-  //       message: err.message,
-  //     }),
-  // });
-
-  // const khorooAPIRun = khorooAPI.run;
-
-  // useEffect(() => {
-  //   if (rest.open && list?.data?.khoroo_id) {
-  //     khorooAPIRun();
-  //   }
-  // }, [rest?.open, list.data?.khoroo_id, khorooAPIRun]);
 
   useEffect(() => {
     if (rest.open) {
@@ -61,129 +46,16 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
     }
   }, [open]);
 
-  const detailPromt = [
-    {
-      name: "Ургийн овог:",
-      value: list?.data?.elderly.family_name,
-    },
-    {
-      name: "Регистрийн дугаар:",
-      value: list?.data?.elderly.rd,
-    },
-    {
-      name: "Нас:",
-      value: list?.data?.elderly.age,
-    },
-    {
-      name: "Хүйс:",
-      value: list?.data?.elderly.gender === 0 ? "Эрэгтэй" : "Эмэгтэй",
-    },
-    {
-      name: "Гэрлэлтийн байдал:",
-      value: list?.data?.elderly.marriage,
-    },
-    {
-      name: "Ам бүл",
-      value: list?.data?.elderly.family_count,
-    },
-    {
-      name: "Хүүхдийн тоо:",
-      value: list?.data?.elderly.children_count,
-    },
-    {
-      name: "Асруулж байгаа шалтгаан:",
-      value: list?.data?.elderly.reason,
-    },
-    {
-      name: "Хөгжлийн бэрхшээлтэй эсэх:",
-      value: list?.data?.elderly.is_disability ? "Тийм" : "Үгүй",
-    },
-    {
-      name: "Онош, ХЧА-ын хувь:",
-      value: list?.data?.elderly.disability_desc,
-    },
-    {
-      name: "Аймаг / Нийслэл:",
-      value: list?.data?.elderly?.address?.city?.name,
-    },
-    {
-      name: "Сум /Дүүрэг:",
-      value: list?.data?.elderly.address?.district?.name,
-    },
-    {
-      name: "Баг / Хороо:",
-      value: list?.data?.elderly?.address?.khoroo?.name,
-    },
-    {
-      name: "Гудамж / Хороолол:",
-      value: list?.data?.elderly?.address?.street,
-    },
-    {
-      name: "Хашаа / Хаалганы дугаар:",
-      value: list?.data?.elderly?.address?.description,
-    },
-  ];
-
   const rightItems = [
     {
       key: "1",
-      label: "Шилжилт хөдөлгөөн",
+      label: "Үйл явдал",
       children: <Migration data={list?.data?.elderly} />,
     },
     {
       key: "2",
-      label: "Бүрдүүлсэн бичиг баримт",
-      children: <CreatedDocument data={list?.data?.elderly} />,
-    },
-    {
-      key: "3",
-      label: "Эрүүл мэндийн байдал",
-      children: <HealthConditionDocument data={list?.data?.elderly} />,
-    },
-  ];
-
-  const leftitems = [
-    {
-      key: "1",
-      label: <div className="font-semibold text-base">Хувийн мэдээлэл</div>,
-      children: (
-        <div>
-          {detailPromt?.slice(0, 10)?.map((item, index) => {
-            return (
-              <div
-                key={index}
-                className="mb-4 pt-0 mt-0 w-full flex justify-between"
-              >
-                <div className="text-[#475467] mt-2 col-span-1 font-normal w-[60%] text-base">
-                  {item.name}
-                </div>
-                <div className="font-semibold  mt-2 w-[40%]">{item.value}</div>
-              </div>
-            );
-          })}
-        </div>
-      ),
-    },
-    {
-      key: "2",
-      label: <div className="font-semibold text-base">Оршин суугаа хаяг</div>,
-      children: (
-        <div>
-          {detailPromt?.slice(10, 15)?.map((item, index) => {
-            return (
-              <div
-                key={index}
-                className="mb-4 pt-0 mt-0 w-full flex justify-between"
-              >
-                <div className="text-[#475467] mt-2 col-span-1 font-normal w-[60%] text-base">
-                  {item.name}
-                </div>
-                <div className="font-semibold  mt-2 w-[40%]">{item.value}</div>
-              </div>
-            );
-          })}
-        </div>
-      ),
+      label: "Бичиг баримт",
+      children: <Documents data={list?.data?.elderly} />,
     },
   ];
 
@@ -197,7 +69,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
             {"Ажилтны дэлгэрэнгүй мэдээлэл"} {`(${rest.detail?.elderly?.rd})`}
           </div>
           <div>
-            <Badge title="Хүсэлт гаргасан" color="yellow" />
+            <Badge title="Хүлээгдэж байгаа" color="yellow" />
           </div>
         </div>
       }
@@ -233,20 +105,22 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                   <IoMdClose
                     accentHeight={11.67}
                     color="#fff"
-                    size={13}
+                    size={18}
                     className="mx-2"
                   />
-                  Цуцлах
+                  Татгалзах
                 </Button>
                 <Button
                   size="large"
                   className="w-1/2  bg-[#F79009] text-sm flex items-center justify-center"
                   type="primary"
+                  icon={
+                    <MdAccessTime size={18} color="#fff" className="ml-2" />
+                  }
                   onClick={() => {
                     rest.setWaitModal(rest.detail);
                   }}
                 >
-                  <IoMdCheckmark color="#fff" size={13} className="mx-2" />
                   Хүлээлэгт оруулах
                 </Button>
               </div>
@@ -257,12 +131,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
     >
       <div className="w-full flex gap-4">
         <div className="w-[35%]">
-          <LeftDetail
-            items={leftitems}
-            last_name={rest.detail?.elderly?.last_name}
-            first_name={rest.detail?.elderly?.first_name}
-            avatar={rest.detail?.elderly?.profile?.physical_path}
-          />
+          <LeftItemsDetail list={list} rest={rest} />
         </div>
         <div className="w-[65%]">
           <RightDetail items={rightItems} />

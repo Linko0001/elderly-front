@@ -8,12 +8,12 @@ import {
   ProFormText,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Col, Row, UploadFile, notification } from "antd";
+import { Avatar, Button, Col, Row, UploadFile, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
-import { IProFormSelect } from "components/select";
 import { FORM_ITEM_RULE } from "config";
+import { debounce } from "lodash";
 import moment from "moment";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmark } from "react-icons/io";
 import Address from "service/address";
@@ -27,6 +27,11 @@ type PropsApprove = ModalFormProps & {
   data?: ElderlyList;
   onFinish?: () => void;
 };
+
+interface SelectOption {
+  value: number;
+  label: React.ReactNode;
+}
 
 export const ApproveModal = ({
   onCancel,
@@ -69,6 +74,27 @@ export const ApproveModal = ({
         onFinish && onFinish();
     },
   });
+
+  const getWorkers = useRequest(workers.getWorkers, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  useEffect(() => {
+    getWorkers.run({ current: 1, pageSize: 20, status: 6 });
+  }, []);
+
+  const debouncedSearch = debounce((value) => {
+    getWorkers.run({
+      current: 1,
+      pageSize: 20,
+      status: 6,
+      query: value,
+    });
+  }, 1000);
 
   return (
     <ModalForm
@@ -173,25 +199,44 @@ export const ApproveModal = ({
     >
       <div className="bg-white rounded my-3">
         <SectionContainer label="Хүлээж авсан">
-          <IProFormSelect
+          <ProFormSelect
+            name={"received_employees"}
             label="Хүлээж авсан"
-            fieldNameForLabel="last_name"
-            name="received_employees"
-            request={workers.getWorkers}
-            placeholder={"Select Service"}
-            renderItem={(record: any) => ({
-              key: record?.id,
-              label: (
-                <div className="flex items-center gap-2">
-                  {record?.last_name.substring(0, 1)}.{record.first_name}
-                </div>
-              ),
-            })}
+            shouldUpdate
+            fieldProps={{
+              showSearch: true,
+              loading: getWorkers.loading,
+              filterOption: false,
+              onSearch: debouncedSearch,
+            }}
+            placeholder="Сонгох"
+            options={getWorkers?.data?.items.reduce<SelectOption[]>(
+              (acc, record) => {
+                acc.push({
+                  label: (
+                    <div className="flex gap-2 items-center">
+                      <Avatar
+                        shape="circle"
+                        size={"small"}
+                        src={file.fileToUrl(
+                          record.profile?.physical_path || "AS"
+                        )}
+                      />
+                      <span>{`${record?.last_name?.substring(0, 1)}. ${
+                        record?.first_name
+                      }`}</span>
+                    </div>
+                  ),
+                  value: record?.id,
+                });
+                return acc;
+              },
+              []
+            )}
           />
           <ProFormDatePicker
             name={"received_date"}
             label="Хүлээж авсан огноо"
-            // rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}
           />
           <Row gutter={[24, 24]}>
@@ -216,9 +261,6 @@ export const ApproveModal = ({
                 required={false}
                 name={"social_worker_situational"}
                 label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
-                // itemRender={items => (
-                //   retirm
-                // )}
               />
             </Col>
           </Row>
@@ -227,7 +269,7 @@ export const ApproveModal = ({
           </ProFormCheckbox>
           <ProFormText
             name={"received_document_items"}
-            // rules={FORM_ITEM_RULE()}
+            rules={FORM_ITEM_RULE()}
             label="Биетээр хүлээлгэж өгсөн бичиг баримт"
             placeholder="Сонгох"
             // className="custom-antd-selecter"
@@ -238,7 +280,7 @@ export const ApproveModal = ({
             <Col span={8}>
               <ProFormSelect
                 name={["delivered_person", "city_id"]}
-                // rules={FORM_ITEM_RULE()}
+                rules={FORM_ITEM_RULE()}
                 label="Аймаг / Нийслэл"
                 onChange={(val) => {
                   district.run(val);
@@ -257,7 +299,7 @@ export const ApproveModal = ({
             <Col span={8} className="w-full">
               <ProFormSelect
                 name={["delivered_person", "district_id"]}
-                // rules={FORM_ITEM_RULE()}
+                rules={FORM_ITEM_RULE()}
                 label="Сум / Дүүрэг"
                 onChange={(value) => {
                   khoroo.run(value);
@@ -273,7 +315,7 @@ export const ApproveModal = ({
             <Col span={8} className="w-full">
               <ProFormSelect
                 name={["delivered_person", "khoroo_id"]}
-                // rules={FORM_ITEM_RULE()}
+                rules={FORM_ITEM_RULE()}
                 label="Баг / Хороо"
                 placeholder="Баг / Хороо"
                 options={khoroo?.data?.map((item: any) => {
@@ -291,7 +333,7 @@ export const ApproveModal = ({
                 name={["delivered_person", "first_name"]}
                 placeholder={"Нэр оруулна уу"}
                 label={"Нэр"}
-                // rules={FORM_ITEM_RULE()}
+                rules={FORM_ITEM_RULE()}
               />
             </Col>
             <Col span={8} className="w-full">
@@ -299,7 +341,7 @@ export const ApproveModal = ({
                 name={["delivered_person", "position"]}
                 placeholder={"Албан тушаал"}
                 label={"Албан тушаал"}
-                // rules={FORM_ITEM_RULE()}
+                rules={FORM_ITEM_RULE()}
               />
             </Col>
             <Col span={8} className="w-full">

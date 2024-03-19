@@ -1,22 +1,6 @@
-import { UserOutlined } from "@ant-design/icons";
-import ProForm, {
-  ProFormCheckbox,
-  ProFormDatePicker,
-  ProFormInstance,
-  ProFormSelect,
-  ProFormText,
-} from "@ant-design/pro-form";
-import { useRequest } from "ahooks";
-import { Avatar, Col, Row, notification } from "antd";
-import { SectionContainer, UploadButton } from "components/index";
+import { ProFormInstance } from "@ant-design/pro-form";
 import { IModalForm } from "components/modal";
-import { IProFormSelect } from "components/select";
-import { FORM_ITEM_RULE, workersGenderArray } from "config";
-import { debounce } from "lodash";
-import { useEffect, useRef } from "react";
-import Address from "service/address";
-import careInformation from "service/care-information";
-import file from "service/file";
+import { useRef } from "react";
 import { TransictiontypeList } from "service/transictions/types";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";

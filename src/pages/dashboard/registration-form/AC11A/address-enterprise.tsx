@@ -39,6 +39,15 @@ const AddressOfEnterprise = ({
     }
   }, [detail]);
 
+  const cityId = formRef.current?.getFieldValue("city_id");
+
+  useEffect(() => {
+    if (cityId) {
+      district.run(cityId);
+      khoroo.run(formRef.current?.getFieldValue("district_id"));
+    }
+  }, [cityId]);
+
   return (
     <div className="h-full">
       <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">

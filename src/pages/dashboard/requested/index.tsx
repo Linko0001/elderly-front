@@ -12,13 +12,13 @@ import { MdAccessTime } from "react-icons/md";
 import file from "service/file";
 import requested from "service/requested";
 import { RequestItem } from "service/requested/types";
-import { atomWorkersForm } from "utils/store";
+import { atomRequestedForm } from "utils/store";
 import { DetailService } from "./actions/detail";
 import { CancelModal } from "./actions/modals/cancel";
 import { WaitModal } from "./actions/modals/wait";
 
 const DeceasedCitizensPage: React.FC = () => {
-  const [form, setForm] = useAtom(atomWorkersForm);
+  const [form, setForm] = useAtom(atomRequestedForm);
   const [closeAction, setCloseAction] = useState<RequestItem>();
   const [waitAction, setWaitAction] = useState<RequestItem>();
 
@@ -74,7 +74,7 @@ const DeceasedCitizensPage: React.FC = () => {
           />
         </div>
         <ITable<RequestItem>
-          scroll={{ x: 1600 }}
+          scroll={{ x: 1300 }}
           dataSource={list?.data?.items ?? []}
           total={list.data?.total}
           loading={list.loading}

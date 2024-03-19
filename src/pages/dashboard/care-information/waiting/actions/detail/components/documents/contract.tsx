@@ -1,16 +1,20 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
-import { Button, Modal, Tooltip } from "antd";
-import PowerIcon from "assets/icons/powerpoint.svg";
+import { ProFormRadio } from "@ant-design/pro-form";
+import { Button, Modal } from "antd";
 import { ITable } from "components/table";
 import { useAtom } from "jotai";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import {
+  FilterDocumentButton,
+  FilterDocumentline,
+} from "service/care-information/types";
 import file from "service/file";
-import { Documents, Elderlys } from "service/requested/types";
-import { formatMB } from "utils/index";
+import { Elderlys } from "service/requested/types";
 import { atomWorkersForm } from "utils/store";
+
 type DocumentsType = {
   data?: Elderlys;
 };
@@ -21,8 +25,9 @@ interface DocumentList {
   path?: String;
 }
 
-export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
+export const Documents: React.FC<DocumentsType> = ({ data }) => {
   const [isFileOpen, setFileOpen] = useState<any | undefined>(undefined);
+
   const documentList = [
     {
       name: "Асрамжийн газрын хөнгөлөлттэй эсэх лавлагаа",
@@ -95,56 +100,49 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
       path: data?.documents?.property_inquiry[0]?.physical_path,
     },
   ];
+
   const [form, setForm] = useAtom(atomWorkersForm);
+  const [tab, setTab] = useState<any>(FilterDocumentline.contract);
+
+  const DocumentButtons: FilterDocumentButton[] = [
+    {
+      value: FilterDocumentline.contract,
+      label: "Тушаал, шийдвэр, гэрээ",
+    },
+    {
+      value: FilterDocumentline.client_doc,
+      label: "Үйлчлүүлэгчийн бичиг баримт",
+    },
+    {
+      value: FilterDocumentline.health_doc,
+      label: "Эрүүл мэндтэй холбоотой бичиг баримт",
+    },
+  ];
+
   return (
     <div className="mt-5">
-      {/* {documentList?.map((value, key) => {
-        return (
-          <div
-            key={key}
-            className="text-gray-700 p-4 flex items-center justify-between"
-            style={{ borderBottom: "1px solid #EAECF0" }}
-          >
-            <div className="flex gap-3 items-center">
-              <img src={PowerIcon} alt="power_point" />
-              <div className="flex flex-col gap-1">
-                <div className="font-bold text-base">{value?.name}</div>
-                <div>
-                  Хэмжээ{" "}
-                  <span className="font-bold">{formatMB(value?.size, 2)}</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-2 items-center">
-              <div className="p-4 cursor-pointer">
-                <AiOutlineEye
-                  size={20}
-                  className={" text-gray-700"}
-                  onClick={() => setFileOpen(value)}
-                />
-              </div>
-              <Link
-                to={file.fileToUrl(value?.path as string)}
-                className="p-4 cursor-pointer  text-gray-700"
-                target="blank"
-                download
-              >
-                <CloudDownloadOutlined
-                  style={{
-                    fontSize: 20,
-                  }}
-                  rev={undefined}
-                />
-              </Link>
-            </div>
-          </div>
-        );
-      })} */}
+      <ProFormRadio.Group
+        name={"documentLine"}
+        radioType="button"
+        fieldProps={{
+          size: "large",
+          value: tab,
+          onChange: (e) => {
+            setTab(e.target.value);
+          },
+        }}
+        options={DocumentButtons?.map((el) => ({
+          ...el,
+          onChange: (e) => {
+            setTab(e);
+          },
+        }))}
+        initialValue={FilterDocumentline.contract}
+      />
       <ITable<DocumentList>
         scroll={false}
         dataSource={documentList ?? []}
         total={documentList.length}
-        // loading={}
         actionWidth={10}
         form={form}
         setForm={setForm}

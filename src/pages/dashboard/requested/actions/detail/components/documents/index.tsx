@@ -1,32 +1,17 @@
-import { CloudDownloadOutlined } from "@ant-design/icons";
 import { ProFormRadio } from "@ant-design/pro-form";
-import { Button, Modal } from "antd";
 import { IfCondition } from "components/condition";
-import { ITable } from "components/table";
-import { useAtom } from "jotai";
 import { useState } from "react";
-import { AiOutlineEye } from "react-icons/ai";
-import { FaArrowLeft } from "react-icons/fa";
-import { Link } from "react-router-dom";
 import {
   FilterDocumentButton,
   FilterDocumentline,
 } from "service/care-information/types";
-import file from "service/file";
 import { Elderlys } from "service/requested/types";
-import { atomWorkersForm } from "utils/store";
-import { ClientDoc } from "./client-doc";
-import { HealthDoc } from "./healt_doc";
+import { ClientDoc } from "./client_doc";
+import { HealthDoc } from "./health_doc";
 
 type DocumentsType = {
   data?: Elderlys;
 };
-
-interface DocumentList {
-  name?: String;
-  size?: number;
-  path?: String;
-}
 
 export const Documents: React.FC<DocumentsType> = ({ data }) => {
   const [tab, setTab] = useState<any>(FilterDocumentline.contract);

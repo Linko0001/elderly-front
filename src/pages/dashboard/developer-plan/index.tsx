@@ -2,18 +2,18 @@ import { useRequest } from "ahooks";
 import { Card, notification } from "antd";
 import { ExportButton, ITable } from "components/index";
 import InitTableHeader from "components/table-header";
+import { DevelopmentPlanOption } from "config";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import developerPlan from "service/developer-plan";
 import { PlanList } from "service/developer-plan/type";
 import { exportFromTable } from "utils/export";
-import { atomWorkersForm } from "utils/store";
+import { atomDeveloperPlan } from "utils/store";
 import { CreateForm } from "./action/create";
 import { EditForm } from "./action/edit";
-import { DevelopmentPlanOption } from "config";
 
 const DeveloperPlan: React.FC = () => {
-  const [form, setForm] = useAtom(atomWorkersForm);
+  const [form, setForm] = useAtom(atomDeveloperPlan);
   const [create, setCreate] = useState<boolean>(false);
 
   const list = useRequest(developerPlan.list, {
@@ -109,7 +109,7 @@ const DeveloperPlan: React.FC = () => {
               key: "duration",
               render: (value) => (
                 <span className="text-xs text-[#475467] font-normal">
-                  {DevelopmentPlanOption?.find(x => x.value === value)?.label}
+                  {DevelopmentPlanOption?.find((x) => x.value === value)?.label}
                 </span>
               ),
             },

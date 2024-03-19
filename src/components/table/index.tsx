@@ -43,8 +43,10 @@ type Props<T> = ProTableProps<T, any, any> & {
   setCloseModal?: (record: T) => void;
   setWaitModal?: (record: T) => void;
   setApproveModal?: (record: T) => void;
+  setTransictionModal?: (record: T) => void;
   actionWidth?: number;
   hidePagination?: boolean;
+  // createModalOpen?: boolean;
   // customListType? : (records) => void
 };
 
@@ -76,7 +78,9 @@ export const ITable = <T extends {}>({
   setCloseModal,
   setWaitModal,
   setApproveModal,
+  setTransictionModal,
   actionWidth,
+  // createModalOpen,
   ...rest
 }: Props<T>) => {
   // const [pageData, setPageData] = useState<{ page: number; limit: number }>({
@@ -254,6 +258,7 @@ export const ITable = <T extends {}>({
           setCloseModal={setCloseModal}
           setWaitModal={setWaitModal}
           setApproveModal={setApproveModal}
+          setTransictionModal={setTransictionModal}
           open={!!detail}
           detail={detail}
           onCancel={() => setDetail(undefined)}

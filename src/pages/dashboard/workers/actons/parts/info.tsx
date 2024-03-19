@@ -57,6 +57,7 @@ export const Info = () => {
     <SectionContainer>
       <div id={"profile_id"}>
         <ProFormUploadButton
+          max={1}
           fieldProps={{
             beforeUpload: (file) => false,
             listType: "picture-card",

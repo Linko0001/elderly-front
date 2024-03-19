@@ -7,6 +7,8 @@ import { WorkerList } from "service/workers/type";
 import { Info } from "./parts/info";
 import workers from "service/workers";
 import file from "service/file";
+import { useRequest } from "ahooks";
+import { notification } from "antd";
 
 export const UpdateService = ({
   onCancel,
@@ -36,6 +38,7 @@ export const UpdateService = ({
         profile_id: [
           {
             url: file.fileToUrl(detail?.profile.physical_path as string),
+            id: detail?.profile.id as any,
             name: detail?.profile.original_name,
           },
         ],
@@ -43,6 +46,13 @@ export const UpdateService = ({
     }
   }, [open]);
 
+  const upload = useRequest(file.upload, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
   return (
     <IModalForm
       open={open}
@@ -55,13 +65,31 @@ export const UpdateService = ({
         onCancel,
       }}
       onRequest={async (values) => {
-        return workers.updateWorkers(
-          {
-            ...values,
-            birth_date: dayjs(values.birth_date).toDate(),
-          },
-          detail?.id || 0
-        );
+        console.log(values, "values");
+        if (!!values && values?.profile_id[0]?.uid.includes("rc-upload")) {
+          if (values.profile_id && values.profile_id.length > 0) {
+            values.profile_id = await upload
+              .runAsync({
+                file: values.profile_id[0].originFileObj,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          const profile_id = detail?.profile_id[0]?.id
+            ? detail?.profile_id[0]?.id
+            : values.profile_id[0];
+          if (
+            await workers.updateWorkers(
+              {
+                ...values,
+                profile_id: profile_id,
+                birth_date: dayjs(values.birth_date).toDate(),
+              },
+              detail?.id || 0
+            )
+          ) {
+            return true;
+          }
+        }
       }}
       onSuccess={onFinish}
     >

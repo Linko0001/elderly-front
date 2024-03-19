@@ -22,7 +22,7 @@ export interface WorkerList {
   id: number;
   created_at: string;
   updated_at: string;
-  profile_id: number;
+  profile_id: any;
   profile: Profile;
   family_name: string;
   rd: string;
