@@ -26,6 +26,11 @@ namespace workers {
     http.del<SuccessResponse>(`/carecenter/employee/${id}`, {
       hasAuth: true,
     });
+  export const choisenCareCentersWorkers = (body: any) =>
+    http.post<WorkerList[]>(`/carecenter/care_center/employees`, {
+      hasAuth: true,
+      body,
+    });
 }
 
 export default workers;

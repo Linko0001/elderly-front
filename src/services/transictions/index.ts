@@ -30,6 +30,11 @@ namespace transictions {
     http.del<SuccessResponse>(`/ministry/developer_plan/${id}`, {
       hasAuth: true,
     });
+  export const CreateTransictions = (body: any) =>
+    http.post<SuccessResponse>("/carecenter/movement", {
+      hasAuth: true,
+      body,
+    });
 }
 
 export default transictions;

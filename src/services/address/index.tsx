@@ -1,5 +1,5 @@
 import http from "..";
-import { ResponseType } from "./type";
+import { AllCareCentersType, ResponseType } from "./type";
 namespace Address {
   export const city = () =>
     http.get<ResponseType[]>("/public/address/city", {
@@ -12,6 +12,11 @@ namespace Address {
   export const khoroo = (id: any) =>
     http.get<ResponseType[]>(`/public/address/khoroo/${id}`, {
       hasAuth: true,
+    });
+  export const AllCareCenters = (body: any) =>
+    http.get<AllCareCentersType[]>("/carecenter/care_center/active/all", {
+      hasAuth: true,
+      body,
     });
 }
 

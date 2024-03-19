@@ -31,7 +31,7 @@ const Moving = () => {
     list.run({
       ...form,
       ...values,
-      movement_type: 11,
+      movement_type: 11, // Өөр асрамж руу шилжсэн үед movement type Ийг 11 болгож хүсэлт дуудна
     });
   };
 

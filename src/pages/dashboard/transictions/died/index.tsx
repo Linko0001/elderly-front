@@ -31,7 +31,7 @@ const Died = () => {
     list.run({
       ...form,
       ...values,
-      movement_type: 14,
+      movement_type: 14, // Нас барсан  үед movement type Ийг 14 болгож хүсэлт дуудна
     });
   };
 

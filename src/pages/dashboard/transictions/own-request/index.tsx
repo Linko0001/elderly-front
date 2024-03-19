@@ -30,7 +30,7 @@ const OwnRequest = () => {
     list.run({
       ...form,
       ...values,
-      movement_type: 12,
+      movement_type: 12, // Өөрийн хүсэлтээр гарсан үед movement type Ийг 12 болгож хүсэлт дуудна
     });
   };
 
@@ -44,6 +44,7 @@ const OwnRequest = () => {
         <InitTableHeader
           customHeaderTitle="Өөрийн хүсэлтээр гарсан асруулагчдийн жагсаалт"
           searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+          hideCreate
           refresh={() =>
             list.run({
               ...form,

@@ -4,11 +4,35 @@ import { useRef } from "react";
 import { TransictiontypeList } from "service/transictions/types";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import { useRequest } from "ahooks";
+import file from "service/file";
+import { notification } from "antd";
+import { UploadFile } from "antd/lib";
+import transictions from "service/transictions";
+import dayjs from "dayjs";
+import moment from "moment";
 
 export const CreateService = ({
   ...rest
 }: ActionComponentProps<TransictiontypeList>) => {
   const formRef = useRef<ProFormInstance>();
+  const uploadMulti = useRequest(file.uploads, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const CreateTransictions = useRequest(transictions.CreateTransictions, {
+    manual: true,
+    onError: (err) => {
+      notification.error({
+        message: err.message,
+      });
+    },
+  });
+
   return (
     <IModalForm
       open={rest.open}
@@ -23,58 +47,28 @@ export const CreateService = ({
       cancelText={"Болих"}
       okText={"Бүртгэх"}
       className="px-3"
-      onRequest={async (_values) => {
-        // if (!!data) {
-        //   if (
-        //     values.three_way_contract &&
-        //     values.three_way_contract.length > 0
-        //   ) {
-        //     values.three_way_contract = await uploadMulti
-        //       .runAsync({
-        //         names: values.jewelry_registry?.map(
-        //           (el: UploadFile) => el?.name
-        //         ),
-        //         files: values.jewelry_registry,
-        //       })
-        //       .then((el: any) => el.map((el: any) => el.id));
-        //   }
-        //   if (values.jewelry_registry && values.jewelry_registry.length > 0) {
-        //     values.jewelry_registry = await uploadMulti
-        //       .runAsync({
-        //         names: values.jewelry_registry?.map(
-        //           (el: UploadFile) => el?.name
-        //         ),
-        //         files: values.jewelry_registry,
-        //       })
-        //       .then((el: any) => el.map((el: any) => el.id));
-        //   }
-        //   if (
-        //     values.social_worker_situational &&
-        //     values.social_worker_situational.length > 0
-        //   ) {
-        //     values.social_worker_situational = await uploadMulti
-        //       .runAsync({
-        //         names: values.social_worker_situational?.map(
-        //           (el: UploadFile) => el?.name
-        //         ),
-        //         files: values.social_worker_situational,
-        //       })
-        //       .then((el: any) => el.map((el: any) => el.id));
-        //   }
-        //   if (
-        //     await approveRequest.runAsync(data.id, {
-        //       ...values,
-        //       three_way_contract: values.three_way_contract,
-        //       jewelry_registry: values.jewelry_registry,
-        //       received_date: moment(values.received_date).toDate(),
-        //       social_worker_situational: values.social_worker_situational,
-        //       status: 6,
-        //     })
-        //   ) {
-        //     return true;
-        //   }
-        // }
-        return false;
+      onRequest={async (values) => {
+        if (!!values) {
+          console.log(values, "valuessd");
+          if (values.protocols && values.protocols.length > 0) {
+            values.protocols = await uploadMulti
+              .runAsync({
+                names: values.protocols?.map((el: UploadFile) => el?.name),
+                files: values.protocols,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
+            await CreateTransictions.runAsync({
+              ...values,
+              protocols: values.protocols,
+              out_date: moment(values.date).toDate(),
+              // out_date: dayjs(values.out_date).format("YYYY-MM-DD"),
+            })
+          ) {
+            return true;
+          }
+        }
       }}
       onSuccess={rest.onFinish}
     >

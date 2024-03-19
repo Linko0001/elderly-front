@@ -84,14 +84,13 @@ export const ApproveModal = ({
   });
 
   useEffect(() => {
-    getWorkers.run({ current: 1, pageSize: 20, status: 6 });
+    getWorkers.run({ current: 1, pageSize: 20 });
   }, []);
 
   const debouncedSearch = debounce((value) => {
     getWorkers.run({
       current: 1,
       pageSize: 20,
-      status: 6,
       query: value,
     });
   }, 1000);

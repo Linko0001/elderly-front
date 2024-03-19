@@ -22,6 +22,7 @@ import { useEffect, useRef, useState } from "react";
 import Address from "service/address";
 import careInformation from "service/care-information";
 import file from "service/file";
+import workers from "service/workers";
 
 interface SelectOption {
   value: number;
@@ -41,6 +42,22 @@ export const Info = ({}) => {
     manual: true,
   });
 
+  const allCareCenters = useRequest(Address.AllCareCenters, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const choisonCentersEmployes = useRequest(workers.choisenCareCentersWorkers, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   const elderies = useRequest(careInformation.getElderlyList, {
     manual: true,
     onError: (err) =>
@@ -49,16 +66,48 @@ export const Info = ({}) => {
       }),
   });
 
+  const getWorkers = useRequest(workers.getWorkers, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   useEffect(() => {
-    elderies.run({ current: 1, pageSize: 20, status: 6 });
+    elderies.run({ current: 1, pageSize: 20, status: 6 }); // Идвэхтэй үйлчлүүлэгчийн жагсаалтийг авахдаа status ийг 6 болгож дуудна
+    getWorkers.run({ current: 1, pageSize: 20 });
+    allCareCenters.run({});
   }, []);
 
-  const debouncedSearch = debounce((value) => {
+  const debouncedSearchElderlies = debounce((value) => {
     elderies.run({
       current: 1,
       pageSize: 20,
       status: 6,
       query: value,
+    });
+  }, 1000);
+
+  const debouncedSearchWorkers = debounce((value) => {
+    getWorkers.run({
+      current: 1,
+      pageSize: 20,
+      query: value,
+    });
+  }, 1000);
+
+  const debouncedSearchAllCareCenter = debounce((value) => {
+    allCareCenters.run({
+      query: value,
+    });
+  }, 1000);
+
+  const [choisenCareCenter, setChoisenCareCenter] = useState<number>(0);
+  const debouncedChoisenWorkers = debounce((value) => {
+    choisonCentersEmployes.run({
+      query: value,
+      car_center_id: choisenCareCenter,
     });
   }, 1000);
 
@@ -77,8 +126,9 @@ export const Info = ({}) => {
                     showSearch: true,
                     loading: elderies.loading,
                     filterOption: false,
-                    onSearch: debouncedSearch,
+                    onSearch: debouncedSearchElderlies,
                   }}
+                  required
                   placeholder="Сонгох"
                   options={elderies?.data?.items.reduce<SelectOption[]>(
                     (acc, record) => {
@@ -103,189 +153,245 @@ export const Info = ({}) => {
                   )}
                 />
                 <ProFormSelect
-                  name={"gender"}
+                  name={"movement_type"}
                   shouldUpdate
                   options={TransictionsStatusArray.map((el) => ({ ...el }))}
                   rules={FORM_ITEM_RULE()}
                   label="Шийдвэрийн төрөл"
+                  initialValue={TransictionsStatusArray[0].value}
                 />
-                {form.getFieldValue("gender") === 11 && (
+                {form.getFieldValue("movement_type") === 11 && (
                   <>
-                    <ProFormText
-                      name={"elderly_id"}
+                    <ProFormSelect
+                      name={"toCareCenterID"}
                       label="Асрамжийн газар"
-                      placeholder="Ховд аймгийн асрамжийн газар"
+                      shouldUpdate
+                      fieldProps={{
+                        showSearch: true,
+                        loading: elderies.loading,
+                        filterOption: false,
+                        onSearch: debouncedSearchAllCareCenter,
+                        onChange: (value: number, optionLabelProp) => {
+                          choisonCentersEmployes.run({ car_center_id: value });
+                          setChoisenCareCenter(value);
+                        },
+                      }}
+                      required
+                      placeholder="Сонгох"
+                      options={allCareCenters?.data?.reduce<SelectOption[]>(
+                        (acc, record) => {
+                          acc.push({
+                            label: (
+                              <div className="flex gap-2 items-center">
+                                <Avatar
+                                  size={"small"}
+                                  src={file.fileToUrl(
+                                    record.logo?.physical_path || "AS"
+                                  )}
+                                />
+                                <span>{record.organization_name}</span>
+                              </div>
+                            ),
+                            value: record.id,
+                          });
+                          return acc;
+                        },
+                        []
+                      )}
                     />
                     <ProFormText
-                      name={"number"}
+                      name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
                     />
                     <ProFormDatePicker
-                      name={"received_date"}
+                      name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
                     />
                     <UploadButton
                       required={false}
-                      name={"three_way_contract"}
+                      name={"protocols"}
                       label="Файл хавсаргах"
                     />
                     <ProFormTextArea
-                      name={"number"}
+                      name={"description"}
                       label="Шилжих шалтгаан"
                       placeholder="Шилжих болсон шалтгаан"
                     />
                     <h1 className="text-[#1D2939] text-lg ">
                       Хүлээлгэж өгсөн
-                      <span className="text-gray-500 ">
-                        ( Батсүмбэр асрамжийн газар)
-                      </span>
+                      {/* <span className="text-gray-500 ">
+                        (Батсүмбэр асрамжийн газар)
+                      </span> */}
                     </h1>
                     <ProFormSelect
-                      name={"elderly_id"}
+                      name={"delivered_employees"}
                       label="Албан тушаалтнууд"
                       shouldUpdate
+                      rules={FORM_ITEM_RULE()}
+                      mode="multiple"
                       fieldProps={{
                         showSearch: true,
-                        loading: elderies.loading,
+                        loading: getWorkers.loading,
                         filterOption: false,
-                        onSearch: debouncedSearch,
+                        onSearch: debouncedSearchWorkers,
                       }}
                       placeholder="Сонгох"
-                      options={elderies?.data?.items.reduce<SelectOption[]>(
+                      options={getWorkers?.data?.items.reduce<SelectOption[]>(
                         (acc, record) => {
                           acc.push({
                             label: (
                               <div className="flex gap-2 items-center">
                                 <Avatar
+                                  shape="circle"
                                   size={"small"}
-                                  icon={<UserOutlined rev={undefined} />}
+                                  src={file.fileToUrl(
+                                    record.profile?.physical_path || "AS"
+                                  )}
                                 />
-                                <span>{`${record?.elderly?.last_name?.substring(
+                                <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.elderly?.first_name}`}</span>
+                                )}. ${record?.first_name}`}</span>
                               </div>
                             ),
-                            value: record.elderly?.id,
+                            value: record?.id,
                           });
                           return acc;
                         },
                         []
                       )}
                     />
+                    <h1 className="text-[#1D2939] text-lg ">
+                      Хүлээж авсан
+                      {/* <span className="text-gray-500 ">
+                        {form.getFieldValue("toCareCenterID")}
+                      </span> */}
+                    </h1>
                     <ProFormSelect
-                      name={"elderly_id"}
+                      name={"received_employees"}
                       label="Албан тушаалтнууд"
                       shouldUpdate
+                      mode="multiple"
+                      // rules={FORM_ITEM_RULE()}
                       fieldProps={{
                         showSearch: true,
-                        loading: elderies.loading,
+                        loading: choisonCentersEmployes.loading,
                         filterOption: false,
-                        onSearch: debouncedSearch,
+                        onSearch: debouncedChoisenWorkers,
                       }}
                       placeholder="Сонгох"
-                      options={elderies?.data?.items.reduce<SelectOption[]>(
-                        (acc, record) => {
-                          acc.push({
-                            label: (
-                              <div className="flex gap-2 items-center">
-                                <Avatar
-                                  size={"small"}
-                                  icon={<UserOutlined rev={undefined} />}
-                                />
-                                <span>{`${record?.elderly?.last_name?.substring(
-                                  0,
-                                  1
-                                )}. ${record?.elderly?.first_name}`}</span>
-                              </div>
-                            ),
-                            value: record.elderly?.id,
-                          });
-                          return acc;
-                        },
-                        []
-                      )}
+                      options={choisonCentersEmployes?.data?.reduce<
+                        SelectOption[]
+                      >((acc, record) => {
+                        acc.push({
+                          label: (
+                            <div className="flex gap-2 items-center">
+                              <Avatar
+                                size={"small"}
+                                icon={<UserOutlined rev={undefined} />}
+                              />
+                              <span>{`${record?.last_name?.substring(0, 1)}. ${
+                                record?.first_name
+                              }`}</span>
+                            </div>
+                          ),
+                          value: record.id,
+                        });
+                        return acc;
+                      }, [])}
                     />
                   </>
                 )}
-                {form.getFieldValue("gender") === 12 && (
+                {form.getFieldValue("movement_type") === 12 && (
                   <>
                     <ProFormText
-                      name={"number"}
+                      name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
                     />
                     <ProFormTextArea
-                      name={"number"}
+                      name={"description"}
                       label="Шалтгаан"
                       placeholder="Гарах болсон шалтгаан"
                     />
                     <ProFormDatePicker
-                      name={"received_date"}
+                      name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
                     />
                     <UploadButton
                       required={false}
-                      name={"three_way_contract"}
+                      name={"protocols"}
                       label="Файл хавсаргах"
                     />
 
                     <h1 className="text-[#1D2939] text-lg ">Хүлээлгэж авсан</h1>
                     <Row gutter={[24, 24]}>
                       <Col span={8}>
-                        {" "}
                         <ProFormText
-                          name={"number"}
+                          name={["received_person", "first_name"]}
                           label="Нэр"
                           placeholder="Нэр оруулна уу"
                         />
                       </Col>
                       <Col span={8}>
                         <ProFormText
-                          name={"number"}
+                          name={["received_person", "who"]}
                           label="Хэн болох"
                           placeholder="Хүүхэд"
                         />
                       </Col>
                       <Col span={8}>
-                        <ProFormDigit
-                          name={"number"}
+                        <ProFormText
+                          name={["received_person", "phone_number"]}
                           label="Холбоо барих утасны дугаар"
                           placeholder="94112725"
+                          rules={
+                            (FORM_ITEM_RULE(),
+                            [
+                              {
+                                pattern: /^[1-9]{1}[0-9]{7}$/g,
+                                message: "Энэ талбар утасны дугаар байх ёстой",
+                              },
+                            ])
+                          }
                         />
                       </Col>
                     </Row>
                     <h1 className="text-[#1D2939] text-lg ">Хүлээлгэж өгсөн</h1>
                     <ProFormSelect
-                      name={"elderly_id"}
+                      name={"delivered_employees"}
                       label="Албан тушаалтнууд"
                       shouldUpdate
+                      mode="multiple"
                       fieldProps={{
                         showSearch: true,
-                        loading: elderies.loading,
+                        loading: getWorkers.loading,
                         filterOption: false,
-                        onSearch: debouncedSearch,
+                        onSearch: debouncedSearchWorkers,
                       }}
                       placeholder="Сонгох"
-                      options={elderies?.data?.items.reduce<SelectOption[]>(
+                      options={getWorkers?.data?.items.reduce<SelectOption[]>(
                         (acc, record) => {
                           acc.push({
                             label: (
                               <div className="flex gap-2 items-center">
                                 <Avatar
+                                  shape="circle"
                                   size={"small"}
-                                  icon={<UserOutlined rev={undefined} />}
+                                  src={file.fileToUrl(
+                                    record.profile?.physical_path || "AS"
+                                  )}
                                 />
-                                <span>{`${record?.elderly?.last_name?.substring(
+                                <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.elderly?.first_name}`}</span>
+                                )}. ${record?.first_name}`}</span>
                               </div>
                             ),
-                            value: record.elderly?.id,
+                            value: record?.id,
                           });
                           return acc;
                         },
@@ -294,7 +400,7 @@ export const Info = ({}) => {
                     />
                   </>
                 )}
-                {form.getFieldValue("gender") === 13 && (
+                {form.getFieldValue("movement_type") === 13 && (
                   <>
                     <ProFormText
                       name={"number"}
@@ -314,7 +420,7 @@ export const Info = ({}) => {
                         showSearch: true,
                         loading: elderies.loading,
                         filterOption: false,
-                        onSearch: debouncedSearch,
+                        onSearch: debouncedChoisenWorkers,
                       }}
                       placeholder="Сонгох"
                       options={elderies?.data?.items.reduce<SelectOption[]>(
@@ -446,7 +552,7 @@ export const Info = ({}) => {
                         showSearch: true,
                         loading: elderies.loading,
                         filterOption: false,
-                        onSearch: debouncedSearch,
+                        onSearch: debouncedChoisenWorkers,
                       }}
                       placeholder="Сонгох"
                       options={elderies?.data?.items.reduce<SelectOption[]>(
@@ -473,7 +579,7 @@ export const Info = ({}) => {
                     />
                   </>
                 )}
-                {form.getFieldValue("gender") === 14 && (
+                {form.getFieldValue("movement_type") === 14 && (
                   <>
                     <ProFormText
                       name={"number"}

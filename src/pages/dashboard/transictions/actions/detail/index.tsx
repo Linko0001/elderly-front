@@ -2,19 +2,18 @@ import { ModalForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import Badge from "components/badge";
-import LeftDetail from "components/detail-modal/left-detail";
 import RightDetail from "components/detail-modal/right-detail";
+import { LeftItemsDetail } from "components/left-modal";
+import { TransictionsStatus } from "config";
 import { IoMdCheckmark } from "react-icons/io";
+import { TbSwitchHorizontal } from "react-icons/tb";
 import transictions from "service/transictions";
 import { ActionComponentProps } from "types";
+import { getColor } from "../..";
 import { CreatedDocument } from "./components/created-document";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
-import { getColor } from "../..";
-import { TransictionsStatus } from "config";
-import { TbSwitchHorizontal } from "react-icons/tb";
-import { LeftItemsDetail } from "components/left-modal";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(
@@ -115,7 +114,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                   className="text-sm flex items-center justify-center"
                   type="primary"
                   icon={<TbSwitchHorizontal size={15} />}
-                  onClick={() => rest.setApproveModal(rest.detail)}
+                  onClick={() => rest.setTransictionModal(rest?.detail)}
                 >
                   Шилжилт хөдөлгөөн хийх
                 </Button>

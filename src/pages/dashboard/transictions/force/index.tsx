@@ -31,7 +31,7 @@ const Force = () => {
     list.run({
       ...form,
       ...values,
-      movement_type: 13,
+      movement_type: 13, // Албапан гаргасан үед movement type Ийг 13 болгож хүсэлт дуудна
     });
   };
 
