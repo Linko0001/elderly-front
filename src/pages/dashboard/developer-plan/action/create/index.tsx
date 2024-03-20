@@ -16,12 +16,12 @@ export const CreateForm: React.FC<ActionComponentProps<PlanList>> = ({
       }}
       open={rest.open}
       title="Хөгжлийн төлөвлөгөө нэмэх"
-      okText="Бүртгэх"
-      cancelText="Болих"
+      okText="Нэмэх"
+      cancelText="Буцах"
       modalProps={{ onCancel: rest?.onCancel }}
       onSuccess={rest?.onFinish}
       initialValues={{
-        duration: 1
+        duration: 1,
       }}
     >
       <ProFormTextArea

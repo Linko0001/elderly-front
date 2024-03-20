@@ -89,7 +89,7 @@ export const AddNotes = ({
                 icon={<IoAddCircleOutline size={20} />}
                 onClick={cancelRequest}
               >
-                Бүртгэх
+                Нэмэх
               </Button>
             </div>
           );

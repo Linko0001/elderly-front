@@ -681,7 +681,16 @@ export const Info = ({}) => {
                         <ProFormText
                           name={["charity_work", "phone_number"]}
                           label="Холбоо барих утасны дугаар"
-                          placeholder="olivia@untitledui.com"
+                          placeholder="99122121"
+                          rules={
+                            (FORM_ITEM_RULE(),
+                            [
+                              {
+                                pattern: /^[1-9]{1}[0-9]{7}$/g,
+                                message: "Энэ талбар утасны дугаар байх ёстой",
+                              },
+                            ])
+                          }
                         />
                       </Col>
                     </Row>

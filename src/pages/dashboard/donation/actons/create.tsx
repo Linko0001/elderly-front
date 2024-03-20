@@ -24,8 +24,8 @@ export const CreateService = ({
       modalProps={{
         onCancel: rest.onCancel,
       }}
-      cancelText={"Болих"}
-      okText={"Бүртгэх"}
+      cancelText={"Буцах"}
+      okText={"Нэмэх"}
       onRequest={async (values) => {
         return donation.createDonation({
           ...values,

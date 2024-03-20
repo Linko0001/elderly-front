@@ -59,7 +59,7 @@ const OwnRequest = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e, movement_type: 12 });
             }}
             customHeaderTitle="Өөрийн хүсэлтээр гарсан асруулагчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "

@@ -56,7 +56,7 @@ const Servecing: FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e, status: 6 });
             }}
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             refresh={() => list.run({ ...form, status: 6, query: search })}

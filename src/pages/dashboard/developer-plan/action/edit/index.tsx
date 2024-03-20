@@ -35,7 +35,7 @@ export const EditForm = ({
       open={open}
       title="Хөгжлийн төлөвлөгөө засах"
       formRef={formRef}
-      cancelText={"Болих"}
+      cancelText={"Буцах"}
       okText={"Засах"}
       modalProps={{
         onCancel,

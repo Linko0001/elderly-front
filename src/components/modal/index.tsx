@@ -124,7 +124,7 @@ export const IModalForm = ({
                   icon={<IoAddCircleOutline size={20} />}
                   type="primary"
                 >
-                  {addButtonName || "Бүртгэх"}
+                  {addButtonName || "Нэмэх"}
                 </Button> */}
                 </div>
               </>
@@ -207,7 +207,7 @@ export const RemoveModal = ({
                 className="w-1/2 text-sm"
                 onClick={() => onCancel && onCancel()}
               >
-                Болих
+                Буцах
               </Button>
               <Button
                 size="large"

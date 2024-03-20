@@ -65,7 +65,7 @@ ActionComponentProps<any>) => {
       modalProps={{
         onCancel,
       }}
-      cancelText={"Болих"}
+      cancelText={"Буцах"}
       okText={"Засах"}
       onRequest={async (values) => {
         if (values.certifcateImages && !values.certifcateImages[0]?.isBefore) {

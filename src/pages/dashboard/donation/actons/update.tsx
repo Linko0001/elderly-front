@@ -32,7 +32,7 @@ export const UpdateService = ({
       open={open}
       title="Засах"
       formRef={formRef}
-      cancelText={"Болих"}
+      cancelText={"Буцах"}
       okText={"Засах"}
       modalProps={{
         onCancel,

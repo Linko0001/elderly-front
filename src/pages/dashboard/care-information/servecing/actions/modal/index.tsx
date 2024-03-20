@@ -80,7 +80,7 @@ export const TransictionAction = ({
                 icon={<FaArrowLeft size={12} />}
                 onClick={() => onCancel && onCancel()}
               >
-                Болих
+                Буцах
               </Button>
               <Button
                 size="large"
@@ -89,7 +89,7 @@ export const TransictionAction = ({
                 onClick={CreateTransictions}
               >
                 <IoMdAddCircleOutline size={18} />
-                Бүртгэх
+                Нэмэх
               </Button>
             </div>
           );

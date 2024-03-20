@@ -73,7 +73,7 @@ const DeceasedCitizensPage: React.FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e });
             }}
             customHeaderTitle="Ирсэн хүсэлтийн жагсаалт"
             hideCreate

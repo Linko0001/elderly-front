@@ -8,6 +8,7 @@ import {
 import { Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
+import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 interface InfoProps {
   data: DataProps[];

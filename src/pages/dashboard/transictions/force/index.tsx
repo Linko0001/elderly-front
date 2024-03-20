@@ -60,7 +60,7 @@ const Force = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e, movement_type: 13 });
             }}
             customHeaderTitle="Албадан гаргасан асруулагчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "

@@ -45,8 +45,8 @@ export const CreateService = ({
       modalProps={{
         onCancel: rest.onCancel,
       }}
-      cancelText={"Болих"}
-      okText={"Бүртгэх"}
+      cancelText={"Буцах"}
+      okText={"Нэмэх"}
       className="px-3"
       onRequest={async (values) => {
         if (!!values) {

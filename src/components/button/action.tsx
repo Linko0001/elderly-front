@@ -36,7 +36,7 @@ export const CreateButton = ({ addButtonName, ...rest }: PropsCreate) => {
       icon={<IoAddCircleOutline size={20} />}
       type="primary"
     >
-      {addButtonName || "Бүртгэх"}
+      {addButtonName || "Нэмэх"}
     </Button>
   );
 };

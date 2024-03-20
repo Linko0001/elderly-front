@@ -60,7 +60,7 @@ export const CreateService = ({
       modalProps={{
         onCancel: rest.onCancel,
       }}
-      cancelText={"Болих"}
+      cancelText={"Буцах"}
       okText={"Нэмэх"}
       onRequest={async (values) => {
         if (values.attachmentImages && !values.attachmentImages[0]?.isBefore) {

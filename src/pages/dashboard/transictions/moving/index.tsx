@@ -59,7 +59,7 @@ const Moving = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e, movement_type: 11 });
             }}
             customHeaderTitle="Асрамжийн газар хооронд шилжсэн  асруулагчдийн жагсаалт"
             refresh={() =>

@@ -59,7 +59,7 @@ const Waiting: FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e, status: 4 });
             }}
             toolbarItems={
               <div className="flex">

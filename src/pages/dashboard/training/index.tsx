@@ -5,12 +5,10 @@ import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
 import { exportFromTable } from "utils/export";
 import { UpdateService } from "./actions/update";
-import { DetailService } from "./actions/detail";
 import { CreateService } from "./actions/create";
 import InitTableHeader from "components/table-header";
 import { atomWorkersForm } from "utils/store";
 import training from "service/training";
-import { TrainingList } from "service/training/type";
 import dayjs from "dayjs";
 
 const TrainingPage: FC = () => {
@@ -56,7 +54,7 @@ const TrainingPage: FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e });
             }}
             customHeaderTitle="Ажилчдын сургалтанд хамрагдсан судалгаа"
             searchPlaceHolder="Овог, нэр , албан тушаал "

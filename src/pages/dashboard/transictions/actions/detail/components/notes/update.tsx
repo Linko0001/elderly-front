@@ -67,7 +67,7 @@ export const UpdateService = ({
     <IModalForm
       open={open}
       formRef={formRef}
-      cancelText={"Болих"}
+      cancelText={"Буцах"}
       okText={"Засах"}
       modalProps={{
         onCancel,

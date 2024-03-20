@@ -60,7 +60,7 @@ const Died = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, search: e });
+              searchRun.run({ ...form, query: e, movement_type: 14 });
             }}
             customHeaderTitle="Нас барсан асруулагчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
