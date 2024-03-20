@@ -13,10 +13,12 @@ import { exportFromTable } from "utils/export";
 import { atomElderlysWaitingForm } from "utils/store";
 import { DetailService } from "./actions/detail";
 import { ApproveModal } from "./modals/approve";
+import file from "service/file";
 
 const Waiting: FC = () => {
   const [form, setForm] = useAtom(atomElderlysWaitingForm);
   const [approveAction, setApproveAction] = useState<ElderlyList>();
+  const [search, setSearch] = useState<string>("");
   const list = useRequest(careInformation.getElderlyList, {
     manual: true,
     onError: (err) =>
@@ -28,6 +30,7 @@ const Waiting: FC = () => {
   const run = () => {
     list.run({
       ...form,
+      query: search,
       status: 4, // Хүлээгдэж байгаа үед status 6 гэж хүсэлт дуудаж байгаа
     });
   };
@@ -35,6 +38,13 @@ const Waiting: FC = () => {
   useEffect(() => {
     run();
   }, [form]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -48,8 +58,10 @@ const Waiting: FC = () => {
         <div className="p-4 pb-0">
           <InitTableHeader
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
-            refresh={() => list.run({ ...form, status: 6 })}
+            refresh={() => list.run({ ...form, status: 6, query: search })}
             hideCreate
+            search={search}
+            setSearch={setSearch}
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -78,17 +90,27 @@ const Waiting: FC = () => {
           refresh={(values) => list.run({ ...form, ...values })}
           columns={[
             {
-              dataIndex: ["elderly", "profile", "physical_path"],
+              dataIndex: "received_employees",
               title: "",
               align: "center",
               width: 40,
-              render: (_, record) => (
-                <Avatar
-                  shape="circle"
-                  size={25}
-                  icon={<UserOutlined rev={undefined} />}
-                />
-              ),
+              renderText(text, record) {
+                return record?.elderly?.profile ? (
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    src={file.fileToUrl(
+                      record?.elderly?.profile?.physical_path || "AS"
+                    )}
+                  />
+                ) : (
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    icon={<UserOutlined rev={undefined} />}
+                  />
+                );
+              },
             },
             {
               dataIndex: ["elderly", "family_name"],
@@ -96,7 +118,7 @@ const Waiting: FC = () => {
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {value || "-"}
                   </span>
                 </div>
@@ -107,7 +129,7 @@ const Waiting: FC = () => {
               title: "Овог",
               align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -116,7 +138,7 @@ const Waiting: FC = () => {
               dataIndex: ["elderly", "first_name"],
               title: "Нэр",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -125,7 +147,7 @@ const Waiting: FC = () => {
               dataIndex: ["elderly", "rd"],
               title: "Регистрийн дугаар",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -135,7 +157,7 @@ const Waiting: FC = () => {
               title: "Нас",
               width: 50,
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -146,7 +168,7 @@ const Waiting: FC = () => {
               align: "center",
               width: 50,
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
                 </span>
               ),
@@ -155,7 +177,7 @@ const Waiting: FC = () => {
               dataIndex: ["elderly", "birth_date"],
               title: "Төрсөн огноо",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {dayjs(record?.elderly?.updated_at).format("YYYY-MM-DD")}
                 </span>
               ),
@@ -164,7 +186,7 @@ const Waiting: FC = () => {
               dataIndex: ["elderly", "education"],
               title: "Боловсрол",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),

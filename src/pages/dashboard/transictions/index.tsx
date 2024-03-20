@@ -10,7 +10,6 @@ import Died from "./died";
 import Force from "./force";
 import Moving from "./moving";
 import OwnRequest from "./own-request";
-import { useParams } from "react-router-dom";
 
 const TransictionsPage = () => {
   const [tab, setTab] = useState<any>(FilterTransictionsline.All);

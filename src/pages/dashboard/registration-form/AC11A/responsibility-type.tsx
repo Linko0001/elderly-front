@@ -5,12 +5,14 @@ import {
 } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
+import dayjs from "dayjs";
 
 const ResponsibilityType = () => {
   return (
     <div>
       <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8] ">
         <ProFormDatePicker
+          initialValue={dayjs().format("YYYY-MM-DD")}
           label={"Асрамжид ирсэн огноо"}
           name={"start_date"}
           rules={FORM_ITEM_RULE()}

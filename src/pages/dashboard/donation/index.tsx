@@ -85,7 +85,7 @@ const DonationPage: FC = () => {
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {value || "-"}
                   </span>
                 </div>
@@ -97,7 +97,7 @@ const DonationPage: FC = () => {
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {value || "-"}
                   </span>
                 </div>
@@ -108,7 +108,7 @@ const DonationPage: FC = () => {
               title: "Үнийн дүн",
               align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {moneyFormat(Number(value)) + " ₮" || "-"}
                 </span>
               ),
@@ -117,7 +117,7 @@ const DonationPage: FC = () => {
               dataIndex: "description",
               title: "Тайлбар",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),

@@ -7,10 +7,13 @@ import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
-import { IoMdAddCircleOutline, IoMdClose } from "react-icons/io";
+import { IoMdAddCircleOutline } from "react-icons/io";
 import { ElderlyList } from "service/care-information/types";
-import requested from "service/requested";
+import transictions from "service/transictions";
 import { Info } from "./parts/info";
+import moment from "moment";
+import { UploadFile } from "antd/lib";
+import file from "service/file";
 
 type PropsCancel = ModalFormProps & {
   onCancel: () => void;
@@ -24,22 +27,30 @@ export const TransictionAction = ({
   ...rest
 }: PropsCancel) => {
   const formRef = useRef<ProFormInstance>();
-  const cancelRequest = useRequest(requested.cancelRequest, {
+  const uploadMulti = useRequest(file.uploads, {
     manual: true,
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      }),
-        onFinish && onFinish();
-    },
-
-    onError: (err) => {
+    onError: (err) =>
       notification.error({
         message: err.message,
       }),
-        onFinish && onFinish();
+  });
+  const CreateTransictions = useRequest(transictions.CreateTransictions, {
+    onSuccess: () => {
+      notification.success({
+        message: "Амжилттай",
+      });
+      onFinish && onFinish();
+    },
+    manual: true,
+    onError: (err) => {
+      notification.error({
+        message: err.message,
+      });
+      onFinish && onFinish();
     },
   });
+
+  // const initialElderly =
   return (
     <ModalForm
       {...rest}
@@ -53,9 +64,14 @@ export const TransictionAction = ({
       title="Шилжилт хөдөлгөөн бүртгэх"
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
+      initialValues={{
+        elderly_id: `${data?.elderly?.last_name.substring(0, 1)}. ${
+          data?.elderly?.first_name
+        }`,
+      }}
       open={!!data}
       submitter={{
-        render: ({ submit: cancelRequest }) => {
+        render: ({ submit: CreateTransictions }) => {
           return (
             <div className="flex justify-between w-full rounded-xl">
               <Button
@@ -70,7 +86,7 @@ export const TransictionAction = ({
                 size="large"
                 className="w-1/2 text-sm flex items-center gap-2 justify-center"
                 type="primary"
-                onClick={cancelRequest}
+                onClick={CreateTransictions}
               >
                 <IoMdAddCircleOutline size={18} />
                 Бүртгэх
@@ -80,17 +96,56 @@ export const TransictionAction = ({
         },
       }}
       onFinish={async (values) => {
-        if (
-          !!data &&
-          (await cancelRequest.runAsync(data.id, { ...values, status: 7 }))
-        ) {
-          return true;
+        if (!!data && !!values) {
+          if (values.protocols && values.protocols.length > 0) {
+            values.protocols = await uploadMulti
+              .runAsync({
+                names: values.protocols?.map((el: UploadFile) => el?.name),
+                files: values.protocols,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (values.death_certificate && values.death_certificate.length > 0) {
+            values.death_certificate = await uploadMulti
+              .runAsync({
+                names: values.death_certificate?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.death_certificate,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
+            values.forensic_definition &&
+            values.forensic_definition.length > 0
+          ) {
+            values.forensic_definition = await uploadMulti
+              .runAsync({
+                names: values.forensic_definition?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.forensic_definition,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
+            await CreateTransictions.runAsync({
+              ...values,
+              protocols: values.protocols,
+              forensic_definition: values.forensic_definition,
+              death_certificate: values.death_certificate,
+              out_date: moment(values.out_date).toDate(),
+              death_date: moment(values.death_date).toDate(),
+              elderly_id: data?.elderly?.id,
+            })
+          ) {
+            return true;
+          }
         }
-        return false;
       }}
     >
       <div className="bg-white rounded my-3">
-        <Info />
+        {data && <Info data={data} />}
       </div>
     </ModalForm>
   );

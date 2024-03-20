@@ -14,6 +14,7 @@ import EditIcon from "assets/icons/featured-icon.svg";
 import FilesImage from "assets/icons/files.svg";
 import { FieldRequireMessage } from "config";
 import { Link } from "react-router-dom";
+import file from "service/file";
 import { formatKB } from "utils/index";
 type PropsDragger = ProFormUploadDraggerProps & {
   validator?: (value: any) => Promise<any>;
@@ -92,20 +93,22 @@ export const UploadButton = ({
         fieldProps={{
           beforeUpload: (_) => false,
           multiple: true,
-          itemRender: (originNode, file, fileList, actions) => {
+          itemRender: (originNode, fileOne, fileList, actions) => {
             return (
               <div className="flex justify-between items-center bg-[#E7EDEE] rounded-xl p-4 my-2">
                 <div className="flex gap-3 items-center justify-center">
                   <img src={FilesImage} alt="file image" />
                   <div className="flex flex-col">
-                    <p className="text-sm font-medium m-0 p-0">{file.name}</p>
+                    <p className="text-sm font-medium m-0 p-0">
+                      {fileOne.name}
+                    </p>
                     <p className="text-[#475467] font-normal text-sm p-0 m-0">
-                      {formatKB(file.size!, 1)}
+                      {formatKB(fileOne.size!, 1)}
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-row gap-1">
-                  <Link to={file.url || "#"} target="_blank">
+                  <Link to={file.fileToUrl(fileOne.name)} target="_blank">
                     <Button
                       icon={<EyeOutlined rev={undefined} />}
                       type="default"

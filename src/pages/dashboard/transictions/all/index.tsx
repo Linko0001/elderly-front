@@ -16,24 +16,15 @@ import { getColor } from "..";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 import { CreateService } from "../actions/create";
-import { useLocation, useParams } from "react-router-dom";
 
 const All = () => {
-  // const params = useLocation();
-  // console.log("params", params);
-  // const isModalOpen = params?.search?.includes("?openModal=true");
   const [form, setForm] = useAtom(atomTransictionAllForm);
   const [create, setCreate] = useState<boolean>(false);
+  const [search, setSearch] = useState<string>("");
   const [filter, setFilter] = useState<any>({
     page: 0,
     pageSize: 20,
   });
-
-  // useEffect(() => {
-  //   if (isModalOpen) {
-  //     setCreate(true);
-  //   }
-  // }, [isModalOpen]);
 
   const list = useRequest(transictions.list, {
     manual: true,
@@ -43,16 +34,23 @@ const All = () => {
       }),
   });
 
-  const run = (values?: any) => {
+  const run = () => {
     list.run({
       ...form,
-      ...values,
+      query: search,
     });
   };
 
   useEffect(() => {
     run();
   }, [form]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -65,6 +63,8 @@ const All = () => {
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
+            search={search}
+            setSearch={setSearch}
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() => list.run({ ...form })}
@@ -88,7 +88,6 @@ const All = () => {
           />
         </div>
         <ITable<TransictiontypeList>
-          // createModalOpen={isModalOpen}
           scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
@@ -103,22 +102,27 @@ const All = () => {
           setCreate={setCreate}
           columns={[
             {
-              dataIndex: ["elderly", "profile", "physical_path"],
+              dataIndex: "received_employees",
               title: "",
               align: "center",
-              width: 30,
-              render: (_, record) => (
-                // <Avatar
-                //   shape="circle"
-                //   size={25}
-                //   src={file.fileToUrl(record?.profile?.physical_path || "AS")}
-                // />
-                <Avatar
-                  shape="circle"
-                  size={25}
-                  icon={<UserOutlined rev={undefined} />}
-                />
-              ),
+              width: 40,
+              renderText(text, record) {
+                return record?.elderly?.profile ? (
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    src={file.fileToUrl(
+                      record?.elderly?.profile?.physical_path || "AS"
+                    )}
+                  />
+                ) : (
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    icon={<UserOutlined rev={undefined} />}
+                  />
+                );
+              },
             },
             {
               dataIndex: ["elderly", "family_name"],
@@ -126,7 +130,7 @@ const All = () => {
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {value || "-"}
                   </span>
                 </div>
@@ -137,7 +141,7 @@ const All = () => {
               title: "Нэр",
               align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -146,7 +150,7 @@ const All = () => {
               dataIndex: ["elderly", "rd"],
               title: "Регистрийн дугаар",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -156,7 +160,7 @@ const All = () => {
               title: "Нас",
               width: 50,
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -167,7 +171,7 @@ const All = () => {
               width: 50,
               align: "center",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
                 </span>
               ),
@@ -175,9 +179,9 @@ const All = () => {
             {
               dataIndex: ["elderly", "education"],
               title: "Боловсрол",
-              align: "center",
+              align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -185,9 +189,9 @@ const All = () => {
             {
               dataIndex: "movement_type",
               title: "Төрөл",
-              align: "center",
+              align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   <Tag color={getColor(value as number)}>
                     <span className="text-xs text-[#black] font-normal">
                       {
@@ -204,8 +208,9 @@ const All = () => {
               dataIndex: "unique_number",
               title: "Дугаар",
               align: "center",
+              width: 80,
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -213,9 +218,9 @@ const All = () => {
             {
               dataIndex: "received_employees",
               title: "Бүртгэсэн ажилтан",
-              align: "center",
+              align: "left",
               render: (value, record) => (
-                <div className="flex gap-2">
+                <div className="flex gap-2 items-center">
                   <Avatar
                     shape="circle"
                     size={25}
@@ -223,18 +228,18 @@ const All = () => {
                       record?.created_employee?.profile.physical_path || "AS"
                     )}
                   />
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {record?.created_employee?.first_name || "-"}
                   </span>
                 </div>
               ),
             },
             {
-              dataIndex: ["elderly", "updated_at"],
+              dataIndex: "created_at",
               title: "Бүртгэсэн огноо",
               align: "center",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
                 </span>
               ),

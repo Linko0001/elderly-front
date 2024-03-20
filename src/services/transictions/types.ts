@@ -1,3 +1,5 @@
+import { FileInterface } from "service/file/types";
+
 export enum FilterTransictionsline {
   All = "All",
   OwnRequest = "OwnRequest",
@@ -44,7 +46,6 @@ export interface FilterTransictionsButton {
 export interface TransictiontypeList {
   id: number;
   created_at: string;
-  profile: any;
   updated_at: string;
   care_center_id: number;
   elderly_id: number;
@@ -145,6 +146,7 @@ export interface Elderly {
   rd: string;
   gender: number;
   age: number;
+  profile: FileInterface;
   birth_date: string;
   is_disability: boolean;
   disability_desc: string;

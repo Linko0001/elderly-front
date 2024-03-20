@@ -15,7 +15,7 @@ import { EditForm } from "./action/edit";
 const DeveloperPlan: React.FC = () => {
   const [form, setForm] = useAtom(atomDeveloperPlan);
   const [create, setCreate] = useState<boolean>(false);
-
+  const [search, setSearch] = useState<string>("");
   const list = useRequest(developerPlan.list, {
     manual: true,
     onError: (err) =>
@@ -24,16 +24,24 @@ const DeveloperPlan: React.FC = () => {
       }),
   });
 
+  const run = () => {
+    list.run({
+      ...form,
+      query: search,
+    });
+  };
+
   useEffect(() => {
     run();
   }, [form]);
 
-  const run = (values?: any) => {
-    list.run({
-      ...form,
-      ...values,
-    });
-  };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run();
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [search]);
 
   return (
     <Card
@@ -42,6 +50,8 @@ const DeveloperPlan: React.FC = () => {
     >
       <div className="p-4">
         <InitTableHeader
+          search={search}
+          setSearch={setSearch}
           customHeaderTitle="Хөгжлийн төлөвлөгөө"
           hideSearch
           refresh={() => list.run({ ...form })}
@@ -78,7 +88,7 @@ const DeveloperPlan: React.FC = () => {
               dataIndex: "structure",
               key: "structure",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -88,7 +98,7 @@ const DeveloperPlan: React.FC = () => {
               dataIndex: "purpose",
               key: "purpose",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -98,7 +108,7 @@ const DeveloperPlan: React.FC = () => {
               dataIndex: "activity",
               key: "activity",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -108,7 +118,7 @@ const DeveloperPlan: React.FC = () => {
               dataIndex: "duration",
               key: "duration",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {DevelopmentPlanOption?.find((x) => x.value === value)?.label}
                 </span>
               ),

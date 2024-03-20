@@ -116,7 +116,7 @@ const AwardPage: FC = () => {
               dataIndex: "phone",
               title: "Ажилласан жил",
               render: (value: any) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value.phone || ""}
                 </span>
               ),
@@ -125,7 +125,7 @@ const AwardPage: FC = () => {
               dataIndex: "created_at",
               title: "Шагнуулсан огноо",
               render: (value: any) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {dayjs(value).format("YYYY-MM-DD")}
                 </span>
               ),
@@ -134,7 +134,7 @@ const AwardPage: FC = () => {
               dataIndex: "description",
               title: "Шагналын мэдээлэл",
               render: (value: any) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value}
                 </span>
               ),
@@ -143,7 +143,7 @@ const AwardPage: FC = () => {
             //   dataIndex: "phone",
             //   title: "Хавсралт",
             //   render: (value: any) => (
-            //     <span className="text-xs text-[#475467] font-normal">
+            //     <span className="text-sm text-[#475467] font-normal">
             //       {record.phone} -
             //     </span>
             //   ),

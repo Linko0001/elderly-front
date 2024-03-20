@@ -17,6 +17,7 @@ import { moneyFormat } from "utils/index";
 const WorkersPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
+  const [search, setSearch] = useState<string>("");
 
   const list = useRequest(workers.getWorkers, {
     manual: true,
@@ -30,10 +31,17 @@ const WorkersPage: FC = () => {
     run();
   }, [form]);
 
-  const run = (values?: any) => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run();
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  const run = () => {
     list.run({
       ...form,
-      ...values,
+      query: search,
     });
   };
 
@@ -52,7 +60,9 @@ const WorkersPage: FC = () => {
             customHeaderTitle="Ажилчдын жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             setCreate={setCreate}
-            refresh={() => list.run({ ...form })}
+            search={search}
+            setSearch={setSearch}
+            refresh={() => list.run({ ...form, query: search })}
             toolbarItems={
               <div className="flex">
                 <ExportButton
@@ -101,7 +111,7 @@ const WorkersPage: FC = () => {
               align: "left",
               render: (_, record) => (
                 <div className="flex gap-2">
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {record?.family_name}
                   </span>
                 </div>
@@ -113,7 +123,7 @@ const WorkersPage: FC = () => {
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {value || "-"}
                   </span>
                 </div>
@@ -124,7 +134,7 @@ const WorkersPage: FC = () => {
               title: "Нэр",
               align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -133,7 +143,7 @@ const WorkersPage: FC = () => {
               dataIndex: "rd",
               title: "Регистрийн дугаар",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -142,7 +152,7 @@ const WorkersPage: FC = () => {
               dataIndex: "birth_date",
               title: "Төрсөн огноо",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {dayjs(record.birth_date).format("YYYY-MM-DD")}
                 </span>
               ),
@@ -153,7 +163,7 @@ const WorkersPage: FC = () => {
               align: "center",
               width: 50,
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value === 0 ? "Эр" : "Эм"}
                 </span>
               ),
@@ -163,7 +173,7 @@ const WorkersPage: FC = () => {
               title: "Цахим хаяг",
               width: "150px",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -172,7 +182,7 @@ const WorkersPage: FC = () => {
               dataIndex: "phone",
               title: "Утасны дугаар",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -181,7 +191,7 @@ const WorkersPage: FC = () => {
               dataIndex: "position",
               title: "Албан тушаал",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -190,7 +200,7 @@ const WorkersPage: FC = () => {
             //   dataIndex: "email",
             //   title: "Ажилтны төрөл",
             //   render: (_, record) => (
-            //     <span className="text-xs text-[#475467] font-normal">
+            //     <span className="text-sm text-[#475467] font-normal">
             //       {record?.type || "-"}
             //     </span>
             //   ),
@@ -199,7 +209,7 @@ const WorkersPage: FC = () => {
             //   dataIndex: "email",
             //   title: "Ажилд орсон огноо",
             //   render: (_, record) => (
-            //     <span className="text-xs text-[#475467] font-normal">
+            //     <span className="text-sm text-[#475467] font-normal">
             //       {record?.type || "-"}
             //     </span>
             //   ),
@@ -208,7 +218,7 @@ const WorkersPage: FC = () => {
               dataIndex: "worker_year",
               title: "Ажилласан жил",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -218,7 +228,7 @@ const WorkersPage: FC = () => {
               title: "Нийт ажилласан жил",
               width: 120,
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -227,7 +237,7 @@ const WorkersPage: FC = () => {
               dataIndex: "salary",
               title: "Үндсэн цалин",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {moneyFormat(value as number) + " ₮" || "-"}
                 </span>
               ),
@@ -236,7 +246,7 @@ const WorkersPage: FC = () => {
             //   dataIndex: "phone",
             //   title: "Нэмэгдэл цалин",
             //   render: (_, record) => (
-            //     <span className="text-xs text-[#475467] font-normal">
+            //     <span className="text-sm text-[#475467] font-normal">
             //       {record?.year || "-"}
             //     </span>
             //   ),
@@ -246,7 +256,7 @@ const WorkersPage: FC = () => {
             //   title: "Нийгмийн даатгалын шимтгэл",
             //   width: 160,
             //   render: (_, record) => (
-            //     <span className="text-xs text-[#475467] font-normal">
+            //     <span className="text-sm text-[#475467] font-normal">
             //       {record?.year || "-"}
             //     </span>
             //   ),
@@ -255,7 +265,7 @@ const WorkersPage: FC = () => {
             //   dataIndex: "phone",
             //   title: "Бүгд",
             //   render: (_, record) => (
-            //     <span className="text-xs text-[#475467] font-normal">
+            //     <span className="text-sm text-[#475467] font-normal">
             //       {record?.year || "-"}
             //     </span>
             //   ),

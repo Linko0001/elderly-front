@@ -1,10 +1,7 @@
 import { UserOutlined } from "@ant-design/icons";
 import ProForm, {
-  FormListActionType,
-  ProFormCheckbox,
   ProFormDatePicker,
-  ProFormDigit,
-  ProFormInstance,
+  ProFormDateTimePicker,
   ProFormSelect,
   ProFormText,
   ProFormTextArea,
@@ -12,13 +9,10 @@ import ProForm, {
 import { useRequest } from "ahooks";
 import { Avatar, Col, Row, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
-import {
-  FORM_ITEM_RULE,
-  TransictionsStatusArray,
-  workersGenderArray,
-} from "config";
+import { FORM_ITEM_RULE, TransictionsStatusArray } from "config";
+import dayjs from "dayjs";
 import { debounce } from "lodash";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Address from "service/address";
 import careInformation from "service/care-information";
 import file from "service/file";
@@ -41,8 +35,17 @@ export const Info = ({}) => {
   const khoroo = useRequest(Address.khoroo, {
     manual: true,
   });
-
+  const [choisenCareCenter, setChoisenCareCenter] = useState<number>(0);
+  const [elderlyId, setElderlyId] = useState<number>(0);
   const allCareCenters = useRequest(Address.AllCareCenters, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const allElderliesNotes = useRequest(Address.AllElderlyNotes, {
     manual: true,
     onError: (err) =>
       notification.error({
@@ -103,7 +106,6 @@ export const Info = ({}) => {
     });
   }, 1000);
 
-  const [choisenCareCenter, setChoisenCareCenter] = useState<number>(0);
   const debouncedChoisenWorkers = debounce((value) => {
     choisonCentersEmployes.run({
       query: value,
@@ -111,9 +113,16 @@ export const Info = ({}) => {
     });
   }, 1000);
 
+  const debouncedAllElderlyNotes = debounce((value) => {
+    allElderliesNotes.run({
+      query: value,
+      elderly_id: elderlyId,
+    });
+  }, 1000);
+
   return (
     <>
-      <SectionContainer>
+      <div>
         <ProForm.Item noStyle shouldUpdate>
           {(form) => {
             return (
@@ -127,6 +136,10 @@ export const Info = ({}) => {
                     loading: elderies.loading,
                     filterOption: false,
                     onSearch: debouncedSearchElderlies,
+                    onChange: (value) => {
+                      allElderliesNotes.run({ elderly_id: value });
+                      setElderlyId(value as number);
+                    },
                   }}
                   required
                   placeholder="Сонгох"
@@ -135,10 +148,22 @@ export const Info = ({}) => {
                       acc.push({
                         label: (
                           <div className="flex gap-2 items-center">
-                            <Avatar
-                              size={"small"}
-                              icon={<UserOutlined rev={undefined} />}
-                            />
+                            {record?.elderly?.profile ? (
+                              <Avatar
+                                shape="circle"
+                                size={25}
+                                src={file.fileToUrl(
+                                  record?.elderly?.profile?.physical_path ||
+                                    "AS"
+                                )}
+                              />
+                            ) : (
+                              <Avatar
+                                shape="circle"
+                                size={25}
+                                icon={<UserOutlined rev={undefined} />}
+                              />
+                            )}
                             <span>{`${record?.elderly?.last_name?.substring(
                               0,
                               1
@@ -161,6 +186,7 @@ export const Info = ({}) => {
                   initialValue={TransictionsStatusArray[0].value}
                 />
                 {form.getFieldValue("movement_type") === 11 && (
+                  // move_type 11 бол үйлчлүүлэгчийг бусад асрамжийн газар руу шилжүүлэх
                   <>
                     <ProFormSelect
                       name={"toCareCenterID"}
@@ -168,7 +194,7 @@ export const Info = ({}) => {
                       shouldUpdate
                       fieldProps={{
                         showSearch: true,
-                        loading: elderies.loading,
+                        loading: allCareCenters.loading,
                         filterOption: false,
                         onSearch: debouncedSearchAllCareCenter,
                         onChange: (value: number, optionLabelProp) => {
@@ -205,6 +231,7 @@ export const Info = ({}) => {
                       placeholder="008"
                     />
                     <ProFormDatePicker
+                      initialValue={dayjs().format("YYYY-MM-DD")}
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
@@ -243,17 +270,29 @@ export const Info = ({}) => {
                           acc.push({
                             label: (
                               <div className="flex gap-2 items-center">
-                                <Avatar
-                                  shape="circle"
-                                  size={"small"}
-                                  src={file.fileToUrl(
-                                    record.profile?.physical_path || "AS"
-                                  )}
-                                />
+                                {record?.profile ? (
+                                  <Avatar
+                                    shape="circle"
+                                    size={25}
+                                    src={file.fileToUrl(
+                                      record?.profile?.physical_path || "AS"
+                                    )}
+                                  />
+                                ) : (
+                                  <Avatar
+                                    shape="circle"
+                                    size={25}
+                                    icon={<UserOutlined rev={undefined} />}
+                                  />
+                                )}
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name}`}</span>
+                                )}. ${record?.first_name} (${
+                                  record?.position === "-"
+                                    ? "Ажилчин"
+                                    : record?.position
+                                })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -288,13 +327,28 @@ export const Info = ({}) => {
                         acc.push({
                           label: (
                             <div className="flex gap-2 items-center">
-                              <Avatar
-                                size={"small"}
-                                icon={<UserOutlined rev={undefined} />}
-                              />
+                              {record?.profile ? (
+                                <Avatar
+                                  shape="circle"
+                                  size={25}
+                                  src={file.fileToUrl(
+                                    record?.profile?.physical_path || "AS"
+                                  )}
+                                />
+                              ) : (
+                                <Avatar
+                                  shape="circle"
+                                  size={25}
+                                  icon={<UserOutlined rev={undefined} />}
+                                />
+                              )}
                               <span>{`${record?.last_name?.substring(0, 1)}. ${
                                 record?.first_name
-                              }`}</span>
+                              } (${
+                                record?.position === "-"
+                                  ? "Ажилчин"
+                                  : record?.position
+                              })`}</span>
                             </div>
                           ),
                           value: record.id,
@@ -305,6 +359,7 @@ export const Info = ({}) => {
                   </>
                 )}
                 {form.getFieldValue("movement_type") === 12 && (
+                  // move_type 12 бол үйлчлүүлэгч өөрийн хүсэлтээр гарсан гэсэн үг юм
                   <>
                     <ProFormText
                       name={"unique_number"}
@@ -317,6 +372,7 @@ export const Info = ({}) => {
                       placeholder="Гарах болсон шалтгаан"
                     />
                     <ProFormDatePicker
+                      initialValue={dayjs().format("YYYY-MM-DD")}
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
@@ -326,8 +382,7 @@ export const Info = ({}) => {
                       name={"protocols"}
                       label="Файл хавсаргах"
                     />
-
-                    <h1 className="text-[#1D2939] text-lg ">Хүлээлгэж авсан</h1>
+                    <h1 className="text-[#1D2939] text-lg ">Хүлээж авсан</h1>
                     <Row gutter={[24, 24]}>
                       <Col span={8}>
                         <ProFormText
@@ -388,7 +443,11 @@ export const Info = ({}) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name}`}</span>
+                                )}. ${record?.first_name} (${
+                                  record?.position === "-"
+                                    ? "Ажилчин"
+                                    : record?.position
+                                })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -401,44 +460,41 @@ export const Info = ({}) => {
                   </>
                 )}
                 {form.getFieldValue("movement_type") === 13 && (
+                  // move_type 13 бол албадан гаргасан байдаг аа
                   <>
                     <ProFormText
-                      name={"number"}
+                      name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
                     />
                     <ProFormTextArea
-                      name={"number"}
+                      name={"description"}
                       label="Шалтгаан"
                       placeholder="Гарах болсон шалтгаан"
                     />
                     <ProFormSelect
-                      name={"elderly_id"}
+                      name={"note_ids"}
                       label="Тэмдэглэл"
+                      mode="multiple"
                       shouldUpdate
                       fieldProps={{
                         showSearch: true,
-                        loading: elderies.loading,
+                        loading: allElderliesNotes.loading,
                         filterOption: false,
-                        onSearch: debouncedChoisenWorkers,
+                        onSearch: debouncedAllElderlyNotes,
                       }}
                       placeholder="Сонгох"
-                      options={elderies?.data?.items.reduce<SelectOption[]>(
+                      options={allElderliesNotes?.data?.reduce<SelectOption[]>(
                         (acc, record) => {
                           acc.push({
                             label: (
                               <div className="flex gap-2 items-center">
-                                <Avatar
-                                  size={"small"}
-                                  icon={<UserOutlined rev={undefined} />}
-                                />
-                                <span>{`${record?.elderly?.last_name?.substring(
-                                  0,
-                                  1
-                                )}. ${record?.elderly?.first_name}`}</span>
+                                <span>{`${record?.name}. ${dayjs(
+                                  record?.updated_at
+                                ).format("YYYY/MM/DD HH:mm")}`}</span>
                               </div>
                             ),
-                            value: record.elderly?.id,
+                            value: record.id,
                           });
                           return acc;
                         },
@@ -446,20 +502,21 @@ export const Info = ({}) => {
                       )}
                     />
                     <ProFormDatePicker
-                      name={"received_date"}
+                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
                     />
                     <UploadButton
                       required={false}
-                      name={"three_way_contract"}
+                      name={"protocols"}
                       label="Файл хавсаргах"
                     />
-                    <SectionContainer label="Хүлээлгэж авсан">
+                    <SectionContainer label="Хүлээж авсан">
                       <Row gutter={[24, 24]}>
                         <Col span={8}>
                           <ProFormSelect
-                            name={["delivered_person", "city_id"]}
+                            name={["received_place", "city_id"]}
                             // rules={FORM_ITEM_RULE()}
                             label="Аймаг / Нийслэл"
                             onChange={(val) => {
@@ -478,7 +535,7 @@ export const Info = ({}) => {
                         </Col>
                         <Col span={8} className="w-full">
                           <ProFormSelect
-                            name={["delivered_person", "district_id"]}
+                            name={["received_place", "district_id"]}
                             // rules={FORM_ITEM_RULE()}
                             label="Сум / Дүүрэг"
                             onChange={(value) => {
@@ -494,7 +551,7 @@ export const Info = ({}) => {
                         </Col>
                         <Col span={8} className="w-full">
                           <ProFormSelect
-                            name={["delivered_person", "khoroo_id"]}
+                            name={["received_place", "khoroo_id"]}
                             // rules={FORM_ITEM_RULE()}
                             label="Баг / Хороо"
                             placeholder="Баг / Хороо"
@@ -510,7 +567,7 @@ export const Info = ({}) => {
                       <Row gutter={[24, 24]}>
                         <Col span={8}>
                           <ProFormText
-                            name={["delivered_person", "first_name"]}
+                            name={["received_place", "first_name"]}
                             placeholder={"Нэр оруулна уу"}
                             label={"Нэр"}
                             // rules={FORM_ITEM_RULE()}
@@ -518,7 +575,7 @@ export const Info = ({}) => {
                         </Col>
                         <Col span={8} className="w-full">
                           <ProFormText
-                            name={["delivered_person", "position"]}
+                            name={["received_place", "position"]}
                             placeholder={"Албан тушаал"}
                             label={"Албан тушаал"}
                             // rules={FORM_ITEM_RULE()}
@@ -526,7 +583,7 @@ export const Info = ({}) => {
                         </Col>
                         <Col span={8} className="w-full">
                           <ProFormText
-                            name={["delivered_person", "phone_number"]}
+                            name={["received_place", "phone_number"]}
                             placeholder={"94112725"}
                             label={"Холбоо барих утасны дугаар"}
                             rules={
@@ -545,32 +602,40 @@ export const Info = ({}) => {
                     </SectionContainer>
                     <h1 className="text-[#1D2939] text-lg ">Хүлээлгэж өгсөн</h1>
                     <ProFormSelect
-                      name={"elderly_id"}
+                      name={"delivered_employees"}
                       label="Албан тушаалтнууд"
                       shouldUpdate
                       fieldProps={{
                         showSearch: true,
-                        loading: elderies.loading,
+                        loading: getWorkers.loading,
                         filterOption: false,
-                        onSearch: debouncedChoisenWorkers,
+                        onSearch: debouncedSearchWorkers,
                       }}
+                      mode="multiple"
                       placeholder="Сонгох"
-                      options={elderies?.data?.items.reduce<SelectOption[]>(
+                      options={getWorkers?.data?.items.reduce<SelectOption[]>(
                         (acc, record) => {
                           acc.push({
                             label: (
                               <div className="flex gap-2 items-center">
                                 <Avatar
+                                  shape="circle"
                                   size={"small"}
-                                  icon={<UserOutlined rev={undefined} />}
+                                  src={file.fileToUrl(
+                                    record.profile?.physical_path || "AS"
+                                  )}
                                 />
-                                <span>{`${record?.elderly?.last_name?.substring(
+                                <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.elderly?.first_name}`}</span>
+                                )}. ${record?.first_name} (${
+                                  record?.position === "-"
+                                    ? "Ажилчин"
+                                    : record?.position
+                                })`}</span>
                               </div>
                             ),
-                            value: record.elderly?.id,
+                            value: record?.id,
                           });
                           return acc;
                         },
@@ -580,48 +645,48 @@ export const Info = ({}) => {
                   </>
                 )}
                 {form.getFieldValue("movement_type") === 14 && (
+                  // id 14 бол үйлчлүүлэгч нас барсан гэсэн үг юм
                   <>
                     <ProFormText
-                      name={"number"}
+                      name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
                     />
-                    <ProFormDatePicker
-                      name={"received_date"}
+                    <ProFormDateTimePicker
+                      initialValue={dayjs().format("YYYY-MM-DD HH:mm:ss")}
+                      name={"death_date"}
                       label="Нас барсан огноо"
                       placeholder={"Огноо сонгох"}
                     />
-
                     <UploadButton
-                      name={"number"}
+                      name={"death_certificate"}
                       label="Нас барсны гэрчилгээ"
                       placeholder="Гарах болсон шалтгаан"
                     />
                     <UploadButton
-                      name={"number"}
+                      name={"forensic_definition"}
                       label="Шүүх эмнэлгийн тодорхойлолт"
                       placeholder="Гарах болсон шалтгаан"
                     />
-
                     <h1 className="text-[#1D2939] text-lg ">Буяны ажил</h1>
                     <Row gutter={[24, 24]}>
                       <Col span={12}>
                         <ProFormText
-                          name={"number"}
+                          name={["charity_work", "company_name"]}
                           label="Буяны ажил гүйцэтгэгч байгууллага"
                           placeholder="Байгууллагын нэр оуулна уу"
                         />
                       </Col>
                       <Col span={12}>
                         <ProFormText
-                          name={"number"}
+                          name={["charity_work", "phone_number"]}
                           label="Холбоо барих утасны дугаар"
                           placeholder="olivia@untitledui.com"
                         />
                       </Col>
                     </Row>
                     <ProFormTextArea
-                      name={"number"}
+                      name={["charity_work", "description"]}
                       label="Оршуулсан байршил"
                       placeholder="Оршуулсан газрын байршил"
                     />
@@ -631,7 +696,7 @@ export const Info = ({}) => {
             );
           }}
         </ProForm.Item>
-      </SectionContainer>
+      </div>
     </>
   );
 };

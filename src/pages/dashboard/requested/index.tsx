@@ -1,4 +1,4 @@
-import { useRequest } from "ahooks";
+import { useDebounce, useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Card, Tag, Tooltip, notification } from "antd";
 import { FilterForm } from "components/index";
 import { ITable } from "components/table";
@@ -21,6 +21,7 @@ const DeceasedCitizensPage: React.FC = () => {
   const [form, setForm] = useAtom(atomRequestedForm);
   const [closeAction, setCloseAction] = useState<RequestItem>();
   const [waitAction, setWaitAction] = useState<RequestItem>();
+  const [search, setSearch] = useState<string>("");
 
   const list = useRequest(requested.getRequested, {
     manual: true,
@@ -45,16 +46,18 @@ const DeceasedCitizensPage: React.FC = () => {
     }
   };
 
-  const run = (values?: any) => {
+  const run = () => {
     list.run({
       ...form,
-      ...values,
+      query: search,
     });
   };
 
   useEffect(() => {
     run();
   }, [form]);
+
+  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
@@ -67,9 +70,14 @@ const DeceasedCitizensPage: React.FC = () => {
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
+            search={search}
+            setSearch={(e) => {
+              setSearch(e);
+              searchRun.run({ ...form, search: e });
+            }}
             customHeaderTitle="Ирсэн хүсэлтийн жагсаалт"
             hideCreate
-            refresh={() => list.run({ ...form })}
+            refresh={() => list.run({ ...form, query: search })}
             hideFormFilter={true}
           />
         </div>
@@ -102,7 +110,7 @@ const DeceasedCitizensPage: React.FC = () => {
               title: "Овог",
               align: "left",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -111,7 +119,7 @@ const DeceasedCitizensPage: React.FC = () => {
               dataIndex: ["elderly", "first_name"],
               title: "Нэр",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}
                 </span>
               ),
@@ -120,7 +128,7 @@ const DeceasedCitizensPage: React.FC = () => {
               dataIndex: ["elderly", "rd"],
               title: "Регистрийн дугаар",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -129,7 +137,7 @@ const DeceasedCitizensPage: React.FC = () => {
               dataIndex: ["elderly", "age"],
               title: "Нас",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),
@@ -140,7 +148,7 @@ const DeceasedCitizensPage: React.FC = () => {
               render: (value) => (
                 <div className="flex gap-2 items-center">
                   <Avatar shape="circle" size={20} src={"/svg/vector.svg"} />
-                  <span className="text-xs text-[#475467] font-normal">
+                  <span className="text-sm text-[#475467] font-normal">
                     {value || "-"}
                   </span>
                 </div>
@@ -151,7 +159,7 @@ const DeceasedCitizensPage: React.FC = () => {
               title: "Хүйс",
               align: "center",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record.elderly.gender === 0 ? "Эр" : "Эм"}
                 </span>
               ),
@@ -160,7 +168,7 @@ const DeceasedCitizensPage: React.FC = () => {
               dataIndex: ["elderly", "birth_date"],
               title: "Төрсөн огноо",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {dayjs(record.elderly.birth_date).format("YYYY-MM-DD")}
                 </span>
               ),
@@ -169,7 +177,7 @@ const DeceasedCitizensPage: React.FC = () => {
               dataIndex: ["elderly", "education"],
               title: "Боловсрол",
               render: (value) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
                 </span>
               ),

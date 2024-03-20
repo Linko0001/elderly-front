@@ -234,6 +234,7 @@ export const ApproveModal = ({
             )}
           />
           <ProFormDatePicker
+            initialValue={dayjs().format("YYYY-MM-DD")}
             name={"received_date"}
             label="Хүлээж авсан огноо"
             placeholder={"Огноо сонгох"}

@@ -48,6 +48,7 @@ export const Info = ({ data }: InfoProps) => {
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDatePicker
+            initialValue={dayjs().format("YYYY-MM-DD")}
             name={"start_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}

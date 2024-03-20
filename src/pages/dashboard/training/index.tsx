@@ -16,7 +16,7 @@ import dayjs from "dayjs";
 const TrainingPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
   const [create, setCreate] = useState<boolean>(false);
-
+  const [search, setSearch] = useState<string>("");
   const list = useRequest(training.getTraining, {
     manual: true,
     onSuccess: (hello) => {
@@ -28,16 +28,25 @@ const TrainingPage: FC = () => {
       }),
   });
 
+  const run = () => {
+    list.run({
+      ...form,
+      query: search,
+    });
+  };
+
   useEffect(() => {
     run();
   }, [form]);
 
-  const run = (values?: any) => {
-    list.run({
-      ...form,
-      ...values,
-    });
-  };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      run();
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [search]);
+
   return (
     <div className="flex flex-col gap-4">
       <FilterForm
@@ -50,6 +59,8 @@ const TrainingPage: FC = () => {
         <div className="p-4 pb-0">
           <InitTableHeader
             addButtonName="Нэмэх"
+            search={search}
+            setSearch={setSearch}
             customHeaderTitle="Ажилчдын сургалтанд хамрагдсан судалгаа"
             searchPlaceHolder="Овог, нэр , албан тушаал "
             setCreate={setCreate}
@@ -95,7 +106,7 @@ const TrainingPage: FC = () => {
               dataIndex: "employee",
               title: "Нэр",
               render: (value: any) => (
-                <div className="text-xs text-[#475467] font-normal">
+                <div className="text-sm text-[#475467] font-normal">
                   <span className="">{value?.first_name}</span>
                 </div>
               ),
@@ -104,7 +115,7 @@ const TrainingPage: FC = () => {
               dataIndex: "employee",
               title: "Албан тушаал",
               render: (value: any) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {value.position}
                 </span>
               ),
@@ -113,7 +124,7 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Ажилласан жил",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record.phone}
                 </span>
               ),
@@ -122,7 +133,7 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Сургалтанд суусан огноо",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {dayjs(record.start_date).format("YYYY-MM-DD")}
                 </span>
               ),
@@ -131,7 +142,7 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Сургалтын нэр",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record.name}
                 </span>
               ),
@@ -140,7 +151,7 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Хугацаа /хоног/",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record.phone} -
                 </span>
               ),
@@ -149,7 +160,7 @@ const TrainingPage: FC = () => {
               dataIndex: "phone",
               title: "Сертификаттай эсэх",
               render: (_, record) => (
-                <span className="text-xs text-[#475467] font-normal">
+                <span className="text-sm text-[#475467] font-normal">
                   {record.phone} -
                 </span>
               ),

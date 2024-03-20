@@ -70,6 +70,7 @@ export const Info = () => {
         children={
           <>
             <ProFormDatePicker
+              initialValue={dayjs().format("YYYY-MM-DD")}
               name={"start_date"}
               rules={FORM_ITEM_RULE()}
               placeholder={"Огноо сонгох"}

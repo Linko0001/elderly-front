@@ -68,7 +68,17 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
             title: "Огноо",
             align: "left",
             render: (value) => (
-              <span className="text-xs text-[#475467] font-normal">
+              <span className="text-sm text-[#475467] font-normal">
+                {value || "-"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: ["name"],
+            title: "Нэр",
+            align: "left",
+            render: (value) => (
+              <span className="text-sm text-[#475467] font-normal">
                 {value || "-"}
               </span>
             ),
@@ -78,7 +88,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
             title: "Тайлбар",
             align: "start",
             render: (value) => (
-              <span className="text-xs text-[#475467] font-normal">
+              <span className="text-sm text-[#475467] font-normal">
                 {value || "-"}
               </span>
             ),
@@ -88,7 +98,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
             title: "Хавсралт файл",
             align: "start",
             render: (_, record) => (
-              <span className="text-xs text-[#475467] font-normal">
+              <span className="text-sm text-[#475467] font-normal">
                 <ul>
                   {record?.care_center_elderly_note_files?.map(
                     (noteFile, index) => {

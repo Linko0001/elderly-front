@@ -8,6 +8,7 @@ namespace careInformation {
       hasAuth: true,
       body,
     });
+
   export const getElderlyList = (body: any) =>
     http.post<PaginationResponse<ElderlyList>>("/carecenter/elderly/list", {
       hasAuth: true,

@@ -19,6 +19,8 @@ interface TableHeaderProps {
   refresh?: () => void;
   toolbarItems?: React.ReactNode;
   setCreate?: (value: boolean) => void;
+  search: string;
+  setSearch: (value: string) => void;
 }
 
 const InitTableHeader: React.FC<TableHeaderProps> = ({
@@ -31,6 +33,8 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   refresh,
   toolbarItems,
   setCreate,
+  search,
+  setSearch,
 }) => {
   const form = useRef<ProFormInstance>();
 
@@ -52,12 +56,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
       </>
       <div className="flex gap-2 flex-wrap">
         {!hideFormFilter ? (
-          <Button
-            size="large"
-            icon={
-              <FilterOutlined />
-            }
-          >
+          <Button size="large" icon={<FilterOutlined rev />}>
             {checkIfChanged() && (
               <div className="absolute -top-1 -right-1 w-2 z-[10] h-2 bg-red-500 rounded-full"></div>
             )}
@@ -72,12 +71,14 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
           fieldProps={{
             size: "large",
             prefix: <BiSearch color="#66708066" size={20} />, // Add the icon as a prefix here
+            value: search,
+            onChange: (e) => setSearch(e.target.value),
           }}
         />
         {/* <div className="">
           <img src={refreshIcon} alt="refresh" onClick={() => refresh?.()} />
         </div> */}
-        <Button icon={<ReloadOutlined />} onClick={refresh} size="large" />
+        <Button icon={<ReloadOutlined rev />} onClick={refresh} size="large" />
 
         {toolbarItems}
         {!hideCreate ? (

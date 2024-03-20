@@ -12,6 +12,7 @@ import { Col, Modal, Row } from "antd";
 import { SectionContainer } from "components/index";
 import { SectionInlineField } from "components/modal/section";
 import { FORM_ITEM_RULE, workersGenderArray } from "config";
+import dayjs from "dayjs";
 import { useState } from "react";
 import { moneyFormat } from "utils/index";
 
@@ -122,6 +123,7 @@ export const Info = () => {
         </Col>
         <Col span={8}>
           <ProFormDatePicker
+            initialValue={dayjs().format("YYYY-MM-DD")}
             name={"birth_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}
@@ -221,7 +223,7 @@ export const Info = () => {
       </Row>
       <Row gutter={[24, 24]}>
         {/* <Col span={8}>
-          <ProFormDatePicker
+          <ProFormDatePicker  initialValue={dayjs().format("YYYY-MM-DD")}
             name={"birth_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Ажилд орсон огноо"}

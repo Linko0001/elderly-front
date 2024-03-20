@@ -191,6 +191,7 @@ const BuildingsFacilities = () => {
                 <Row gutter={[24, 24]}>
                   <Col span={12}>
                     <ProFormDatePicker
+                      initialValue={dayjs().format("YYYY-MM-DD")}
                       label={"Барилга ашиглалтанд орсон огноо"}
                       name={"date_of_construction"}
                       rules={FORM_ITEM_RULE()}
@@ -523,6 +524,7 @@ const BuildingsFacilities = () => {
                 <Row gutter={[24, 24]}>
                   <Col span={6}>
                     <ProFormDatePicker
+                      initialValue={dayjs().format("YYYY-MM-DD")}
                       label={"Их засвар хийсэн огнооо"}
                       name={["maintenance", "date_of_major_renovation"]}
                       rules={FORM_ITEM_RULE()}
@@ -544,6 +546,7 @@ const BuildingsFacilities = () => {
                   </Col>
                   <Col span={6}>
                     <ProFormDatePicker
+                      initialValue={dayjs().format("YYYY-MM-DD")}
                       label={"Урсгал засвар хийсэн огноо"}
                       name={["maintenance", "date_of_maintenance"]}
                       rules={FORM_ITEM_RULE()}

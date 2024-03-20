@@ -1,16 +1,15 @@
 import { ProFormInstance } from "@ant-design/pro-form";
+import { useRequest } from "ahooks";
+import { notification } from "antd";
+import { UploadFile } from "antd/lib";
 import { IModalForm } from "components/modal";
+import moment from "moment";
 import { useRef } from "react";
+import file from "service/file";
+import transictions from "service/transictions";
 import { TransictiontypeList } from "service/transictions/types";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
-import { useRequest } from "ahooks";
-import file from "service/file";
-import { notification } from "antd";
-import { UploadFile } from "antd/lib";
-import transictions from "service/transictions";
-import dayjs from "dayjs";
-import moment from "moment";
 
 export const CreateService = ({
   ...rest
@@ -25,6 +24,11 @@ export const CreateService = ({
   });
 
   const CreateTransictions = useRequest(transictions.CreateTransictions, {
+    onSuccess: () => {
+      notification.success({
+        message: "Амжилттай",
+      });
+    },
     manual: true,
     onError: (err) => {
       notification.error({
@@ -46,10 +50,9 @@ export const CreateService = ({
       onOpenChange={() => formRef.current?.resetFields()}
       cancelText={"Болих"}
       okText={"Бүртгэх"}
-      className="px-3"
+      className="px-1"
       onRequest={async (values) => {
         if (!!values) {
-          console.log(values, "valuessd");
           if (values.protocols && values.protocols.length > 0) {
             values.protocols = await uploadMulti
               .runAsync({
@@ -58,12 +61,38 @@ export const CreateService = ({
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
+          if (values.death_certificate && values.death_certificate.length > 0) {
+            values.death_certificate = await uploadMulti
+              .runAsync({
+                names: values.death_certificate?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.death_certificate,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
+          if (
+            values.forensic_definition &&
+            values.forensic_definition.length > 0
+          ) {
+            values.forensic_definition = await uploadMulti
+              .runAsync({
+                names: values.forensic_definition?.map(
+                  (el: UploadFile) => el?.name
+                ),
+                files: values.forensic_definition,
+              })
+              .then((el: any) => el.map((el: any) => el.id));
+          }
           if (
             await CreateTransictions.runAsync({
               ...values,
               protocols: values.protocols,
-              out_date: moment(values.date).toDate(),
-              // out_date: dayjs(values.out_date).format("YYYY-MM-DD"),
+              forensic_definition: values.forensic_definition,
+              death_certificate: values.death_certificate,
+              out_date: moment(values.out_date).toDate(),
+              death_date: moment(values.death_date).toDate(),
+              // death_date: dayjs(values.out_date).format("YYYY-MM-DD"),
             })
           ) {
             return true;

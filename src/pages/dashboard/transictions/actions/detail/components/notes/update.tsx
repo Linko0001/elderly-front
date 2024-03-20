@@ -109,6 +109,7 @@ export const UpdateService = ({
     >
       <SectionContainer>
         <ProFormDatePicker
+          initialValue={dayjs().format("YYYY-MM-DD")}
           name={"date"}
           label="Огноо"
           placeholder={"Огноо сонгох"}

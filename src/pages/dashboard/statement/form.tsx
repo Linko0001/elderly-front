@@ -19,7 +19,7 @@ export const Form = () => {
     <FilterForm
       customHeadFilters={
         <div className="flex gap-2">
-          <ProFormDatePicker.Year
+          <ProFormDatePicker  initialValue={dayjs().format("YYYY-MM-DD")}.Year
             name={"year"}
             placeholder={"Year"}
             allowClear={false}

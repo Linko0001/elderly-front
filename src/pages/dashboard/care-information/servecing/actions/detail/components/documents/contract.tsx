@@ -152,7 +152,7 @@ export const Documents: React.FC<DocumentsType> = ({ data }) => {
             title: "Нэр",
             align: "left",
             render: (value) => (
-              <span className="text-xs text-[#475467] font-normal flex text-center">
+              <span className="text-sm text-[#475467] font-normal flex text-center">
                 {value || "-"}
               </span>
             ),

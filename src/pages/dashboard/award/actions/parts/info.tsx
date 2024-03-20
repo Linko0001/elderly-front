@@ -45,6 +45,7 @@ export const Info = ({ data }: InfoProps) => {
         label={"Шагнал"}
       />
       <ProFormDatePicker
+        initialValue={dayjs().format("YYYY-MM-DD")}
         name={"date"}
         label={"Шагнуулсан огноо"}
         rules={FORM_ITEM_RULE()}
