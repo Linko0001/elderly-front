@@ -47,6 +47,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
           size="large"
           onClick={() => setVisibleModal?.(data?.id as number)}
           addButtonName="Нэмэх"
+          disabled
         />
       </div>
       <ITable<NoteListType>

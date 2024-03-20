@@ -51,9 +51,6 @@ export const Info = () => {
     </button>
   );
 
-  const [addMoney, setAddingMoney] = useState(true);
-  const [addPercent, setAddPercent] = useState(true);
-
   return (
     <SectionContainer>
       <div id={"profile_id"}>

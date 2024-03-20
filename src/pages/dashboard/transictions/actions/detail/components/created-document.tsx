@@ -146,6 +146,10 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
                   ) : (
                     <div
                       className="bg-[#ffffff] p-6 flex justify-center items-center min-w-[150px] rounded-2xl border-dashed 1px border-[#EAECF0] flex-col hover:cursor-pointer"
+                      style={{
+                        pointerEvents: "none",
+                        opacity: 0.5,
+                      }}
                       onClick={() => setVisible(index + 1)}
                     >
                       <IoMdAddCircleOutline size={30} color="#98A2B3" />

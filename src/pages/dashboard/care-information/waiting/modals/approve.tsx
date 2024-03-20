@@ -209,6 +209,7 @@ export const ApproveModal = ({
               filterOption: false,
               onSearch: debouncedSearch,
             }}
+            mode="multiple"
             placeholder="Сонгох"
             options={getWorkers?.data?.items.reduce<SelectOption[]>(
               (acc, record) => {

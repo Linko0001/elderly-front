@@ -40,6 +40,7 @@ export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
           size="large"
           onClick={() => setVisibleModal?.(data?.id as number)}
           addButtonName="Нэмэх"
+          disabled
         />
       </div>
       <div className="ml-2">
