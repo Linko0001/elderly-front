@@ -1,4 +1,4 @@
-import { useRequest } from "ahooks";
+import { useDebounceFn, useRequest } from "ahooks";
 import { Card, notification } from "antd";
 import { ExportButton, FilterForm, ITable } from "components/index";
 import { useAtom } from "jotai";
@@ -39,13 +39,7 @@ const TrainingPage: FC = () => {
     run();
   }, [form]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      run();
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [search]);
+  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
@@ -60,7 +54,10 @@ const TrainingPage: FC = () => {
           <InitTableHeader
             addButtonName="Нэмэх"
             search={search}
-            setSearch={setSearch}
+            setSearch={(e) => {
+              setSearch(e);
+              searchRun.run({ ...form, search: e });
+            }}
             customHeaderTitle="Ажилчдын сургалтанд хамрагдсан судалгаа"
             searchPlaceHolder="Овог, нэр , албан тушаал "
             setCreate={setCreate}

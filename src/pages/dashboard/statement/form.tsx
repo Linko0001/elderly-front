@@ -19,12 +19,13 @@ export const Form = () => {
     <FilterForm
       customHeadFilters={
         <div className="flex gap-2">
-          <ProFormDatePicker  initialValue={dayjs().format("YYYY-MM-DD")}.Year
+          <ProFormDatePicker
+            initialValue={dayjs().format("YYYY-MM-DD")}
             name={"year"}
             placeholder={"Year"}
             allowClear={false}
             fieldProps={{
-              size: "large"
+              size: "large",
             }}
           />
           <ProFormSelect
@@ -32,7 +33,7 @@ export const Form = () => {
             placeholder={"Month"}
             allowClear={false}
             fieldProps={{
-              size: "large"
+              size: "large",
             }}
             options={MONTHS.map((el, index) => ({
               value: index + 1,

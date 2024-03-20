@@ -1,4 +1,4 @@
-import { useRequest } from "ahooks";
+import { useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Card, Tag, notification } from "antd";
 import { ExportButton, FilterForm } from "components/index";
 import { ITable } from "components/table";
@@ -45,12 +45,7 @@ const All = () => {
     run();
   }, [form]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      run();
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [search]);
+  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
@@ -64,7 +59,10 @@ const All = () => {
         <div className="p-4 pb-0">
           <InitTableHeader
             search={search}
-            setSearch={setSearch}
+            setSearch={(e) => {
+              setSearch(e);
+              searchRun.run({ ...form, search: e });
+            }}
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() => list.run({ ...form })}

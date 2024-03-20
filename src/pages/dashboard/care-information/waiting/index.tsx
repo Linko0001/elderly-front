@@ -1,5 +1,5 @@
 import { UserOutlined } from "@ant-design/icons";
-import { useRequest } from "ahooks";
+import { useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Card, Tooltip, notification } from "antd";
 import Approve from "assets/icons/approve.png";
 import { ExportButton, FilterForm, ITable } from "components/index";
@@ -19,6 +19,7 @@ const Waiting: FC = () => {
   const [form, setForm] = useAtom(atomElderlysWaitingForm);
   const [approveAction, setApproveAction] = useState<ElderlyList>();
   const [search, setSearch] = useState<string>("");
+
   const list = useRequest(careInformation.getElderlyList, {
     manual: true,
     onError: (err) =>
@@ -39,12 +40,7 @@ const Waiting: FC = () => {
     run();
   }, [form]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      run();
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [search]);
+  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
@@ -61,7 +57,10 @@ const Waiting: FC = () => {
             refresh={() => list.run({ ...form, status: 6, query: search })}
             hideCreate
             search={search}
-            setSearch={setSearch}
+            setSearch={(e) => {
+              setSearch(e);
+              searchRun.run({ ...form, search: e });
+            }}
             toolbarItems={
               <div className="flex">
                 <ExportButton

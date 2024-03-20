@@ -1,4 +1,4 @@
-import { useRequest } from "ahooks";
+import { useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Card, notification } from "antd";
 import { ExportButton, FilterForm, ITable } from "components/index";
 import InitTableHeader from "components/table-header";
@@ -27,23 +27,18 @@ const WorkersPage: FC = () => {
       }),
   });
 
-  useEffect(() => {
-    run();
-  }, [form]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      run();
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [search]);
-
   const run = () => {
     list.run({
       ...form,
       query: search,
     });
   };
+
+  useEffect(() => {
+    run();
+  }, [form]);
+
+  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
@@ -61,7 +56,10 @@ const WorkersPage: FC = () => {
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             setCreate={setCreate}
             search={search}
-            setSearch={setSearch}
+            setSearch={(e) => {
+              setSearch(e);
+              searchRun.run({ ...form, search: e });
+            }}
             refresh={() => list.run({ ...form, query: search })}
             toolbarItems={
               <div className="flex">

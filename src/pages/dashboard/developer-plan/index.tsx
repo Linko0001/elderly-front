@@ -1,4 +1,4 @@
-import { useRequest } from "ahooks";
+import { useDebounceFn, useRequest } from "ahooks";
 import { Card, notification } from "antd";
 import { ExportButton, ITable } from "components/index";
 import InitTableHeader from "components/table-header";
@@ -35,13 +35,7 @@ const DeveloperPlan: React.FC = () => {
     run();
   }, [form]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      run();
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [search]);
+  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <Card
@@ -51,7 +45,10 @@ const DeveloperPlan: React.FC = () => {
       <div className="p-4">
         <InitTableHeader
           search={search}
-          setSearch={setSearch}
+          setSearch={(e) => {
+            setSearch(e);
+            searchRun.run({ ...form, search: e });
+          }}
           customHeaderTitle="Хөгжлийн төлөвлөгөө"
           hideSearch
           refresh={() => list.run({ ...form })}
