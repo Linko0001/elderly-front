@@ -1,5 +1,12 @@
 import http from "..";
-import { AC11A, AC12TYPE, GETAC11A, GETAC11TYPE, GETAC12TYPE } from "./types";
+import {
+  AC11A,
+  AC12TYPE,
+  CareCenterStatusType,
+  GETAC11A,
+  GETAC11TYPE,
+  GETAC12TYPE,
+} from "./types";
 
 namespace register_form {
   export const sendRequest = () =>
@@ -31,6 +38,11 @@ namespace register_form {
     });
   export const getdocumentAC12 = () =>
     http.get<GETAC12TYPE>("/carecenter/document/ac_12", {
+      hasAuth: true,
+    });
+
+  export const getStatus = () =>
+    http.get<CareCenterStatusType>("/carecenter/document", {
       hasAuth: true,
     });
   // export const getUserDetail = (id: number) =>

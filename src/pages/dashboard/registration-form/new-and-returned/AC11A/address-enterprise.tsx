@@ -72,6 +72,7 @@ const AddressOfEnterprise = ({
                   name={"city_id"}
                   rules={FORM_ITEM_RULE()}
                   label="Аймаг / Нийслэл"
+                  placeholder={"Аймаг / Нийслэл"}
                   onChange={(val) => {
                     district.run(val);
                   }}
@@ -96,6 +97,7 @@ const AddressOfEnterprise = ({
                   onChange={(value) => {
                     khoroo.run(value);
                   }}
+                  placeholder={"Сум / Дүүрэг"}
                   options={district.data?.map((item: any) => {
                     return {
                       label: item?.name,

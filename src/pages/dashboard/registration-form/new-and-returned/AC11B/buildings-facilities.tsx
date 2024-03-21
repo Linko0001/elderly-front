@@ -29,54 +29,10 @@ import {
   FilterSourceWaterLine,
 } from "service/registration-form/types";
 import { moneyFormat } from "utils/index";
+import dayjs from "dayjs";
 
 const BuildingsFacilities = () => {
   const actionRef = useRef<FormListActionType<any>>();
-
-  const propertyFormButtons: FilterPropertyFormButton[] = [
-    {
-      value: FilterPropertyFormLine.state,
-      label: "Төрийн",
-    },
-    {
-      value: FilterPropertyFormLine.locally,
-      label: "Орон нутгийн",
-    },
-    {
-      value: FilterPropertyFormLine.personal,
-      label: "Хувийн",
-    },
-  ];
-
-  const ownershipFormButtons: FilterOwnerShipButton[] = [
-    {
-      value: FilterOwnerShipFormLine.locally,
-      label: "Өөрийн",
-    },
-    {
-      value: FilterOwnerShipFormLine.for_rent,
-      label: "Түрээсийн",
-    },
-    {
-      value: FilterOwnerShipFormLine.rent_without_sweat,
-      label: "Хөлсгүй түрээсийн",
-    },
-  ];
-
-  const roomNumberButtons: FilterRoomNumberButton[] = [
-    {
-      value: FilterRoomNumbersLine.one_or_three,
-      label: "1-3",
-    },
-    {
-      value: FilterRoomNumbersLine.four_or_five,
-      label: "4-5",
-    },
-    {
-      value: FilterRoomNumbersLine.up_sex,
-      label: "6-с дээш",
-    },
-  ];
 
   const sourceWaterButtons: FilterSourceWaterButton[] = [
     {
@@ -586,3 +542,118 @@ const BuildingsFacilities = () => {
 };
 
 export default BuildingsFacilities;
+
+export const propertyFormButtons: FilterPropertyFormButton[] = [
+  {
+    value: FilterPropertyFormLine.state,
+    label: "Төрийн",
+  },
+  {
+    value: FilterPropertyFormLine.locally,
+    label: "Орон нутгийн",
+  },
+  {
+    value: FilterPropertyFormLine.personal,
+    label: "Хувийн",
+  },
+];
+
+export const ownershipFormButtons: FilterOwnerShipButton[] = [
+  {
+    value: FilterOwnerShipFormLine.locally,
+    label: "Өөрийн",
+  },
+  {
+    value: FilterOwnerShipFormLine.for_rent,
+    label: "Түрээсийн",
+  },
+  {
+    value: FilterOwnerShipFormLine.rent_without_sweat,
+    label: "Хөлсгүй түрээсийн",
+  },
+];
+
+export const roomNumberButtons: FilterRoomNumberButton[] = [
+  {
+    value: FilterRoomNumbersLine.one_or_three,
+    label: "1-3",
+  },
+  {
+    value: FilterRoomNumbersLine.four_or_five,
+    label: "4-5",
+  },
+  {
+    value: FilterRoomNumbersLine.up_sex,
+    label: "6-с дээш",
+  },
+];
+
+export const sourceWaterButtons: FilterSourceWaterButton[] = [
+  {
+    value: FilterSourceWaterLine.focused,
+    label: "Төвлөрсөн",
+  },
+  {
+    value: FilterSourceWaterLine.decentralized,
+    label: "Төвлөрсөн бус",
+  },
+];
+
+export const disablityFromRoombuttons: FilterDisablityFromRoomButton[] = [
+  {
+    value: FilterDisablityFromRoomLine.have,
+    label: "Байгаа",
+  },
+  {
+    value: FilterDisablityFromRoomLine.none,
+    label: "Байхгүй",
+  },
+];
+
+export const disablityFromElevetarbuttons: FilterDisablityFromRoomButton[] = [
+  {
+    value: FilterDisablityFromRoomLine.have,
+    label: "Байгаа",
+  },
+  {
+    value: FilterDisablityFromRoomLine.none,
+    label: "Байхгүй",
+  },
+];
+
+export const maintenanceDonebuttons: FilterMaintenanceDoneButton[] = [
+  {
+    value: FilterMaintenanceDoneLine.yes,
+    label: "Тийм",
+  },
+  {
+    value: FilterMaintenanceDoneLine.no,
+    label: "Үгүй",
+  },
+];
+
+export const specialTrainingRoombuttons: FilterDisablityFromRoomButton[] = [
+  {
+    value: FilterDisablityFromRoomLine.have,
+    label: "Байгаа",
+  },
+  {
+    value: FilterDisablityFromRoomLine.none,
+    label: "Байхгүй",
+  },
+];
+
+export const heatingSourcebuttons: FilterHeatingSourceButton[] = [
+  {
+    value: FilterHeatingSourceLine.focused,
+    label: "Төвлөрсөн",
+  },
+  {
+    value: FilterHeatingSourceLine.decentralized,
+    label: "Төвлөрсөн бус",
+  },
+  {
+    value: FilterHeatingSourceLine.state,
+    label: "Бие даасан",
+  },
+];

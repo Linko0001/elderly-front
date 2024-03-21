@@ -464,6 +464,22 @@ export const TransictionsStatus = {
   14: "Нас барсан",
 };
 
+//registration-form
+export const RegisterFormStatus = {
+  1: "Хадгалсан",
+  0: "Хадгалсан",
+  2: "Илгээсэн",
+  3: "Зөвшөөрсөн",
+  4: "Татгалзсан",
+};
+
+export enum RegisterFormStatusEnum {
+  saved = 1,
+  sent = 2,
+  approved = 3,
+  rejected = 4,
+}
+
 export const TransictionsStatusArray = Object.freeze([
   {
     label: "Асрамжийн газар хооронд шилжих",

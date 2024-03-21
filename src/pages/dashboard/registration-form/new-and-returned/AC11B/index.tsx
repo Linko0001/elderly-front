@@ -12,6 +12,7 @@ import waitCircle from "assets/icons/wait-circle.svg";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
 import { AC11B } from "service/registration-form/types";
+import moment from "moment";
 
 const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
   const formRef = useRef<ProFormInstance>();
@@ -57,22 +58,21 @@ const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
           }}
           formRef={formRef}
           onFinish={async (value: AC11B) => {
-            const date_of_construction = value.buildings.map(
-              (el) => el.date_of_construction
-            );
-            const date_of_major_renovation = value.buildings.map(
-              (el) => el.maintenance.date_of_major_renovation
-            );
-            const date_of_maintenance = value.buildings.map(
-              (el) => el.maintenance.date_of_maintenance
-            );
             createAC11B.runAsync({
               ...value,
-              date_of_construction: dayjs(date_of_construction.join()).toDate(),
-              date_of_major_renovation: dayjs(
-                date_of_major_renovation.join()
-              ).toDate(),
-              date_of_maintenance: dayjs(date_of_maintenance.join()).toDate(),
+              buildings: value?.buildings.map((el) => ({
+                ...el,
+                date_of_construction: moment(el.date_of_construction).toDate(),
+                maintenance: {
+                  ...el.maintenance,
+                  date_of_major_renovation: moment(
+                    el.maintenance.date_of_major_renovation
+                  ).toDate(),
+                  date_of_maintenance: moment(
+                    el.maintenance.date_of_maintenance
+                  ).toDate(),
+                },
+              })),
             });
           }}
           stepsProps={{
