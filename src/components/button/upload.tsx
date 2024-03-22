@@ -9,7 +9,8 @@ import {
   ProFormUploadDragger,
   ProFormUploadDraggerProps,
 } from "@ant-design/pro-form";
-import { Button } from "antd";
+import { useRequest } from "ahooks";
+import { Button, notification } from "antd";
 import EditIcon from "assets/icons/featured-icon.svg";
 import FilesImage from "assets/icons/files.svg";
 import { FieldRequireMessage } from "config";
@@ -143,3 +144,33 @@ export const UploadButton = ({
     </div>
   );
 };
+
+// export const newFileUploads = async (files: any[]) => {
+//   const oldFileIDs: number[] = [];
+
+//   files.map((file) => {
+//     if (!file?.uid.includes("rc-upload")) {
+//       oldFileIDs.push(parseInt(file.uid));
+//     }
+//   });
+//   const ids = await uploadMulti
+//     .runAsync({
+//       names: files?.reduce<string[]>((acc, record) => {
+//         if (record?.uid.includes("rc-upload")) {
+//           acc.push(record.fileName || "");
+//           return acc;
+//         }
+//         return acc;
+//       }, []),
+//       files: files?.reduce<string[]>((acc, record) => {
+//         if (record?.uid.includes("rc-upload")) {
+//           acc.push(record);
+//           return acc;
+//         }
+//         return acc;
+//       }, []),
+//     })
+//     .then((el: any) => el.map((el: any) => el.id));
+
+//   return oldFileIDs.concat(ids);
+// };

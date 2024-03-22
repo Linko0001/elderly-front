@@ -24,6 +24,7 @@ const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
       notification.success({
         message: "Амжилттай",
       });
+      setCurrentAdd("3");
     },
     onError(err) {
       notification.error({
@@ -152,7 +153,6 @@ const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
                         onClick={() => {
                           if (onSubmit) {
                             onSubmit();
-                            setCurrentAdd("3");
                           }
                         }}
                         className="flex justify-center items-center gap-2"

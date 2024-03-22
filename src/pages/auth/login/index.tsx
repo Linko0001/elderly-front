@@ -19,12 +19,15 @@ const Login: FC = () => {
   const [, setAuth] = useAuthContext();
   const userData = auth.getRememberUser();
   const navigate = useNavigate();
+  const [{ authorized, user }] = useAuthContext();
   const login = useRequest(auth.login, {
     manual: true,
     onSuccess: (data) => {
       auth.saveToken(data.token);
       setAuth([Action.SIGN_IN, data?.employee]);
-      navigate("/dashboard/dashboard");
+      user?.care_center?.status !== 3
+        ? navigate("/dashboard/registration")
+        : navigate("/dashboard/dashboard");
       notification.success({
         message: "Амжилттай нэвтэрлээ",
       });

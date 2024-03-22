@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import SentAC11A from "./sent-and-approved/AC11A";
 import SentAC11B from "./sent-and-approved/AC11B";
 import SentAC12 from "./sent-and-approved/AC12";
+import updateIcon from "assets/icons/updateIcon.svg";
 
 const RegistrationForm: React.FC = () => {
   const [current, setCurrent] = React.useState("1");
@@ -129,11 +130,22 @@ const RegistrationForm: React.FC = () => {
 
   useEffect(() => {
     run();
-  }, [onSendRequest, render]);
+  }, [
+    onSendRequest,
+    render,
+    status?.data?.status === RegisterFormStatusEnum.sent,
+  ]);
 
   return (
     <div>
-      <Card className="mb-3" loading={sendRequest.loading}>
+      <Card
+        className={`mb-3 ${
+          status?.data?.status === RegisterFormStatusEnum.rejected
+            ? "bg-red-50 border-red-300"
+            : ""
+        }`}
+        loading={sendRequest.loading}
+      >
         <div className="flex justify-between items-center">
           <div className="flex flex-col gap-1">
             <p className="m-0 p-0 text-base font-semibold ">
@@ -152,26 +164,49 @@ const RegistrationForm: React.FC = () => {
               </Tag>
             </p>
             <p className="m-0 p-0">
-              {(status?.data?.status === 1 || status?.data?.status === 0) && (
+              {(status?.data?.status === RegisterFormStatusEnum.saved ||
+                status?.data?.status === RegisterFormStatusEnum.saved0) && (
                 <span>Шинэчилсэн огноо:</span>
               )}
-              {status?.data?.status === 3 && <span>Батлагдсан огноо:</span>}
-              {status?.data?.status === 4 && <span>Татгазсан огноо:</span>}
-              <span className="font-semibold text-sm mr-2">
-                {dayjs(status?.data?.updated_at).format("YYYY-MM-DD HH:mm:ss")}
-              </span>
+              {status?.data?.status === RegisterFormStatusEnum.approved && (
+                <span>Батлагдсан огноо:</span>
+              )}
+              {status?.data?.status === RegisterFormStatusEnum.sent && (
+                <span>Илгээсэн огноо:</span>
+              )}
+              {status?.data?.status === RegisterFormStatusEnum.rejected && (
+                <span className="text-gray-600">
+                  {status.data?.return_description}
+                </span>
+              )}
+              {status?.data?.status === RegisterFormStatusEnum.rejected ? (
+                ""
+              ) : (
+                <span className="font-semibold text-sm mr-2">
+                  {dayjs(status?.data?.updated_at).format(
+                    "YYYY-MM-DD HH:mm:ss"
+                  )}
+                </span>
+              )}
             </p>
           </div>
 
-          {status?.data?.status === 1 && (
+          {(status?.data?.status === RegisterFormStatusEnum.saved ||
+            status?.data?.status === RegisterFormStatusEnum.saved0 ||
+            changeForm === "new") && (
             <Button
               size="large"
               type="primary"
-              className="flex items-center gap-2"
+              className={`flex items-center gap-2 ${
+                status.data?.status === RegisterFormStatusEnum.sent
+                  ? "hidden"
+                  : ""
+              }`}
               disabled={!onSendRequest}
               onClick={() => {
                 setRender(!render);
                 sendRequest.run();
+                setChangeForm("");
               }}
             >
               Илгээх
@@ -179,7 +214,7 @@ const RegistrationForm: React.FC = () => {
             </Button>
           )}
 
-          {status?.data?.status === 2 && (
+          {status?.data?.status === RegisterFormStatusEnum.sent && (
             <Button
               size="large"
               type="primary"
@@ -191,19 +226,19 @@ const RegistrationForm: React.FC = () => {
             </Button>
           )}
 
-          {status?.data?.status === 4 && (
+          {status?.data?.status === RegisterFormStatusEnum.rejected && (
             <Button
               size="large"
               type="primary"
-              // className={`flex items-center gap-2 ${
-              //   changeForm === "new" ? "hidden" : ""
-              // }`}
-              className="flex items-center gap-2"
+              className={`flex items-center gap-2 ${
+                changeForm === "new" ? "hidden" : ""
+              }`}
+              // className="flex items-center gap-2"
               onClick={() => {
                 setChangeForm("new");
               }}
             >
-              <CloudDownloadOutlined rev={undefined} size={20} />
+              <img src={updateIcon} alt="update" />
               Шинэчлэх
             </Button>
           )}
@@ -211,7 +246,11 @@ const RegistrationForm: React.FC = () => {
       </Card>
 
       <IfCondition
-        condition={status?.data?.status === 1 || status?.data?.status === 0} // 0 is new
+        condition={
+          status?.data?.status === RegisterFormStatusEnum.saved ||
+          status?.data?.status === RegisterFormStatusEnum.saved0 ||
+          changeForm === "new"
+        } // 0 is new
         whenTrue={
           <Collapse
             items={newAndReturnedItems}
@@ -225,24 +264,26 @@ const RegistrationForm: React.FC = () => {
         }
       />
 
-      <IfCondition
-        condition={
-          status?.data?.status === 2 ||
-          status?.data?.status === 3 ||
-          status?.data?.status === 4
-        } // Илгээсэн болон батлагдсан эсвэл татгазсан төлөвтэй байхад
-        whenTrue={
-          <Collapse
-            items={sentAndApprovedItems}
-            activeKey={current}
-            onChange={(key) => {
-              setCurrent(key as string);
-            }}
-            expandIconPosition="end"
-            style={{ background: "red !important" }}
-          />
-        }
-      />
+      {changeForm === "" && (
+        <IfCondition
+          condition={
+            status?.data?.status === RegisterFormStatusEnum.sent ||
+            status?.data?.status === RegisterFormStatusEnum.approved ||
+            status?.data?.status === RegisterFormStatusEnum.rejected
+          } // Илгээсэн болон батлагдсан эсвэл татгазсан төлөвтэй байхад
+          whenTrue={
+            <Collapse
+              items={sentAndApprovedItems}
+              activeKey={current}
+              onChange={(key) => {
+                setCurrent(key as string);
+              }}
+              expandIconPosition="end"
+              style={{ background: "red !important" }}
+            />
+          }
+        />
+      )}
     </div>
   );
 };

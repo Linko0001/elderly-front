@@ -474,6 +474,7 @@ export const RegisterFormStatus = {
 };
 
 export enum RegisterFormStatusEnum {
+  saved0 = 0,
   saved = 1,
   sent = 2,
   approved = 3,
