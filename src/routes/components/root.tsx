@@ -4,7 +4,7 @@ import { FC } from "react";
 import { Navigate } from "react-router-dom";
 
 const Root: FC = () => {
-  const [{ authorized }] = useAuthContext();
+  const [{ authorized, user }] = useAuthContext();
   if (!authorized) {
     return (
       <>
@@ -14,7 +14,14 @@ const Root: FC = () => {
   }
   return (
     <>
-      <Navigate to={"/dashboard/dashboard"} replace={true} />
+      <Navigate
+        to={
+          user?.care_center?.status === 3
+            ? "/dashboard/dashboard"
+            : "/dashboard/registration"
+        }
+        replace={true}
+      />
     </>
   );
 };

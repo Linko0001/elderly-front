@@ -11,7 +11,7 @@ const AuthLayout = lazy(() => import("layout/auth"));
 const DashboardLayout = lazy(() => import("layout/dashboard"));
 
 const MainRoutes: FC = () => {
-  const [{ authorized }] = useAuthContext();
+  const [{ authorized, user }] = useAuthContext();
 
   const routes: IRoute[] = [
     {
@@ -66,7 +66,13 @@ const MainRoutes: FC = () => {
         path="*"
         element={
           authorized ? (
-            <Navigate to="/dashboard/dashboard" />
+            <Navigate
+              to={
+                user?.care_center?.status !== 3
+                  ? "/dashboard/registration"
+                  : "/dashboard/dashboard"
+              }
+            />
           ) : (
             <Navigate to="/auth/login" />
           )
