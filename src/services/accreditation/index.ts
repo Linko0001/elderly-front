@@ -1,13 +1,13 @@
-import { PaginationResponse } from 'types';
-import http from '..';
-import { Accreditation, AccreditationInput } from './types';
+import { PaginationResponse } from "types";
+import http from "..";
+import { Accreditation, AccreditationInput } from "./types";
 
 export const keys = {
-  terms: 'terms',
-  faq: 'faq',
-  language: 'language',
-  commission: 'commission',
-  subscription: 'subscription',
+  terms: "terms",
+  faq: "faq",
+  language: "language",
+  commission: "commission",
+  subscription: "subscription",
 };
 
 namespace accreditation {
@@ -31,7 +31,7 @@ namespace accreditation {
       hasAuth: true,
     });
   export const sendRequest = (id: number) =>
-    http.put<Accreditation>(`carecenter/accreditation/send_request/${id}`, {
+    http.get<Accreditation>(`carecenter/accreditation/send_request/${id}`, {
       hasAuth: true,
     });
 }

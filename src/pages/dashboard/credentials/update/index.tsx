@@ -51,6 +51,19 @@ const AccreditationUpdate: React.FC<any> = () => {
       }),
   });
 
+  const sendRequest = useRequest(accreditation.sendRequest, {
+    manual: true,
+    onSuccess: () => {
+      notification.success({
+        message: "Амжилттай хүсэлт илгээлээ",
+      });
+    },
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   const update = useRequest(accreditation.update, {
     manual: true,
     onSuccess: (res) => {
@@ -138,6 +151,9 @@ const AccreditationUpdate: React.FC<any> = () => {
                     className="ml-4"
                     icon={<ArrowRightOutlined rev="" />}
                     type="primary"
+                    onClick={() =>
+                      sendRequest.run(accreditationData?.data?.id ?? 0)
+                    }
                   >
                     Хүсэлт илгээх
                   </Button>
