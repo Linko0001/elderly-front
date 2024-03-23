@@ -104,8 +104,8 @@ const All = () => {
               title: "",
               align: "center",
               width: 40,
-              renderText(text, record) {
-                return record?.elderly?.profile ? (
+              render: (_, record) => {
+                return record?.elderly?.profile?.physical_path ? (
                   <Avatar
                     shape="circle"
                     size={25}
@@ -223,7 +223,7 @@ const All = () => {
                     shape="circle"
                     size={25}
                     src={file.fileToUrl(
-                      record?.created_employee?.profile.physical_path || "AS"
+                      record?.created_employee?.profile?.physical_path || "AS"
                     )}
                   />
                   <span className="text-sm text-[#475467] font-normal">

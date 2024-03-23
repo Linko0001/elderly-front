@@ -223,7 +223,7 @@ const Force = () => {
                     shape="circle"
                     size={25}
                     src={file.fileToUrl(
-                      record?.created_employee?.profile.physical_path || "AS"
+                      record?.created_employee?.profile?.physical_path || "AS"
                     )}
                   />
                   <span className="text-sm text-[#475467] font-normal">
