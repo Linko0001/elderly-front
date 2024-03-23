@@ -19,7 +19,6 @@ const Login: FC = () => {
   const [, setAuth] = useAuthContext();
   const userData = auth.getRememberUser();
   const navigate = useNavigate();
-  const [{ authorized, user }] = useAuthContext();
   const login = useRequest(auth.login, {
     manual: true,
     onSuccess: (data) => {
