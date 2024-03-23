@@ -46,6 +46,7 @@ export const AuthProvider = ({ children }: Props) => {
   });
 
   useEffect(() => {
+    console.log("dsaa");
     _info.run();
   }, []);
 

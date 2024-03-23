@@ -56,7 +56,7 @@ const TopReviews: FC = () => {
         className="h-full"
         title={
           <span className="text-base font-semibold">
-            Асруулагчдын насны ангилал
+            Үйлчлүүлэгчдийн насны ангилал
           </span>
         }
       >

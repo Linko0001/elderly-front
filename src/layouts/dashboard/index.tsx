@@ -52,18 +52,18 @@ const DashboardLayout: FC<Props> = ({}) => {
       <ProLayout
         siderWidth={280}
         collapsedButtonRender={false}
-        menuDataRender={() => ModifiedMenu}
+        menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any) => {
           const itemDisabled =
             item.name === "Байгууллагын мэдээлэл" ? false : item.disabled;
           return (
             <Link
-              to={item.path || "/dashboard/registration"}
+              to={item.path || "/dashboard/dashboard"}
               // to={item.path || "/dashboard/dashboard"}
-              style={{
-                pointerEvents: itemDisabled ? "none" : "auto",
-                opacity: itemDisabled ? 0.5 : 1,
-              }}
+              // style={{
+              //   pointerEvents: itemDisabled ? "none" : "auto",
+              //   opacity: itemDisabled ? 0.5 : 1,
+              // }}
             >
               <div
                 className={`text-white flex font-semibold items-center gap-4 rounded-lg px-1 `}
@@ -76,9 +76,8 @@ const DashboardLayout: FC<Props> = ({}) => {
         }}
         disableMobile={false}
         onMenuHeaderClick={() =>
-          user?.care_center?.status !== 3
-            ? navigate("/dashboard/registration")
-            : navigate("/dashboard/dashboard")
+          // user?.care_center?.status !== 3
+          navigate("/dashboard/dashboard")
         }
         menuProps={{}}
         menu={{

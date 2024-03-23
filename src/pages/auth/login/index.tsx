@@ -25,9 +25,9 @@ const Login: FC = () => {
     onSuccess: (data) => {
       auth.saveToken(data.token);
       setAuth([Action.SIGN_IN, data?.employee]);
-      user?.care_center?.status !== 3
-        ? navigate("/dashboard/registration")
-        : navigate("/dashboard/dashboard");
+      // user?.care_center?.status !== 3
+      // ? navigate("/dashboard/registration")
+      navigate("/dashboard/dashboard");
       notification.success({
         message: "Амжилттай нэвтэрлээ",
       });

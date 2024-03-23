@@ -62,7 +62,7 @@ const Force = () => {
               setSearch(e);
               searchRun.run({ ...form, query: e, movement_type: 13 });
             }}
-            customHeaderTitle="Албадан гаргасан асруулагчдийн жагсаалт"
+            customHeaderTitle="Албадан гаргасан үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             hideCreate
             refresh={() =>
@@ -77,7 +77,7 @@ const Force = () => {
                 <ExportButton
                   onClick={() => {
                     exportFromTable(
-                      ["Албадан гаргасан асруулагчдийн жагсаалт"],
+                      ["Албадан гаргасан үйлчлүүлэгчдийн жагсаалт"],
                       window.document.getElementById(
                         "main-table"
                       ) as HTMLElement,

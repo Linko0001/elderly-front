@@ -129,7 +129,7 @@ const Graph: FC = () => {
     <Card
       className="h-full"
       title={
-        <span className="text-base font-semibold">Нийт асруулагчдын тоо</span>
+        <span className="text-base font-semibold">Нийт үйлчлүүлэгчдын тоо</span>
       }
     >
       <Area

@@ -42,7 +42,7 @@ const ReportOfCareGivers: React.FC<ReportOfCareGivers> = ({
     <Card className="custom-ant-card-padding-remove">
       <div className="p-4 pb-0">
         <InitTableHeader
-          customHeaderTitle="Байгууллагаар асруулагчийн жилийн мэдээ"
+          customHeaderTitle="Байгууллагаар үйлчлүүлэгчийн жилийн мэдээ"
           hideCreate
           searchPlaceHolder="Овог, нэр , регистрийн дугаар"
           refresh={() => list.run({ ...form })}
@@ -51,7 +51,7 @@ const ReportOfCareGivers: React.FC<ReportOfCareGivers> = ({
               <ExportButton
                 onClick={() => {
                   exportFromTable(
-                    ["Байгууллагаар асруулагчийн жилийн мэдээ"],
+                    ["Байгууллагаар үйлчлүүлэгчийн жилийн мэдээ"],
                     window.document.getElementById("main-table") as HTMLElement,
                     window
                   );

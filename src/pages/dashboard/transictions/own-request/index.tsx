@@ -61,7 +61,7 @@ const OwnRequest = () => {
               setSearch(e);
               searchRun.run({ ...form, query: e, movement_type: 12 });
             }}
-            customHeaderTitle="Өөрийн хүсэлтээр гарсан асруулагчдийн жагсаалт"
+            customHeaderTitle="Өөрийн хүсэлтээр гарсан үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             hideCreate
             refresh={() =>
@@ -76,7 +76,7 @@ const OwnRequest = () => {
                 <ExportButton
                   onClick={() => {
                     exportFromTable(
-                      ["Өөрийн хүсэлтээр гарсан асруулагчдийн жагсаалт"],
+                      ["Өөрийн хүсэлтээр гарсан үйлчлүүлэгчдийн жагсаалт"],
                       window.document.getElementById(
                         "main-table"
                       ) as HTMLElement,

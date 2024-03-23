@@ -61,7 +61,7 @@ const Moving = () => {
               setSearch(e);
               searchRun.run({ ...form, query: e, movement_type: 11 });
             }}
-            customHeaderTitle="Асрамжийн газар хооронд шилжсэн  асруулагчдийн жагсаалт"
+            customHeaderTitle="Асрамжийн газар хооронд шилжсэн  үйлчлүүлэгчдийн жагсаалт"
             refresh={() =>
               list.run({
                 ...form,
@@ -77,7 +77,7 @@ const Moving = () => {
                   onClick={() => {
                     exportFromTable(
                       [
-                        "Асрамжийн газар хооронд шилжсэн асруулагчдийн жагсаалт",
+                        "Асрамжийн газар хооронд шилжсэн үйлчлүүлэгчдийн жагсаалт",
                       ],
                       window.document.getElementById(
                         "main-table"

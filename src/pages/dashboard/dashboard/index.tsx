@@ -10,14 +10,11 @@ import {
   getDeadlineType,
 } from "utils/index";
 import DashboardSection from "./dashboard";
-import EventSlots from "./event_slots";
 import Graph from "./graph";
-import LatestMerchants from "./latest_merchants";
+import CareGiver from "./latest-care";
 import LatestTransactions from "./latest_transactions";
 import { atomFormDashboard } from "./store";
 import TopReviews from "./top_reviews";
-import TopTen from "./top_ten";
-import CareGiver from "./latest-care";
 
 const DashboardPage: FC = () => {
   const [form, setForm] = useAtom(atomFormDashboard);

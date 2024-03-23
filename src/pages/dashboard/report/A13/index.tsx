@@ -49,7 +49,7 @@ const SalaryInformation: React.FC<SalaryInformationProps> = ({
               <ExportButton
                 onClick={() => {
                   exportFromTable(
-                    ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
+                    ["Үйлчлүүлэгчдийн дэлгэрэнгүй мэдээлэл"],
                     window.document.getElementById("main-table") as HTMLElement,
                     window
                   );

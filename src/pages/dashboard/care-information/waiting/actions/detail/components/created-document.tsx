@@ -73,7 +73,7 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
         <ExportButton
           onClick={() => {
             exportFromTable(
-              ["Асруулагчдын дэлгэрэнгүй мэдээлэл"],
+              ["Үйлчлүүлэгчдийн дэлгэрэнгүй мэдээлэл"],
               window.document.getElementById("main-table") as HTMLElement,
               window
             );

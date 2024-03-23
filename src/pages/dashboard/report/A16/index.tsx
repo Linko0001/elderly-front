@@ -39,7 +39,7 @@ const DieInformation: React.FC<DieInformation> = ({ form, setForm }) => {
     <Card className="custom-ant-card-padding-remove">
       <div className="p-4 pb-0">
         <InitTableHeader
-          customHeaderTitle="Нас барсан асруулагчын мэдээ"
+          customHeaderTitle="Нас барсан үйлчлүүлэгчын мэдээ"
           hideCreate
           searchPlaceHolder="Овог, нэр , регистрийн дугаар"
           refresh={() => list.run({ ...form })}
@@ -48,7 +48,7 @@ const DieInformation: React.FC<DieInformation> = ({ form, setForm }) => {
               <ExportButton
                 onClick={() => {
                   exportFromTable(
-                    ["Байгууллагаар асруулагчийн шилжилт хөдөлгөөний мэдээ"],
+                    ["Байгууллагаар үйлчлүүлэгчийн шилжилт хөдөлгөөний мэдээ"],
                     window.document.getElementById("main-table") as HTMLElement,
                     window
                   );

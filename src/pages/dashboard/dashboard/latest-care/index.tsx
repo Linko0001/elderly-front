@@ -43,7 +43,7 @@ const LatestCare: FC = () => {
         title={
           <div className="flex justify-between">
             <span className="text-lg font-semibold">
-              Сүүлд ирсэн асруулагчид
+              Сүүлд ирсэн үйлчлүүлэгчид
             </span>
             <div className="flex">
               <span className="text-lg font-semibold mr-2">Бүгд</span>

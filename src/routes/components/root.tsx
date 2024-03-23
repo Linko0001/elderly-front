@@ -16,9 +16,9 @@ const Root: FC = () => {
     <>
       <Navigate
         to={
-          user?.care_center?.status === 3
-            ? "/dashboard/dashboard"
-            : "/dashboard/registration"
+          // user?.care_center?.status === 3
+          "/dashboard/dashboard"
+          // : "/dashboard/registration"
         }
         replace={true}
       />

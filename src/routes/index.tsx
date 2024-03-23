@@ -68,9 +68,9 @@ const MainRoutes: FC = () => {
           authorized ? (
             <Navigate
               to={
-                user?.care_center?.status !== 3
-                  ? "/dashboard/registration"
-                  : "/dashboard/dashboard"
+                // user?.care_center?.status !== 3
+                //  "/dashboard/registration"
+                "/dashboard/dashboard"
               }
             />
           ) : (

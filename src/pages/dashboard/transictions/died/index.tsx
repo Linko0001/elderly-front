@@ -62,7 +62,7 @@ const Died = () => {
               setSearch(e);
               searchRun.run({ ...form, query: e, movement_type: 14 });
             }}
-            customHeaderTitle="Нас барсан асруулагчдийн жагсаалт"
+            customHeaderTitle="Нас барсан үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() =>
               list.run({
@@ -77,7 +77,7 @@ const Died = () => {
                 <ExportButton
                   onClick={() => {
                     exportFromTable(
-                      ["Нас барсан асруулагчдийн жагсаалт"],
+                      ["Нас барсан үйлчлүүлэгчдийн жагсаалт"],
                       window.document.getElementById(
                         "main-table"
                       ) as HTMLElement,
