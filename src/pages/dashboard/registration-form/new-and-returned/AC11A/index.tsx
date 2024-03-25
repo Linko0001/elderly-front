@@ -235,6 +235,11 @@ const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
               contact_position: getAC11A?.data?.contact_position,
               contact_phone_number: getAC11A?.data?.contact_phone_number,
               contact_email: getAC11A?.data?.contact_email,
+              payment: {
+                account_number: getAC11A?.data?.payment?.account_number,
+                bank_name: getAC11A?.data?.payment?.bank_name,
+                reciever_name: getAC11A?.data?.payment?.reciever_name,
+              },
             }}
             stepProps={{
               description: (
