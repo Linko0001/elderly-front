@@ -14,27 +14,13 @@ import SentAC11A from "./sent-and-approved/AC11A";
 import SentAC11B from "./sent-and-approved/AC11B";
 import SentAC12 from "./sent-and-approved/AC12";
 import updateIcon from "assets/icons/updateIcon.svg";
+import { getRegisterColor } from "utils/utils_func";
 
 const RegistrationForm: React.FC = () => {
   const [current, setCurrent] = React.useState("1");
   const [onSendRequest, setOnSendRequest] = React.useState(false);
   const [render, setRender] = React.useState(false);
   const [changeForm, setChangeForm] = React.useState("");
-
-  const getColor = (status: number) => {
-    switch (status) {
-      case 1:
-        return "blue";
-      case 2:
-        return "yellow";
-      case 3:
-        return "green";
-      case 4:
-        return "red";
-      default:
-        return "blue";
-    }
-  };
 
   const status = useRequest(register_form.getStatus, {
     manual: true,
@@ -151,8 +137,9 @@ const RegistrationForm: React.FC = () => {
             <p className="m-0 p-0 text-base font-semibold ">
               Төлөв:
               <Tag
-                color={getColor(status?.data?.status as number)}
+                color={getRegisterColor(status?.data?.status as number)}
                 className="ml-2"
+                bordered={false}
               >
                 <span className="text-sm text-[#black] font-normal">
                   {
