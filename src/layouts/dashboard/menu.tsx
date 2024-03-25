@@ -1,17 +1,14 @@
 import { MenuDataItem } from "@ant-design/pro-layout";
-import HomeIcon from "assets/icons/home-line.svg";
-import Bell from "assets/icons/bell-02.svg";
-import File04 from "assets/icons/file-04.svg";
-import File03 from "assets/icons/file-03.svg";
-import Currency from "assets/icons/currency-dollar.svg";
 import Certifcate from "assets/icons/certificate-01.svg";
-import Trophy from "assets/icons/trophy-01.svg";
-import List from "assets/icons/list.svg";
-import UserRight from "assets/icons/user-right-01.svg";
-import Requested from "assets/icons/requests.svg";
-import Workers from "assets/icons/users-01.svg";
 import Credentials from "assets/icons/credentials.svg";
+import Currency from "assets/icons/currency-dollar.svg";
+import File04 from "assets/icons/file-04.svg";
 import DeveloperPlan from "assets/icons/file-06.svg";
+import HomeIcon from "assets/icons/home-line.svg";
+import List from "assets/icons/list.svg";
+import Requested from "assets/icons/requests.svg";
+import UserRight from "assets/icons/user-right-01.svg";
+import Workers from "assets/icons/users-01.svg";
 
 export interface GroupedMenuProps {
   icon: any;

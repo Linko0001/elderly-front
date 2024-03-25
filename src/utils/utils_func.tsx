@@ -25,13 +25,9 @@ export const AccreditationStatusTag = (status: number) => {
           Хүсэлт илгээсэн
         </Tag>
       );
-    case AccreditationStatus.Approved:
+    case AccreditationStatus.Rejected:
       return (
-        <Tag
-          bordered={false}
-          color="magenta"
-          className="font-normal text-[14px]"
-        >
+        <Tag bordered={false} color="red" className="font-normal text-[14px]">
           Татгалзсан
         </Tag>
       );

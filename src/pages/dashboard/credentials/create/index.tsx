@@ -1,16 +1,7 @@
 import { ArrowLeftOutlined } from "@ant-design/icons";
 import ProForm, { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import {
-  Button,
-  Card,
-  Col,
-  Row,
-  Typography,
-  UploadFile,
-  message,
-  notification,
-} from "antd";
+import { Button, Card, Col, Row, UploadFile, notification } from "antd";
 import { UploadButton } from "components/index";
 import dayjs from "dayjs";
 import React, { useRef } from "react";
@@ -56,6 +47,9 @@ const AccreditationCreate: React.FC<any> = () => {
       notification.success({
         message: "Амжилттай хадгалллаа",
       });
+      setTimeout(() => {
+        window.location.href = "/dashboard/credentials";
+      }, 3000);
     },
     onError: (err) =>
       notification.error({

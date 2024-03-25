@@ -184,6 +184,7 @@ export interface GETAC11A {
   company_rd: string;
   city: any;
   district: any;
+  payment: any;
   khoroo: any;
   city_id: number;
   district_id: number;

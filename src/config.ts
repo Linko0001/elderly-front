@@ -21,6 +21,104 @@ export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [
   { message: FieldRequireMessage, required: true, ...value },
 ];
 
+export const BankList = Object.freeze([
+  {
+    image: "/banks/khan.png",
+    label: "Хаан банк",
+    value: "khan_bank",
+  },
+  {
+    image: "/banks/khas.png",
+    label: "Хас банк",
+    value: "khas_bank",
+  },
+  {
+    image: "/banks/govBank.png",
+    label: "Төрийн банк",
+    value: "state_bank",
+  },
+  {
+    image: "/banks/trade.png",
+    label: "Худалдаа хөгжлийн банк",
+    value: "trade_development_bank",
+  },
+  {
+    image: "/banks/golomt.png",
+    label: "Голомт банк",
+    value: "golomt_bank",
+  },
+  {
+    image: "/banks/bank1.png",
+    label: "Үндэсний ХОБанк",
+    value: "national_bank",
+  },
+  {
+    image: "/banks/bank3.png",
+    label: "Капитрон банк",
+    value: "capitron_bank",
+  },
+  {
+    image: "/banks/bank2.png",
+    label: "Чингис хаан банк",
+    value: "chingis_bank",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "Монгол банк",
+    value: "mongol_bank",
+  },
+  {
+    image: "/banks/bank4.png",
+    label: "Тээвэр хөгжлийн банк",
+    value: "trans_bank",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "Ариг банк",
+    value: "arig_bank",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "М банк",
+    value: "m_bank",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "Төрийн сан",
+    value: "state_fund",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "МҮЦК төв",
+    value: "msc_center",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "Ард кредит",
+    value: "ard_credit",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "Hi Pay",
+    value: "hi_pay",
+  },
+  {
+    image: "/banks/wallet.png",
+    label: "Мобифинанс",
+    value: "mobifinance",
+  },
+  // {
+  //   image: Wallet,
+  //   label: "ҮЦаас төвлөрсөн хадгаламж төв",
+  //   value: "mobifinance",
+  // },
+  // {
+  //   image: Wallet,
+  //   label: "Мобифинанс",
+  //   value: "mobifinance",
+  // },
+]);
+
 export const BUCKET_NAMES = {
   photos: "photos",
   banners: "banners",

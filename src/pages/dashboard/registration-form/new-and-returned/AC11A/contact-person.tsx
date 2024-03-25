@@ -1,11 +1,11 @@
-import { ProFormText } from "@ant-design/pro-form";
+import { ProFormText, ProFormSelect } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 
-import { FORM_ITEM_RULE } from "config";
+import { BankList, FORM_ITEM_RULE } from "config";
 
 const ContactPerson = () => {
   return (
-    <div>
+    <div className="flex flex-col gap-2">
       <Card
         title={"Холбоо барих хүний талаарх мэдээлэл"}
         className="bg-[#F5F8F8]"
@@ -69,6 +69,48 @@ const ContactPerson = () => {
                   },
                 ])
               }
+            />
+          </Col>
+        </Row>
+      </Card>
+
+      <Card
+        title={"Хандив, төлбөр хүлээн авах мэдээлэл"}
+        className="bg-[#F5F8F8]"
+      >
+        <Row gutter={[24, 24]}>
+          <Col span={12} className="w-full">
+            <ProFormSelect
+              options={BankList.map(({ label, value, image }) => ({
+                label: (
+                  <div className="flex gap-2 items-center">
+                    <img src={image} /> <div>{label}</div>
+                  </div>
+                ),
+                value,
+              }))}
+              placeholder="Банкны нэр"
+              name={["payment", "bank_name"]}
+              label="Банкны нэр"
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
+          <Col span={12}>
+            <ProFormText
+              name={["payment", "account_number"]}
+              placeholder={"Дансны дугаар"}
+              label="1020304050"
+            />
+          </Col>
+        </Row>
+
+        <Row gutter={[24, 24]}>
+          <Col span={12} className="w-full">
+            <ProFormText
+              label="Хүлээн авагчийн нэр"
+              name={["payment", "reciever_name"]}
+              placeholder={"“Залуучуудын газар” ХХК"}
+              rules={FORM_ITEM_RULE()}
             />
           </Col>
         </Row>

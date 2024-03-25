@@ -1,15 +1,17 @@
 import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import ProForm, { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Card, Col, Row, Spin, notification } from "antd";
+import { Button, Card, Col, Row, Spin, Typography, notification } from "antd";
 import { UploadButton } from "components/index";
 import { AccreditationStatus } from "config";
 import dayjs from "dayjs";
 import React, { useEffect, useRef } from "react";
+import { TbExclamationMark } from "react-icons/tb";
 import { Link, useParams } from "react-router-dom";
 import accreditation from "service/accreditation";
 import file from "service/file";
 import { AntdFile } from "types";
+import { AccreditationStatusTag } from "utils/utils_func";
 
 const waitTime = (time: number = 100) => {
   return new Promise((resolve) => {
@@ -115,13 +117,22 @@ const AccreditationUpdate: React.FC<any> = () => {
     return oldFileIDs.concat(ids);
   };
 
+  const status = accreditationData?.data?.status;
+  const approvedDate = accreditationData?.data?.approved_date;
+  const updatedAt = accreditationData?.data?.updated_at;
   return (
     <div>
       {accreditationData.loading ? (
         <Spin />
       ) : (
         <>
-          <Card>
+          <Card
+            className={`${
+              accreditationData?.data?.status === AccreditationStatus.Rejected
+                ? " border-red-300"
+                : ""
+            }`}
+          >
             <div className="flex justify-between">
               <div className="flex gap-5 items-center">
                 <Link to="/dashboard/credentials">
@@ -133,35 +144,80 @@ const AccreditationUpdate: React.FC<any> = () => {
                     Буцах
                   </Button>
                 </Link>
-                <span className="font-base text-black font-semibold">
-                  {accreditationData?.data?.year} он
+                <span className="text-base text-black font-semibold">
+                  {accreditationData?.data?.start_year} он
                 </span>
+                {AccreditationStatusTag(accreditationData?.data?.status || 0)}
               </div>
-              <div>
-                Хадгалсан:{" "}
-                <span className="font-base text-black font-semibold">
-                  {" "}
-                  {dayjs(accreditationData?.data?.updated_at).format(
-                    "YYYY-MM-DD"
-                  )}
-                </span>
-                {accreditationData.data?.status ===
-                AccreditationStatus.Temprary ? (
-                  <Button
-                    className="ml-4"
-                    icon={<ArrowRightOutlined rev="" />}
-                    type="primary"
-                    onClick={() =>
-                      sendRequest.run(accreditationData?.data?.id ?? 0)
-                    }
-                  >
-                    Хүсэлт илгээх
-                  </Button>
-                ) : null}
+              <div className="text-base flex gap-2 items-center">
+                <div>
+                  <Typography.Text className="text-base">
+                    {accreditationData?.data?.status !==
+                    AccreditationStatus.Temprary ? (
+                      <>Илгээсэн: </>
+                    ) : (
+                      <>Хадгалсан: </>
+                    )}
+                    <span className="font-semibold">
+                      {" "}
+                      {dayjs(accreditationData?.data?.updated_at).format(
+                        "YYYY-MM-DD"
+                      )}
+                    </span>
+                  </Typography.Text>
+                  {accreditationData?.data?.status !==
+                    AccreditationStatus.Temprary &&
+                    accreditationData?.data?.status !==
+                      AccreditationStatus.SentRequest && (
+                      <Typography.Text className="text-base ml-3">
+                        Шийдвэрлэсэн:{" "}
+                        <span className="font-semibold">
+                          {status === AccreditationStatus.Approved
+                            ? approvedDate
+                              ? dayjs(approvedDate).format("YYYY-MM-DD")
+                              : "-"
+                            : updatedAt
+                            ? dayjs(updatedAt).format("YYYY-MM-DD")
+                            : "-"}
+                        </span>
+                      </Typography.Text>
+                    )}
+                </div>
+                <div>
+                  {accreditationData.data?.status ===
+                    AccreditationStatus.Temprary ||
+                  accreditationData?.data?.status ===
+                    AccreditationStatus?.Rejected ? (
+                    <Button
+                      className="ml-4"
+                      icon={<ArrowRightOutlined rev="" />}
+                      type="primary"
+                      onClick={() =>
+                        sendRequest.run(accreditationData?.data?.id ?? 0)
+                      }
+                    >
+                      {accreditationData.data?.status ===
+                      AccreditationStatus.Temprary
+                        ? "Хүсэлт илгээх"
+                        : "Дахин илгээх"}
+                    </Button>
+                  ) : null}
+                </div>
               </div>
             </div>
           </Card>
-
+          {accreditationData?.data?.status === AccreditationStatus.Rejected && (
+            <Card className="bg-red-100 border-red-300 mt-6">
+              <div className="flex gap-2">
+                <TbExclamationMark size={20} color="red" />
+                <div className="text-red-500 font-semibold">Шалтгаан</div>
+              </div>
+              <p className="text-[#475467] ml-7">
+                {accreditationData?.data?.return_description || "-"}
+              </p>
+              {/* <div className="">{accreditationData?.data?.}</div> */}
+            </Card>
+          )}
           <ProForm<{
             letter_of_request: any;
             resumes_of_employees: any;
