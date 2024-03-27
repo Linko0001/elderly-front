@@ -3,6 +3,7 @@ import Certifcate from "assets/icons/certificate-01.svg";
 import Credentials from "assets/icons/credentials.svg";
 import Currency from "assets/icons/currency-dollar.svg";
 import File04 from "assets/icons/file-04.svg";
+import File03 from "assets/icons/file-03.svg";
 import DeveloperPlan from "assets/icons/file-06.svg";
 import HomeIcon from "assets/icons/home-line.svg";
 import List from "assets/icons/list.svg";
@@ -40,11 +41,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
         name: "Байгууллагын мэдээлэл",
         path: "/dashboard/registration",
       },
-      // {
-      //   icon: <img src={File03} />,
-      //   name: "Тайлан",
-      //   path: "/dashboard/report",
-      // },
+      {
+        icon: <img src={File03} />,
+        name: "Тайлан мэдээ",
+        path: "/dashboard/report",
+      },
       {
         icon: <img src={Credentials} />,
         name: "Магадлан итгэмжлэл",

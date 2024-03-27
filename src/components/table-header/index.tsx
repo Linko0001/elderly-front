@@ -20,7 +20,7 @@ interface TableHeaderProps {
   toolbarItems?: React.ReactNode;
   setCreate?: (value: boolean) => void;
   search: string;
-  setSearch: (value: string) => void;
+  setSearch?: (value: string) => void;
 }
 
 const InitTableHeader: React.FC<TableHeaderProps> = ({
@@ -72,7 +72,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
             size: "large",
             prefix: <BiSearch color="#66708066" size={20} />, // Add the icon as a prefix here
             value: search,
-            onChange: (e) => setSearch(e.target.value),
+            onChange: (e) => setSearch && setSearch(e.target.value),
           }}
         />
         {/* <div className="">

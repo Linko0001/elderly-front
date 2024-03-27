@@ -109,6 +109,7 @@ export const ITable = <T extends {}>({
         scroll={scroll}
         size="small"
         search={false}
+        style={{ borderRadius: 0 }}
         pagination={
           !hidePagination && {
             className: "px-6 font-semibold text-gray-500",
