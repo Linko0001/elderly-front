@@ -32,5 +32,9 @@
     "target": "ESNext",
     "useDefineForClassFields": true
   },
-  "include": ["./src", "client.d.ts"]
+  "include": [
+    "./src",
+    "client.d.ts",
+    "src/pages/dashboard/finance/donation-form/money/actions/create.tsx"
+  ]
 }

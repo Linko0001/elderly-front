@@ -73,6 +73,7 @@ export const CommissionTab: FC = ({}) => {
                   status: ServiceStatusType.sponsored,
                 }}
                 mode="multiple"
+                className="mupltiple-selecter"
                 placeholder={"Select Name"}
                 onChange={(value) => {
                   setForm({

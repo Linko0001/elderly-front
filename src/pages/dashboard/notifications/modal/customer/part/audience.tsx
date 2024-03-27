@@ -156,6 +156,7 @@ export const FormAudienceSection = ({ formRef }: Props) => {
             name={"categories"}
             options={PRODUCT_CATEGORY_ARRAY.map((el) => ({ ...el }))}
             mode="multiple"
+            className="mupltiple-selecter"
           />
         }
       />

@@ -37,9 +37,9 @@ export const UpdateService = ({
         salary: detail?.salary,
         profile_id: [
           {
-            url: file.fileToUrl(detail?.profile.physical_path as string),
-            id: detail?.profile.id as any,
-            name: detail?.profile.original_name,
+            url: file.fileToUrl(detail?.profile?.physical_path as string),
+            id: detail?.profile?.id as any,
+            name: detail?.profile?.original_name,
           },
         ],
       });
@@ -65,8 +65,7 @@ export const UpdateService = ({
         onCancel,
       }}
       onRequest={async (values) => {
-        console.log(values, "values");
-        if (!!values && values?.profile_id[0]?.uid.includes("rc-upload")) {
+        if (values?.profile_id[0]?.uid.includes("rc-upload")) {
           if (values.profile_id && values.profile_id.length > 0) {
             values.profile_id = await upload
               .runAsync({
@@ -74,15 +73,25 @@ export const UpdateService = ({
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
-          const profile_id = detail?.profile_id[0]?.id
-            ? detail?.profile_id[0]?.id
-            : values.profile_id[0];
           if (
             await workers.updateWorkers(
               {
                 ...values,
-                profile_id: profile_id,
-                birth_date: dayjs(values.birth_date).toDate(),
+                profile_id: values.profile_id[0],
+                birth_date: dayjs(values?.birth_date).toDate(),
+              },
+              detail?.id || 0
+            )
+          ) {
+            return true;
+          }
+        } else {
+          if (
+            await workers.updateWorkers(
+              {
+                ...values,
+                profile_id: detail?.profile_id,
+                birth_date: dayjs(values?.birth_date).toDate(),
               },
               detail?.id || 0
             )

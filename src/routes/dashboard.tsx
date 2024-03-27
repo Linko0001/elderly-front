@@ -17,8 +17,7 @@ const StatementPage = lazy(() => import("pages/dashboard/statement"));
 const TrainingPage = lazy(() => import("pages/dashboard/training"));
 const RewardPage = lazy(() => import("pages/dashboard/award"));
 const SalaryPage = lazy(() => import("pages/dashboard/salary"));
-const IncomePage = lazy(() => import("pages/dashboard/income"));
-const DonationPage = lazy(() => import("pages/dashboard/donation"));
+const FinancePage = lazy(() => import("pages/dashboard/finance"));
 const WorkersPage = lazy(() => import("pages/dashboard/workers"));
 const TransictionsPage = lazy(() => import("pages/dashboard/transictions"));
 const RequestedPage = lazy(() => import("pages/dashboard/requested"));
@@ -92,14 +91,9 @@ const dashboardRoutes: IRoute[] = [
     component: <SalaryPage />,
   },
   {
-    key: "income",
-    path: "income",
-    component: <IncomePage />,
-  },
-  {
-    key: "donation",
-    path: "donation",
-    component: <DonationPage />,
+    key: "finance",
+    path: "finance",
+    component: <FinancePage />,
   },
   {
     key: "workers",

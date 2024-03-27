@@ -36,6 +36,7 @@ export const CreatePermission = ({
             name={"service_ids"}
             request={merchantService.list}
             mode="multiple"
+            className="mupltiple-selecter"
             rules={FORM_ITEM_RULE()}
           />
         }

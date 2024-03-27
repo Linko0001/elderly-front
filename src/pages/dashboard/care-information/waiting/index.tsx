@@ -1,7 +1,6 @@
 import { UserOutlined } from "@ant-design/icons";
 import { useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Card, Tooltip, notification } from "antd";
-import Approve from "assets/icons/approve.png";
 import { ExportButton, FilterForm, ITable } from "components/index";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
@@ -14,6 +13,7 @@ import { atomElderlysWaitingForm } from "utils/store";
 import { DetailService } from "./actions/detail";
 import { ApproveModal } from "./modals/approve";
 import file from "service/file";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 
 const Waiting: FC = () => {
   const [form, setForm] = useAtom(atomElderlysWaitingForm);
@@ -54,7 +54,7 @@ const Waiting: FC = () => {
         <div className="p-4 pb-0">
           <InitTableHeader
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
-            refresh={() => list.run({ ...form, status: 6, query: search })}
+            refresh={() => list.run({ ...form, status: 4, query: search })}
             hideCreate
             search={search}
             setSearch={(e) => {
@@ -86,7 +86,7 @@ const Waiting: FC = () => {
           actionWidth={100}
           form={form}
           setForm={setForm}
-          refresh={(values) => list.run({ ...form, ...values })}
+          refresh={(values) => list.run({ ...form, ...values, status: 4 })}
           columns={[
             {
               dataIndex: "received_employees",
@@ -195,7 +195,11 @@ const Waiting: FC = () => {
           customActions={(record) => (
             <div className="flex items-center gap-4">
               <Tooltip title="Зөвшөөрөх">
-                <img src={Approve} onClick={() => setApproveAction(record)} />
+                <IoMdCheckmarkCircleOutline
+                  size={20}
+                  className={" text-green-700"}
+                  onClick={() => setApproveAction(record)}
+                />
               </Tooltip>
             </div>
           )}

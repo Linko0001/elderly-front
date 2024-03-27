@@ -29,6 +29,7 @@ export const FormFields = () => {
               fieldNameForLabel="name"
               name="service_ids"
               mode="multiple"
+              className="mupltiple-selecter"
               request={merchantService.list}
               placeholder={"Select Service"}
             />

@@ -71,6 +71,7 @@ export const Form = () => {
             }}
             name={"ids"}
             mode="multiple"
+            className="mupltiple-selecter"
             placeholder={"Select Name"}
           />
           <ProFormSelect

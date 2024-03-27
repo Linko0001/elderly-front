@@ -39,6 +39,7 @@ export const Form = () => {
           <ProFormSelect
             name={"operation_types"}
             mode="multiple"
+            className="mupltiple-selecter"
             placeholder={"Operation Type"}
             options={SERVICE_OPERATION_TYPES.map((el) => ({ ...el }))}
           />

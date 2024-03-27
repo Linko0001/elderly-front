@@ -86,7 +86,7 @@ const Servecing: FC = () => {
           actionWidth={100}
           form={form}
           setForm={setForm}
-          refresh={(values) => list.run({ ...form, ...values })}
+          refresh={(values) => list.run({ ...form, ...values, status: 6 })}
           columns={[
             {
               dataIndex: "received_employees",

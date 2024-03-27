@@ -24,6 +24,7 @@ export const FormIntervalTypeFields = () => {
                         <ProFormSelect
                           name={"service_categories"}
                           mode="multiple"
+                          className="mupltiple-selecter"
                           options={SERVICE_CATEGORY_TYPES.map((el) => ({
                             ...el,
                           }))}
@@ -36,6 +37,7 @@ export const FormIntervalTypeFields = () => {
                         <ProFormSelect
                           name={"product_categories"}
                           mode="multiple"
+                          className="mupltiple-selecter"
                           options={PRODUCT_CATEGORY_ARRAY.map((el) => ({
                             ...el,
                           }))}

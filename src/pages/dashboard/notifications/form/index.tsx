@@ -42,10 +42,12 @@ export const NotificationForm = () => {
             request={notifications.list}
             placeholder={"Title"}
             mode="multiple"
+            className="mupltiple-selecter"
             name={"notification_ids"}
           />
           <IProFormSelect
             mode="multiple"
+            className="mupltiple-selecter"
             fieldNameForLabel="name"
             request={merchantService.list}
             name={"service_ids"}

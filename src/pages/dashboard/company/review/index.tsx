@@ -61,6 +61,7 @@ export const ReviewTab = ({ serviceId }: Props) => {
                   <ProFormSelect
                     name={"stars"}
                     mode="multiple"
+                    className="mupltiple-selecter"
                     options={[
                       {
                         label: "1",

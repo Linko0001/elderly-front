@@ -84,7 +84,7 @@ const WorkersPage: FC = () => {
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
           refresh={(values) => list.run({ ...form, ...values })}
-          scroll={{ x: 1300 }}
+          scroll={{ x: 2000 }}
           UpdateComponent={UpdateService}
           form={form}
           setForm={setForm}
@@ -159,7 +159,6 @@ const WorkersPage: FC = () => {
               dataIndex: "gender",
               title: "Хүйс",
               align: "center",
-              width: 50,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
                   {value === 0 ? "Эр" : "Эм"}
@@ -169,9 +168,10 @@ const WorkersPage: FC = () => {
             {
               dataIndex: "email",
               title: "Цахим хаяг",
-              width: "150px",
+              align: "left",
+              width: "10%",
               render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
+                <span className="text-sm text-[#475467] font-normal flex text-center ">
                   {value || "-"}
                 </span>
               ),
@@ -224,7 +224,6 @@ const WorkersPage: FC = () => {
             {
               dataIndex: "total_worked_year",
               title: "Нийт ажилласан жил",
-              width: 120,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal flex text-center">
                   {value || "-"}

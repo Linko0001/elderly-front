@@ -100,11 +100,11 @@ export const IProFormSelect = ({
     <ProFormSelect
       {...rest}
       mode="multiple"
+      className="mupltiple-selecter"
       label={label}
       options={selectOptions}
       placeholder="Сонгох"
       showSearch
-      className="custom-antd-selecter"
       fieldProps={{
         ...fieldProps,
         // size: "small",

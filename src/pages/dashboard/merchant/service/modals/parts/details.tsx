@@ -23,6 +23,7 @@ export const Details = () => {
         <ProFormSelect
           name={"operation_types"}
           mode="multiple"
+          className="mupltiple-selecter"
           options={SERVICE_OPERATION_TYPES.map((el) => ({ ...el }))}
           rules={[
             {
@@ -38,6 +39,7 @@ export const Details = () => {
           <ProFormSelect
             name={"categories"}
             mode="multiple"
+            className="mupltiple-selecter"
             options={SERVICE_CATEGORY_TYPES.map((el) => ({ ...el }))}
             rules={FORM_ITEM_RULE()}
           />

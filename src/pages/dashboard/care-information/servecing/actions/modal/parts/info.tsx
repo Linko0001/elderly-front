@@ -194,6 +194,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       shouldUpdate
                       rules={FORM_ITEM_RULE()}
                       mode="multiple"
+                      className="mupltiple-selecter"
                       fieldProps={{
                         showSearch: true,
                         loading: getWorkers.loading,
@@ -249,6 +250,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       label="Албан тушаалтнууд"
                       shouldUpdate
                       mode="multiple"
+                      className="mupltiple-selecter"
                       // rules={FORM_ITEM_RULE()}
                       fieldProps={{
                         showSearch: true,
@@ -358,6 +360,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       label="Албан тушаалтнууд"
                       shouldUpdate
                       mode="multiple"
+                      className="mupltiple-selecter"
                       fieldProps={{
                         showSearch: true,
                         loading: getWorkers.loading,
@@ -413,6 +416,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"note_ids"}
                       label="Тэмдэглэл"
                       mode="multiple"
+                      className="mupltiple-selecter"
                       shouldUpdate
                       fieldProps={{
                         showSearch: true,
@@ -549,6 +553,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                         onSearch: debouncedSearchWorkers,
                       }}
                       mode="multiple"
+                      className="mupltiple-selecter"
                       placeholder="Сонгох"
                       options={getWorkers?.data?.items.reduce<SelectOption[]>(
                         (acc, record) => {
