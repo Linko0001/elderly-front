@@ -12,6 +12,7 @@ import { CreateService } from "../actions/create";
 import { moneyFormat } from "utils/index";
 import moment from "moment";
 import file from "service/file";
+import { UpdateService } from "../actions/update";
 
 const OtherPage: FC = () => {
   const [search, setSearch] = useState<string>("");
@@ -39,6 +40,7 @@ const OtherPage: FC = () => {
   }, [form]);
 
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
+
   return (
     <Card className="custom-ant-card-padding-remove">
       <div className="p-4 pb-0">
@@ -52,7 +54,7 @@ const OtherPage: FC = () => {
               donation_type: FilterMoneyline.Other,
             });
           }}
-          customHeaderTitle="Мөнгөн хандив"
+          customHeaderTitle="Бусад (Эд материал, хувцас гэх мэт...)"
           searchPlaceHolder="Овог, нэр "
           refresh={() =>
             list.run({ ...form, donation_type: FilterMoneyline.Other })
@@ -64,7 +66,7 @@ const OtherPage: FC = () => {
               <ExportButton
                 onClick={() => {
                   exportFromTable(
-                    ["Мөнгөн хандив"],
+                    ["Бусад (Эд материал, хувцас гэх мэт...)"],
                     window.document.getElementById("main-table") as HTMLElement,
                     window
                   );
@@ -85,6 +87,7 @@ const OtherPage: FC = () => {
         form={form}
         setForm={setForm}
         CreateComponent={CreateService}
+        UpdateComponent={UpdateService}
         create={create as boolean}
         setCreate={setCreate}
         actionWidth={80}

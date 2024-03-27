@@ -48,6 +48,28 @@ namespace finance {
     http.del<SuccessResponse>(`/carecenter/donation/${id}`, {
       hasAuth: true,
     });
+
+  // Хандивийн зарцуулалт
+  export const listDonationSpend = (body: any) =>
+    http.post<PaginationResponse<any>>(`/carecenter/dontation_expense/list`, {
+      hasAuth: true,
+      body,
+    });
+
+  export const CreateDonationSpend = (body: any) =>
+    http.post<SuccessResponse>("/carecenter/dontation_expense", {
+      hasAuth: true,
+      body,
+    });
+  export const updateDonationSpend = (body: any, id: any) =>
+    http.put<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
+      hasAuth: true,
+      body,
+    });
+  export const deleteDonationSpend = (id: any) =>
+    http.del<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
+      hasAuth: true,
+    });
 }
 
 export default finance;

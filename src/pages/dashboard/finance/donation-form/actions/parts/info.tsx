@@ -1,7 +1,8 @@
-import {
+import ProForm, {
   FormListActionType,
   ProFormDatePicker,
   ProFormDigit,
+  ProFormInstance,
   ProFormList,
   ProFormRadio,
   ProFormText,
@@ -21,8 +22,10 @@ import { moneyFormat } from "utils/index";
 import { DeleteButton } from "components/index";
 import { PlusOutlined } from "@ant-design/icons";
 
-export const Info = ({}) => {
-  const [tab, setTab] = useState<any>(FilterMoneyline.Money);
+export const Info = ({ formRef, donation_type }: any) => {
+  const [tab, setTab] = useState<any>(
+    donation_type ? donation_type : FilterMoneyline.Money
+  );
   const actionRef = useRef<FormListActionType>();
   const [addMoney, setAddingMoney] = useState<number[]>([]);
 
@@ -53,23 +56,24 @@ export const Info = ({}) => {
   return (
     <>
       <ProFormRadio.Group
-        name={"donation_type"}
+        name="donation_type"
         radioType="button"
+        shouldUpdate
         label="Хандивийн хэлбэр"
         fieldProps={{
           size: "large",
-          value: tab,
           onChange: (e) => {
             setTab(e.target.value);
           },
         }}
+        disabled={!!donation_type}
         options={Moneybuttons?.map((el) => ({
           ...el,
           onChange: (e) => {
             setTab(e);
           },
         }))}
-        initialValue={FilterMoneyline.Money}
+        // initialValue={FilterMoneyline.Money}
       />
       <ProFormRadio.Group
         fieldProps={{

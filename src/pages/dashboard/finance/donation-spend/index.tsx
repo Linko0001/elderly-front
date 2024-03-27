@@ -1,32 +1,27 @@
+import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Tag, notification } from "antd";
-import { ExportButton, FilterForm } from "components/index";
+import { Avatar, Card, notification } from "antd";
+import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import { TransictionsStatus } from "config";
 import { useAtom } from "jotai";
-import moment from "moment";
 import { useEffect, useState } from "react";
-import file from "service/file";
-import transictions from "service/transictions";
-import { TransictiontypeList } from "service/transictions/types";
+import finance from "service/finance";
 import { exportFromTable } from "utils/export";
-import { atomTransictionMovingForm } from "utils/store";
-import { getColor } from "..";
-import { DetailService } from "../actions/detail";
-import { UserOutlined } from "@ant-design/icons";
-import { ProFormDatePicker } from "@ant-design/pro-form";
-import { CreateService } from "../actions/create";
+import { atomFinanceToDonationSpend } from "utils/store";
+import { Spent30 } from "service/finance/type";
+import { moneyFormat } from "utils/index";
+import moment from "moment";
+import file from "service/file";
+import { CreateService } from "./actions/create";
+import { UpdateService } from "./actions/update";
 
 const DonationToSpend = () => {
-  const [form, setForm] = useAtom(atomTransictionMovingForm);
   const [search, setSearch] = useState<string>("");
+  const [form, setForm] = useAtom(atomFinanceToDonationSpend);
   const [create, setCreate] = useState<boolean>(false);
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
-  });
-  const list = useRequest(transictions.list, {
+
+  const list = useRequest(finance.listDonationSpend, {
     manual: true,
     onError: (err) =>
       notification.error({
@@ -38,7 +33,6 @@ const DonationToSpend = () => {
     list.run({
       ...form,
       query: search,
-      movement_type: 11, // Өөр асрамж руу шилжсэн үед movement type Ийг 11 болгож хүсэлт дуудна
     });
   };
 
@@ -51,13 +45,14 @@ const DonationToSpend = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <div className="flex gap-6">
+        <ProForm submitter={false} className="flex gap-6">
           <ProFormDatePicker.Month
             name="month"
             placeholder={"Жил сарыг сонгоно уу"}
             fieldProps={{
               size: "large",
             }}
+            initialValue={moment().toDate()}
           />
           <p className="text-gray-500 text-base font-medium mt-2">
             Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
@@ -73,7 +68,7 @@ const DonationToSpend = () => {
             Мэдээ оруулах эцсийн огноо:
             <span className="text-gray-900">2023/02/08</span>
           </p>
-        </div>
+        </ProForm>
       </div>
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
@@ -84,7 +79,7 @@ const DonationToSpend = () => {
               searchRun.run({ ...form, query: e });
             }}
             customHeaderTitle="Хандивын зарцуулалт"
-            searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+            searchPlaceHolder="Хайх..."
             refresh={() => list.run({ ...form })}
             setCreate={setCreate}
             addButtonName={"Нэмэх"}
@@ -105,44 +100,47 @@ const DonationToSpend = () => {
             }
           />
         </div>
-        <ITable<TransictiontypeList>
+        <ITable<Spent30>
           scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
           refresh={(values) => list.run({ ...form, ...values })}
-          DetailComponent={DetailService}
           form={form}
           setForm={setForm}
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}
-          UpdateComponent={CreateService}
+          actionWidth={80}
+          UpdateComponent={UpdateService}
           columns={[
             {
-              dataIndex: ["elderly", "family_name"],
+              dataIndex: "elderlies",
               title: "Зарлага хүлээн авсан банк",
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
-                  <span className="text-sm text-[#475467] font-normal">
-                    {value || "-"}
-                  </span>
+                  <div className="bg-gray-100 rounded-2xl flex px-3 py-2 gap-1">
+                    <span className="text-sm text-[#475467] font-normal">
+                      {Array.isArray(value) ? value.length : "-"}
+                    </span>
+                  </div>
                 </div>
               ),
             },
             {
-              dataIndex: ["elderly", "first_name"],
+              dataIndex: "expense_type",
               title: "Зарлага хүлээн авсан данс",
               align: "left",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {value || "-"}
+                  {/* {FinanceStatusToSpend30Array.find((el) => el.value === value)
+                    ?.label || "-"} */}
                 </span>
               ),
             },
             {
-              dataIndex: ["elderly", "rd"],
+              dataIndex: "title",
               title: "Гүйлгээний дүн",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal flex text-center">
@@ -151,7 +149,7 @@ const DonationToSpend = () => {
               ),
             },
             {
-              dataIndex: ["elderly", "age"],
+              dataIndex: "quantity",
               title: "Зориулалт",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
@@ -160,48 +158,50 @@ const DonationToSpend = () => {
               ),
             },
             {
-              dataIndex: ["elderly", "gender"],
+              dataIndex: "amount",
               title: "Шилжүүлсэн огноо",
               align: "center",
-              render: (_, record) => (
+              render: (value, record) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
+                  {moneyFormat(Number(value), "mnt") || "-"}
                 </span>
               ),
             },
             {
-              dataIndex: ["elderly", "education"],
+              dataIndex: "description",
               title: "Бүртгэсэн ажилтан",
+              align: "left",
+              render: (_, record) => (
+                <div className="flex gap-2 items-center">
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    src={file.fileToUrl(
+                      record?.created_employee?.profile?.physical_path || "AS"
+                    )}
+                  />
+                  <span className="text-sm text-[#475467] font-normal">
+                    {record?.created_employee?.first_name || "-"}
+                  </span>
+                </div>
+              ),
+            },
+            {
+              dataIndex: "updated_at",
+              title: "Бүртгэсэн огноо",
               align: "left",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
+                  {moment(value || 0).format("YYYY-MM-DD") || "-"}
                 </span>
               ),
             },
-            {
-              dataIndex: "movement_type",
-              title: "Бүртгэсэн огноо",
-              align: "left",
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     <Tag color={getColor(value as number)}>
-              //       <span className="text-xs text-[#black] font-normal">
-              //         {
-              //           (TransictionsStatus as { [key: string]: string })[
-              //             value as number
-              //           ]
-              //         }
-              //       </span>
-              //     </Tag>
-              //   </span>
-              // ),
-            },
           ]}
           RemoveModelConfig={{
+            action: finance.deleteDonationSpend,
             config: (record) => ({
               uniqueKey: record?.id,
-              display: record?.first_name,
+              display: record?.title,
               title: "Remove",
             }),
           }}

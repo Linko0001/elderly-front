@@ -47,30 +47,6 @@ export const UpdateService = ({
       modalProps={{
         onCancel,
       }}
-      // initialValues={{
-      //   ...detail,
-      //   amount: detail?.amount ?? undefined,
-      //   date: detail?.date ?? undefined,
-      //   description: detail?.description,
-      //   expense_type: detail?.expense_type,
-      //   quantity: detail?.quantity ?? undefined,
-      //   title: detail?.title ?? undefined,
-      //   elderlies:
-      //     detail?.elderlies?.map((el: any) => {
-      //       return (
-      //         <Avatar
-      //           shape="circle"
-      //           size={"small"}
-      //           src={file.fileToUrl(
-      //             el?.elderly?.profile?.physical_path || "AS"
-      //           )}
-      //         />
-      //         // el?.elderly?.last_name.substring(0, 1) +
-      //         // ". " +
-      //         // el?.elderly?.first_name
-      //       );
-      //     }) || [],
-      // }}
       onRequest={async (values) => {
         if (!!values) {
           if (

@@ -15,6 +15,7 @@ import { moneyFormat } from "utils/index";
 import { atomFinanceToDonationMoneyForm } from "utils/store";
 import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
+import { UpdateService } from "../actions/update";
 
 const MoneyPage = () => {
   const [search, setSearch] = useState<string>("");
@@ -90,6 +91,7 @@ const MoneyPage = () => {
         form={form}
         setForm={setForm}
         CreateComponent={CreateService}
+        UpdateComponent={UpdateService}
         create={create as boolean}
         setCreate={setCreate}
         actionWidth={80}

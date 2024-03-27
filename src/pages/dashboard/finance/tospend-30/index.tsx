@@ -1,4 +1,4 @@
-import { ProFormDatePicker } from "@ant-design/pro-form";
+import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Card, notification } from "antd";
 import { ExportButton } from "components/index";
@@ -48,27 +48,30 @@ const Spend30 = () => {
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
         <div className="flex gap-6">
-          <ProFormDatePicker.Month
-            name="month"
-            placeholder={"Жил сарыг сонгоно уу"}
-            fieldProps={{
-              size: "large",
-            }}
-          />
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт: <span className="text-gray-900">36'3000'00</span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Сүүлд шинэчилсэн:
-            <span className="text-gray-900">36'3000'00</span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Мэдээ оруулах эцсийн огноо:
-            <span className="text-gray-900">2023/02/08</span>
-          </p>
+          <ProForm submitter={false} className="flex gap-6">
+            <ProFormDatePicker.Month
+              name="month"
+              placeholder={"Жил сарыг сонгоно уу"}
+              fieldProps={{
+                size: "large",
+              }}
+              initialValue={moment().toDate()}
+            />
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
+            </p>
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Зарцуулалт: <span className="text-gray-900">36'3000'00</span>
+            </p>
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Сүүлд шинэчилсэн:
+              <span className="text-gray-900">36'3000'00</span>
+            </p>
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Мэдээ оруулах эцсийн огноо:
+              <span className="text-gray-900">2023/02/08</span>
+            </p>
+          </ProForm>
         </div>
       </div>
       <Card className="custom-ant-card-padding-remove">

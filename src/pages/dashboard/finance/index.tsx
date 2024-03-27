@@ -8,7 +8,7 @@ import DonationToForm from "./donation-form";
 import DonationToSpend from "./donation-spend";
 
 const TransictionsPage = () => {
-  const [tab, setTab] = useState<any>(FilterFinanceLine.donationtoForm);
+  const [tab, setTab] = useState<any>(FilterFinanceLine.toForm30);
 
   const Incomebuttons: FilterFinanceButton[] = [
     {

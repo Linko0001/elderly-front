@@ -2,7 +2,7 @@ import { ProFormInstance } from "@ant-design/pro-form";
 import { IModalForm } from "components/modal";
 import { useEffect, useRef } from "react";
 import finance from "service/finance";
-import { Spent30 } from "service/finance/type";
+import { CashDonationType, Spent30 } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
 
@@ -11,27 +11,14 @@ export const UpdateService = ({
   onFinish,
   open,
   detail,
-}: ActionComponentProps<Spent30>) => {
+}: ActionComponentProps<CashDonationType>) => {
   const formRef = useRef<ProFormInstance>();
 
   useEffect(() => {
     if (open) {
       formRef.current?.setFieldsValue({
         ...detail,
-        amount: detail?.amount ?? undefined,
-        date: detail?.date ?? undefined,
-        description: detail?.description,
-        expense_type: detail?.expense_type,
-        quantity: detail?.quantity ?? undefined,
-        title: detail?.title ?? undefined,
-        elderlies:
-          detail?.elderlies?.map((el: any) => {
-            return (
-              el?.elderly?.last_name.substring(0, 1) +
-              ". " +
-              el?.elderly?.first_name
-            );
-          }) || [],
+        donation_type: detail?.donation_type,
       });
     }
   }, [open]);
@@ -47,34 +34,13 @@ export const UpdateService = ({
       modalProps={{
         onCancel,
       }}
-      // initialValues={{
-      //   ...detail,
-      //   amount: detail?.amount ?? undefined,
-      //   date: detail?.date ?? undefined,
-      //   description: detail?.description,
-      //   expense_type: detail?.expense_type,
-      //   quantity: detail?.quantity ?? undefined,
-      //   title: detail?.title ?? undefined,
-      //   elderlies:
-      //     detail?.elderlies?.map((el: any) => {
-      //       return (
-      //         <Avatar
-      //           shape="circle"
-      //           size={"small"}
-      //           src={file.fileToUrl(
-      //             el?.elderly?.profile?.physical_path || "AS"
-      //           )}
-      //         />
-      //         // el?.elderly?.last_name.substring(0, 1) +
-      //         // ". " +
-      //         // el?.elderly?.first_name
-      //       );
-      //     }) || [],
-      // }}
+      initialValues={{
+        donation_type: detail?.donation_type,
+      }}
       onRequest={async (values) => {
         if (!!values) {
           if (
-            await finance.updateSpend30(
+            await finance.updateDonationMoney(
               {
                 ...values,
               },
@@ -87,7 +53,7 @@ export const UpdateService = ({
       }}
       onSuccess={onFinish}
     >
-      <Info />
+      <Info formRef={formRef} donation_type={detail?.donation_type} />
     </IModalForm>
   );
 };

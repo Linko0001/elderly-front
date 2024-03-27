@@ -16,7 +16,7 @@ import { getColor } from "..";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 import { CreateService } from "../actions/create";
-import {
+import ProForm, {
   ProFormDatePicker,
   ProFormDateYearRangePicker,
 } from "@ant-design/pro-form";
@@ -52,13 +52,14 @@ const Form30Page = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <div className="flex gap-6">
+        <ProForm submitter={false} className="flex gap-6">
           <ProFormDatePicker.Year
-            name="date"
-            placeholder={"Year"}
+            name="month"
+            placeholder={"Жил сарыг сонгоно уу"}
             fieldProps={{
               size: "large",
             }}
+            initialValue={moment().toDate()}
           />
           <p className="text-gray-500 text-base font-medium mt-2">
             Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
@@ -70,7 +71,7 @@ const Form30Page = () => {
             Мэдээ оруулсан огноо:
             <span className="text-gray-900">36'3000'00</span>
           </p>
-        </div>
+        </ProForm>
         <Button
           className="flex items-center font-medium gap-1 mr-4"
           icon={<IoAddCircleOutline size={20} />}

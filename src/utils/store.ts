@@ -1,5 +1,4 @@
 import { atom } from "jotai";
-import { FilterMoneyline } from "service/income/types";
 import { FilterDeadline } from "types";
 import { calculateDeadlineDate } from "utils/index";
 export interface FilterFormType {
@@ -38,3 +37,4 @@ export const atomTransictionDiedForm = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToSpend30Form = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToDonationMoneyForm = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToDonationOtherForm = atom<FilterFormType>(defualtAtom);
+export const atomFinanceToDonationSpend = atom<FilterFormType>(defualtAtom);
