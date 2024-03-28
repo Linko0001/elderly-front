@@ -57,7 +57,7 @@ export const CreateService = ({
       onSuccess={rest.onFinish}
     >
       <div className="bg-white rounded my-3">
-        <Info />
+        <Info donation_type={0} />
       </div>
     </IModalForm>
   );

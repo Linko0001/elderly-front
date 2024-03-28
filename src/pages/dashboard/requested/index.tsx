@@ -208,7 +208,7 @@ const DeceasedCitizensPage: React.FC = () => {
           customActions={(record) => {
             return (
               <div className="flex items-center gap-4">
-                <Tooltip title="Татгалзах">
+                <Tooltip title="Цуцлах">
                   <IoMdClose
                     size={21}
                     color="red"

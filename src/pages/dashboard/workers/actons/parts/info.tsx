@@ -13,6 +13,7 @@ import { SectionContainer } from "components/index";
 import { SectionInlineField } from "components/modal/section";
 import { FORM_ITEM_RULE, workersGenderArray } from "config";
 import dayjs from "dayjs";
+import moment from "moment";
 import { useState } from "react";
 import { moneyFormat } from "utils/index";
 
@@ -120,7 +121,11 @@ export const Info = () => {
         </Col>
         <Col span={8}>
           <ProFormDatePicker
-            initialValue={dayjs().format("YYYY-MM-DD")}
+            fieldProps={{
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
+            }}
             name={"birth_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}
@@ -220,7 +225,11 @@ export const Info = () => {
       </Row>
       <Row gutter={[24, 24]}>
         {/* <Col span={8}>
-          <ProFormDatePicker  initialValue={dayjs().format("YYYY-MM-DD")}
+          <ProFormDatePicker      fieldProps={{
+              disabledDate : (current) => {
+                return current && current > moment().endOf('day');
+              }
+            }}  
             name={"birth_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Ажилд орсон огноо"}

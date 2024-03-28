@@ -58,8 +58,10 @@ const Form30Page = () => {
             placeholder={"Жил сарыг сонгоно уу"}
             fieldProps={{
               size: "large",
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
             }}
-            initialValue={moment().toDate()}
           />
           <p className="text-gray-500 text-base font-medium mt-2">
             Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>

@@ -9,6 +9,7 @@ import { Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
 import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
 import dayjs from "dayjs";
+import moment from "moment";
 import { useEffect, useState } from "react";
 interface InfoProps {
   data: DataProps[];
@@ -49,7 +50,11 @@ export const Info = ({ data }: InfoProps) => {
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDatePicker
-            initialValue={dayjs().format("YYYY-MM-DD")}
+            fieldProps={{
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
+            }}
             name={"start_date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}

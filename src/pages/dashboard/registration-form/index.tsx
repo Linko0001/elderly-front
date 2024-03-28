@@ -39,7 +39,7 @@ const RegistrationForm: React.FC = () => {
       key: "1",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Алхам 1 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          Б-АС-1.1А - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
           байгууллагын мэдээ
         </div>
       ),
@@ -49,7 +49,7 @@ const RegistrationForm: React.FC = () => {
       key: "2",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Алхам 2 - Барилга байгууламжийн мэдээлэл
+          Б-АС-1.1Б - Барилга байгууламжийн мэдээлэл
         </div>
       ),
       children: <AC11B setCurrentAdd={setCurrent} />,
@@ -58,7 +58,7 @@ const RegistrationForm: React.FC = () => {
       key: "3",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Алхам 3 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          Б-АС-1.2 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
           байгууллагын орлого, зарлага, хөрөнгийн мэдээ,
         </div>
       ),
@@ -71,7 +71,7 @@ const RegistrationForm: React.FC = () => {
       key: "1",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Алхам 1 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          Б-АС-1.1А - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
           байгууллагын мэдээ
         </div>
       ),
@@ -82,7 +82,7 @@ const RegistrationForm: React.FC = () => {
       key: "2",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Алхам 2 - Барилга байгууламжийн мэдээлэл
+          Б-АС-1.1Б - Барилга байгууламжийн мэдээлэл
         </div>
       ),
       children: <SentAC11B />,
@@ -91,7 +91,7 @@ const RegistrationForm: React.FC = () => {
       key: "3",
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Алхам 3 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+          Б-АС-1.2 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
           байгууллагын орлого, зарлага, хөрөнгийн мэдээ,
         </div>
       ),

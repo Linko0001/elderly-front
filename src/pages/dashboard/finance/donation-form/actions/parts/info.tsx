@@ -1,28 +1,33 @@
-import ProForm, {
+import { PlusOutlined } from "@ant-design/icons";
+import {
   FormListActionType,
   ProFormDatePicker,
   ProFormDigit,
-  ProFormInstance,
   ProFormList,
   ProFormRadio,
   ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { Button, Col, Row } from "antd";
+import { DeleteButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
 import dayjs from "dayjs";
+import moment from "moment";
 import { useEffect, useRef, useState } from "react";
 import {
   FilterDonationButton,
   FilterDonationLine,
   FilterMoneyButton,
   FilterMoneyline,
+  Goods,
 } from "service/finance/type";
 import { moneyFormat } from "utils/index";
-import { DeleteButton } from "components/index";
-import { PlusOutlined } from "@ant-design/icons";
 
-export const Info = ({ formRef, donation_type }: any) => {
+interface InfoProps {
+  donation_type: number;
+  goods?: Goods[];
+}
+export const Info = ({ donation_type, goods }: InfoProps) => {
   const [tab, setTab] = useState<any>(
     donation_type ? donation_type : FilterMoneyline.Money
   );
@@ -133,7 +138,11 @@ export const Info = ({ formRef, donation_type }: any) => {
             </Col>
             <Col span={12}>
               <ProFormDatePicker
-                initialValue={dayjs().format("YYYY-MM-DD")}
+                fieldProps={{
+                  disabledDate: (current) => {
+                    return current && current > moment().endOf("day");
+                  },
+                }}
                 name={"date"}
                 rules={FORM_ITEM_RULE()}
                 placeholder={"Огноо сонгох"}
@@ -153,7 +162,7 @@ export const Info = ({ formRef, donation_type }: any) => {
             label={"Нэр оруулна уу"}
             rules={FORM_ITEM_RULE()}
           />
-          <div className="bg-gray-200 p-2 border-gray-900 rounded-lg">
+          <div className="bg-gray-200 p-3 border-gray-500 rounded-lg border-solid border">
             <ProFormList
               name={"goods"}
               creatorButtonProps={{
@@ -165,7 +174,7 @@ export const Info = ({ formRef, donation_type }: any) => {
               {(_fields, _index, action, _count) => {
                 const [quantity, setQuantity] = useState(0);
                 const [unit_amount, setUnitAmount] = useState(0);
-                const add = moneyFormat(Number(quantity * unit_amount) || 0);
+
                 useEffect(() => {
                   const newTotal = [...addMoney];
                   newTotal[_index] = quantity * unit_amount;
@@ -184,6 +193,7 @@ export const Info = ({ formRef, donation_type }: any) => {
                         <ProFormDigit
                           name={"quantity"}
                           label="Тоо ширхэг"
+                          shouldUpdate
                           placeholder={"Тоо ширхэг"}
                           fieldProps={{
                             onChange: (e) => {
@@ -201,15 +211,6 @@ export const Info = ({ formRef, donation_type }: any) => {
                               setUnitAmount(e === null ? 0 : e);
                             },
                           }}
-                        />
-                        <ProFormDigit
-                          label="Нийт үнэ"
-                          placeholder={"Нийт үнэ"}
-                          shouldUpdate
-                          fieldProps={{
-                            value: add === null ? 0 : (add as any),
-                          }}
-                          disabled
                         />
                       </>
                       <DeleteButton
@@ -231,7 +232,12 @@ export const Info = ({ formRef, donation_type }: any) => {
                 Нэмэх
               </Button>
               <p className="text-sm font-medium">
-                Одоогоор нийт : {moneyFormat(total) + "₮"}
+                Одоогоор нийт :
+                {moneyFormat(
+                  total === 0
+                    ? goods?.reduce((acc, el) => acc + el.total_amount, 0) || 0
+                    : total
+                ) + "₮"}
               </p>
             </div>
           </div>

@@ -53,7 +53,7 @@ export const UpdateService = ({
       }}
       onSuccess={onFinish}
     >
-      <Info formRef={formRef} donation_type={detail?.donation_type} />
+      <Info donation_type={detail?.donation_type || 0} goods={detail?.goods} />
     </IModalForm>
   );
 };

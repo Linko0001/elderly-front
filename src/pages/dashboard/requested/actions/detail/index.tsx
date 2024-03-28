@@ -108,11 +108,11 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                     size={18}
                     className="mx-2"
                   />
-                  Татгалзах
+                  Цуцлах
                 </Button>
                 <Button
                   size="large"
-                  className="w-1/2  bg-[#F79009] text-sm flex items-center justify-center"
+                  className="w-1/2  bg-[#F79009] text-sm flex items-center justify-center mx-2"
                   type="primary"
                   icon={
                     <MdAccessTime size={18} color="#fff" className="ml-2" />

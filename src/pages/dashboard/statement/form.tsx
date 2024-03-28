@@ -8,6 +8,7 @@ import { useAtom } from "jotai";
 import merchantService from "service/merchantService";
 import { ServiceStatusType } from "service/merchantService/type";
 import { atomStatementStore } from "./store";
+import moment from "moment";
 
 export const Form = () => {
   const [form, setForm] = useAtom(atomStatementStore);
@@ -20,12 +21,14 @@ export const Form = () => {
       customHeadFilters={
         <div className="flex gap-2">
           <ProFormDatePicker
-            initialValue={dayjs().format("YYYY-MM-DD")}
             name={"year"}
             placeholder={"Year"}
             allowClear={false}
             fieldProps={{
               size: "large",
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
             }}
           />
           <ProFormSelect

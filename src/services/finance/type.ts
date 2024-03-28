@@ -165,5 +165,16 @@ export interface CashDonationType {
   total_amount: number;
   is_approved: boolean;
   date: string;
-  goods: null;
+  goods: Goods[];
+}
+
+export interface Goods {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  donation_id: number;
+  name: string;
+  unit_amount: number;
+  quantity: number;
+  total_amount: number;
 }

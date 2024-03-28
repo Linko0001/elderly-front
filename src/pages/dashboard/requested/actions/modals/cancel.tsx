@@ -86,7 +86,7 @@ export const CancelModal = ({
                   size={13}
                   className="mx-2"
                 />
-                Татгалзах
+                Цуцлах
               </Button>
             </div>
           );

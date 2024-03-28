@@ -39,6 +39,12 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
       });
     },
   });
+  const sum =
+    (getAC12?.data?.real_estate?.equipment ?? 0) +
+    (getAC12?.data?.real_estate?.furniture ?? 0) +
+    (getAC12?.data?.real_estate?.land ?? 0) +
+    (getAC12?.data?.real_estate?.non_residential ?? 0) +
+    (getAC12?.data?.real_estate?.residential ?? 0);
 
   useEffect(() => {
     getAC12.runAsync();
@@ -260,7 +266,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
             initialValues={{
               ...getAC12,
               real_estate: {
-                residential: getAC12?.data?.real_estate?.residential,
+                residential: getAC12?.data?.real_estate?.residential ?? 0,
                 non_residential: getAC12?.data?.real_estate?.non_residential,
                 land: getAC12?.data?.real_estate?.land,
                 equipment: getAC12?.data?.real_estate?.equipment,

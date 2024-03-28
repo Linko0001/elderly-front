@@ -16,6 +16,7 @@ const ContactPerson = () => {
               name={"contact_last_name"}
               placeholder={"Овог"}
               label="Овог"
+              rules={FORM_ITEM_RULE()}
             />
           </Col>
           <Col span={8}>
@@ -23,6 +24,7 @@ const ContactPerson = () => {
               name={"contact_first_name"}
               placeholder={"Нэр"}
               label="Нэр"
+              rules={FORM_ITEM_RULE()}
             />
           </Col>
           <Col span={8}>
@@ -44,15 +46,13 @@ const ContactPerson = () => {
               fieldProps={{
                 addonBefore: "+976",
               }}
-              rules={
-                (FORM_ITEM_RULE(),
-                [
-                  {
-                    pattern: /^[1-9]{1}[0-9]{7}$/g,
-                    message: "Энэ талбар утасны дугаар байх ёстой",
-                  },
-                ])
-              }
+              rules={[
+                {
+                  required: true,
+                  pattern: /^[1-9]{1}[0-9]{7}$/g,
+                  message: "Энэ талбар утасны дугаар байх ёстой",
+                },
+              ]}
             />
           </Col>
           <Col span={12}>
@@ -60,15 +60,13 @@ const ContactPerson = () => {
               label="Цахим шуудан"
               name={"contact_email"}
               placeholder={"sample@example.domain"}
-              rules={
-                (FORM_ITEM_RULE(),
-                [
-                  {
-                    pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
-                    message: "Энэ талбар и-мэйл хаяг байх ёстой",
-                  },
-                ])
-              }
+              rules={[
+                {
+                  required: true,
+                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                },
+              ]}
             />
           </Col>
         </Row>
@@ -99,7 +97,7 @@ const ContactPerson = () => {
             <ProFormText
               name={["payment", "account_number"]}
               placeholder={"Дансны дугаар"}
-              label="1020304050"
+              label={"Дансны дугаар"}
             />
           </Col>
         </Row>

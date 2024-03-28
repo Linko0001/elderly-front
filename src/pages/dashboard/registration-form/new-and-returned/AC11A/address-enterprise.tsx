@@ -56,13 +56,19 @@ const AddressOfEnterprise = ({
             <Row gutter={[24, 24]}>
               <Col span={24}>
                 <ProFormText
-                  name={"company_rd"}
+                  name="company_rd"
                   placeholder={"1234567"}
                   label={"Регистрийн дугаар"}
                   fieldProps={{
                     addonAfter: "Байгууллагын нэр",
                   }}
-                  rules={FORM_ITEM_RULE()}
+                  rules={[
+                    {
+                      pattern: /^\d{7,}$/,
+                      message: "Байгууллагын регистрийн дугаараа оруулна уу.",
+                      required: true,
+                    },
+                  ]}
                 />
               </Col>
             </Row>
@@ -75,6 +81,10 @@ const AddressOfEnterprise = ({
                   placeholder={"Аймаг / Нийслэл"}
                   onChange={(val) => {
                     district.run(val);
+                    formRef.current?.setFieldsValue({
+                      district_id: undefined,
+                      khoroo_id: undefined,
+                    });
                   }}
                   request={async () => {
                     const data = await city.runAsync();
@@ -181,15 +191,13 @@ const AddressOfEnterprise = ({
               fieldProps={{
                 addonBefore: "+976",
               }}
-              rules={
-                (FORM_ITEM_RULE(),
-                [
-                  {
-                    pattern: /^[1-9]{1}[0-9]{7}$/g,
-                    message: "Энэ талбар утасны дугаар байх ёстой",
-                  },
-                ])
-              }
+              rules={[
+                {
+                  required: true,
+                  pattern: /^[1-9]{1}[0-9]{7}$/g,
+                  message: "Энэ талбар утасны дугаар байх ёстой",
+                },
+              ]}
             />
           </Col>
         </Row>
@@ -199,15 +207,13 @@ const AddressOfEnterprise = ({
               name={"email"}
               placeholder={"Цахим шуудан"}
               label={"Цахим шуудан"}
-              rules={
-                (FORM_ITEM_RULE(),
-                [
-                  {
-                    pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
-                    message: "Энэ талбар и-мэйл хаяг байх ёстой",
-                  },
-                ])
-              }
+              rules={[
+                {
+                  required: true,
+                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                },
+              ]}
             />
           </Col>
           <Col span={12} className="w-full">

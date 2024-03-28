@@ -99,10 +99,10 @@ export const isDateValid = (date?: Date) => {
 };
 
 export const moneyFormat: (
-  money?: number | null,
-  currency?: string
+  money?: number | null | undefined,
+  currency?: string | undefined
 ) => string = (money, currency) => {
-  if (!money) return "0";
+  if (!money) return null as any;
   let format = new Intl.NumberFormat().format(money);
   if (currency) return `${format} ${currency === "mnt" ? "₮" : "$"}`;
   return format;

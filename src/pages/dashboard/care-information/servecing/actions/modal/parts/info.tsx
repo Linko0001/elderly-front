@@ -13,6 +13,7 @@ import { SectionContainer, UploadButton } from "components/index";
 import { FORM_ITEM_RULE, TransictionsStatusArray } from "config";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
+import moment from "moment";
 import { useEffect, useState } from "react";
 import Address from "service/address";
 import { ElderlyList } from "service/care-information/types";
@@ -167,7 +168,11 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       placeholder="008"
                     />
                     <ProFormDatePicker
-                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      fieldProps={{
+                        disabledDate: (current) => {
+                          return current && current > moment().endOf("day");
+                        },
+                      }}
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
@@ -310,7 +315,11 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       placeholder="Гарах болсон шалтгаан"
                     />
                     <ProFormDatePicker
-                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      fieldProps={{
+                        disabledDate: (current) => {
+                          return current && current > moment().endOf("day");
+                        },
+                      }}
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
@@ -443,7 +452,11 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       )}
                     />
                     <ProFormDatePicker
-                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      fieldProps={{
+                        disabledDate: (current) => {
+                          return current && current > moment().endOf("day");
+                        },
+                      }}
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}

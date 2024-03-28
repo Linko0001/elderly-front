@@ -1,12 +1,9 @@
-import { ProFormDigit } from "@ant-design/pro-form";
+import ProForm, { ProFormDigit } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE } from "config";
-import { useState } from "react";
 import { moneyFormat } from "utils/index";
 
 const MovingProperty = () => {
-  const [total, setTotal] = useState([0, 0, 0, 0, 0]);
-  const add = moneyFormat(total.reduce((a, b) => a + b, 0));
   return (
     <Card
       title="Хөдлөх хөрөнгө (Төгрөгөөр)"
@@ -20,16 +17,6 @@ const MovingProperty = () => {
             placeholder={"Үнийн дүн"}
             convertValue={(value) => moneyFormat(value)}
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[0] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
         <Col span={12}>
@@ -39,16 +26,6 @@ const MovingProperty = () => {
             name={["movable_assets", "supply_materials"]}
             placeholder={"Үнийн дүн"}
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[1] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
       </Row>
@@ -61,16 +38,6 @@ const MovingProperty = () => {
             label="Ор"
             placeholder={"Үнийн дүн"}
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[2] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
         <Col span={12}>
@@ -80,16 +47,6 @@ const MovingProperty = () => {
             name={["movable_assets", "table"]}
             placeholder={"Үнийн дүн"}
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[3] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
       </Row>
@@ -101,16 +58,6 @@ const MovingProperty = () => {
             name={["movable_assets", "chair"]}
             placeholder={"Үнийн дүн"}
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[4] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
         <Col span={12}>
@@ -120,31 +67,48 @@ const MovingProperty = () => {
             name={["movable_assets", "animal"]}
             placeholder={"Үнийн дүн"}
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[5] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
       </Row>
       <Row gutter={[24, 24]}>
         <Col span={12}>
+          <ProForm.Item noStyle shouldUpdate>
+            {(form) => {
+              return (
+                <ProFormDigit
+                  placeholder={"Үнийн дүн"}
+                  name={["movable_assets", "total"]}
+                  label="Нийт"
+                  fieldProps={{
+                    value:
+                      form.getFieldsValue()?.movable_assets
+                        ?.vehicles_equipment +
+                        form.getFieldsValue()?.movable_assets
+                          ?.supply_materials +
+                        form.getFieldsValue()?.movable_assets?.bed +
+                        form.getFieldsValue()?.movable_assets?.table +
+                        form.getFieldsValue()?.movable_assets?.chair +
+                        form.getFieldsValue()?.movable_assets?.animal || 0,
+                  }}
+                  disabled
+                  initialValue={0}
+                />
+              );
+            }}
+          </ProForm.Item>
+        </Col>
+        {/* <Col span={12}>
           <ProFormDigit
             convertValue={(value) => moneyFormat(value)}
+            name={"total"}
             label="Нийт"
             placeholder={"Үнийн дүн"}
             fieldProps={{
-              value: add === null ? 0 : (add as any),
+              value: 
             }}
             disabled
           />
-        </Col>
+        </Col> */}
       </Row>
     </Card>
   );

@@ -23,6 +23,9 @@ const DonationToForm = () => {
               placeholder={"Жил сарыг сонгоно уу"}
               fieldProps={{
                 size: "large",
+                disabledDate: (current) => {
+                  return current && current > moment().endOf("day");
+                },
               }}
               initialValue={moment().toDate()}
             />

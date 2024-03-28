@@ -132,10 +132,14 @@ export const AddNotes = ({
           rules={[{ required: true }]}
         />
         <ProFormDatePicker
+          fieldProps={{
+            disabledDate: (current) => {
+              return current && current > moment().endOf("day");
+            },
+          }}
           name={"date"}
           label="Огноо"
           placeholder={"Огноо сонгох"}
-          initialValue={dayjs().format("YYYY-MM-DD")}
         />
         <ProFormTextArea
           name="description"

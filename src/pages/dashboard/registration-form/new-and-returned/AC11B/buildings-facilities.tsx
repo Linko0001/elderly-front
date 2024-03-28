@@ -30,6 +30,7 @@ import {
 } from "service/registration-form/types";
 import { moneyFormat } from "utils/index";
 import dayjs from "dayjs";
+import moment from "moment";
 
 const BuildingsFacilities = () => {
   const actionRef = useRef<FormListActionType<any>>();
@@ -147,7 +148,11 @@ const BuildingsFacilities = () => {
                 <Row gutter={[24, 24]}>
                   <Col span={12}>
                     <ProFormDatePicker
-                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      fieldProps={{
+                        disabledDate: (current) => {
+                          return current && current > moment().endOf("day");
+                        },
+                      }}
                       label={"Барилга ашиглалтанд орсон огноо"}
                       name={"date_of_construction"}
                       rules={FORM_ITEM_RULE()}
@@ -177,6 +182,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Нийт",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -186,6 +192,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Сууц",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -195,6 +202,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Үйлчилгээ",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -204,6 +212,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Бусад",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                 </Row>
@@ -223,6 +232,7 @@ const BuildingsFacilities = () => {
                       options={propertyFormButtons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </div>
                   <div>
@@ -240,7 +250,8 @@ const BuildingsFacilities = () => {
                       options={ownershipFormButtons?.map((el) => ({
                         ...el,
                       }))}
-                      initialValue={FilterOwnerShipFormLine.locally}
+                      rules={FORM_ITEM_RULE()}
+                      // initialValue={FilterOwnerShipFormLine.locally}
                     />
                   </div>
                   <div>
@@ -258,7 +269,7 @@ const BuildingsFacilities = () => {
                       options={roomNumberButtons?.map((el) => ({
                         ...el,
                       }))}
-                      initialValue={FilterRoomNumbersLine.one_or_three}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </div>
                   <div>
@@ -276,6 +287,7 @@ const BuildingsFacilities = () => {
                       options={sourceWaterButtons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </div>
                   <div>
@@ -293,6 +305,7 @@ const BuildingsFacilities = () => {
                       options={specialTrainingRoombuttons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </div>
                 </Row>
@@ -313,6 +326,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Төвлөрсөн системд холбогдсон",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={8}>
@@ -322,6 +336,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Битүү тунгаагуур руу урсдаг",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={8}>
@@ -331,6 +346,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Нүхэн жорлон руу урсдаг",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                 </Row>
@@ -348,6 +364,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Сайжруулсан",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -357,6 +374,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Энгийн",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -366,6 +384,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Задгай нүх",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -375,6 +394,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonBefore: "Био жорлон",
                       }}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                 </Row>
@@ -396,6 +416,7 @@ const BuildingsFacilities = () => {
                       options={disablityFromRoombuttons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={14}>
@@ -415,6 +436,7 @@ const BuildingsFacilities = () => {
                       options={disablityFromElevetarbuttons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                 </Row>
@@ -438,6 +460,7 @@ const BuildingsFacilities = () => {
                       options={maintenanceDonebuttons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                       // initialValue={FilterMaintenanceDoneLine.yes}
                     />
                   </Col>
@@ -457,6 +480,7 @@ const BuildingsFacilities = () => {
                       options={maintenanceDonebuttons?.map((el) => ({
                         ...el,
                       }))}
+                      rules={FORM_ITEM_RULE()}
                       // initialValue={FilterMaintenanceDoneLine.yes}
                     />
                   </Col>
@@ -475,12 +499,17 @@ const BuildingsFacilities = () => {
                   options={heatingSourcebuttons?.map((el) => ({
                     ...el,
                   }))}
+                  rules={FORM_ITEM_RULE()}
                   // initialValue={FilterHeatingSourceLine.focused}
                 />
                 <Row gutter={[24, 24]}>
                   <Col span={6}>
                     <ProFormDatePicker
-                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      fieldProps={{
+                        disabledDate: (current) => {
+                          return current && current > moment().endOf("day");
+                        },
+                      }}
                       label={"Их засвар хийсэн огнооо"}
                       name={["maintenance", "date_of_major_renovation"]}
                       rules={FORM_ITEM_RULE()}
@@ -502,7 +531,11 @@ const BuildingsFacilities = () => {
                   </Col>
                   <Col span={6}>
                     <ProFormDatePicker
-                      initialValue={dayjs().format("YYYY-MM-DD")}
+                      fieldProps={{
+                        disabledDate: (current) => {
+                          return current && current > moment().endOf("day");
+                        },
+                      }}
                       label={"Урсгал засвар хийсэн огноо"}
                       name={["maintenance", "date_of_maintenance"]}
                       rules={FORM_ITEM_RULE()}
@@ -532,7 +565,7 @@ const BuildingsFacilities = () => {
       <Button
         icon={<PlusOutlined rev={undefined} />}
         type="default"
-        className="border-0 font-medium mt-2"
+        className="border font-medium mt-2 solid"
         onClick={() => actionRef.current?.add({})}
       >
         Барилга байгууламжийн мэдээлэл нэмэх

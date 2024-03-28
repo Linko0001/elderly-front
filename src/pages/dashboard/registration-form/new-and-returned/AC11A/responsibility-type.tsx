@@ -1,4 +1,4 @@
-import {
+import ProForm, {
   ProFormDatePicker,
   ProFormDigit,
   ProFormSelect,
@@ -6,18 +6,25 @@ import {
 import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
 import dayjs from "dayjs";
+import moment from "moment";
 
 const ResponsibilityType = () => {
   return (
     <div>
       <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8] ">
-        <ProFormDatePicker
-          initialValue={dayjs().format("YYYY-MM-DD")}
-          label={"Асрамжид ирсэн огноо"}
-          name={"start_date"}
-          rules={FORM_ITEM_RULE()}
-          placeholder={"Огноо сонгох"}
-        />
+        <ProForm submitter={false}>
+          <ProFormDatePicker
+            fieldProps={{
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
+            }}
+            label={"Асрамжийн үйл ажиллагаа явуулж эхэлсэн он, сар, өдөр"}
+            name={"start_date"}
+            rules={FORM_ITEM_RULE()}
+            placeholder={"Огноо сонгох"}
+          />
+        </ProForm>
         <Row gutter={[24, 24]}>
           <Col span={12} className="w-full">
             <ProFormSelect
@@ -25,6 +32,7 @@ const ResponsibilityType = () => {
               name={"responsibility_type"}
               options={RESPONSIBILITY_TYPE.map((el) => ({ ...el }))}
               rules={FORM_ITEM_RULE()}
+              initialValue={RESPONSIBILITY_TYPE[0].value}
             />
           </Col>
           <Col span={12} className="w-full">

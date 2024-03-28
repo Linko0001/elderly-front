@@ -11,6 +11,7 @@ import { Avatar, Col, Row, notification } from "antd";
 import { FORM_ITEM_RULE } from "config";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
+import moment from "moment";
 import { useEffect } from "react";
 import careInformation from "service/care-information";
 import file from "service/file";
@@ -49,7 +50,11 @@ export const Info = ({}) => {
       <Row gutter={[24, 24]}>
         <Col span={12}>
           <ProFormDatePicker
-            initialValue={dayjs().format("YYYY-MM-DD")}
+            fieldProps={{
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
+            }}
             name={"date"}
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}

@@ -81,15 +81,13 @@ const Login: FC = () => {
             placeholder="И-мэйл"
             label="Нэвтрэх и-мэйл"
             fieldProps={{ size: "large" }}
-            rules={
-              (FORM_ITEM_RULE(),
-              [
-                {
-                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
-                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
-                },
-              ])
-            }
+            rules={[
+              {
+                pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                required: true,
+              },
+            ]}
           />
           <ProFormText.Password
             label="Нууц үг"
@@ -98,14 +96,11 @@ const Login: FC = () => {
             fieldProps={{ size: "large" }}
             rules={[
               {
-                message: "Password is required!",
+                pattern: /^.{8,}$/,
+                message: "Хамгийн багадаа 8 тэмдэгт оруулна уу.",
+                required: true,
               },
             ]}
-            extra={
-              <div className="text-[#475467] text-sm mt-1">
-                Хамгийн багадаа 8 тэмдэгт оруулна уу.
-              </div>
-            }
           />
           <div className="flex items-center space-x-3 custom-ant-item-margin-remove">
             <ProFormCheckbox

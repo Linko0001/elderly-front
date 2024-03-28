@@ -1,13 +1,10 @@
-import { ProFormDigit } from "@ant-design/pro-form";
+import ProForm, { ProFormDigit } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 
 import { FORM_ITEM_RULE } from "config";
-import { useState } from "react";
 import { moneyFormat } from "utils/index";
 
 const RealState = () => {
-  const [total, setTotal] = useState([0, 0, 0, 0, 0]);
-  const add = moneyFormat(total.reduce((a, b) => a + b, 0));
   return (
     <Card
       title="Үл хөдлөх хөрөнгө (Төгрөгөөр)"
@@ -21,16 +18,6 @@ const RealState = () => {
             label="Орон сууцны барилга"
             rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[0] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
         <Col span={12}>
@@ -40,17 +27,6 @@ const RealState = () => {
             label="Орон сууцны бус барилга"
             rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  // Add or update the value at index 0
-                  const newTotal = [...prevTotal];
-                  newTotal[1] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
       </Row>
@@ -62,17 +38,6 @@ const RealState = () => {
             label="Газар"
             rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  // Add or update the value at index 0
-                  const newTotal = [...prevTotal];
-                  newTotal[2] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
           />
         </Col>
         <Col span={12}>
@@ -82,17 +47,7 @@ const RealState = () => {
             convertValue={(value) => moneyFormat(value)}
             label="Тоног төхөөрөмж"
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  // Add or update the value at index 0
-                  const newTotal = [...prevTotal];
-                  newTotal[3] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
+            shouldUpdate
           />
         </Col>
       </Row>
@@ -103,29 +58,31 @@ const RealState = () => {
             placeholder={"Үнийн дүн"}
             label="Тавилга, эд хогшил"
             rules={FORM_ITEM_RULE()}
-            fieldProps={{
-              onChange: (e) => {
-                const newValue = e === null ? 0 : e;
-                setTotal((prevTotal) => {
-                  const newTotal = [...prevTotal];
-                  newTotal[4] = newValue;
-                  return newTotal;
-                });
-              },
-            }}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
         <Col span={12}>
-          <ProFormDigit
-            placeholder={"Үнийн дүн"}
-            shouldUpdate
-            label="Нийт үнэ"
-            fieldProps={{
-              value: add === null ? 0 : (add as any),
+          <ProForm.Item noStyle shouldUpdate>
+            {(form) => {
+              return (
+                <ProFormDigit
+                  placeholder={"Үнийн дүн"}
+                  name={["real_estate", "total"]}
+                  label="Нийт"
+                  fieldProps={{
+                    value:
+                      form.getFieldsValue()?.real_estate?.furniture +
+                        form.getFieldsValue()?.real_estate?.equipment +
+                        form.getFieldsValue()?.real_estate?.land +
+                        form.getFieldsValue()?.real_estate?.non_residential +
+                        form.getFieldsValue()?.real_estate?.residential || 0,
+                  }}
+                  disabled
+                  initialValue={0}
+                />
+              );
             }}
-            disabled
-          />
+          </ProForm.Item>
         </Col>
       </Row>
     </Card>

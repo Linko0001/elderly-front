@@ -125,7 +125,11 @@ export const AddNotes = ({
     >
       <SectionContainer label="Эрүүл мэндийн түүх нэмэх">
         <ProFormDatePicker
-          initialValue={dayjs().format("YYYY-MM-DD")}
+          fieldProps={{
+            disabledDate: (current) => {
+              return current && current > moment().endOf("day");
+            },
+          }}
           name={"date"}
           label="Огноо"
           placeholder={"Огноо сонгох"}

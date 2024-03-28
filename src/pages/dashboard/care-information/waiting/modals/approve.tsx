@@ -11,7 +11,6 @@ import { useRequest } from "ahooks";
 import { Avatar, Button, Col, Row, UploadFile, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
-import dayjs from "dayjs";
 import { debounce } from "lodash";
 import moment from "moment";
 import { useEffect, useRef } from "react";
@@ -209,6 +208,7 @@ export const ApproveModal = ({
               filterOption: false,
               onSearch: debouncedSearch,
             }}
+            rules={FORM_ITEM_RULE()}
             mode="multiple"
             className="mupltiple-selecter"
             placeholder="Сонгох"
@@ -237,7 +237,12 @@ export const ApproveModal = ({
             )}
           />
           <ProFormDatePicker
-            initialValue={dayjs().format("YYYY-MM-DD")}
+            fieldProps={{
+              disabledDate: (current) => {
+                return current && current > moment().endOf("day");
+              },
+            }}
+            rules={FORM_ITEM_RULE()}
             name={"received_date"}
             label="Хүлээж авсан огноо"
             placeholder={"Огноо сонгох"}
@@ -246,6 +251,7 @@ export const ApproveModal = ({
             <Col span={12}>
               <UploadButton
                 required={false}
+                rules={FORM_ITEM_RULE()}
                 name={"three_way_contract"}
                 label="3 талт гэрээ"
               />
@@ -253,6 +259,7 @@ export const ApproveModal = ({
             <Col span={12}>
               <UploadButton
                 required={false}
+                rules={FORM_ITEM_RULE()}
                 name={"jewelry_registry"}
                 label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл"
               />
@@ -261,6 +268,7 @@ export const ApproveModal = ({
           <Row gutter={[24, 24]}>
             <Col span={24}>
               <UploadButton
+                rules={FORM_ITEM_RULE()}
                 required={false}
                 name={"social_worker_situational"}
                 label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
@@ -287,6 +295,10 @@ export const ApproveModal = ({
                 label="Аймаг / Нийслэл"
                 onChange={(val) => {
                   district.run(val);
+                  formRef.current?.setFieldsValue({
+                    district_id: undefined,
+                    khoroo_id: undefined,
+                  });
                 }}
                 request={async () => {
                   const data = await city.runAsync();

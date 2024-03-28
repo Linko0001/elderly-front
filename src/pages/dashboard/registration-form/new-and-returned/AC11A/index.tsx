@@ -24,6 +24,7 @@ const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
       notification.success({
         message: "Амжилттай",
       });
+      setCurrentAdd("2");
     },
     onError(err) {
       notification.error({
@@ -165,7 +166,6 @@ const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
                         onClick={() => {
                           if (onSubmit) {
                             onSubmit();
-                            setCurrentAdd("2");
                           }
                         }}
                         className="flex justify-center items-center gap-2"
@@ -183,8 +183,8 @@ const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
           <StepsForm.StepForm
             initialValues={{
               ...getAC11A,
-              location: [47.92123, 106.918556],
               company_rd: getAC11A?.data?.company_rd,
+              location: [47.92123, 106.918556],
               city_id: getAC11A?.data?.city_id,
               district_id: getAC11A?.data?.district_id,
               khoroo_id: getAC11A?.data?.khoroo_id,
