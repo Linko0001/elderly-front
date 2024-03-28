@@ -4,17 +4,20 @@ import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
 import { Card } from "antd";
 
-
 const ReportDetail: React.FC = () => {
   return (
     <div>
       <Card>
-        <ProForm layout="inline" submitter={false} initialValues={{ year: 2024 }} >
+        <ProForm
+          layout="inline"
+          submitter={false}
+          initialValues={{ year: 2024 }}
+        >
           <ProFormSelect
             label="Тайлант он"
             name="year"
             fieldProps={{
-              size: "small"
+              size: "small",
             }}
             placeholder="Тайлант он"
             options={[
@@ -35,7 +38,7 @@ const ReportDetail: React.FC = () => {
       <div className="mt-5">
         <HalfYear />
       </div>
-    </div >
+    </div>
   );
 };
 
