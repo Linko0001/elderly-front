@@ -8,10 +8,10 @@ import { IoMdCheckmark } from "react-icons/io";
 import { TbSwitchHorizontal } from "react-icons/tb";
 import requested from "service/requested";
 import { ActionComponentProps } from "types";
-import { CreatedDocument } from "./components/created-document";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
+import { CreatedDocument } from "./components/created_document";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(

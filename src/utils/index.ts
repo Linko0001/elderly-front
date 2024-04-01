@@ -102,7 +102,7 @@ export const moneyFormat: (
   money?: number | null | undefined,
   currency?: string | undefined
 ) => string = (money, currency) => {
-  if (!money) return null as any;
+  if (!money) return 0 as any;
   let format = new Intl.NumberFormat().format(money);
   if (currency) return `${format} ${currency === "mnt" ? "₮" : "$"}`;
   return format;
@@ -382,4 +382,10 @@ export const formatMB = (value = 0, decimals = 2) => {
   const tmp = k ** i;
   const dm = decimals < 0 ? 0 : decimals;
   return `${parseFloat((value / tmp).toFixed(dm))} ${sizes[i]}`;
+};
+
+export const calculatePercentage = (value?: number, total?: number) => {
+  if (!value || !total) return 0;
+  if (total === 0) return 0;
+  return (value / total) * 100;
 };

@@ -9,7 +9,10 @@ import moment from "moment";
 import { useEffect, useState } from "react";
 import file from "service/file";
 import transictions from "service/transictions";
-import { TransictiontypeList } from "service/transictions/types";
+import {
+  MovementStatusEnum,
+  TransictiontypeList,
+} from "service/transictions/types";
 import { exportFromTable } from "utils/export";
 import { atomTransictionMovingForm } from "utils/store";
 import { getColor } from "..";
@@ -35,7 +38,7 @@ const Moving = () => {
     list.run({
       ...form,
       query: search,
-      movement_type: 11, // Өөр асрамж руу шилжсэн үед movement type Ийг 11 болгож хүсэлт дуудна
+      movement_type: MovementStatusEnum.moving, // Өөр асрамж руу шилжсэн үед movement type Ийг 11 болгож хүсэлт дуудна
     });
   };
 
@@ -59,13 +62,17 @@ const Moving = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, movement_type: 11 });
+              searchRun.run({
+                ...form,
+                query: e,
+                movement_type: MovementStatusEnum.moving,
+              });
             }}
             customHeaderTitle="Асрамжийн газар хооронд шилжсэн  үйлчлүүлэгчдийн жагсаалт"
             refresh={() =>
               list.run({
                 ...form,
-                movement_type: 11,
+                movement_type: MovementStatusEnum.moving,
                 query: search,
               })
             }
@@ -95,7 +102,13 @@ const Moving = () => {
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
-          refresh={(values) => list.run({ ...form, ...values })}
+          refresh={(values) =>
+            list.run({
+              ...form,
+              ...values,
+              movement_type: MovementStatusEnum.moving,
+            })
+          }
           DetailComponent={DetailService}
           form={form}
           setForm={setForm}

@@ -23,7 +23,7 @@ const CareInformation: FC = () => {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 mt-4">
       <ProFormRadio.Group
         name={"incomeline"}
         radioType="button"

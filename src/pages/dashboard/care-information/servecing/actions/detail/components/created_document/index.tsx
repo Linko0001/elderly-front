@@ -1,0 +1,91 @@
+import { ProFormRadio } from "@ant-design/pro-form";
+import { CreateButton, ExportButton } from "components/index";
+import { useAtom } from "jotai";
+import { useState } from "react";
+import {
+  FilterDevelopmentButton,
+  FilterDevelopmentline,
+} from "service/care-information/types";
+import { Elderlys } from "service/requested/types";
+import { exportFromTable } from "utils/export";
+import { atomWorkersForm } from "utils/store";
+import ActiveDevPlan from "./active";
+import { AddModal } from "./action";
+
+type DocumentsType = {
+  data?: Elderlys;
+};
+
+export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
+  const [tab, setTab] = useState<any>(FilterDevelopmentline.active);
+  const [visibleModal, setVisibleModal] = useState<number>();
+
+  const developmentButtons: FilterDevelopmentButton[] = [
+    {
+      value: FilterDevelopmentline.active,
+      label: "Идэвхтэй төлөвлөгөө",
+    },
+    {
+      value: FilterDevelopmentline.history,
+      label: "Хөгжлийн төлөвлөгөөний түүх",
+    },
+  ];
+
+  return (
+    <div className="mt-5 p-2">
+      <div className="flex justify-between items-center ">
+        <div className="mt-5">
+          <ProFormRadio.Group
+            name={"incomeline"}
+            radioType="button"
+            fieldProps={{
+              size: "large",
+              value: tab,
+              onChange: (e) => {
+                setTab(e.target.value);
+              },
+            }}
+            options={developmentButtons?.map((el) => ({
+              ...el,
+              onChange: (e) => {
+                setTab(e);
+              },
+            }))}
+            initialValue={FilterDevelopmentline.active}
+          />
+        </div>
+        <div className="flex gap-2 m-0 p-0">
+          <ExportButton
+            onClick={() => {
+              exportFromTable(
+                ["Үйлчлүүлэгчдийн дэлгэрэнгүй мэдээлэл"],
+                window.document.getElementById("main-table") as HTMLElement,
+                window
+              );
+            }}
+          />
+          <CreateButton
+            size="large"
+            onClick={() => setVisibleModal?.(data?.id as number)}
+            addButtonName="Нэмэх"
+          />
+        </div>
+      </div>
+
+      <AddModal
+        data={visibleModal}
+        onCancel={() => setVisibleModal(undefined)}
+        onFinish={async () => {
+          // run();
+          setVisibleModal(undefined);
+        }}
+      />
+
+      {tab === FilterDevelopmentline.active ? (
+        <ActiveDevPlan data={data} />
+      ) : (
+        <div>test page</div>
+      )}
+    </div>
+  );
+};

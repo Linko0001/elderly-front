@@ -11,6 +11,8 @@ import { Elderlys } from "service/requested/types";
 import { atomWorkersForm } from "utils/store";
 import { AddNotes } from "./add_notes";
 import { UpdateService } from "./update";
+import dayjs from "dayjs";
+import moment from "moment";
 
 type NotesType = {
   data?: Elderlys;
@@ -69,7 +71,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
             align: "left",
             render: (value) => (
               <span className="text-sm text-[#475467] font-normal">
-                {value || "-"}
+                {value ? moment(value ? value : 0).format("YYYY-MM-DD") : "-"}
               </span>
             ),
           },

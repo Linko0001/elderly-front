@@ -15,6 +15,16 @@ export interface FilterServicingButton {
   label: string;
 }
 
+export enum FilterDevelopmentline {
+  active = 0,
+  history = 1,
+}
+
+export interface FilterDevelopmentButton {
+  value: FilterDevelopmentline;
+  label: string;
+}
+
 export enum FilterDocumentline {
   contract = 0,
   client_doc = 1,

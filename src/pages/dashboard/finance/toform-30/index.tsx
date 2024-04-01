@@ -51,7 +51,7 @@ const Form30Page = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
+      <div className="my-1 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
         <ProForm submitter={false} className="flex gap-6">
           <ProFormDatePicker.Year
             name="month"

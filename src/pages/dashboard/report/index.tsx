@@ -9,7 +9,7 @@ const ReportDetail: React.FC = () => {
   return (
     <div>
       <Col span={4}>
-        <Card className="custom-ant-card-padding-remove py-2 flex items-center justify-center">
+        <Card className="custom-ant-card-padding-remove py-2 flex items-center justify-center mt-4">
           <ProForm
             layout="inline"
             submitter={false}

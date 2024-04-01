@@ -12,7 +12,10 @@ import file from "service/file";
 import moment from "moment";
 import { TransictionsStatus } from "config";
 import { getColor } from "..";
-import { TransictiontypeList } from "service/transictions/types";
+import {
+  MovementStatusEnum,
+  TransictiontypeList,
+} from "service/transictions/types";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 
@@ -36,7 +39,7 @@ const Force = () => {
     list.run({
       ...form,
       query: search,
-      movement_type: 13, // Албапан гаргасан үед movement type Ийг 13 болгож хүсэлт дуудна
+      movement_type: MovementStatusEnum.force, // Албапан гаргасан үед movement type Ийг 13 болгож хүсэлт дуудна
     });
   };
 
@@ -60,7 +63,11 @@ const Force = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, movement_type: 13 });
+              searchRun.run({
+                ...form,
+                query: e,
+                movement_type: MovementStatusEnum.force,
+              });
             }}
             customHeaderTitle="Албадан гаргасан үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
@@ -68,7 +75,7 @@ const Force = () => {
             refresh={() =>
               list.run({
                 ...form,
-                movement_type: 13,
+                movement_type: MovementStatusEnum.force,
                 query: search,
               })
             }
@@ -94,7 +101,13 @@ const Force = () => {
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
-          refresh={(values) => list.run({ ...form, ...values })}
+          refresh={(values) =>
+            list.run({
+              ...form,
+              ...values,
+              movement_type: MovementStatusEnum.force,
+            })
+          }
           setForm={setForm}
           actionWidth={80}
           DetailComponent={DetailService}
