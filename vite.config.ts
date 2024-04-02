@@ -35,6 +35,6 @@ export default defineConfig({
       allow: ["."],
     },
   },
-  base: "/",
+  base: "/asramj/",
   plugins: [reactRefresh(), tsconfigPaths(), nodePolyfills()],
 });
