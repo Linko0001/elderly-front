@@ -1,19 +1,21 @@
-import { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Avatar, Card, notification } from "antd";
+import { Avatar, Button, Card, notification } from "antd";
+import { DevelopmentPlanOption } from "config";
 import dayjs from "dayjs";
-import { useAtom } from "jotai";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import careInformation from "service/care-information";
 import file from "service/file";
 import { Elderlys } from "service/requested/types";
-import { atomWorkersForm } from "utils/store";
+import PlusMessage from "assets/icons/message-plus-square.svg";
+import { AddDPDescriptionModal } from "../action/add_dp_description";
 
 type DocumentsType = {
   data?: Elderlys;
+  reRender: boolean;
 };
 
-const ActiveDevPlan: React.FC<DocumentsType> = ({ data }) => {
+const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
+  const [viewModal, setViewModal] = useState<boolean>(false);
   const list = useRequest(careInformation.getDPList, {
     manual: true,
     onError: (err) =>
@@ -23,12 +25,12 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data }) => {
   });
 
   const run = () => {
-    list.run(data?.id || 0);
+    list.run(data?.id ?? 0);
   };
 
   useEffect(() => {
     run();
-  }, [data?.id]);
+  }, [data?.id, reRender]);
 
   return (
     <div>
@@ -50,32 +52,44 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data }) => {
                       className="bg-[#ffffff] px-6 py-1 pb-5 rounded-2xl min-w-[250px]"
                       key={`dp-${index}`}
                     >
-                      <p className="text-sm font-normal text-gray-600 pt-1">
-                        {dayjs(item?.created_employee?.updated_at).format(
-                          "YYYY-MM-DD HH:mm"
-                        )}
-                      </p>
-                      <div className="flex gap-2 items-center mb-3">
-                        <Avatar
-                          shape="circle"
-                          size={30}
-                          src={file.fileToUrl(
-                            item?.created_employee?.profile?.physical_path ||
-                              "AS"
-                          )}
-                          className="flex items-center"
-                        />
-                        <div className="flex flex-col m-0 p-0 ">
-                          <p className="m-0 p-0 text-sm font-semibold">
-                            {item?.created_employee?.first_name}
-                          </p>
-                          <p className="m-0 p-0 text-xs font-normal">
-                            {item?.created_employee?.position}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="text-gray-700 text-sm font-medium ml-1">
+                      <p className="text-base font-medium text=gray-800 mt-2">
                         {item?.description}
+                      </p>
+                      <p className="text-sm text-gray-700 font-normal">
+                        {item?.count &&
+                          DevelopmentPlanOption?.find(
+                            (el) => el.value === item.count
+                          )?.label}
+                      </p>
+                      <div className="h-px bg-[#EAECF0] mb-2 mt-3 w-full "></div>
+                      <div className="flex justify-between items-center pt-2">
+                        <div className="flex gap-2 items-center">
+                          <Avatar
+                            shape="circle"
+                            size={30}
+                            src={file.fileToUrl(
+                              item?.created_employee?.profile?.physical_path ||
+                                "AS"
+                            )}
+                            className="flex items-center"
+                          />
+                          <div className="flex flex-col m-0 p-0 ">
+                            <p className="m-0 p-0 text-sm font-semibold">
+                              Дуусах хугацаа
+                            </p>
+                            <p className="m-0 p-0 text-xs font-normal">
+                              {dayjs(item?.deadline).format("YYYY-MM-DD HH:mm")}
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          type="primary"
+                          size="small"
+                          className="flex justify-center items-center gap-2 py-4"
+                          onClick={() => setViewModal(true)}
+                        >
+                          <img src={PlusMessage} alt="plus" /> 3
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -85,6 +99,13 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data }) => {
           );
         })}
       </div>
+      <AddDPDescriptionModal
+        data={viewModal}
+        onCancel={() => setViewModal(false)}
+        onFinish={async () => {
+          setViewModal(false);
+        }}
+      />
     </div>
   );
 };

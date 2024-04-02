@@ -1,6 +1,6 @@
 import { PaginationResponse, SuccessResponse } from "types";
 import http from "..";
-import { ElderlyDPList, ElderlyList, HealthConditionType } from "./types";
+import { ElderlyDPlist, ElderlyList, HealthConditionType } from "./types";
 
 namespace careInformation {
   export const create = (body: any) =>
@@ -66,7 +66,7 @@ namespace careInformation {
       body,
     });
   export const getDPList = (id: number) =>
-    http.get<ElderlyDPList[]>(
+    http.get<ElderlyDPlist[]>(
       `/carecenter/elderly_developer_plan/group/${id}`,
       {
         hasAuth: true,

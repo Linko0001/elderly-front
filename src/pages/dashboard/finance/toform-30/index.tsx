@@ -1,27 +1,21 @@
+import { UserOutlined } from "@ant-design/icons";
+import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Button, Card, Tag, notification } from "antd";
-import { ExportButton, FilterForm } from "components/index";
+import { Avatar, Button, Card, notification } from "antd";
+import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import { TransictionsStatus } from "config";
 import { useAtom } from "jotai";
 import moment from "moment";
 import { useEffect, useState } from "react";
+import { IoAddCircleOutline } from "react-icons/io5";
 import file from "service/file";
 import transictions from "service/transictions";
 import { TransictiontypeList } from "service/transictions/types";
 import { exportFromTable } from "utils/export";
 import { atomTransictionAllForm } from "utils/store";
-import { getColor } from "..";
-import { DetailService } from "../actions/detail";
-import { UserOutlined } from "@ant-design/icons";
 import { CreateService } from "../actions/create";
-import ProForm, {
-  ProFormDatePicker,
-  ProFormDateYearRangePicker,
-} from "@ant-design/pro-form";
-import dayjs from "dayjs";
-import { IoAddCircleOutline } from "react-icons/io5";
+import { DetailService } from "../actions/detail";
 
 const Form30Page = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);

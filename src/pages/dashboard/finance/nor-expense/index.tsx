@@ -1,29 +1,28 @@
+import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Tag, notification } from "antd";
-import { ExportButton, FilterForm } from "components/index";
+import { Button, Card, notification } from "antd";
+import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import { useEffect, useState } from "react";
-import transictions from "service/transictions";
-import { exportFromTable } from "utils/export";
-import { atomTransictionOwnRequestForm } from "utils/store";
 import { useAtom } from "jotai";
-import file from "service/file";
 import moment from "moment";
-import { getColor } from "..";
-import { TransictionsStatus } from "config";
-import { TransictiontypeList } from "service/transictions/types";
-import { DetailService } from "../actions/detail";
-import { UserOutlined } from "@ant-design/icons";
+import { useEffect, useState } from "react";
+import { IoSettingsOutline } from "react-icons/io5";
+import finance from "service/finance";
+import { Type } from "service/finance/type";
+import { exportFromTable } from "utils/export";
+import { moneyFormat } from "utils/index";
+import { atomFinanceNormative } from "utils/store";
+import { AddBudget } from "./action/add_budge";
+import NormativeExpenseDetail from "./normative_detail";
 
-const norExpense = () => {
-  const [filter, setFilter] = useState<any>({
-    page: 0,
-    pageSize: 20,
-  });
-  const [form, setForm] = useAtom(atomTransictionOwnRequestForm);
+// Норматив зарцуулалт хуудас
+const NormativeExpense = () => {
   const [search, setSearch] = useState<string>("");
-  const list = useRequest(transictions.list, {
+  const [form, setForm] = useAtom(atomFinanceNormative);
+  const [addBudget, setAddBudget] = useState<boolean>(false);
+
+  const list = useRequest(finance.listNorBudget, {
     manual: true,
     onError: (err) =>
       notification.error({
@@ -35,7 +34,6 @@ const norExpense = () => {
     list.run({
       ...form,
       query: search,
-      movement_type: 12, // Өөрийн хүсэлтээр гарсан үед movement type Ийг 12 болгож хүсэлт дуудна
     });
   };
 
@@ -43,40 +41,67 @@ const norExpense = () => {
     run();
   }, [form]);
 
+  console.log(list?.data?.items.flatMap((el) => el.types));
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
-      <FilterForm
-        initialValues={{
-          ...filter,
-        }}
-        setselecteddate={setForm}
-      />
+      <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
+        <div className="flex gap-6 justify-between">
+          <ProForm submitter={false} className="flex gap-6">
+            <ProFormDatePicker.Month
+              name="month"
+              placeholder={"Жил сарыг сонгоно уу"}
+              fieldProps={{
+                size: "large",
+                disabledDate: (current) => {
+                  return current && current > moment().endOf("day");
+                },
+              }}
+              initialValue={moment().toDate()}
+            />
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Жилийн батлагдсан төсөв:
+              <span className="text-gray-900">36'3000'00</span>
+            </p>
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Норматив зардал:
+              <span className="text-gray-900">36'3000'00</span>
+            </p>
+            <p className="text-gray-500 text-base font-medium mt-2">
+              Сүүлд шинэчилсэн:
+              <span className="text-gray-900">2023/02/08</span>
+            </p>
+          </ProForm>
+          <Button
+            className="flex items-center font-medium gap-1 mr-4"
+            icon={<IoSettingsOutline size={20} />}
+            type="primary"
+            size="large"
+            onClick={() => setAddBudget(true)}
+          >
+            Төсөв засах
+          </Button>
+        </div>
+      </div>
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, movement_type: 12 });
+              searchRun.run({ ...form, query: e });
             }}
-            customHeaderTitle="Өөрийн хүсэлтээр гарсан үйлчлүүлэгчдийн жагсаалт"
-            searchPlaceHolder="Овог, нэр , регистрийн дугаар "
+            customHeaderTitle="Норматив зардал"
+            searchPlaceHolder="Хайх"
             hideCreate
-            refresh={() =>
-              list.run({
-                ...form,
-                movement_type: 12,
-                query: search,
-              })
-            }
+            refresh={() => list.run({ ...form })}
             toolbarItems={
               <div className="flex">
                 <ExportButton
                   onClick={() => {
                     exportFromTable(
-                      ["Өөрийн хүсэлтээр гарсан үйлчлүүлэгчдийн жагсаалт"],
+                      ["Норматив зардал"],
                       window.document.getElementById(
                         "main-table"
                       ) as HTMLElement,
@@ -88,42 +113,19 @@ const norExpense = () => {
             }
           />
         </div>
-        <ITable<TransictiontypeList>
-          scroll={{ x: 1500 }}
+        <ITable<Type>
+          scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
-          dataSource={list?.data?.items ?? []}
+          dataSource={list?.data?.items.flatMap((el) => el.types) || []}
           refresh={(values) => list.run({ ...form, ...values })}
-          DetailComponent={DetailService}
+          form={form}
           setForm={setForm}
-          actionWidth={80}
+          hideAction
           columns={[
             {
-              dataIndex: "received_employees",
-              title: "",
-              align: "center",
-              width: 40,
-              renderText(text, record) {
-                return record?.elderly?.profile ? (
-                  <Avatar
-                    shape="circle"
-                    size={25}
-                    src={file.fileToUrl(
-                      record?.elderly?.profile?.physical_path || "AS"
-                    )}
-                  />
-                ) : (
-                  <Avatar
-                    shape="circle"
-                    size={25}
-                    icon={<UserOutlined rev={undefined} />}
-                  />
-                );
-              },
-            },
-            {
-              dataIndex: ["elderly", "family_name"],
-              title: "Ургийн овог",
+              dataIndex: "title",
+              title: "Нэр",
               align: "left",
               render: (value) => (
                 <div className="flex gap-2">
@@ -134,28 +136,18 @@ const norExpense = () => {
               ),
             },
             {
-              dataIndex: ["elderly", "first_name"],
-              title: "Нэр",
-              align: "left",
+              dataIndex: "budget",
+              title: "Батлагдсан төсөв",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {value || "-"}
-                </span>
-              ),
-            },
-            {
-              dataIndex: ["elderly", "rd"],
-              title: "Регистрийн дугаар",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {value || "-"}
+                  {moneyFormat(value as number) + " ₮" || "-"}
                 </span>
               ),
             },
             {
               dataIndex: ["elderly", "age"],
-              title: "Нас",
-              width: 50,
+              title: "1 сар",
+              width: 65,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
@@ -164,19 +156,20 @@ const norExpense = () => {
             },
             {
               dataIndex: ["elderly", "gender"],
-              title: "Хүйс",
-              width: 50,
+              title: "2 сар",
+              width: 65,
               align: "center",
-              render: (_, record) => (
+              render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
+                  {value || "-"}
                 </span>
               ),
             },
             {
               dataIndex: ["elderly", "education"],
-              title: "Боловсрол",
+              title: "3 сар",
               align: "left",
+              width: 65,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
@@ -185,27 +178,21 @@ const norExpense = () => {
             },
             {
               dataIndex: "movement_type",
-              title: "Төрөл",
+              title: "4 сар",
               align: "left",
+              width: 65,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  <Tag color={getColor(value as number)}>
-                    <span className="text-xs text-[#black] font-normal">
-                      {
-                        (TransictionsStatus as { [key: string]: string })[
-                          value as number
-                        ]
-                      }
-                    </span>
-                  </Tag>
+                  {" "}
+                  {value || "-"}
                 </span>
               ),
             },
             {
               dataIndex: "unique_number",
-              title: "Дугаар",
+              title: "5 сар",
               align: "center",
-              width: 80,
+              width: 65,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
                   {value || "-"}
@@ -213,39 +200,109 @@ const norExpense = () => {
               ),
             },
             {
-              dataIndex: "received_employees",
-              title: "Бүртгэсэн ажилтан",
-              align: "left",
-              render: (value, record) => (
-                <div className="flex gap-2 items-center">
-                  <Avatar
-                    shape="circle"
-                    size={25}
-                    src={file.fileToUrl(
-                      record?.created_employee?.profile?.physical_path || "AS"
-                    )}
-                  />
-                  <span className="text-sm text-[#475467] font-normal">
-                    {record?.created_employee?.first_name || "-"}
-                  </span>
-                </div>
+              dataIndex: "unique_number",
+              title: "6 сар",
+              align: "center",
+              width: 65,
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
               ),
             },
             {
-              dataIndex: "created_at",
-              title: "Бүртгэсэн огноо",
+              dataIndex: "create",
+              title: "7 сар",
               align: "center",
+              width: 65,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "sa",
+              title: "8 сар",
+              align: "center",
+              width: 65,
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "s",
+              title: "9 сар",
+              align: "center",
+              width: 65,
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "as",
+              title: "10 сар",
+              align: "center",
+              width: 65,
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "as",
+              title: "11 сар",
+              align: "center",
+              width: 65,
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "as",
+              title: "12 сар",
+              align: "center",
+              width: 65,
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal">
+                  {value || "-"}
+                </span>
+              ),
+            },
+            {
+              dataIndex: "remaining_amount",
+              title: "Үлдэгдэл",
+              align: "center",
+              width: 95,
+              render: (value) => (
+                <span className="text-base text-[#475467] font-medium">
+                  {value || 0}
                 </span>
               ),
             },
           ]}
         />
       </Card>
+
+      <NormativeExpenseDetail />
+
+      <AddBudget
+        data={addBudget}
+        onCancel={() => setAddBudget(false)}
+        onFinish={async () => {
+          run();
+          setAddBudget(false);
+        }}
+      />
     </div>
   );
 };
 
-export default norExpense;
+export default NormativeExpense;

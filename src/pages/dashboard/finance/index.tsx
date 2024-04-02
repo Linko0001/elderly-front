@@ -6,9 +6,10 @@ import Form30Page from "./toform-30";
 import Spend30 from "./tospend-30";
 import DonationToForm from "./donation-form";
 import DonationToSpend from "./donation-spend";
+import NormativeExpense from "./nor-expense";
 
 const TransictionsPage = () => {
-  const [tab, setTab] = useState<any>(FilterFinanceLine.toForm30);
+  const [tab, setTab] = useState<any>(FilterFinanceLine.norExpense);
 
   const Incomebuttons: FilterFinanceButton[] = [
     {
@@ -69,11 +70,10 @@ const TransictionsPage = () => {
         condition={tab === FilterFinanceLine.donationToSpend}
         whenTrue={<DonationToSpend />}
       />
-
-      {/* <IfCondition
-        condition={tab === FilterFinanceLine.noExpense}
-        whenTrue={<noExpense />}
-      /> */}
+      <IfCondition
+        condition={tab === FilterFinanceLine.norExpense}
+        whenTrue={<NormativeExpense />}
+      />
     </div>
   );
 };

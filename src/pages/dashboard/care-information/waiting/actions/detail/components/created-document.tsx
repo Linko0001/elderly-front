@@ -1,26 +1,19 @@
-import { CloudDownloadOutlined } from "@ant-design/icons";
 import ProForm, {
   ProFormInstance,
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Avatar, Button, Card, Modal, Tooltip, notification } from "antd";
-import PowerIcon from "assets/icons/powerpoint.svg";
-import { CreateButton, ExportButton } from "components/index";
-import { ITable } from "components/table";
+import { Avatar, Button, Card, notification } from "antd";
+import { ExportButton } from "components/index";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
-import moment from "moment";
 import { useEffect, useRef, useState } from "react";
-import { AiOutlineEye } from "react-icons/ai";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdAddCircleOutline } from "react-icons/io";
-import { Link } from "react-router-dom";
 import careInformation from "service/care-information";
 import file from "service/file";
-import { Documents, Elderlys } from "service/requested/types";
+import { Elderlys } from "service/requested/types";
 import { exportFromTable } from "utils/export";
-import { formatMB } from "utils/index";
 import { atomWorkersForm } from "utils/store";
 type DocumentsType = {
   data?: Elderlys;

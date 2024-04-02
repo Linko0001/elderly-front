@@ -1,6 +1,6 @@
 import { PaginationResponse, SuccessResponse } from "types";
 import http from "..";
-import { CashDonationType, Spent30 } from "./type";
+import { CashDonationType, NormativeBudgesTypeList, Spent30 } from "./type";
 // import { TransictiontypeList } from "./types";
 
 namespace finance {
@@ -67,6 +67,40 @@ namespace finance {
       body,
     });
   export const deleteDonationSpend = (id: any) =>
+    http.del<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
+      hasAuth: true,
+    });
+
+  // Норматив
+  export const listNorBudget = (body: any) =>
+    http.post<PaginationResponse<NormativeBudgesTypeList>>(
+      `/carecenter/normative_expense_budget/list`,
+      {
+        hasAuth: true,
+        body,
+      }
+    );
+  export const listNorDetail = (body: any) =>
+    http.post<PaginationResponse<any>>(`/carecenter/normative_expense/list`, {
+      hasAuth: true,
+      body,
+    });
+  export const CreateNorBudget = (body: any) =>
+    http.post<SuccessResponse>("/carecenter/normative_expense_budget", {
+      hasAuth: true,
+      body,
+    });
+  export const CreateNorDetail = (body: any) =>
+    http.post<SuccessResponse>("/carecenter/normative_expense", {
+      hasAuth: true,
+      body,
+    });
+  export const updateNor = (body: any, id: any) =>
+    http.put<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
+      hasAuth: true,
+      body,
+    });
+  export const deleteNor = (id: any) =>
     http.del<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
       hasAuth: true,
     });

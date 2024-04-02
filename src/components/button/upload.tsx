@@ -83,6 +83,7 @@ export const UploadButton = ({
   label = "Файл",
   ...rest
 }: PropsUpload) => {
+  console.log(required, "sdaa");
   return (
     <div id={`${rest.name}`} className="custom-btn-remove-bg">
       <ProFormUploadButton
@@ -135,7 +136,7 @@ export const UploadButton = ({
             ? [
                 {
                   message: FieldRequireMessage,
-                  required: true,
+                  required: required,
                 },
               ]
             : undefined

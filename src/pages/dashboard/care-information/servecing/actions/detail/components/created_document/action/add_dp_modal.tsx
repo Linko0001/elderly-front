@@ -1,19 +1,19 @@
 import {
   ModalFormProps,
   ProFormDatePicker,
+  ProFormDigit,
   ProFormInstance,
   ProFormSelect,
-  ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Avatar, Col, Row, notification } from "antd";
+import { Col, Row, notification } from "antd";
 import { IModalForm } from "components/modal";
+import { DevelopmentPlanOption } from "config";
 import { debounce } from "lodash";
 import moment from "moment";
 import { useEffect, useRef } from "react";
 import careInformation from "service/care-information";
-import requested from "service/requested";
 
 interface SelectOption {
   value: number;
@@ -26,7 +26,7 @@ type PropsCancel = ModalFormProps & {
   onFinish?: () => void;
 };
 
-export const AddModal = ({
+export const AddDPModal = ({
   onCancel,
   data,
   onFinish,
@@ -34,15 +34,11 @@ export const AddModal = ({
 }: PropsCancel) => {
   const formRef = useRef<ProFormInstance>();
 
-  const addDevRequest = useRequest(requested.cancelRequest, {
+  const addDevRequest = useRequest(careInformation.createDP, {
     manual: true,
     onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      }),
-        onFinish && onFinish();
+      onFinish && onFinish();
     },
-
     onError: (err) => {
       notification.error({
         message: err.message,
@@ -73,59 +69,31 @@ export const AddModal = ({
       title="Хөгжлийн төлөвлөгөө нэмэх"
       okText="Нэмэх"
       cancelText="Буцах"
-      width={650}
+      width={850}
       modalProps={{ onCancel: onCancel }}
       onSuccess={onFinish}
       formRef={formRef}
       open={!!data}
-      // submitter={{
-      //   render: ({ submit: cancelRequest }) => {
-      //     return (
-      //       <div className="flex justify-between w-full rounded-xl">
-      //         <Button
-      //           size="large"
-      //           className="w-1/2 text-sm  items-center"
-      //           onClick={() => onCancel && onCancel()}
-      //         >
-      //           <FaArrowLeft
-      //             accentHeight={11.67}
-      //             color="#344054"
-      //             size={12}
-      //             className="mx-2"
-      //           />
-      //           Буцах
-      //         </Button>
-      //         <Button
-      //           size="large"
-      //           className="w-1/2  bg-error-400 text-sm flex items-center justify-center"
-      //           type="primary"
-      //           onClick={cancelRequest}
-      //         >
-      //           <IoMdClose
-      //             accentHeight={11.67}
-      //             color="#fff"
-      //             size={13}
-      //             className="mx-2"
-      //           />
-      //           Цуцлах
-      //         </Button>
-      //       </div>
-      //     );
-      //   },
-      // }}
       onRequest={async (values) => {
-        if (!!data && (await addDevRequest.runAsync(data, { ...values }))) {
+        if (
+          !!data &&
+          (await addDevRequest.runAsync({
+            ...values,
+            elderly_id: data,
+            deadline: moment(values.deadline).toDate(),
+          }))
+        ) {
           return true;
         }
         return false;
       }}
     >
-      <div>
+      <div className="mt-4">
         <Row gutter={[24, 24]}>
           <Col span={8}>
             <ProFormSelect
-              name={"elderly_id"}
-              label="Үйлчлүүлэгч"
+              name={"plan_id"}
+              label="Бүтэц"
               shouldUpdate
               fieldProps={{
                 showSearch: true,
@@ -151,35 +119,46 @@ export const AddModal = ({
               }, [])}
             />
           </Col>
-          <Col span={8}>
+          <Col span={5}>
             <ProFormDatePicker
               fieldProps={{
                 disabledDate: (current) => {
                   return current && current > moment().endOf("day");
                 },
               }}
-              name={"date"}
+              name={"deadline"}
               label="Огноо"
               placeholder={"Огноо сонгох"}
             />
           </Col>
-          <Col span={8}>
-            <ProFormText
-              name="service_name"
+          <Col span={11}>
+            <ProFormDigit
+              name="frequency"
               placeholder="Давтамж"
               label={"Давтамж"}
+              width={"lg"}
               rules={[
                 {
                   required: true,
                   message: "Заавал оруулна уу",
                 },
               ]}
-              // fieldProps={{
-              //   <ProFormSelect/>
-              // }}
+              fieldProps={{
+                width: "lg",
+                className: "custom-ant-form-item-m0",
+                addonBefore: (
+                  <ProFormSelect
+                    name={"count"}
+                    width={160}
+                    options={DevelopmentPlanOption.map((el) => ({ ...el }))}
+                    initialValue={DevelopmentPlanOption[0].value}
+                  />
+                ),
+              }}
             />
           </Col>
         </Row>
+
         <ProFormTextArea
           name="description"
           placeholder="Нэрийг бичнэ үү...."

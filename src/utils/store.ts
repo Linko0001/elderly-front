@@ -38,3 +38,5 @@ export const atomFinanceToSpend30Form = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToDonationMoneyForm = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToDonationOtherForm = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToDonationSpend = atom<FilterFormType>(defualtAtom);
+export const atomFinanceNormative = atom<FilterFormType>(defualtAtom);
+export const atomFinanceNormativeDetail = atom<FilterFormType>(defualtAtom);

@@ -1,6 +1,5 @@
 import { ProFormRadio } from "@ant-design/pro-form";
 import { CreateButton, ExportButton } from "components/index";
-import { useAtom } from "jotai";
 import { useState } from "react";
 import {
   FilterDevelopmentButton,
@@ -8,9 +7,8 @@ import {
 } from "service/care-information/types";
 import { Elderlys } from "service/requested/types";
 import { exportFromTable } from "utils/export";
-import { atomWorkersForm } from "utils/store";
+import { AddDPModal } from "./action/add_dp_modal";
 import ActiveDevPlan from "./active";
-import { AddModal } from "./action";
 
 type DocumentsType = {
   data?: Elderlys;
@@ -19,6 +17,7 @@ type DocumentsType = {
 export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
   const [tab, setTab] = useState<any>(FilterDevelopmentline.active);
   const [visibleModal, setVisibleModal] = useState<number>();
+  const [reRender, setReRender] = useState<boolean>(false);
 
   const developmentButtons: FilterDevelopmentButton[] = [
     {
@@ -72,17 +71,17 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
         </div>
       </div>
 
-      <AddModal
+      <AddDPModal
         data={visibleModal}
         onCancel={() => setVisibleModal(undefined)}
         onFinish={async () => {
-          // run();
           setVisibleModal(undefined);
+          setReRender(!reRender);
         }}
       />
 
       {tab === FilterDevelopmentline.active ? (
-        <ActiveDevPlan data={data} />
+        <ActiveDevPlan data={data} reRender={reRender} />
       ) : (
         <div>test page</div>
       )}
