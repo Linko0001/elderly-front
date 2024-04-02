@@ -4,9 +4,10 @@ import { CreateButton } from "components/index";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 import careInformation from "service/care-information";
+import file from "service/file";
 import { Elderlys } from "service/requested/types";
 import { AddCondition } from "./add_condition";
-import file from "service/file";
+
 type DocumentsType = {
   data?: Elderlys;
 };

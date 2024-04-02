@@ -1,7 +1,5 @@
 import { ProColumns } from "@ant-design/pro-table";
 import { Card, Tag } from "antd";
-import Correct from "assets/icons/report/correct.svg";
-import None from "assets/icons/report/none.svg";
 import { ExportButton, ITable } from "components/index";
 import SymbolInformation from "components/symbol-information";
 import InitTableHeader from "components/table-header";
@@ -9,128 +7,29 @@ import { exportFromTable } from "utils/export";
 import StatusRender from "./status-render";
 
 export interface DataInterface {
-  title: string
-  type: string
-  hugatsaa: string
-  "1sar": number
-  "2sar": number
-  "3sar": number
-  "4sar": number
-  "5sar": number
-  "6sar": number
-  "7sar": number
-  "8sar": number
-  "9sar": number
-  "10sar": number
-  "11sar": number
-  "12sar": number
+  title: string;
+  type: string;
+  hugatsaa: string;
+  "1sar": number;
+  "2sar": number;
+  "3sar": number;
+  "4sar": number;
+  "5sar": number;
+  "6sar": number;
+  "7sar": number;
+  "8sar": number;
+  "9sar": number;
+  "10sar": number;
+  "11sar": number;
+  "12sar": number;
 }
 
-const columns: ProColumns<DataInterface>[] = [
-  {
-    title: "Нэр",
-    dataIndex: "title",
-  },
-  {
-    title: "Төрөл",
-    dataIndex: "type",
-    width: 100,
-    render: (value) => <Tag style={{ color: "#027A48", background: "#ECFDF3" }} bordered={false}>{value}</Tag>
-  },
-  {
-    title: "Мэдээлэл оруулах хугацаа",
-    dataIndex: "hugatsaa",
-    width: 200,
-  },
-  {
-    title: "1 сар",
-    dataIndex: "1sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["1sar"])
-  },
-  {
-    title: "2 сар",
-    dataIndex: "2sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["2sar"])
-  },
-  {
-    title: "3 сар",
-    dataIndex: "3sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["3sar"])
-  },
-  {
-    title: "4 сар",
-    dataIndex: "4sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["4sar"])
-  },
-  {
-    title: "5 сар",
-    dataIndex: "5sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["5sar"])
-  },
-  {
-    title: "6 сар",
-    dataIndex: "6sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["6sar"])
-  },
-  {
-    title: "7 сар",
-    dataIndex: "7sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["7sar"])
-  },
-  {
-    title: "8 сар",
-    dataIndex: "8sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["8sar"])
-  },
-  {
-    title: "9 сар",
-    dataIndex: "9sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["9sar"])
-  },
-  {
-    title: "10 сар",
-    dataIndex: "10sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["10sar"])
-  },
-  {
-    title: "11 сар",
-    dataIndex: "11sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["11sar"])
-  },
-  {
-    title: "12 сар",
-    dataIndex: "12sar",
-    width: 50,
-    align: "center",
-    render: (value, record) => StatusRender(record["12sar"])
-  },
-];
+// const columns: ProColumns<DataInterface>[] =
 
 const data = [
   {
-    title: "Үйлчлүүлэгчдийн тэтгэвэр, тэтгэмжийн 30 хувийн бүрдүүлэлтийн тайлан",
+    title:
+      "Үйлчлүүлэгчдийн тэтгэвэр, тэтгэмжийн 30 хувийн бүрдүүлэлтийн тайлан",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
     "1sar": 1,
@@ -223,26 +122,134 @@ const Monthly: React.FC = () => {
         <InitTableHeader
           customHeaderTitle="Сар бүр"
           hideCreate
-          toolbarItems={<div className="flex gap-2">
-            <ExportButton
-              onClick={() => {
-                exportFromTable(
-                  ["Ажилчдын жагсаалт"],
-                  window.document.getElementById(
-                    "main-table"
-                  ) as HTMLElement,
-                  window
-                );
-              }} />
-            <SymbolInformation />
-          </div>}
+          toolbarItems={
+            <div className="flex gap-2">
+              <ExportButton
+                onClick={() => {
+                  exportFromTable(
+                    ["Ажилчдын жагсаалт"],
+                    window.document.getElementById("main-table") as HTMLElement,
+                    window
+                  );
+                }}
+              />
+              <SymbolInformation />
+            </div>
+          }
           search={""}
         />
       </div>
 
       <ITable
         create={false}
-        columns={columns}
+        columns={[
+          {
+            title: "Нэр",
+            dataIndex: "title",
+          },
+          {
+            title: "Төрөл",
+            dataIndex: "type",
+            width: 100,
+            render: (value) => (
+              <Tag
+                style={{ color: "#027A48", background: "#ECFDF3" }}
+                bordered={false}
+              >
+                {value}
+              </Tag>
+            ),
+          },
+          {
+            title: "Мэдээлэл оруулах хугацаа",
+            dataIndex: "hugatsaa",
+            width: 200,
+          },
+          {
+            title: "1 сар",
+            dataIndex: "1sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["1sar"]),
+          },
+          {
+            title: "2 сар",
+            dataIndex: "2sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["2sar"]),
+          },
+          {
+            title: "3 сар",
+            dataIndex: "3sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["3sar"]),
+          },
+          {
+            title: "4 сар",
+            dataIndex: "4sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["4sar"]),
+          },
+          {
+            title: "5 сар",
+            dataIndex: "5sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["5sar"]),
+          },
+          {
+            title: "6 сар",
+            dataIndex: "6sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["6sar"]),
+          },
+          {
+            title: "7 сар",
+            dataIndex: "7sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["7sar"]),
+          },
+          {
+            title: "8 сар",
+            dataIndex: "8sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["8sar"]),
+          },
+          {
+            title: "9 сар",
+            dataIndex: "9sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["9sar"]),
+          },
+          {
+            title: "10 сар",
+            dataIndex: "10sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["10sar"]),
+          },
+          {
+            title: "11 сар",
+            dataIndex: "11sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["11sar"]),
+          },
+          {
+            title: "12 сар",
+            dataIndex: "12sar",
+            width: 50,
+            align: "center",
+            render: (value, record) => StatusRender(record["12sar"]),
+          },
+        ]}
         loading={false}
         pagination={false}
         hidePagination
@@ -253,4 +260,4 @@ const Monthly: React.FC = () => {
   );
 };
 
-export default Monthly
+export default Monthly;

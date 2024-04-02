@@ -58,7 +58,7 @@ const AccreditationCreate: React.FC<any> = () => {
   });
 
   return (
-    <div>
+    <div className="mt-4">
       <Card>
         <div className="flex gap-5 items-center">
           <Link to="/dashboard/credentials">

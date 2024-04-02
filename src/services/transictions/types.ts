@@ -184,3 +184,25 @@ export interface ReceivedPlace {
   position: null;
   phone_number: null;
 }
+
+export enum MovementStatusEnum {
+  died = 14,
+  force = 13,
+  moving = 11,
+  ownRequest = 12,
+}
+
+export const MovementFindName = (status: number) => {
+  switch (status) {
+    case MovementStatusEnum.died:
+      return "Нас барсан";
+    case MovementStatusEnum.force:
+      return "Албадан гаргасан";
+    case MovementStatusEnum.moving:
+      return "Шилжсэн";
+    case MovementStatusEnum.ownRequest:
+      return "Сайн дур";
+    default:
+      return "Шилжсэн";
+  }
+};

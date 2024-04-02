@@ -56,7 +56,7 @@ const TransictionsPage = () => {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 mt-4">
       {/* <Radio.Group
         defaultValue={FilterTransictionsline.All}
         onChange={(e) => setTab(e.target.value)}

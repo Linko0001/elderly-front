@@ -29,7 +29,7 @@ export const CreateButton = ({ addButtonName, ...rest }: PropsCreate) => {
   return (
     <Button
       {...rest}
-      className={`flex items-center   font-medium gap-1 ${rest.className}`}
+      className={`flex items-center font-medium gap-1 ${rest.className}`}
       icon={<IoAddCircleOutline size={20} />}
       type="primary"
     >

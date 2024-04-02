@@ -40,7 +40,7 @@ const TrainingPage: FC = () => {
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 mt-4">
       <FilterForm
         initialValues={{
           ...form,

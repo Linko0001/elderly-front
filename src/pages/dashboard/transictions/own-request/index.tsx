@@ -12,7 +12,10 @@ import file from "service/file";
 import moment from "moment";
 import { getColor } from "..";
 import { TransictionsStatus } from "config";
-import { TransictiontypeList } from "service/transictions/types";
+import {
+  MovementStatusEnum,
+  TransictiontypeList,
+} from "service/transictions/types";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 
@@ -35,7 +38,7 @@ const OwnRequest = () => {
     list.run({
       ...form,
       query: search,
-      movement_type: 12, // Өөрийн хүсэлтээр гарсан үед movement type Ийг 12 болгож хүсэлт дуудна
+      movement_type: MovementStatusEnum.ownRequest, // Өөрийн хүсэлтээр гарсан үед movement type Ийг 12 болгож хүсэлт дуудна
     });
   };
 
@@ -59,7 +62,11 @@ const OwnRequest = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, movement_type: 12 });
+              searchRun.run({
+                ...form,
+                query: e,
+                movement_type: MovementStatusEnum.ownRequest,
+              });
             }}
             customHeaderTitle="Өөрийн хүсэлтээр гарсан үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
@@ -67,7 +74,7 @@ const OwnRequest = () => {
             refresh={() =>
               list.run({
                 ...form,
-                movement_type: 12,
+                movement_type: MovementStatusEnum.ownRequest,
                 query: search,
               })
             }
@@ -93,7 +100,13 @@ const OwnRequest = () => {
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
-          refresh={(values) => list.run({ ...form, ...values })}
+          refresh={(values) =>
+            list.run({
+              ...form,
+              ...values,
+              movement_type: MovementStatusEnum.ownRequest,
+            })
+          }
           DetailComponent={DetailService}
           setForm={setForm}
           actionWidth={80}

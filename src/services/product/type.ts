@@ -1,4 +1,3 @@
-import { Sorter } from "service/customers/types";
 import { MerchantService } from "service/merchantService/type";
 import { Order } from "service/order/type";
 import { Base } from "types";
@@ -90,7 +89,6 @@ export interface ProductListInput {
   page?: number;
   phone?: string;
   service_id?: number;
-  sorter?: Sorter;
   start_date?: string[];
   status?: string;
   tag?: string;

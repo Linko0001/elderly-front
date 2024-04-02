@@ -1,34 +1,93 @@
-export interface Dashboard {
-  total_merchants: number;
-  total_reviews: number;
-  total_online_customers: number;
-  online_customer_percent : number;
-  total_customers: number;
-  merchant_percent: number;
-  review_percent: number;
-  customer_percent: number;
-  total_income: number;
-  total_commission_amount: number;
-  total_sales: number;
-  income_percent: number;
-  commission_percent: number;
-  sales_percent: number;
+import { Logo, Payment } from "service/address/type";
+import { City, Citys } from "service/requested/types";
+import { PaginationResponse } from "types";
+
+export interface DashboardFilter {
+  current: number;
+  pageSize: number;
+  query?: string;
+  care_center_id?: number;
+  year?: string | number;
 }
 
-export interface Stats {
-  current: StatData[];
-  previous: StatData[];
+export interface CareCenterDetail {
+  report: CarecenterReport;
+  request: CareCenterRequest;
+  care_center: CareCenter;
 }
 
-export interface StatData {
-  xdata: string;
-  ydata: number;
+export interface CareCenter {
+  eldely: Eldely;
+  donation: Donation;
+  movements: Movement[];
+  list: PaginationResponse<any>;
 }
 
-export interface StatInput {
-  end_date: Date;
-  pre_end_date: Date;
-  pre_start_date: Date;
-  start_date: Date;
-  type: string;
+export interface CareCenterRequest {
+  accreditation: number;
+  new_care_center: number;
+}
+
+export interface CarecenterReport {
+  purchase: Activity;
+  budget_plan: Activity;
+  finance: Activity;
+  expenditure_normative: Activity;
+  thirty_percent_spending: Activity;
+  donation: Activity;
+  activity: Activity;
+}
+
+export interface Activity {
+  total: number;
+  current: number;
+}
+
+export interface Movement {
+  name: string;
+  status: number;
+  count: number;
+  percent: number;
+}
+
+export interface Donation {
+  amount: number;
+  cash_amount: number;
+  other_amount: number;
+  percent: number;
+}
+
+export interface Eldely {
+  total: number;
+  current: number;
+  free_bed: number;
+  age_and_gender: AgeAndGender[];
+}
+
+export interface AgeAndGender {
+  age_range: string;
+  count: number;
+  male: number;
+  femala: number;
+}
+
+export interface CareCenterListInterface {
+  id: number;
+  organization_name: string;
+  organization_code: string;
+  description: string;
+  logo: Logo;
+  bed_count: number;
+  current_count: number;
+  phone_number: string;
+  email: string;
+  city: City;
+  district: Citys;
+  khoroo: Citys;
+  status: number;
+  street: string;
+  building: string;
+  door_number: string;
+  is_accreditation: boolean;
+  payment: Payment;
 }

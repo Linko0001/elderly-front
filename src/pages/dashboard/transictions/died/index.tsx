@@ -8,7 +8,10 @@ import { useEffect, useState } from "react";
 import transictions from "service/transictions";
 import { exportFromTable } from "utils/export";
 import { atomTransictionDiedForm } from "utils/store";
-import { TransictiontypeList } from "service/transictions/types";
+import {
+  MovementStatusEnum,
+  TransictiontypeList,
+} from "service/transictions/types";
 import moment from "moment";
 import file from "service/file";
 import { getColor } from "..";
@@ -35,7 +38,7 @@ const Died = () => {
   const run = () => {
     list.run({
       ...form,
-      movement_type: 14, // Нас барсан  үед movement type Ийг 14 болгож хүсэлт дуудна
+      movement_type: MovementStatusEnum?.died, // Нас барсан  үед movement type Ийг 14 болгож хүсэлт дуудна
       query: search,
     });
   };
@@ -60,14 +63,18 @@ const Died = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, movement_type: 14 });
+              searchRun.run({
+                ...form,
+                query: e,
+                movement_type: MovementStatusEnum?.died,
+              });
             }}
             customHeaderTitle="Нас барсан үйлчлүүлэгчдийн жагсаалт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
             refresh={() =>
               list.run({
                 ...form,
-                movement_type: 14,
+                movement_type: MovementStatusEnum?.died,
                 query: search,
               })
             }
@@ -94,7 +101,13 @@ const Died = () => {
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
-          refresh={(values) => list.run({ ...form, ...values })}
+          refresh={(values) =>
+            list.run({
+              ...form,
+              ...values,
+              movement_type: MovementStatusEnum?.died,
+            })
+          }
           DetailComponent={DetailService}
           setForm={setForm}
           actionWidth={80}

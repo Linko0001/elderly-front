@@ -125,7 +125,7 @@ const RegistrationForm: React.FC = () => {
   return (
     <div>
       <Card
-        className={`mb-3 ${
+        className={`mb-3 mt-4 ${
           status?.data?.status === RegisterFormStatusEnum.rejected
             ? "bg-red-50 border-red-300"
             : ""

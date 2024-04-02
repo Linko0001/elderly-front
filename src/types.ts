@@ -1,5 +1,4 @@
 import { RadioChangeEvent } from "antd";
-import { Merchant } from "service/merchant/type";
 
 export interface FilterFormButton {
   value: FilterDeadline;
@@ -77,15 +76,8 @@ export interface Base {
   updated_at: Date;
   created_user_id: number;
   updated_user_id: number;
-  created_user?: Merchant;
-  updated_user?: Merchant;
-}
-
-export interface BaseModifier {
-  modifier_id: number;
-  modifier?: Merchant;
-  creator_id: number;
-  creator?: Merchant;
+  created_user?: string;
+  updated_user?: string;
 }
 
 export interface DeleteConfirm {
@@ -122,8 +114,6 @@ export interface BaseModifierFilter {
   creator_id?: number;
   modifier_id?: number;
 }
-
-export interface BaseRecord extends Base, BaseModifier {}
 
 export type SuccessResponse = { success: boolean };
 

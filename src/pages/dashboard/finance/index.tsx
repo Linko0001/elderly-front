@@ -34,7 +34,7 @@ const TransictionsPage = () => {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 mt-4">
       <ProFormRadio.Group
         radioType="button"
         fieldProps={{

@@ -8,11 +8,11 @@ import { exportFromTable } from "utils/export";
 import StatusRender from "./status-render";
 
 export interface DataInterface {
-  title: string
-  type: string
-  hugatsaa: string
-  "half_year": number,
-  "end_year": number,
+  title: string;
+  type: string;
+  hugatsaa: string;
+  half_year: number;
+  end_year: number;
 }
 
 const columns: ProColumns<DataInterface>[] = [
@@ -24,7 +24,11 @@ const columns: ProColumns<DataInterface>[] = [
     title: "Төрөл",
     dataIndex: "type",
     width: 100,
-    render: (value) => <Tag style={{ color: "#027A48", background: "#ECFDF3" }} bordered={false}>{value}</Tag>
+    render: (value) => (
+      <Tag style={{ color: "#027A48", background: "#ECFDF3" }} bordered={false}>
+        {value}
+      </Tag>
+    ),
   },
   {
     title: "Мэдээлэл оруулах хугацаа",
@@ -36,14 +40,14 @@ const columns: ProColumns<DataInterface>[] = [
     dataIndex: "half_year",
     width: 100,
     align: "center",
-    render: (value, record) => StatusRender(record["half_year"] || 1)
+    render: (value, record) => StatusRender(record["half_year"] || 1),
   },
   {
     title: "Жилийн эцэс",
     dataIndex: "end_year",
     width: 100,
     align: "center",
-    render: (value, record) => StatusRender(record["end_year"])
+    render: (value, record) => StatusRender(record["end_year"]),
   },
 ];
 
@@ -52,44 +56,44 @@ const data = [
     title: "Худалдан авах ажиллагааны төлөвлөгөө",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
-    "half_year": 1,
-    "end_year": 1,
+    half_year: 1,
+    end_year: 1,
   },
   {
     title: "Дараа жилийн төсвийн төсөл",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
-    "half_year": 2,
-    "end_year": 1,
+    half_year: 2,
+    end_year: 1,
   },
   {
     title: "Батлагдсан төсөв",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
-    "half_year": 2,
-    "end_year": 1,
+    half_year: 2,
+    end_year: 1,
   },
   {
     title: "Санхүүгийн тайлан",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
-    "half_year": 1,
-    "end_year": 2,
+    half_year: 1,
+    end_year: 2,
   },
   {
     title: "Үйл ажиллагааны тайлан",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
-    "half_year": 2,
-    "end_year": 3,
+    half_year: 2,
+    end_year: 3,
   },
   {
     title: " Байгууллагын үйл ажиллагааны мэдээ",
     type: "Гүйцэтгэл",
     hugatsaa: "Сар бүрийн 15-ны дотор",
-    "half_year": 1,
-    "end_year": 4,
-  }
+    half_year: 1,
+    end_year: 4,
+  },
 ];
 
 const HalfYear: React.FC = () => {
@@ -106,9 +110,7 @@ const HalfYear: React.FC = () => {
                 onClick={() => {
                   exportFromTable(
                     ["Ажилчдын жагсаалт"],
-                    window.document.getElementById(
-                      "main-table"
-                    ) as HTMLElement,
+                    window.document.getElementById("main-table") as HTMLElement,
                     window
                   );
                 }}
@@ -132,4 +134,4 @@ const HalfYear: React.FC = () => {
   );
 };
 
-export default HalfYear
+export default HalfYear;
