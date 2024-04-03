@@ -49,7 +49,7 @@ const NormativeExpenseDetail = () => {
           }}
           setCreate={setCreate}
           addButtonName="Зардал нэмэх"
-          customHeaderTitle="Норматив зардал"
+          customHeaderTitle="Норматив "
           searchPlaceHolder="Хайх"
           refresh={() => list.run({ ...form })}
           toolbarItems={
