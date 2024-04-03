@@ -1,7 +1,9 @@
-import { UserOutlined } from "@ant-design/icons";
+import { CheckOutlined, UserOutlined } from "@ant-design/icons";
 import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Button, Card, notification } from "antd";
+import { Avatar, Button, Card, Tag, notification } from "antd";
+import None from "assets/icons/report/none.svg";
+import Add from "assets/icons/report/Add.svg";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
@@ -10,8 +12,8 @@ import moment from "moment";
 import { useEffect, useState } from "react";
 import { IoAddCircleOutline } from "react-icons/io5";
 import file from "service/file";
-import transictions from "service/transictions";
-import { TransictiontypeList } from "service/transictions/types";
+import payment from "service/payment";
+import { PaymentInterface } from "service/payment/type";
 import { exportFromTable } from "utils/export";
 import { atomTransictionAllForm } from "utils/store";
 import { CreateService } from "../actions/create";
@@ -22,7 +24,7 @@ const Form30Page = () => {
   const [create, setCreate] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
 
-  const list = useRequest(transictions.list, {
+  const list = useRequest(payment.list, {
     manual: true,
     onError: (err) =>
       notification.error({
@@ -73,6 +75,7 @@ const Form30Page = () => {
           icon={<IoAddCircleOutline size={20} />}
           type="primary"
           size="large"
+          onClick={() => setCreate(true)}
         >
           Зарцуулалт бүртгэх
         </Button>
@@ -109,7 +112,7 @@ const Form30Page = () => {
             }
           />
         </div>
-        <ITable<TransictiontypeList>
+        <ITable<PaymentInterface>
           scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
@@ -129,12 +132,12 @@ const Form30Page = () => {
               align: "center",
               width: 40,
               render: (_, record) => {
-                return record?.elderly?.profile?.physical_path ? (
+                return record?.care_center_elderly?.elderly?.profile?.physical_path ? (
                   <Avatar
                     shape="circle"
                     size={25}
                     src={file.fileToUrl(
-                      record?.elderly?.profile?.physical_path || "AS"
+                      record?.care_center_elderly?.elderly?.profile?.physical_path || "AS"
                     )}
                   />
                 ) : (
@@ -150,10 +153,10 @@ const Form30Page = () => {
               dataIndex: ["elderly", "family_name"],
               title: "Үйлчлүүлэгчдийн нэрс",
               align: "left",
-              render: (value) => (
+              render: (value, record) => (
                 <div className="flex gap-2">
                   <span className="text-sm text-[#475467] font-normal">
-                    {value || "-"}
+                    {record?.care_center_elderly?.elderly?.first_name || "-"}
                   </span>
                 </div>
               ),
@@ -164,27 +167,24 @@ const Form30Page = () => {
               align: "left",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {value || "-"}
+                  {"300,000" || "-"}
                 </span>
               ),
             },
             {
               dataIndex: ["elderly", "rd"],
-              title: "Нийт төлсөн дүн",
+              title: "Төрөл",
               render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {value || "-"}
-                </span>
+                <Tag>Тэтгэмж</Tag>
               ),
             },
             {
               dataIndex: ["elderly", "age"],
               title: "1 сар",
+              align: "center",
               width: 65,
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
+              render: () => (
+                <CheckOutlined color="red" style={{ color: "#027A48" }} rev={undefined} />
               ),
             },
             {
@@ -193,40 +193,26 @@ const Form30Page = () => {
               width: 65,
               align: "center",
               render: (_, record) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
-                </span>
+                <CheckOutlined color="red" style={{ color: "#027A48" }} rev={undefined} />
               ),
             },
             {
               dataIndex: ["elderly", "education"],
               title: "3 сар",
-              align: "left",
+              align: "center",
               width: 65,
               render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
+                <CheckOutlined color="red" style={{ color: "#027A48" }} rev={undefined} />
               ),
             },
             {
               dataIndex: "movement_type",
               title: "4 сар",
-              align: "left",
+              align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     <Tag color={getColor(value as number)}>
-              //       <span className="text-xs text-[#black] font-normal">
-              //         {
-              //           (TransictionsStatus as { [key: string]: string })[
-              //             value as number
-              //           ]
-              //         }
-              //       </span>
-              //     </Tag>
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={Add} alt="none" />
+              ),
             },
             {
               dataIndex: "unique_number",
@@ -234,96 +220,72 @@ const Form30Page = () => {
               align: "center",
               width: 65,
               render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
+                <img src={None} alt="none" />
               ),
             },
             {
               dataIndex: "received_employees",
               title: "6 сар",
-              align: "left",
+              align: "center",
               width: 65,
-              // render: (value, record) => (
-              //   <div className="flex gap-2 items-center">
-              //     <Avatar
-              //       shape="circle"
-              //       size={25}
-              //       src={file.fileToUrl(
-              //         record?.created_employee?.profile?.physical_path || "AS"
-              //       )}
-              //     />
-              //     <span className="text-sm text-[#475467] font-normal">
-              //       {record?.created_employee?.first_name || "-"}
-              //     </span>
-              //   </div>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
             },
             {
               dataIndex: "created_at",
               title: "7 сар",
               align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
             },
             {
               dataIndex: "created_at",
               title: "8 сар",
               align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
             },
             {
               dataIndex: "created_at",
               title: "9 сар",
               align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
             },
             {
               dataIndex: "created_at",
               title: "10 сар",
               align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
             },
             {
               dataIndex: "created_at",
               title: "11 сар",
               align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
             },
             {
               dataIndex: "created_at",
               title: "12 сар",
               align: "center",
               width: 65,
-              // render: (value) => (
-              //   <span className="text-sm text-[#475467] font-normal">
-              //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-              //   </span>
-              // ),
+              render: (value) => (
+                <img src={None} alt="none" />
+              ),
+
             },
           ]}
         />

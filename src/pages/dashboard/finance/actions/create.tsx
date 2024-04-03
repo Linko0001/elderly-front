@@ -1,19 +1,29 @@
-import { ProFormInstance } from "@ant-design/pro-form";
+import { UserOutlined } from "@ant-design/icons";
+import ProForm, { ProFormDatePicker, ProFormInstance, ProFormMoney, ProFormRadio, ProFormSelect } from "@ant-design/pro-form";
+import UploadButton from "@ant-design/pro-form/es/components/UploadButton";
 import { useRequest } from "ahooks";
-import { notification } from "antd";
+import { Avatar, notification } from "antd";
 import { UploadFile } from "antd/lib";
 import { IModalForm } from "components/modal";
+import dayjs from "dayjs";
+import { debounce } from "lodash";
 import moment from "moment";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import careInformation from "service/care-information";
 import file from "service/file";
-import transictions from "service/transictions";
-import { TransictiontypeList } from "service/transictions/types";
+import payment from "service/payment";
+import { PaymentInterface } from "service/payment/type";
 import { ActionComponentProps } from "types";
-import { Info } from "./parts/info";
+
+interface SelectOption {
+  value: number;
+  label: React.ReactNode;
+}
+
 
 export const CreateService = ({
   ...rest
-}: ActionComponentProps<TransictiontypeList>) => {
+}: ActionComponentProps<PaymentInterface>) => {
   const formRef = useRef<ProFormInstance>();
   const uploadMulti = useRequest(file.uploads, {
     manual: true,
@@ -23,12 +33,7 @@ export const CreateService = ({
       }),
   });
 
-  const CreateTransictions = useRequest(transictions.CreateTransictions, {
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      });
-    },
+  const create = useRequest(payment.create, {
     manual: true,
     onError: (err) => {
       notification.error({
@@ -37,6 +42,29 @@ export const CreateService = ({
     },
   });
 
+  useEffect(() => {
+    elderies.run({ current: 1, pageSize: 20, status: 6 }); // Идвэхтэй үйлчлүүлэгчийн жагсаалтийг авахдаа status ийг 6 болгож дуудна
+  }, []);
+
+  const elderies = useRequest(careInformation.getElderlyList, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+
+  const debouncedSearchElderlies = debounce((value) => {
+    elderies.run({
+      current: 1,
+      pageSize: 20,
+      status: 6,
+      query: value,
+    });
+  }, 500);
+
+
   return (
     <IModalForm
       open={rest.open}
@@ -44,8 +72,8 @@ export const CreateService = ({
         onCancel: rest.onCancel,
       }}
       formRef={formRef}
-      title="Шилжилт хөдөлгөөн бүртгэх"
-      width={1000}
+      title="Төлбөрийн мэдээлэл бүртгэх"
+      width={700}
       scrollToFirstError={true}
       onOpenChange={() => formRef.current?.resetFields()}
       cancelText={"Буцах"}
@@ -53,46 +81,19 @@ export const CreateService = ({
       className="px-1"
       onRequest={async (values) => {
         if (!!values) {
-          if (values.protocols && values.protocols.length > 0) {
-            values.protocols = await uploadMulti
+          if (values.credentials && values.credentials.length > 0) {
+            values.credentials = await uploadMulti
               .runAsync({
-                names: values.protocols?.map((el: UploadFile) => el?.name),
-                files: values.protocols,
-              })
-              .then((el: any) => el.map((el: any) => el.id));
-          }
-          if (values.death_certificate && values.death_certificate.length > 0) {
-            values.death_certificate = await uploadMulti
-              .runAsync({
-                names: values.death_certificate?.map(
-                  (el: UploadFile) => el?.name
-                ),
-                files: values.death_certificate,
+                names: values.credentials?.map((el: UploadFile) => el?.name),
+                files: values.credentials,
               })
               .then((el: any) => el.map((el: any) => el.id));
           }
           if (
-            values.forensic_definition &&
-            values.forensic_definition.length > 0
-          ) {
-            values.forensic_definition = await uploadMulti
-              .runAsync({
-                names: values.forensic_definition?.map(
-                  (el: UploadFile) => el?.name
-                ),
-                files: values.forensic_definition,
-              })
-              .then((el: any) => el.map((el: any) => el.id));
-          }
-          if (
-            await CreateTransictions.runAsync({
+            await create.runAsync({
               ...values,
-              protocols: values.protocols,
-              forensic_definition: values.forensic_definition,
-              death_certificate: values.death_certificate,
-              out_date: moment(values.out_date).toDate(),
-              death_date: moment(values.death_date).toDate(),
-              // death_date: dayjs(values.out_date).format("YYYY-MM-DD"),
+              date: moment(values.date).toDate(),
+              credentials: values.credentials,
             })
           ) {
             return true;
@@ -100,9 +101,95 @@ export const CreateService = ({
         }
       }}
       onSuccess={rest.onFinish}
+      initialValues={{
+        delivered_type: 1,
+        date: dayjs()
+      }}
     >
       <div className="bg-white rounded my-3">
-        <Info />
+        {/* <Info /> */}
+        <ProFormSelect
+          name={"elderly_id"}
+          label="Үйлчлүүлэгч"
+          shouldUpdate
+          fieldProps={{
+            showSearch: true,
+            loading: elderies.loading,
+            filterOption: false,
+            onSearch: debouncedSearchElderlies,
+          }}
+          required
+          placeholder="Сонгох"
+          options={elderies?.data?.items.reduce<SelectOption[]>(
+            (acc, record) => {
+              acc.push({
+                label: (
+                  <div className="flex gap-2 items-center">
+                    {record?.elderly?.profile ? (
+                      <Avatar
+                        shape="circle"
+                        size={25}
+                        src={file.fileToUrl(
+                          record?.elderly?.profile?.physical_path ||
+                          "AS"
+                        )}
+                      />
+                    ) : (
+                      <Avatar
+                        shape="circle"
+                        size={25}
+                        icon={<UserOutlined rev={undefined} />}
+                      />
+                    )}
+                    <span>{`${record?.elderly?.last_name?.substring(
+                      0,
+                      1
+                    )}. ${record?.elderly?.first_name}`}</span>
+                  </div>
+                ),
+                value: record?.id,
+              });
+              return acc;
+            },
+            []
+          )}
+        />
+
+        <ProFormMoney
+          required
+          name="amount"
+          label="Мөнгөн дүн"
+          customSymbol="₮"
+          placeholder="300,000"
+        />
+
+        <ProFormDatePicker name="date" label="Хүлээж авсан огноо" />
+        <ProFormRadio.Group
+          name="delivered_type"
+          label="Хүлээлгэж өгсөн"
+          options={[
+            {
+              label: 'Өөрөө',
+              value: 1,
+            },
+            {
+              label: 'Итгэмжлэгч',
+              value: 2,
+            },
+          ]}
+        />
+
+        <ProForm.Item noStyle shouldUpdate={(a, b) => a.delivered_type != b.delivered_type}>
+          {(form) => {
+            return form.getFieldValue("delivered_type") === 2 && (
+              <UploadButton
+                required={false}
+                name={"credentials"}
+                label="Файл хавсаргах"
+              />
+            );
+          }}
+        </ProForm.Item>
       </div>
     </IModalForm>
   );

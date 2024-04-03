@@ -2,14 +2,14 @@ import { ProFormRadio } from "@ant-design/pro-form";
 import { IfCondition } from "components/condition";
 import { useState } from "react";
 import { FilterFinanceButton, FilterFinanceLine } from "service/finance/type";
-import Form30Page from "./toform-30";
-import Spend30 from "./tospend-30";
 import DonationToForm from "./donation-form";
 import DonationToSpend from "./donation-spend";
 import NormativeExpense from "./nor-expense";
+import Form30Page from "./toform-30";
+import Spend30 from "./tospend-30";
 
 const TransictionsPage = () => {
-  const [tab, setTab] = useState<any>(FilterFinanceLine.norExpense);
+  const [tab, setTab] = useState<any>(FilterFinanceLine.toForm30);
 
   const Incomebuttons: FilterFinanceButton[] = [
     {
