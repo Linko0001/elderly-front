@@ -1,31 +1,20 @@
 import { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { notification } from "antd";
+import { UploadFile } from "antd/lib";
 import { IModalForm } from "components/modal";
 import moment from "moment";
 import { useRef } from "react";
+import file from "service/file";
 import finance from "service/finance";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
-import file from "service/file";
-import { UploadFile } from "antd/lib";
-import { Type } from "service/finance/type";
 
-export const CreateService = ({ ...rest }: ActionComponentProps<Type>) => {
+export const CreateService = ({ ...rest }: ActionComponentProps<any>) => {
   const formRef = useRef<ProFormInstance>();
 
   const CreateDetailNor = useRequest(finance.CreateNorDetail, {
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      });
-    },
     manual: true,
-    onError: (err) => {
-      notification.error({
-        message: err.message,
-      });
-    },
   });
 
   const uploadMulti = useRequest(file.uploads, {

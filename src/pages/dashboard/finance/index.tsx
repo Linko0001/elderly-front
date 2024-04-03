@@ -9,7 +9,7 @@ import Form30Page from "./toform-30";
 import Spend30 from "./tospend-30";
 
 const TransictionsPage = () => {
-  const [tab, setTab] = useState<any>(FilterFinanceLine.toForm30);
+  const [tab, setTab] = useState<any>(FilterFinanceLine.norExpense);
 
   const Incomebuttons: FilterFinanceButton[] = [
     {
@@ -54,10 +54,10 @@ const TransictionsPage = () => {
         initialValue={FilterFinanceLine.toForm30}
       />
 
-      <IfCondition
+      {/* <IfCondition
         condition={tab === FilterFinanceLine.toForm30}
         whenTrue={<Form30Page />}
-      />
+      /> */}
       <IfCondition
         condition={tab === FilterFinanceLine.toSpend30}
         whenTrue={<Spend30 />}

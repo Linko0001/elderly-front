@@ -102,7 +102,7 @@ export const moneyFormat: (
   money?: number | null | undefined,
   currency?: string | undefined
 ) => string = (money, currency) => {
-  if (!money) return 0 as any;
+  if (!money) return undefined as any;
   let format = new Intl.NumberFormat().format(money);
   if (currency) return `${format} ${currency === "mnt" ? "₮" : "$"}`;
   return format;
