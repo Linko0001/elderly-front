@@ -106,6 +106,8 @@ namespace finance {
       hasAuth: true,
       body,
     });
+
+  // Detail normative
   export const listNorDetail = (body: any) =>
     http.post<PaginationResponse<NormativeDetailList>>(
       `/carecenter/normative_expense/list`,
@@ -116,6 +118,12 @@ namespace finance {
     );
   export const CreateNorDetail = (body: any) =>
     http.post<SuccessResponse>("/carecenter/normative_expense", {
+      hasAuth: true,
+      body,
+    });
+
+  export const updateNorDetail = (body: any, id: any) =>
+    http.put<SuccessResponse>(`/carecenter/normative_expense/${id}`, {
       hasAuth: true,
       body,
     });

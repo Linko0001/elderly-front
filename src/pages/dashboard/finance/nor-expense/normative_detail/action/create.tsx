@@ -9,8 +9,11 @@ import file from "service/file";
 import finance from "service/finance";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import { NormativeDetailList } from "service/finance/type";
 
-export const CreateService = ({ ...rest }: ActionComponentProps<any>) => {
+export const CreateService = ({
+  ...rest
+}: ActionComponentProps<NormativeDetailList>) => {
   const formRef = useRef<ProFormInstance>();
 
   const CreateDetailNor = useRequest(finance.CreateNorDetail, {

@@ -1,8 +1,13 @@
 import { ProFormInstance } from "@ant-design/pro-form";
+import { useRequest } from "ahooks";
+import { notification } from "antd";
 import { IModalForm } from "components/modal";
+import moment from "moment";
 import { useEffect, useRef } from "react";
+import file from "service/file";
 import finance from "service/finance";
-import { ActionComponentProps } from "types";
+import { NormativeDetailList } from "service/finance/type";
+import { ActionComponentProps, AntdFile } from "types";
 import { Info } from "./parts/info";
 
 export const UpdateService = ({
@@ -10,31 +15,126 @@ export const UpdateService = ({
   onFinish,
   open,
   detail,
-}: ActionComponentProps<any>) => {
+}: ActionComponentProps<NormativeDetailList>) => {
   const formRef = useRef<ProFormInstance>();
+
+  const UpdateDetailNor = useRequest(finance.updateNorDetail, {
+    manual: true,
+  });
 
   useEffect(() => {
     if (open) {
-      // formRef.current?.setFieldsValue({
-      //   ...detail,
-      //   amount: detail?.amount ?? undefined,
-      //   date: detail?.date ?? undefined,
-      //   description: detail?.description,
-      //   expense_type: detail?.expense_type,
-      //   quantity: detail?.quantity ?? undefined,
-      //   title: detail?.title ?? undefined,
-      //   elderlies:
-      //     detail?.elderlies?.map((el: any) => {
-      //       return (
-      //         el?.elderly?.last_name.substring(0, 1) +
-      //         ". " +
-      //         el?.elderly?.first_name
-      //       );
-      //     }) || [],
-      // });
+      formRef.current?.setFieldsValue({
+        ...detail,
+        amount: detail?.amount ?? undefined,
+        date: detail?.date ?? undefined,
+        description: detail?.description,
+        order_files: detail?.order_files?.reduce<AntdFile[]>((acc, record) => {
+          console.log(record, "sdarec");
+          acc.push({
+            uid: record?.id.toString(),
+            name: record?.original_name,
+            fileName: record?.original_name,
+            status: "done",
+            url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path}`,
+            response: "done",
+            size: record.file_size,
+          });
+          return acc;
+        }, []),
+        contract_files: detail?.contract_files?.reduce<AntdFile[]>(
+          (acc, record) => {
+            acc.push({
+              uid: record?.id.toString(),
+              name: record.original_name,
+              fileName: record.original_name,
+              status: "done",
+              url: `${import.meta.env.VITE_FILE_GET_URL}${
+                record.physical_path
+              }`,
+              response: "done",
+              size: record.file_size,
+            });
+            return acc;
+          },
+          []
+        ),
+        meeting_note_files: detail?.meeting_note_files?.reduce<AntdFile[]>(
+          (acc, record) => {
+            acc.push({
+              uid: record?.id.toString(),
+              name: record.original_name,
+              fileName: record.original_name,
+              status: "done",
+              url: `${import.meta.env.VITE_FILE_GET_URL}${
+                record.physical_path
+              }`,
+              response: "done",
+              size: record.file_size,
+            });
+            return acc;
+          },
+          []
+        ),
+        advice_files: detail?.advice_files?.reduce<AntdFile[]>(
+          (acc, record) => {
+            acc.push({
+              uid: record?.id.toString(),
+              name: record.original_name,
+              fileName: record.original_name,
+              status: "done",
+              url: `${import.meta.env.VITE_FILE_GET_URL}${
+                record.physical_path
+              }`,
+              response: "done",
+              size: record.file_size,
+            });
+            return acc;
+          },
+          []
+        ),
+      });
     }
   }, [open]);
 
+  const uploadMulti = useRequest(file.uploads, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const newFileUploads = async (files: any[]) => {
+    const oldFileIDs: number[] = [];
+
+    files.map((file) => {
+      if (!file?.uid.includes("rc-upload")) {
+        oldFileIDs.push(parseInt(file.uid));
+      }
+    });
+
+    const ids = await uploadMulti
+      .runAsync({
+        names: files?.reduce<string[]>((acc, record) => {
+          if (record?.uid.includes("rc-upload")) {
+            acc.push(record.fileName || "");
+            return acc;
+          }
+          return acc;
+        }, []),
+        files: files?.reduce<string[]>((acc, record) => {
+          if (record?.uid.includes("rc-upload")) {
+            acc.push(record);
+            return acc;
+          }
+          return acc;
+        }, []),
+      })
+      .then((el: any) => el.map((el: any) => el.id));
+
+    return oldFileIDs.concat(ids);
+  };
   return (
     <IModalForm
       open={open}
@@ -46,14 +146,22 @@ export const UpdateService = ({
       modalProps={{
         onCancel,
       }}
+      initialValues={{}}
       onRequest={async (values) => {
         if (!!values) {
+          values.order_files = await newFileUploads(values.order_files);
+          values.contract_files = await newFileUploads(values.contract_files);
+          values.meeting_note_files = await newFileUploads(
+            values.meeting_note_files
+          );
+          values.advice_files = await newFileUploads(values.advice_files);
           if (
-            await finance.updateSpend30(
+            await UpdateDetailNor.runAsync(
               {
                 ...values,
+                date: moment(values.date).toDate(),
               },
-              detail?.id || 0
+              detail?.id
             )
           ) {
             return true;
@@ -62,7 +170,7 @@ export const UpdateService = ({
       }}
       onSuccess={onFinish}
     >
-      <Info />
+      <Info amountProps={detail?.amount} />
     </IModalForm>
   );
 };

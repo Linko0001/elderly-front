@@ -9,7 +9,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import file from "service/file";
 import finance from "service/finance";
-import { NormativeDetailList } from "service/finance/type";
+import {
+  NormativeDetailList,
+  NormativeTypeArrayOptions,
+} from "service/finance/type";
 import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
 import { atomFinanceNormativeInfo } from "utils/store";
@@ -87,14 +90,15 @@ const NormativeExpenseDetail = () => {
         actionWidth={80}
         columns={[
           {
-            dataIndex: ["elderly", "family_name"],
+            dataIndex: "normative_type",
             title: "Норматив зардлын төрөл",
             align: "left",
             width: 200,
             render: (value) => (
               <div className="flex gap-2">
                 <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
+                  {NormativeTypeArrayOptions.find((el) => el.value === value)
+                    ?.label || "-"}
                 </span>
               </div>
             ),
@@ -154,7 +158,7 @@ const NormativeExpenseDetail = () => {
                             target="blank"
                             download
                           >
-                            <li> Хавсралт #{index + 1}</li>
+                            <li> {noteFile?.original_name}</li>
                           </Link>
                         );
                       })
@@ -179,7 +183,7 @@ const NormativeExpenseDetail = () => {
                             target="blank"
                             download
                           >
-                            <li> Хавсралт #{index + 1}</li>
+                            <li>{noteFile?.original_name}</li>
                           </Link>
                         );
                       })
@@ -204,7 +208,7 @@ const NormativeExpenseDetail = () => {
                             target="blank"
                             download
                           >
-                            <li> Хавсралт #{index + 1}</li>
+                            <li>{noteFile?.original_name}</li>
                           </Link>
                         );
                       })
@@ -229,7 +233,7 @@ const NormativeExpenseDetail = () => {
                             target="blank"
                             download
                           >
-                            <li> Хавсралт #{index + 1}</li>
+                            <li>{noteFile?.original_name}</li>
                           </Link>
                         );
                       })
@@ -244,7 +248,7 @@ const NormativeExpenseDetail = () => {
             align: "left",
             render: (value) => (
               <span className="text-sm text-[#475467] font-normal">
-                {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
+                {moment(value || 0).format("YYYY-MM-DD") || "-"}
               </span>
             ),
           },

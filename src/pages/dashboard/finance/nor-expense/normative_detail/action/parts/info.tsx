@@ -12,8 +12,8 @@ import { useState } from "react";
 import { NormativeTypeArrayOptions } from "service/finance/type";
 import { moneyFormat } from "utils/index";
 
-export const Info = ({ formRef }: any) => {
-  const [amount, setAmount] = useState(0);
+export const Info = ({ formRef, amountProps }: any) => {
+  const [amount, setAmount] = useState(amountProps || 0);
 
   return (
     <>
