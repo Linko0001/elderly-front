@@ -1,3 +1,4 @@
+import { ArrowLeftOutlined } from "@ant-design/icons";
 import ProForm, {
   ProFormDatePicker,
   ProFormInstance,
@@ -10,6 +11,7 @@ import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
+import { AiOutlineMinusCircle } from "react-icons/ai";
 import { IoSettingsOutline } from "react-icons/io5";
 import finance from "service/finance";
 import { NormativeBudgesTypeList } from "service/finance/type";
@@ -19,8 +21,6 @@ import { atomFinanceNormativeInfo } from "utils/store";
 import { AddBudget } from "./action/add_budge";
 import { UpdateBudget } from "./action/update_budge";
 import NormativeExpenseDetail from "./normative_detail";
-import { ArrowLeftOutlined, UserAddOutlined } from "@ant-design/icons";
-import { AiOutlineMinusCircle } from "react-icons/ai";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpense = () => {
@@ -62,7 +62,6 @@ const NormativeExpense = () => {
 
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
-  console.log(list?.data, "list?.data?.items");
   return (
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
@@ -169,6 +168,7 @@ const NormativeExpense = () => {
               dataIndex: "name",
               title: "Нэр",
               align: "left",
+              width: 200,
               render: (value) => (
                 <div className="flex gap-2">
                   <span className="text-sm text-[#475467] font-normal">
@@ -180,6 +180,7 @@ const NormativeExpense = () => {
             {
               dataIndex: "budget",
               title: "Батлагдсан төсөв",
+              width: 200,
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal flex text-center">
                   {moneyFormat(value as number) + " ₮" || "-"}
@@ -189,7 +190,6 @@ const NormativeExpense = () => {
             {
               dataIndex: ["elderly", "age"],
               title: "1 сар",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 0 ? (
                   record?.months[0].amount === 0 ? (
@@ -207,7 +207,6 @@ const NormativeExpense = () => {
             {
               dataIndex: ["elderly", "gender"],
               title: "2 сар",
-              width: 65,
               align: "left",
               render: (value, record) => (
                 <div className="flex items-center justify-start">
@@ -230,7 +229,6 @@ const NormativeExpense = () => {
               dataIndex: ["elderly", "education"],
               title: "3 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 2 ? (
                   record?.months[2].amount === 0 ? (
@@ -249,7 +247,6 @@ const NormativeExpense = () => {
               dataIndex: "movement_type",
               title: "4 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 3 ? (
                   record?.months[3].amount === 0 ? (
@@ -268,7 +265,6 @@ const NormativeExpense = () => {
               dataIndex: "unique_number",
               title: "5 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 4 ? (
                   record?.months[4].amount === 0 ? (
@@ -287,7 +283,6 @@ const NormativeExpense = () => {
               dataIndex: "unique_number",
               title: "6 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 5 ? (
                   record?.months[5].amount === 0 ? (
@@ -306,7 +301,6 @@ const NormativeExpense = () => {
               dataIndex: "create",
               title: "7 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 6 ? (
                   record?.months[6].amount === 0 ? (
@@ -325,7 +319,6 @@ const NormativeExpense = () => {
               dataIndex: "sa",
               title: "8 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 7 ? (
                   record?.months[7].amount === 0 ? (
@@ -344,7 +337,6 @@ const NormativeExpense = () => {
               dataIndex: "s",
               title: "9 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 8 ? (
                   record?.months[8].amount === 0 ? (
@@ -363,7 +355,6 @@ const NormativeExpense = () => {
               dataIndex: "as",
               title: "10 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 9 ? (
                   record?.months[9].amount === 0 ? (
@@ -382,7 +373,6 @@ const NormativeExpense = () => {
               dataIndex: "as",
               title: "11 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 10 ? (
                   record?.months[10].amount === 0 ? (
@@ -401,7 +391,6 @@ const NormativeExpense = () => {
               dataIndex: "as",
               title: "12 сар",
               align: "left",
-              width: 65,
               render: (value, record) =>
                 record?.months && record?.months.length > 11 ? (
                   record?.months[11].amount === 0 ? (
