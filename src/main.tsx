@@ -12,7 +12,6 @@ const root = createRoot(domNode);
 
 notification.config({
   placement: "topRight",
-  className: " custom-ant-notification-message p-4",
 });
 root.render(
   <ConfigProvider

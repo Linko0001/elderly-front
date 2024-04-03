@@ -11,6 +11,7 @@ interface CustomCardProps {
   small?: boolean;
   fixedHeightTitle?: boolean;
   loading?: boolean;
+  bodyClassName?: string;
 }
 
 export const CustomDashboardCard = ({
@@ -22,6 +23,7 @@ export const CustomDashboardCard = ({
   small,
   fixedHeightTitle,
   loading,
+  bodyClassName,
 }: CustomCardProps) => {
   return (
     <div
@@ -50,7 +52,7 @@ export const CustomDashboardCard = ({
         {rightTop}
       </div>
       <Skeleton loading={loading} active>
-        <div className="w-full">{children}</div>
+        <div className={`w-full ${bodyClassName}`}>{children}</div>
       </Skeleton>
     </div>
   );
