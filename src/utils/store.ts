@@ -1,4 +1,6 @@
 import { atom } from "jotai";
+import { parseInt } from "lodash";
+import moment from "moment";
 import { FilterDeadline } from "types";
 import { calculateDeadlineDate } from "utils/index";
 export interface FilterFormType {
@@ -9,6 +11,11 @@ export interface FilterFormType {
   pageSize: number;
   current: number;
   query?: string;
+}
+
+export interface FinainceFormInfo {
+  month?: string;
+  year: number;
 }
 
 const defualtAtom = {
@@ -40,3 +47,7 @@ export const atomFinanceToDonationOtherForm = atom<FilterFormType>(defualtAtom);
 export const atomFinanceToDonationSpend = atom<FilterFormType>(defualtAtom);
 export const atomFinanceNormative = atom<FilterFormType>(defualtAtom);
 export const atomFinanceNormativeDetail = atom<FilterFormType>(defualtAtom);
+export const atomFinanceNormativeInfo = atom<FinainceFormInfo>({
+  // month: moment().format("MM"),
+  year: parseInt(moment().format("YYYY")),
+});

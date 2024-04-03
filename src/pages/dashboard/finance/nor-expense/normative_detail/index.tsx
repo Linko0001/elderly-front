@@ -7,16 +7,15 @@ import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import finance from "service/finance";
 import { exportFromTable } from "utils/export";
-import { moneyFormat } from "utils/index";
-import { atomFinanceNormativeDetail } from "utils/store";
-import { CreateService } from "../action/create";
-import { UpdateService } from "../action/update";
+import { atomFinanceNormativeInfo } from "utils/store";
+import { CreateService } from "./action/create";
+import { UpdateService } from "./action/update";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpenseDetail = () => {
   const [search, setSearch] = useState<string>("");
   const [create, setCreate] = useState<boolean>(false);
-  const [form, setForm] = useAtom(atomFinanceNormativeDetail);
+  const [form, setForm] = useAtom(atomFinanceNormativeInfo);
 
   const list = useRequest(finance.listNorDetail, {
     manual: true,

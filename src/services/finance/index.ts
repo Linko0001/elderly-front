@@ -1,6 +1,12 @@
 import { PaginationResponse, SuccessResponse } from "types";
 import http from "..";
-import { CashDonationType, NormativeBudgesTypeList, Spent30 } from "./type";
+import {
+  CashDonationType,
+  GetNormativeType,
+  InfoType,
+  NormativeBudgesTypeList,
+  Spent30,
+} from "./type";
 // import { TransictiontypeList } from "./types";
 
 namespace finance {
@@ -73,20 +79,34 @@ namespace finance {
 
   // Норматив
   export const listNorBudget = (body: any) =>
-    http.post<PaginationResponse<NormativeBudgesTypeList>>(
+    http.post<NormativeBudgesTypeList[]>(
       `/carecenter/normative_expense_budget/list`,
       {
         hasAuth: true,
         body,
       }
     );
-  export const listNorDetail = (body: any) =>
-    http.post<PaginationResponse<any>>(`/carecenter/normative_expense/list`, {
+  export const CreateNorBudget = (body: any) =>
+    http.post<SuccessResponse>("/carecenter/normative_expense_budget", {
       hasAuth: true,
       body,
     });
-  export const CreateNorBudget = (body: any) =>
-    http.post<SuccessResponse>("/carecenter/normative_expense_budget", {
+  export const updateNorBudget = (body: any, id: any) =>
+    http.put<SuccessResponse>(`/carecenter/normative_expense_budget/${id}`, {
+      hasAuth: true,
+      body,
+    });
+  export const getNorBudget = (id: any) =>
+    http.get<GetNormativeType>(`/carecenter/normative_expense_budget/${id}`, {
+      hasAuth: true,
+    });
+  export const normative_info = (body: any) =>
+    http.post<InfoType>(`/carecenter/normative_expense_budget/info`, {
+      hasAuth: true,
+      body,
+    });
+  export const listNorDetail = (body: any) =>
+    http.post<PaginationResponse<any>>(`/carecenter/normative_expense/list`, {
       hasAuth: true,
       body,
     });
@@ -95,11 +115,7 @@ namespace finance {
       hasAuth: true,
       body,
     });
-  export const updateNor = (body: any, id: any) =>
-    http.put<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
-      hasAuth: true,
-      body,
-    });
+
   export const deleteNor = (id: any) =>
     http.del<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
       hasAuth: true,

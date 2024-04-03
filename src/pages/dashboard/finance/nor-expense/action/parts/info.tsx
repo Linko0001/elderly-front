@@ -1,146 +1,122 @@
-import {
-  ProFormDatePicker,
-  ProFormDigit,
-  ProFormInstance,
-  ProFormSelect,
-  ProFormTextArea,
-} from "@ant-design/pro-form";
-import { useRequest } from "ahooks";
-import { Col, Row, notification } from "antd";
-import { UploadButton } from "components/index";
+import { ProFormDigit, ProFormList, ProFormText } from "@ant-design/pro-form";
+import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE } from "config";
-import { debounce } from "lodash";
-import moment from "moment";
-import { useEffect, useRef, useState } from "react";
-import finance from "service/finance";
+import { TbExclamationMark } from "react-icons/tb";
+import { NormativeTypeEnum } from "service/finance/type";
 import { moneyFormat } from "utils/index";
 
-interface SelectOption {
-  value: number;
-  label: React.ReactNode;
-}
-
-export const Info = ({ formRef }: any) => {
-  const [amount, setAmount] = useState(0);
-  const list = useRequest(finance.listNorBudget, {
-    manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
-
-  useEffect(() => {
-    list.run({ current: 1, pageSize: 20 });
-  }, []);
-
-  const debouncedSearchElderlies = debounce((value) => {
-    list.run({
-      current: 1,
-      pageSize: 20,
-      status: 6,
-      query: value,
-    });
-  }, 1000);
-
-  const dataList = list?.data?.items.flatMap((el) => el.types);
-
-  console.log(formRef.current, "sd");
+export const Info = ({ actionRef, formRef }: any) => {
   return (
-    <>
-      <ProFormDatePicker
-        fieldProps={{
-          disabledDate: (current) => {
-            return current && current > moment().endOf("day");
-          },
-        }}
-        name={"date"}
-        rules={FORM_ITEM_RULE()}
-        placeholder={"Огноо сонгох"}
-        label={"Огноо"}
-      />
-      <ProFormSelect
-        name={"normative_type_id"}
-        label="Норматив зардлын төрөл"
-        shouldUpdate
-        // className="mupltiple-selecter"
-        fieldProps={{
-          showSearch: true,
-          loading: list.loading,
-          filterOption: false,
-          onSearch: debouncedSearchElderlies,
-        }}
-        required
-        // mode="multiple"
-        placeholder="Сонгох"
-        options={dataList?.reduce<SelectOption[]>((acc, record) => {
-          acc.push({
-            label: (
-              <div className="flex gap-2 items-center">
-                <span>{`${record?.title}`}</span>
-              </div>
-            ),
-            value: record?.id,
-          });
-          return acc;
-        }, [])}
-      />
-      <ProFormDigit
-        name={"amount"}
-        fieldProps={{
-          addonAfter: "₮",
-          onChange: (e: any) => {
-            console.log(e, "sda");
-            setAmount(e);
-          },
-        }}
-        placeholder={"21’000’000"}
-        label={"Зарцуулалт"}
-        rules={FORM_ITEM_RULE()}
-        convertValue={(value) => moneyFormat(value)}
-      />
-      <ProFormTextArea
-        name={"description"}
-        placeholder={"Тайлбар"}
-        label={"Тайлбар"}
-        rules={FORM_ITEM_RULE()}
-      />
+    <div className="mt-6">
       <Row gutter={[24, 24]}>
         <Col span={12}>
-          <UploadButton
-            required={amount > 20000000 ? true : false}
-            name={"order_files"}
-            label="Тушаал"
-            extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
-          />
-        </Col>
-        <Col span={12}>
-          <UploadButton
-            required={amount > 20000000 ? true : false}
-            name={"meeting_note_files"}
-            label="Хурлын тэмдэглэл"
-            extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+          <ProFormDigit
+            name="budget"
+            placeholder="1,000,000,000"
+            label={"Жилийн батлагдсан төсөв"}
+            fieldProps={{
+              addonAfter: "₮",
+            }}
+            convertValue={(value) => moneyFormat(value)}
+            rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>
       <Row gutter={[24, 24]}>
-        <Col span={12}>
-          <UploadButton
-            required={amount > 20000000 ? true : false}
-            name={"contract_files"}
-            label="Гэрээ"
-            extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
-          />
-        </Col>
-        <Col span={12}>
-          <UploadButton
-            required={amount > 20000000 ? true : false}
-            name={"advice_files"}
-            label="Зөвлөмж"
-            extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+        <ProFormList
+          name={"types"}
+          creatorButtonProps={{
+            className: "hidden",
+          }}
+          alwaysShowItemLabel
+          actionRef={actionRef}
+          actionRender={() => []}
+          initialValue={[
+            {
+              normative_type: NormativeTypeEnum.drug,
+              budget: 0,
+            },
+            {
+              normative_type: NormativeTypeEnum.food,
+              budget: 0,
+            },
+            {
+              normative_type: NormativeTypeEnum.clothes,
+              budget: 0,
+            },
+          ]}
+          rules={[
+            {
+              validator: (rule, value) => {
+                if (
+                  formRef.current?.getFieldValue("budget") <
+                  value?.reduce(
+                    (acc: number, record: any) => acc + record.budget,
+                    0
+                  )
+                ) {
+                  return Promise.reject("Тоо бага байна");
+                }
+                return Promise.resolve();
+              },
+              message:
+                "Зардлын төрлүүдийн нийлбэр дүн нь жилийн батлагдсан төсвөөс ихгүй байх ёстой",
+            },
+          ]}
+        >
+          {(_fields, _index, _, _count) => {
+            return (
+              <Row gutter={[24, 24]} className="m-0 p-0">
+                <Col span={14}>
+                  <ProFormText
+                    name="normaitve_type"
+                    label={"Зардлын төрөл"}
+                    placeholder={
+                      (_index === 0 && "Эм бэлдмэл эмнэлгийн хэрэгсэл") ||
+                      (_index === 1 && "Хоол хүнс") ||
+                      "Нормын хувцас, зөөлөн эдлэл"
+                    }
+                    key={1}
+                    disabled
+                  />
+                </Col>
+                <Col span={10}>
+                  <ProFormDigit
+                    name="budget"
+                    placeholder="1,000,000,0001"
+                    label={"Зарцуулах дүн"}
+                    fieldProps={{
+                      addonAfter: "₮",
+                    }}
+                    convertValue={(value) => moneyFormat(value)}
+                  />
+                </Col>
+              </Row>
+            );
+          }}
+        </ProFormList>
+      </Row>
+
+      <Card className="bg-gray-100 border-gray-300 p-0">
+        <div className="flex gap-2">
+          <TbExclamationMark size={22} color="gray" />
+          <div className="text-gray-500 font-semibold text-sm">
+            Зардлын төрлүүдийн нийлбэр дүн нь жилийн батлагдсан төсвөөс ихгүй
+            байна
+          </div>
+        </div>
+      </Card>
+
+      <Row gutter={[24, 24]} className="mt-4">
+        <Col span={24}>
+          <ProFormText
+            name="description"
+            placeholder="Энд тайлбар оруулна."
+            label={"Тайлбар"}
+            rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>
-    </>
+    </div>
   );
 };
