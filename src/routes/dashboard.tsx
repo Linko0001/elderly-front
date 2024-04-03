@@ -22,6 +22,7 @@ const CareInformation = lazy(
 );
 const DeveloperPlanPage = lazy(() => import("pages/dashboard/developer-plan"));
 const DashboardPage = lazy(() => import("pages/dashboard/dashboard"));
+const ReportDetailpage = lazy(() => import("pages/dashboard/report/detail"));
 
 const dashboardRoutes: IRoute[] = [
   {
@@ -35,10 +36,16 @@ const dashboardRoutes: IRoute[] = [
     component: <RegistrationFormPage />,
   },
   {
+    key: "reportDetail",
+    path: "report/:id",
+    component: <ReportDetailpage />,
+  },
+  {
     key: "report",
     path: "report",
     component: <DashboardReportPage />,
   },
+
   {
     key: "credentials",
     path: "credentials",

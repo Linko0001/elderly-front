@@ -1,65 +1,49 @@
-import ProForm, { ProFormSelect } from "@ant-design/pro-form";
-import React from "react";
+import { ProFormSelect } from "@ant-design/pro-form";
+import { Button, Card, Flex } from "antd";
+import React, { useState } from "react";
+import { IoAddCircleOutline } from "react-icons/io5";
 import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
-import { Button, Card, Col, Row } from "antd";
-import { IoAddCircleOutline } from "react-icons/io5";
+import dayjs from "dayjs";
+import { CardSelect } from "components/card-select";
 
 const ReportDetail: React.FC = () => {
+  const [form, setForm] = useState({ year: dayjs().year() });
   return (
-    <div>
-      <Col span={4}>
-        <Card className="custom-ant-card-padding-remove py-2 flex items-center justify-center mt-4">
-          <ProForm
-            layout="inline"
-            submitter={false}
-            initialValues={{ year: 2024 }}
-          >
-            <ProFormSelect
-              label="Тайлант он"
-              name="year"
-              fieldProps={{
-                size: "small",
-              }}
-              placeholder="Тайлант он"
-              options={[
-                {
-                  value: 2023,
-                  label: 2023,
-                },
-                {
-                  value: 2024,
-                  label: 2024,
-                },
-              ]}
-            />
-          </ProForm>
-        </Card>
-      </Col>
-      <Card className="mt-5 ">
+    <div className="mt-4 space-y-5">
+      <CardSelect
+        label={"Тайлан он"}
+        onChange={(e) => setForm({ ...form, year: e })}
+        value={form.year}
+        options={Array.from({ length: dayjs().year() - 1999 }, (_, i) => ({
+          label: `${dayjs().year() - i}`,
+          value: dayjs().year() - i,
+        }))}
+      />
+      <Card>
         <div className="flex justify-between items-center">
-          <div className="flex flex-col gap-1">
-            <p className="text-lg p-0 m-0 font-semibold">
+          <div>
+            <div className="text-lg font-semibold text-scale-700">
               Худалдан авах ажиллагааны тайлан мэдээ
-            </p>
-            <p className="text-base p-0 m-0 text-[#144E5A] font-semibold">
+            </div>
+            <div className="text-sm text-[#144E5A] font-semibold">
               Тухай бүр
-            </p>
+            </div>
           </div>
-          <div className="flex gap-4 items-center">
-            <div className="flex flex-col mt-1">
-              <div className="flex gap-1 items-center text-base m-0 p-0">
-                <p className="text-base font-semibold p-0 m-0">Төлөв:</p>
-                <p className="text-[#F79009] text-base font-semibold p-0 m-0">
+          <Flex align="center" gap={24} wrap="wrap">
+            <div>
+              <div className="flex gap-1 items-center text-base ">
+                <div className="text-base font-semibold ">Төлөв {` : `}</div>
+                <div className="text-[#F79009] text-base font-semibold ">
                   Тайлан оруулах хугацаа болсон
-                </p>
+                </div>
               </div>
-              <div className="flex gap-1 m-0 p-0">
-                <p className="text-base p-0 m-0">Сүүлд шинэчилсэн</p>
-                <p className="font-semibold text-base p-0 m-0">2024-03-05</p>
+              <div className=" text-right">
+                <span className=" font-light">Сүүлд шинэчилсэн : </span>{" "}
+                <b>{dayjs().format("YYYY-MM-DD")}</b>
               </div>
             </div>
-            <div className="flex gap-3 items-center">
+            <Flex gap={12} align="center">
               <Button size="large" className="flex items-center font-semibold">
                 Харах
               </Button>
@@ -71,8 +55,8 @@ const ReportDetail: React.FC = () => {
               >
                 Мэдээ нэмэх
               </Button>
-            </div>
-          </div>
+            </Flex>
+          </Flex>
         </div>
       </Card>
 

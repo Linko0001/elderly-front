@@ -75,17 +75,21 @@ export const UploadDraggerButton = ({
   );
 };
 
-type PropsUpload = ProFormUploadButtonProps & {};
+type PropsUpload = ProFormUploadButtonProps & { wrapperClassName?: string };
 
 export const UploadButton = ({
   title = "Файл хавсаргах",
   required = true,
   label = "Файл",
+  wrapperClassName,
   ...rest
 }: PropsUpload) => {
   console.log(required, "sdaa");
   return (
-    <div id={`${rest.name}`} className="custom-btn-remove-bg">
+    <div
+      id={`${rest.name}`}
+      className={`custom-btn-remove-bg  ${wrapperClassName}`}
+    >
       <ProFormUploadButton
         {...rest}
         title={title}
