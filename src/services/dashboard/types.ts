@@ -15,12 +15,21 @@ export interface CareCenterDetail {
   request: CareCenterRequest;
   care_center: CareCenter;
 }
+export interface CareCenterDisability {
+  age_and_gender: AgeAndGender[];
+  basic_count: number;
+  disability_count: number;
+  double_disability_count: number;
+  one_disability_count: number;
+  types: { name: string; total: number }[];
+}
 
 export interface CareCenter {
   eldely: Eldely;
   donation: Donation;
   movements: Movement[];
   list: PaginationResponse<any>;
+  disability: CareCenterDisability;
 }
 
 export interface CareCenterRequest {

@@ -16,12 +16,12 @@ const CredentialsUpdate = lazy(
 const RegistrationFormPage = lazy(
   () => import("pages/dashboard/registration-form")
 );
-const DashboardPage = lazy(() => import("pages/dashboard/dashboard/index"));
 const DashboardReportPage = lazy(() => import("pages/dashboard/report/index"));
 const CareInformation = lazy(
   () => import("pages/dashboard/care-information/index")
 );
 const DeveloperPlanPage = lazy(() => import("pages/dashboard/developer-plan"));
+const DashboardPage = lazy(() => import("pages/dashboard/dashboard"));
 
 const dashboardRoutes: IRoute[] = [
   {

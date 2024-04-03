@@ -2,7 +2,7 @@ import reactRefresh from "@vitejs/plugin-react-refresh";
 import { defineConfig } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 import tsconfigPaths from "vite-tsconfig-paths";
-// import { VitePWA } from "vite-plugin-pwa";
+import react from "@vitejs/plugin-react";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -31,10 +31,20 @@ export default defineConfig({
     include: ["@ant-design/icons"],
   },
   server: {
-    fs: {
-      allow: ["."],
+    // fs: {
+    //   allow: ["."],
+    // },
+    watch: {
+      usePolling: true,
     },
   },
   base: "/asramj/",
-  plugins: [reactRefresh(), tsconfigPaths(), nodePolyfills()],
+  plugins: [
+    react({
+      include: ["**/*.tsx", "**/*.ts", "**/*.less"],
+    }),
+    reactRefresh(),
+    tsconfigPaths(),
+    nodePolyfills(),
+  ],
 });
