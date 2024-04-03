@@ -5,6 +5,7 @@ import {
   GetNormativeType,
   InfoType,
   NormativeBudgesTypeList,
+  NormativeDetailList,
   Spent30,
 } from "./type";
 // import { TransictiontypeList } from "./types";
@@ -106,18 +107,21 @@ namespace finance {
       body,
     });
   export const listNorDetail = (body: any) =>
-    http.post<PaginationResponse<any>>(`/carecenter/normative_expense/list`, {
-      hasAuth: true,
-      body,
-    });
+    http.post<PaginationResponse<NormativeDetailList>>(
+      `/carecenter/normative_expense/list`,
+      {
+        hasAuth: true,
+        body,
+      }
+    );
   export const CreateNorDetail = (body: any) =>
     http.post<SuccessResponse>("/carecenter/normative_expense", {
       hasAuth: true,
       body,
     });
 
-  export const deleteNor = (id: any) =>
-    http.del<SuccessResponse>(`/carecenter/dontation_expense/${id}`, {
+  export const deleteNorDetail = (id: any) =>
+    http.del<SuccessResponse>(`/carecenter/normative_expense/${id}`, {
       hasAuth: true,
     });
 }

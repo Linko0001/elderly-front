@@ -155,7 +155,7 @@ const NormativeExpense = () => {
           />
         </div>
         <ITable<NormativeBudgesTypeList>
-          scroll={{ x: 1400 }}
+          scroll={{ x: 2000 }}
           total={list.data?.length || 0}
           loading={list.loading}
           dataSource={list?.data || []}
@@ -190,6 +190,7 @@ const NormativeExpense = () => {
             {
               dataIndex: ["elderly", "age"],
               title: "1 сар",
+              width: 100,
               render: (value, record) =>
                 record?.months && record?.months.length > 0 ? (
                   record?.months[0].amount === 0 ? (

@@ -12,15 +12,9 @@ import { useState } from "react";
 import { NormativeTypeArrayOptions } from "service/finance/type";
 import { moneyFormat } from "utils/index";
 
-interface SelectOption {
-  value: number;
-  label: React.ReactNode;
-}
-
 export const Info = ({ formRef }: any) => {
   const [amount, setAmount] = useState(0);
 
-  console.log(formRef.current, "sd");
   return (
     <>
       <ProFormDatePicker

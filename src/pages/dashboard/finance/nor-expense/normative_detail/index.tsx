@@ -1,12 +1,17 @@
 import { useDebounceFn, useRequest } from "ahooks";
-import { Card, notification } from "antd";
+import { Avatar, Card, notification } from "antd";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
+import moment from "moment";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import file from "service/file";
 import finance from "service/finance";
+import { NormativeDetailList } from "service/finance/type";
 import { exportFromTable } from "utils/export";
+import { moneyFormat } from "utils/index";
 import { atomFinanceNormativeInfo } from "utils/store";
 import { CreateService } from "./action/create";
 import { UpdateService } from "./action/update";
@@ -49,7 +54,7 @@ const NormativeExpenseDetail = () => {
           }}
           setCreate={setCreate}
           addButtonName="Зардал нэмэх"
-          customHeaderTitle="Норматив "
+          customHeaderTitle="Норматив зардалын дэлгэрэнгүй"
           searchPlaceHolder="Хайх"
           refresh={() => list.run({ ...form })}
           toolbarItems={
@@ -57,7 +62,7 @@ const NormativeExpenseDetail = () => {
               <ExportButton
                 onClick={() => {
                   exportFromTable(
-                    ["Норматив зардал"],
+                    ["Норматив зардалын дэлгэрэнгүй"],
                     window.document.getElementById("main-table") as HTMLElement,
                     window
                   );
@@ -67,7 +72,7 @@ const NormativeExpenseDetail = () => {
           }
         />
       </div>
-      <ITable<any>
+      <ITable<NormativeDetailList>
         scroll={{ x: 1400 }}
         total={list.data?.total}
         loading={list.loading}
@@ -95,18 +100,17 @@ const NormativeExpenseDetail = () => {
             ),
           },
           {
-            dataIndex: ["elderly", "rd"],
+            dataIndex: "amount",
             title: "Нийт",
             align: "left",
             render: (value) => (
               <span className="text-sm text-[#475467] font-normal flex text-center">
-                {/* {{value || "-"} */}
-                {/* {moneyFormat(value || 0)} */}
+                {moneyFormat((value as number) || 0) + "₮"}
               </span>
             ),
           },
           {
-            dataIndex: ["elderly", "age"],
+            dataIndex: "description",
             title: "Тайлбар",
             align: "left",
             render: (value) => (
@@ -116,88 +120,140 @@ const NormativeExpenseDetail = () => {
             ),
           },
           {
-            dataIndex: ["elderly", "gender"],
+            dataIndex: "description",
             title: "Бүртгэсэн ажилтан",
-            align: "center",
+            align: "left",
             render: (_, record) => (
-              <span className="text-sm text-[#475467] font-normal">
-                {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
-              </span>
+              <div className="flex gap-2 items-center">
+                <Avatar
+                  shape="circle"
+                  size={25}
+                  src={file.fileToUrl(
+                    record?.created_employee?.profile?.physical_path || "AS"
+                  )}
+                />
+                <span className="text-sm text-[#475467] font-normal">
+                  {record?.created_employee?.first_name || "-"}
+                </span>
+              </div>
             ),
           },
           {
-            dataIndex: ["elderly", "education"],
+            dataIndex: "order_files",
             title: "Тушаал",
             align: "left",
-            render: (value) => (
+            render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
-                {value || "-"}
+                <ul>
+                  {record?.order_files
+                    ? record?.order_files?.map((noteFile, index) => {
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li> Хавсралт #{index + 1}</li>
+                          </Link>
+                        );
+                      })
+                    : "-"}
+                </ul>
               </span>
             ),
           },
           {
-            dataIndex: "movement_type",
+            dataIndex: "contract_files",
             title: "Гэрээ",
             align: "left",
-            // render: (value) => (
-            //   <span className="text-sm text-[#475467] font-normal">
-            //     <Tag color={getColor(value as number)}>
-            //       <span className="text-xs text-[#black] font-normal">
-            //         {
-            //           (TransictionsStatus as { [key: string]: string })[
-            //             value as number
-            //           ]
-            //         }
-            //       </span>
-            //     </Tag>
-            //   </span>
-            // ),
-          },
-          {
-            dataIndex: "unique_number",
-            title: "Хурлын тэмдэглэл",
-            align: "left",
-            render: (value) => (
+            render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
-                {value || "-"}
+                <ul>
+                  {record?.contract_files
+                    ? record?.contract_files?.map((noteFile, index) => {
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li> Хавсралт #{index + 1}</li>
+                          </Link>
+                        );
+                      })
+                    : "-"}
+                </ul>
               </span>
             ),
           },
           {
-            dataIndex: "received_employees",
+            dataIndex: "meeting_note_files",
+            title: "Хурлын тэмдэглэл",
+            align: "left",
+            render: (_, record) => (
+              <span className="text-sm text-[#475467] font-normal">
+                <ul>
+                  {record?.meeting_note_files
+                    ? record?.meeting_note_files?.map((noteFile, index) => {
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li> Хавсралт #{index + 1}</li>
+                          </Link>
+                        );
+                      })
+                    : "-"}
+                </ul>
+              </span>
+            ),
+          },
+          {
+            dataIndex: "advice_files",
             title: "Зөвлөмж",
             align: "left",
-            // render: (value, record) => (
-            //   <div className="flex gap-2 items-center">
-            //     <Avatar
-            //       shape="circle"
-            //       size={25}
-            //       src={file.fileToUrl(
-            //         record?.created_employee?.profile?.physical_path || "AS"
-            //       )}
-            //     />
-            //     <span className="text-sm text-[#475467] font-normal">
-            //       {record?.created_employee?.first_name || "-"}
-            //     </span>
-            //   </div>
-            // ),
+            render: (_, record) => (
+              <span className="text-sm text-[#475467] font-normal">
+                <ul>
+                  {record?.advice_files
+                    ? record?.advice_files?.map((noteFile, index) => {
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li> Хавсралт #{index + 1}</li>
+                          </Link>
+                        );
+                      })
+                    : "-"}
+                </ul>
+              </span>
+            ),
           },
           {
             dataIndex: "created_at",
             title: "Бүртгэсэн огноо",
             align: "left",
-            // render: (value) => (
-            //   <span className="text-sm text-[#475467] font-normal">
-            //     {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
-            //   </span>
-            // ),
+            render: (value) => (
+              <span className="text-sm text-[#475467] font-normal">
+                {moment(value || 0).format("YYYY-MM-DD HH:mm:ss") || "-"}
+              </span>
+            ),
           },
         ]}
         RemoveModelConfig={{
-          action: finance.deleteSpend30,
+          action: finance.deleteNorDetail,
           config: (record) => ({
             uniqueKey: record?.id,
-            display: record?.title,
+            display: record?.amount,
             title: "Remove",
           }),
         }}
