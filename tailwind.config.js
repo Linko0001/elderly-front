@@ -83,6 +83,9 @@ module.exports = {
           800: "#05603A",
           900: "#054F31",
         },
+        scale: {
+          700: "#344054",
+        },
         blue: colors.sky,
         red: colors.rose,
         indigo: colors.indigo,
@@ -93,14 +96,14 @@ module.exports = {
       },
       textColor: {},
       animation: {
-        scaleX: 'scaleX 0.5s ease-in-out alternate',
+        scaleX: "scaleX 0.5s ease-in-out alternate",
       },
       keyframes: {
         scaleX: {
-          '0%': { transform: 'scaleX(0.6)' },
-          '100%': { transform: 'scaleX(1)' },
-        }
-      }
+          "0%": { transform: "scaleX(0.6)" },
+          "100%": { transform: "scaleX(1)" },
+        },
+      },
     },
   },
 };

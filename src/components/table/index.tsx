@@ -13,6 +13,7 @@ import {
   InActiveButton,
   StopPagination,
 } from "..";
+import { TableEmpty } from "./empty";
 
 type Props<T> = ProTableProps<T, any, any> & {
   CreateComponent?: React.FC<ActionComponentProps<T>>;

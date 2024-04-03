@@ -5,6 +5,7 @@ import SymbolInformation from "components/symbol-information";
 import InitTableHeader from "components/table-header";
 import { exportFromTable } from "utils/export";
 import StatusRender from "./status-render";
+import { useNavigate } from "react-router-dom";
 
 export interface DataInterface {
   title: string;
@@ -116,6 +117,8 @@ const data = [
 ];
 
 const Monthly: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <Card bodyStyle={{ padding: 0 }} className="mt-4">
       <div style={{ borderBottom: "1px solid #EAECF0" }} className="mt-3 mx-5">
@@ -170,7 +173,7 @@ const Monthly: React.FC = () => {
             dataIndex: "1sar",
             width: 50,
             align: "center",
-            render: (value, record) => StatusRender(record["1sar"]),
+            render: (value, record) => StatusRender(record["1sar"], navigate),
           },
           {
             title: "2 сар",
