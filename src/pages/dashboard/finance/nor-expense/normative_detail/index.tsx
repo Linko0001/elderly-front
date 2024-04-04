@@ -18,6 +18,7 @@ import { moneyFormat } from "utils/index";
 import { atomFinanceNormativeInfo } from "utils/store";
 import { CreateService } from "./action/create";
 import { UpdateService } from "./action/update";
+import { Profile } from "components/profile";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpenseDetail = ({
@@ -138,20 +139,7 @@ const NormativeExpenseDetail = ({
             dataIndex: "description",
             title: "Бүртгэсэн ажилтан",
             align: "left",
-            render: (_, record) => (
-              <div className="flex gap-2 items-center">
-                <Avatar
-                  shape="circle"
-                  size={25}
-                  src={file.fileToUrl(
-                    record?.created_employee?.profile?.physical_path || "AS"
-                  )}
-                />
-                <span className="text-sm text-[#475467] font-normal">
-                  {record?.created_employee?.first_name || "-"}
-                </span>
-              </div>
-            ),
+            render: (_, record) => <Profile user={record?.created_employee} />,
           },
           {
             dataIndex: "order_files",
@@ -160,7 +148,7 @@ const NormativeExpenseDetail = ({
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
-                  {record?.order_files
+                  {record?.order_files.length > 0
                     ? record?.order_files?.map((noteFile, index) => {
                         return (
                           <Link
@@ -185,7 +173,7 @@ const NormativeExpenseDetail = ({
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
-                  {record?.contract_files
+                  {record?.contract_files.length > 0
                     ? record?.contract_files?.map((noteFile, index) => {
                         return (
                           <Link
@@ -210,7 +198,7 @@ const NormativeExpenseDetail = ({
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
-                  {record?.meeting_note_files
+                  {record?.meeting_note_files.length > 0
                     ? record?.meeting_note_files?.map((noteFile, index) => {
                         return (
                           <Link
@@ -235,7 +223,7 @@ const NormativeExpenseDetail = ({
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
-                  {record?.advice_files
+                  {record?.advice_files.length > 0
                     ? record?.advice_files?.map((noteFile, index) => {
                         return (
                           <Link

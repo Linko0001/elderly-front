@@ -9,10 +9,13 @@ import { CashDonationType, FilterMoneyline } from "service/finance/type";
 import { atomFinanceToDonationOtherForm } from "utils/store";
 import InitTableHeader from "components/table-header";
 import { CreateService } from "../actions/create";
-import { moneyFormat } from "utils/index";
+import { isValidDate, moneyFormat } from "utils/index";
 import moment from "moment";
 import file from "service/file";
 import { UpdateService } from "../actions/update";
+import { RenderDonationType } from "components/donation-type";
+import dayjs from "dayjs";
+import { Profile } from "components/profile";
 
 const OtherPage: FC = () => {
   const [search, setSearch] = useState<string>("");
@@ -108,17 +111,7 @@ const OtherPage: FC = () => {
             dataIndex: "is_organization",
             title: "Хандивлагчийн төрөл",
             align: "left",
-            render: (value) => (
-              <span className="text-sm text-[#475467] font-normal flex text-center">
-                <Tag
-                  color={value ? "green" : "gray"}
-                  bordered={false}
-                  className="font-normal text-[14px]"
-                >
-                  {value ? "Байгууллага" : "Хувь хүн"}
-                </Tag>
-              </span>
-            ),
+            renderText: (value) => <RenderDonationType isOrg={value} />,
           },
           {
             dataIndex: "is_approved",
@@ -129,7 +122,7 @@ const OtherPage: FC = () => {
                 <Tag
                   color={value ? "green" : "red"}
                   bordered={false}
-                  className="font-normal text-[14px]"
+                  className="font-normal text-[12px]"
                 >
                   {value ? "Тийм" : "Үгүй"}
                 </Tag>
@@ -168,28 +161,17 @@ const OtherPage: FC = () => {
             dataIndex: "date",
             title: "Бүртгэсэн ажилтан",
             align: "left",
-            render: (_, record) => (
-              <div className="flex gap-2 items-center">
-                <Avatar
-                  shape="circle"
-                  size={25}
-                  src={file.fileToUrl(
-                    record?.created_employee?.profile?.physical_path || "AS"
-                  )}
-                />
-                <span className="text-sm text-[#475467] font-normal">
-                  {record?.created_employee?.first_name || "-"}
-                </span>
-              </div>
-            ),
+            render: (_, record) => <Profile user={record?.created_employee} />,
           },
           {
             dataIndex: "updated_at",
             title: "Бүртгэсэн огноо",
             align: "left",
-            render: (value) => (
+            renderText: (value) => (
               <span className="text-sm text-[#475467] font-normal">
-                {moment(value || 0).format("YYYY-MM-DD") || "-"}
+                {isValidDate(value)
+                  ? dayjs(value || 0).format("YYYY-MM-DD")
+                  : "-"}
               </span>
             ),
           },

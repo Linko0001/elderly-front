@@ -15,6 +15,8 @@ import moment from "moment";
 import file from "service/file";
 import { CreateService } from "./actions/create";
 import { UpdateService } from "./actions/update";
+import { Profile } from "components/profile";
+import dayjs from "dayjs";
 
 const DonationToSpend = () => {
   const [search, setSearch] = useState<string>("");
@@ -118,47 +120,9 @@ const DonationToSpend = () => {
           UpdateComponent={UpdateService}
           columns={[
             {
-              dataIndex: "elderlies",
-              title: "Зарлага хүлээн авсан банк",
-              align: "left",
-              render: (value) => (
-                <div className="flex gap-2">
-                  <div className="bg-gray-100 rounded-2xl flex px-3 py-2 gap-1">
-                    <span className="text-sm text-[#475467] font-normal">
-                      {Array.isArray(value) ? value.length : "-"}
-                    </span>
-                  </div>
-                </div>
-              ),
-            },
-            {
-              dataIndex: "expense_type",
-              title: "Зарлага хүлээн авсан данс",
-              align: "left",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {/* {FinanceStatusToSpend30Array.find((el) => el.value === value)
-                    ?.label || "-"} */}
-                </span>
-              ),
-            },
-            {
-              dataIndex: "title",
-              title: "Гүйлгээний дүн",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {value || "-"}
-                </span>
-              ),
-            },
-            {
-              dataIndex: "quantity",
+              dataIndex: "description",
               title: "Зориулалт",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
-              ),
+              align: "left",
             },
             {
               dataIndex: "amount",
@@ -170,32 +134,20 @@ const DonationToSpend = () => {
                 </span>
               ),
             },
+
             {
               dataIndex: "description",
               title: "Бүртгэсэн ажилтан",
               align: "left",
-              render: (_, record) => (
-                <div className="flex gap-2 items-center">
-                  <Avatar
-                    shape="circle"
-                    size={25}
-                    src={file.fileToUrl(
-                      record?.created_employee?.profile?.physical_path || "AS"
-                    )}
-                  />
-                  <span className="text-sm text-[#475467] font-normal">
-                    {record?.created_employee?.first_name || "-"}
-                  </span>
-                </div>
-              ),
+              render: (_, record) => <Profile user={record.created_employee} />,
             },
             {
               dataIndex: "updated_at",
               title: "Бүртгэсэн огноо",
               align: "left",
-              render: (value) => (
+              renderText: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {moment(value || 0).format("YYYY-MM-DD") || "-"}
+                  {dayjs(value || 0).format("YYYY-MM-DD") || "-"}
                 </span>
               ),
             },
