@@ -17,6 +17,7 @@ import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
 import { Profile } from "components/profile";
+import { RenderDonationType } from "components/donation-type";
 
 const MoneyPage = () => {
   const [search, setSearch] = useState<string>("");
@@ -131,17 +132,7 @@ const MoneyPage = () => {
             dataIndex: "is_organization",
             title: "Хандивлагчийн төрөл",
             align: "left",
-            render: (value) => (
-              <span className="text-sm text-[#475467] font-normal flex text-center">
-                <Tag
-                  color={value ? "green" : "gray"}
-                  bordered={false}
-                  className="font-normal text-[14px]"
-                >
-                  {value ? "Байгууллага" : "Хувь хүн"}
-                </Tag>
-              </span>
-            ),
+            renderText: (value) => <RenderDonationType isOrg={value} />,
           },
           {
             dataIndex: "is_approved",
@@ -152,7 +143,7 @@ const MoneyPage = () => {
                 <Tag
                   color={value ? "green" : "red"}
                   bordered={false}
-                  className="font-normal text-[14px]"
+                  className="font-normal text-xs"
                 >
                   {value ? "Тийм" : "Үгүй"}
                 </Tag>

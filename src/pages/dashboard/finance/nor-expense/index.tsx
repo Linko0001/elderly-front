@@ -21,6 +21,7 @@ import { CreateDetailNormative } from "./action/create_detail";
 import { UpdateBudget } from "./action/update_budge";
 import { CustomRenderer } from "./component/custom_column";
 import NormativeExpenseDetail from "./normative_detail";
+import { PageLoading } from "@ant-design/pro-layout";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpense = () => {
@@ -61,288 +62,294 @@ const NormativeExpense = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
-        <div className="md:flex gap-6 justify-between grid col-cols-2">
-          <ProForm
-            submitter={false}
-            className="md:flex gap-6 col-span-1"
-            formRef={formRef}
-          >
-            <ProFormDatePicker.Month
-              name="month"
-              placeholder={"Жил сарыг сонгоно уу"}
-              fieldProps={{
-                size: "large",
-                disabledDate: (current) => {
-                  return current && current > moment().endOf("day");
-                },
-                onChange: (e: any) => {
-                  setFormInfo({
-                    ...formInfo,
-                    // month: e.format("MM"),
-                    year: parseInt(e.format("YYYY")),
-                  });
-                },
-              }}
-              initialValue={moment().toDate()}
-            />
-            <p className="text-gray-500 text-base font-medium mt-2">
-              Жилийн батлагдсан төсөв:
-              <span className="text-gray-900">
-                {moneyFormat(info?.data?.year_budget, "mnt") || 0}
-              </span>
-            </p>
-            <p className="text-gray-500 text-base font-medium mt-2">
-              Норматив зардал:
-              <span className="text-gray-900">
-                {moneyFormat(info?.data?.expense, "mnt") || 0}
-              </span>
-            </p>
-            <p className="text-gray-500 text-base font-medium mt-2">
-              Сүүлд шинэчилсэн:
-              <span className="text-gray-900">
-                {moment(info?.data?.update_at).format("YYYY-MM-DD")}
-              </span>
-            </p>
-          </ProForm>
-          {info.data?.year_budget ? (
-            <Button
-              className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
-              icon={<IoSettingsOutline size={20} />}
-              type="primary"
-              size="large"
-              onClick={() => setUpdateBudget(info && info?.data?.id)}
-            >
-              Төсөв засах
-            </Button>
-          ) : (
-            <Button
-              className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
-              icon={<IoSettingsOutline size={20} />}
-              type="primary"
-              size="large"
-              onClick={() => setAddBudget(true)}
-            >
-              Төсөв нэмэх
-            </Button>
-          )}
-        </div>
-      </div>
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
-          <InitTableHeader
-            search={search}
-            setSearch={(e) => {
-              setSearch(e);
-              searchRun.run({ ...formInfo, query: e });
-            }}
-            customHeaderTitle="Норматив зардал"
-            searchPlaceHolder="Хайх"
-            hideCreate
-            refresh={() => list.run({ ...formInfo })}
-            toolbarItems={
-              <div className="flex">
-                <ExportButton
-                  onClick={() => {
-                    exportFromTable(
-                      ["Норматив зардал"],
-                      window.document.getElementById(
-                        "main-table"
-                      ) as HTMLElement,
-                      window
-                    );
+      {info.loading ? (
+        <PageLoading />
+      ) : (
+        <>
+          <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
+            <div className="md:flex gap-6 justify-between grid col-cols-2">
+              <ProForm
+                submitter={false}
+                className="md:flex gap-6 col-span-1"
+                formRef={formRef}
+              >
+                <ProFormDatePicker.Month
+                  name="month"
+                  placeholder={"Жил сарыг сонгоно уу"}
+                  fieldProps={{
+                    size: "large",
+                    disabledDate: (current) => {
+                      return current && current > moment().endOf("day");
+                    },
+                    onChange: (e: any) => {
+                      setFormInfo({
+                        ...formInfo,
+                        // month: e.format("MM"),
+                        year: parseInt(e.format("YYYY")),
+                      });
+                    },
                   }}
+                  initialValue={moment().toDate()}
                 />
-              </div>
-            }
-          />
-        </div>
-        <ITable<NormativeBudgesTypeList>
-          scroll={{ x: 2000 }}
-          total={list.data?.length || 0}
-          loading={list.loading}
-          dataSource={list?.data || []}
-          refresh={(values) => list.run({ ...formInfo, ...values })}
-          form={formInfo}
-          setForm={setFormInfo}
-          hideAction
-          columns={[
-            {
-              dataIndex: "name",
-              title: "Нэр",
-              align: "left",
-              width: 200,
-              render: (value) => (
-                <div className="flex gap-2">
-                  <span className="text-sm text-[#475467] font-normal">
-                    {value || "-"}
+                <p className="text-gray-500 text-base font-medium mt-2">
+                  Жилийн батлагдсан төсөв:
+                  <span className="text-gray-900">
+                    {moneyFormat(info?.data?.year_budget, "mnt") || 0}
                   </span>
-                </div>
-              ),
-            },
-            {
-              dataIndex: "budget",
-              title: "Батлагдсан төсөв",
-              width: 200,
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {moneyFormat(value as number) + " ₮" || "-"}
-                </span>
-              ),
-            },
-            {
-              dataIndex: ["elderly", "age"],
-              title: "1 сар",
-              width: 100,
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={1} />
-              ),
-            },
-            {
-              dataIndex: ["elderly", "gender"],
-              title: "2 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={1} />
-              ),
-            },
-            {
-              dataIndex: ["elderly", "education"],
-              title: "3 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={2} />
-              ),
-            },
-            {
-              dataIndex: "movement_type",
-              title: "4 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer
-                  record={record}
-                  monthNumber={3}
-                  setAddDetail={setAddDetail}
-                />
-              ),
-            },
-            {
-              dataIndex: "unique_number",
-              title: "5 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={4} />
-              ),
-            },
-            {
-              dataIndex: "unique_number",
-              title: "6 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={5} />
-              ),
-            },
-            {
-              dataIndex: "create",
-              title: "7 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={6} />
-              ),
-            },
-            {
-              dataIndex: "sa",
-              title: "8 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={7} />
-              ),
-            },
-            {
-              dataIndex: "s",
-              title: "9 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={8} />
-              ),
-            },
-            {
-              dataIndex: "as",
-              title: "10 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={9} />
-              ),
-            },
-            {
-              dataIndex: "as",
-              title: "11 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={10} />
-              ),
-            },
-            {
-              dataIndex: "as",
-              title: "12 сар",
-              align: "left",
-              render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={11} />
-              ),
-            },
-            {
-              dataIndex: "remaining",
-              title: "Үлдэгдэл",
-              align: "center",
-              width: 150,
-              render: (value) => (
-                <span className="text-base text-[#475467] font-medium">
-                  {moneyFormat(value as number, "mnt") || 0}
-                </span>
-              ),
-            },
-          ]}
-        />
-      </Card>
+                </p>
+                <p className="text-gray-500 text-base font-medium mt-2">
+                  Норматив зардал:
+                  <span className="text-gray-900">
+                    {moneyFormat(info?.data?.expense, "mnt") || 0}
+                  </span>
+                </p>
+                <p className="text-gray-500 text-base font-medium mt-2">
+                  Сүүлд шинэчилсэн:
+                  <span className="text-gray-900">
+                    {moment(info?.data?.update_at).format("YYYY-MM-DD")}
+                  </span>
+                </p>
+              </ProForm>
+              {info.data?.year_budget ? (
+                <Button
+                  className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
+                  icon={<IoSettingsOutline size={20} />}
+                  type="primary"
+                  size="large"
+                  onClick={() => setUpdateBudget(info && info?.data?.id)}
+                >
+                  Төсөв засах
+                </Button>
+              ) : (
+                <Button
+                  className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
+                  icon={<IoSettingsOutline size={20} />}
+                  type="primary"
+                  size="large"
+                  onClick={() => setAddBudget(true)}
+                >
+                  Төсөв нэмэх
+                </Button>
+              )}
+            </div>
+          </div>
+          <Card className="custom-ant-card-padding-remove">
+            <div className="p-4 pb-0">
+              <InitTableHeader
+                search={search}
+                setSearch={(e) => {
+                  setSearch(e);
+                  searchRun.run({ ...formInfo, query: e });
+                }}
+                customHeaderTitle="Норматив зардал"
+                searchPlaceHolder="Хайх"
+                hideCreate
+                refresh={() => list.run({ ...formInfo })}
+                toolbarItems={
+                  <div className="flex">
+                    <ExportButton
+                      onClick={() => {
+                        exportFromTable(
+                          ["Норматив зардал"],
+                          window.document.getElementById(
+                            "main-table"
+                          ) as HTMLElement,
+                          window
+                        );
+                      }}
+                    />
+                  </div>
+                }
+              />
+            </div>
+            <ITable<NormativeBudgesTypeList>
+              scroll={{ x: 2000 }}
+              total={list.data?.length || 0}
+              loading={list.loading}
+              dataSource={list?.data || []}
+              refresh={(values) => list.run({ ...formInfo, ...values })}
+              form={formInfo}
+              setForm={setFormInfo}
+              hideAction
+              columns={[
+                {
+                  dataIndex: "name",
+                  title: "Нэр",
+                  align: "left",
+                  width: 200,
+                  render: (value) => (
+                    <div className="flex gap-2">
+                      <span className="text-sm text-[#475467] font-normal">
+                        {value || "-"}
+                      </span>
+                    </div>
+                  ),
+                },
+                {
+                  dataIndex: "budget",
+                  title: "Батлагдсан төсөв",
+                  width: 200,
+                  render: (value) => (
+                    <span className="text-sm text-[#475467] font-normal flex text-center">
+                      {moneyFormat(value as number) + " ₮" || "-"}
+                    </span>
+                  ),
+                },
+                {
+                  dataIndex: ["elderly", "age"],
+                  title: "1 сар",
+                  width: 100,
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={1} />
+                  ),
+                },
+                {
+                  dataIndex: ["elderly", "gender"],
+                  title: "2 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={1} />
+                  ),
+                },
+                {
+                  dataIndex: ["elderly", "education"],
+                  title: "3 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={2} />
+                  ),
+                },
+                {
+                  dataIndex: "movement_type",
+                  title: "4 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer
+                      record={record}
+                      monthNumber={3}
+                      setAddDetail={setAddDetail}
+                    />
+                  ),
+                },
+                {
+                  dataIndex: "unique_number",
+                  title: "5 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={4} />
+                  ),
+                },
+                {
+                  dataIndex: "unique_number",
+                  title: "6 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={5} />
+                  ),
+                },
+                {
+                  dataIndex: "create",
+                  title: "7 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={6} />
+                  ),
+                },
+                {
+                  dataIndex: "sa",
+                  title: "8 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={7} />
+                  ),
+                },
+                {
+                  dataIndex: "s",
+                  title: "9 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={8} />
+                  ),
+                },
+                {
+                  dataIndex: "as",
+                  title: "10 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={9} />
+                  ),
+                },
+                {
+                  dataIndex: "as",
+                  title: "11 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={10} />
+                  ),
+                },
+                {
+                  dataIndex: "as",
+                  title: "12 сар",
+                  align: "left",
+                  render: (value, record) => (
+                    <CustomRenderer record={record} monthNumber={11} />
+                  ),
+                },
+                {
+                  dataIndex: "remaining",
+                  title: "Үлдэгдэл",
+                  align: "center",
+                  width: 150,
+                  render: (value) => (
+                    <span className="text-base text-[#475467] font-medium">
+                      {moneyFormat(value as number, "mnt") || 0}
+                    </span>
+                  ),
+                },
+              ]}
+            />
+          </Card>
 
-      <NormativeExpenseDetail
-        refresh={refresh}
-        setRefresh={setRefresh}
-        parentRun={run}
-      />
+          <NormativeExpenseDetail
+            refresh={refresh}
+            setRefresh={setRefresh}
+            parentRun={run}
+          />
 
-      <AddBudget
-        data={addBudget}
-        onCancel={() => setAddBudget(false)}
-        onFinish={async () => {
-          run();
-          setAddBudget(false);
-        }}
-      />
-      {updateBudget ? (
-        <UpdateBudget
-          data={updateBudget}
-          onCancel={() => setUpdateBudget(undefined)}
-          onFinish={async () => {
-            run();
-            setUpdateBudget(undefined);
-          }}
-        />
-      ) : (
-        ""
-      )}
-      {addDetail ? (
-        <CreateDetailNormative
-          data={addDetail}
-          onCancel={() => setAddDetail(undefined)}
-          onFinish={async () => {
-            run();
-            setRefresh(!refresh);
-            setAddDetail(undefined);
-          }}
-        />
-      ) : (
-        ""
+          <AddBudget
+            data={addBudget}
+            onCancel={() => setAddBudget(false)}
+            onFinish={async () => {
+              run();
+              setAddBudget(false);
+            }}
+          />
+          {updateBudget ? (
+            <UpdateBudget
+              data={updateBudget}
+              onCancel={() => setUpdateBudget(undefined)}
+              onFinish={async () => {
+                run();
+                setUpdateBudget(undefined);
+              }}
+            />
+          ) : (
+            ""
+          )}
+          {addDetail ? (
+            <CreateDetailNormative
+              data={addDetail}
+              onCancel={() => setAddDetail(undefined)}
+              onFinish={async () => {
+                run();
+                setRefresh(!refresh);
+                setAddDetail(undefined);
+              }}
+            />
+          ) : (
+            ""
+          )}
+        </>
       )}
     </div>
   );
