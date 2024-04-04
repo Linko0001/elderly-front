@@ -65,8 +65,12 @@ const NormativeExpense = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
-        <div className="flex gap-6 justify-between">
-          <ProForm submitter={false} className="flex gap-6" formRef={formRef}>
+        <div className="md:flex gap-6 justify-between grid col-cols-2">
+          <ProForm
+            submitter={false}
+            className="md:flex gap-6 col-span-1"
+            formRef={formRef}
+          >
             <ProFormDatePicker.Month
               name="month"
               placeholder={"Жил сарыг сонгоно уу"}
@@ -99,12 +103,14 @@ const NormativeExpense = () => {
             </p>
             <p className="text-gray-500 text-base font-medium mt-2">
               Сүүлд шинэчилсэн:
-              <span className="text-gray-900">2023/02/08</span>
+              <span className="text-gray-900">
+                {moment(info?.data?.update_at).format("YYYY-MM-DD")}
+              </span>
             </p>
           </ProForm>
           {info.data?.year_budget ? (
             <Button
-              className="flex items-center font-medium gap-1 mr-4"
+              className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
               icon={<IoSettingsOutline size={20} />}
               type="primary"
               size="large"
@@ -114,7 +120,7 @@ const NormativeExpense = () => {
             </Button>
           ) : (
             <Button
-              className="flex items-center font-medium gap-1 mr-4"
+              className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
               icon={<IoSettingsOutline size={20} />}
               type="primary"
               size="large"
@@ -195,6 +201,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 0 ? (
                   record?.months[0].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -214,6 +221,7 @@ const NormativeExpense = () => {
                   {record?.months && record?.months.length > 1 ? (
                     record?.months[1].amount === 0 ? (
                       <AiOutlineMinusCircle
+                        color="gray"
                         size={22}
                         className="flex items-center justify-center"
                       />
@@ -234,6 +242,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 2 ? (
                   record?.months[2].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -252,6 +261,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 3 ? (
                   record?.months[3].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -270,6 +280,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 4 ? (
                   record?.months[4].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -288,6 +299,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 5 ? (
                   record?.months[5].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -306,6 +318,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 6 ? (
                   record?.months[6].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -324,6 +337,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 7 ? (
                   record?.months[7].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -342,6 +356,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 8 ? (
                   record?.months[8].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -360,6 +375,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 9 ? (
                   record?.months[9].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -378,6 +394,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 10 ? (
                   record?.months[10].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />
@@ -396,6 +413,7 @@ const NormativeExpense = () => {
                 record?.months && record?.months.length > 11 ? (
                   record?.months[11].amount === 0 ? (
                     <AiOutlineMinusCircle
+                      color="gray"
                       size={22}
                       className="flex items-center justify-center"
                     />

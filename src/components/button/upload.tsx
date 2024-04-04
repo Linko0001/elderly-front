@@ -9,14 +9,13 @@ import {
   ProFormUploadDragger,
   ProFormUploadDraggerProps,
 } from "@ant-design/pro-form";
-import { useRequest } from "ahooks";
-import { Button, notification } from "antd";
+import { Button } from "antd";
 import EditIcon from "assets/icons/featured-icon.svg";
 import FilesImage from "assets/icons/files.svg";
 import { FieldRequireMessage } from "config";
 import { Link } from "react-router-dom";
-import file from "service/file";
 import { formatKB } from "utils/index";
+
 type PropsDragger = ProFormUploadDraggerProps & {
   validator?: (value: any) => Promise<any>;
   required?: boolean;

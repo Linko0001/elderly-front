@@ -183,6 +183,7 @@ export interface InfoType {
   year_budget: number;
   expense: number;
   id: number;
+  update_at: string;
 }
 
 export enum NormativeTypeEnum {
