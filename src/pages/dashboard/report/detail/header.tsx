@@ -4,12 +4,19 @@ import {
   SendOutlined,
 } from "@ant-design/icons";
 import { Button, Card, Flex } from "antd";
-import { SendButton } from "components/button/action";
 import { CardSelect } from "components/card-select";
 import dayjs from "dayjs";
-import { IoAddCircleOutline } from "react-icons/io5";
+import { useAtom } from "jotai";
+import { useNavigate } from "react-router-dom";
+import { reportDetailForm } from "../store";
+import { RenderReportStatus } from "components/report-status";
+import { PlanTypeRender } from "../component/plan-type-render";
+import { REPORT_STATUS } from "service/report/types";
 
 export const ReportDetailHeader = () => {
+  const [form, setForm] = useAtom(reportDetailForm);
+  const navigate = useNavigate();
+
   return (
     <Card>
       <Flex align="center" justify="space-between" wrap="wrap" gap={12}>
@@ -19,6 +26,7 @@ export const ReportDetailHeader = () => {
           className=" justify-between w-full 2xl:justify-normal 2xl:w-fit"
         >
           <Button
+            onClick={() => navigate("/dashboard/report")}
             size="large"
             className="flex items-center font-semibold"
             icon={<ArrowLeftOutlined rev={undefined} />}
@@ -26,7 +34,7 @@ export const ReportDetailHeader = () => {
             Буцах
           </Button>
           <div className="font-semibold  text-base  text-gray-700">
-            Худалдан авах ажиллагааны төлөвлөгөө
+            {form.reportParent?.name}
           </div>
         </Flex>
         <Flex
@@ -34,12 +42,12 @@ export const ReportDetailHeader = () => {
           gap={16}
           className=" justify-between w-full 2xl:justify-normal 2xl:w-fit"
         >
-          <div>
+          <div className="flex items-center gap-2 ">
             <span className="text-[#344054] text-base  font-medium">
               Төлөв :{" "}
             </span>{" "}
             <span className="text-base   text-[#F79009] font-medium">
-              Тайлан оруулах хугацаа болсон
+              <RenderReportStatus status={form.reportMonth?.status} />
             </span>
           </div>
           <Flex align="center" gap={16}>
@@ -48,7 +56,11 @@ export const ReportDetailHeader = () => {
                 Маяг татах
               </span>
             </Button>
-            <Button type="primary" size="large" disabled>
+            <Button
+              type="primary"
+              size="large"
+              disabled={form.reportMonth?.status !== REPORT_STATUS.AVAILABLE}
+            >
               <span>Тайлан илгээх</span>
               <SendOutlined rev={undefined} />
             </Button>
@@ -62,17 +74,21 @@ export const ReportDetailHeader = () => {
             label: `${dayjs().year() - i}`,
             value: dayjs().year() - i,
           }))}
+          value={form.year}
+          onChange={(value) => setForm({ ...form, year: value })}
         />
         <CardSelect
           label={"Тайлант хугацаа"}
-          options={Array.from({ length: dayjs().year() - 1999 }, (_, i) => ({
-            label: `${dayjs().year() - i}`,
-            value: dayjs().year() - i,
-          }))}
+          options={[
+            { label: "Хагас жил", value: 1 },
+            { label: "Бүтэн жил", value: 2 },
+          ]}
+          onChange={(value) => setForm({ ...form, period: value })}
+          value={form.period}
         />
         <div className="text-base">
           <span className="text-gray-500">Мэдээллийн төрөл: </span>
-          <span className=" font-medium text-gray-900 ">Тайлан</span>
+          <PlanTypeRender report={form.reportParent} />
         </div>
         <div className="text-base">
           <span className="text-gray-500">Давтамж: </span>

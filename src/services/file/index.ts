@@ -1,6 +1,6 @@
 import { AntdFile } from "types";
-import { FileRecord, MultiFileUpload, SingleFileUpload } from "./types";
 import http from "..";
+import { FileInterface, MultiFileUpload, SingleFileUpload } from "./types";
 
 namespace file {
   export const upload = async ({
@@ -10,7 +10,7 @@ namespace file {
     const body = new FormData();
     body.append("files", file);
 
-    return http.post<FileRecord>("/upload/files", {
+    return http.post<FileInterface[]>("/upload/files", {
       body,
       hasAuth: true,
       onUploadProgress: onUploadProgress,
@@ -32,7 +32,7 @@ namespace file {
       body.append("files", file.originFileObj);
     });
 
-    return http.post<FileRecord[]>("/upload/files", {
+    return http.post<FileInterface[]>("/upload/files", {
       body,
       hasAuth: true,
       onUploadProgress: onUploadProgress,

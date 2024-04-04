@@ -21,6 +21,7 @@ interface TableHeaderProps {
   setCreate?: (value: boolean) => void;
   search: string;
   setSearch?: (value: string) => void;
+  actions?: React.ReactNode;
 }
 
 const InitTableHeader: React.FC<TableHeaderProps> = ({
@@ -35,6 +36,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   setCreate,
   search,
   setSearch,
+  actions,
 }) => {
   const form = useRef<ProFormInstance>();
 
@@ -90,6 +92,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
         ) : (
           ""
         )}
+        {actions}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { RadioChangeEvent } from "antd";
+import { CreatedEmployee } from "service/care-information/types";
 
 export interface FilterFormButton {
   value: FilterDeadline;
@@ -74,10 +75,10 @@ export interface Base {
   id: number;
   created_at: Date;
   updated_at: Date;
-  created_user_id: number;
-  updated_user_id: number;
-  created_user?: string;
-  updated_user?: string;
+  created_user_id?: number;
+  updated_user_id?: number;
+  created_user?: CreatedEmployee;
+  updated_user?: CreatedEmployee;
 }
 
 export interface DeleteConfirm {

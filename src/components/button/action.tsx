@@ -86,10 +86,10 @@ export const EditButton = ({ ...rest }: ButtonProps) => {
   return (
     <Tooltip title="Засварлах">
       <Button
+        type="link"
         {...rest}
         // type="primary"
         className=" flex gap-1 items-center font-medium p-0"
-        type="link"
       >
         <img src={EditIcon} />
         {rest?.title}
