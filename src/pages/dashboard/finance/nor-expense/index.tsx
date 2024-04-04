@@ -44,7 +44,17 @@ const NormativeExpense = () => {
     manual: true,
   });
 
-  const run = useCallback(() => {
+  // const run = useCallback(() => {
+  //   list.run({
+  //     ...formInfo,
+  //     query: search,
+  //   });
+  //   info.run({
+  //     ...formInfo,
+  //   });
+  // }, [formInfo]);
+
+  const run = () => {
     list.run({
       ...formInfo,
       query: search,
@@ -52,7 +62,7 @@ const NormativeExpense = () => {
     info.run({
       ...formInfo,
     });
-  }, [formInfo]);
+  };
 
   useEffect(() => {
     run();
