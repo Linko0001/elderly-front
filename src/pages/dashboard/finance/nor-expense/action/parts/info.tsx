@@ -5,7 +5,7 @@ import { TbExclamationMark } from "react-icons/tb";
 import { NormativeTypeEnum } from "service/finance/type";
 import { moneyFormat } from "utils/index";
 
-export const Info = ({ actionRef, formRef }: any) => {
+export const Info = ({ actionRef, formRef, disabledOne }: any) => {
   return (
     <div className="mt-6">
       <Row gutter={[24, 24]}>
@@ -71,6 +71,7 @@ export const Info = ({ actionRef, formRef }: any) => {
                   <ProFormText
                     name="normaitve_type"
                     label={"Зардлын төрөл"}
+                    disabled={disabledOne}
                     placeholder={
                       (_index === 0 && "Эм бэлдмэл эмнэлгийн хэрэгсэл") ||
                       (_index === 1 && "Хоол хүнс") ||
