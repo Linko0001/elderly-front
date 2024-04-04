@@ -4,16 +4,15 @@ import ProForm, {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Button, Card, Tag, notification } from "antd";
+import { Avatar, Card, Tag, notification } from "antd";
+import Add from "assets/icons/report/add.svg";
 import None from "assets/icons/report/none.svg";
-import Add from "assets/icons/report/Add.svg";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
-import { IoAddCircleOutline } from "react-icons/io5";
 import file from "service/file";
 import payment from "service/payment";
 import { PaymentInterface } from "service/payment/type";
