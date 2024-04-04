@@ -6,9 +6,11 @@ import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
 import dayjs from "dayjs";
 import { CardSelect } from "components/card-select";
+import { useAtom } from "jotai";
+import { reportForm } from "./store";
 
 const ReportDetail: React.FC = () => {
-  const [form, setForm] = useState({ year: dayjs().year() });
+  const [form, setForm] = useAtom(reportForm);
   return (
     <div className="mt-4 space-y-5">
       <CardSelect

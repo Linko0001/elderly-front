@@ -13,7 +13,6 @@ import {
   InActiveButton,
   StopPagination,
 } from "..";
-import { TableEmpty } from "./empty";
 
 type Props<T> = ProTableProps<T, any, any> & {
   CreateComponent?: React.FC<ActionComponentProps<T>>;
@@ -45,7 +44,7 @@ type Props<T> = ProTableProps<T, any, any> & {
   setWaitModal?: (record: T) => void;
   setApproveModal?: (record: T) => void;
   setTransictionModal?: (record: T) => void;
-  actionWidth?: number;
+  actionWidth?: number | string;
   hidePagination?: boolean;
   // createModalOpen?: boolean;
   // customListType? : (records) => void
