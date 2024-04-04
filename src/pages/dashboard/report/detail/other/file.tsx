@@ -60,8 +60,6 @@ export const FileDetail = ({ target, detail, open, onCancel }: Props) => {
   //   }, [open]);
 
   //   console.log(config?.token, "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJkb2N1bWVudCI6eyJmaWxlVHlwZSI6Inhsc3giLCJrZXkiOiJhcGl3aDk4NzViNjg4LTdhNWEtNDM4MS1hNHNkZmQ3LWY3MjI1ODQxZTQ2ZmZmZjUiLCJwZXJtaXNzaW9ucyI6eyJlZGl0Ijp0cnVlfSwidGl0bGUiOiJFeGFtcGxlIFRpdGxlIiwidXJsIjoiaHR0cDovLzEwMy40MS4xMTIuNzM6OTAwMC9pbWFnZS9jbHVrdzA3amYwMDAwNjQxMmFmZG5tNjU3Lnhsc3gifSwiZWRpdG9yQ29uZmlnIjp7ImNhbGxiYWNrVXJsIjoiaHR0cDovLzEwMy40MS4xMTIuNzM6OTAwMC9pbWFnZS9jbHVrdzA3amYwMDAwNjQxMmFmZG5tNjU3Lnhsc3gifSwiZG9jdW1lbnRUeXBlIjoieGxzeCJ9.JEg1VoUd28pSXazzgxvZc7UROCEvJoTN-Sy7APiFTz0");
-
-  console.log(file.fileToUrl(detail?.physical_path || ""));
   const onLoadComponentError = function (
     errorCode: unknown,
     errorDescription: unknown
@@ -83,10 +81,9 @@ export const FileDetail = ({ target, detail, open, onCancel }: Props) => {
     }
   };
 
-  console.log(detail?.physical_path);
   return (
     <Modal open={open} onCancel={onCancel} width={"100%"} footer={false}>
-      <div className="h-[500px]">
+      <div className="h-screen">
         <DocumentEditor
           id="docxEditor"
           documentServerUrl="https://new.onlyoffice.fibo.mn"
