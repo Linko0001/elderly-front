@@ -12,9 +12,22 @@ import { reportDetailForm } from "../store";
 import { RenderReportStatus } from "components/report-status";
 import { PlanTypeRender } from "../component/plan-type-render";
 import { REPORT_STATUS } from "service/report/types";
+import { useRequest } from "ahooks";
+import report from "service/report";
+import file from "service/file";
+import { useEffect } from "react";
 
 export const ReportDetailHeader = () => {
   const [form, setForm] = useAtom(reportDetailForm);
+  const getDocument = useRequest(report.getDocument, { manual: true });
+
+  console.log(form);
+
+  useEffect(() => {
+    if (form.reportParent?.report_id)
+      getDocument.run(form.reportParent?.report_id || 0);
+  }, [form.reportParent]);
+
   const navigate = useNavigate();
 
   return (
@@ -51,11 +64,17 @@ export const ReportDetailHeader = () => {
             </span>
           </div>
           <Flex align="center" gap={16}>
-            <Button size="large" icon={<DownloadOutlined rev={undefined} />}>
-              <span className="text-[#344054] font-semibold text-sm">
-                Маяг татах
-              </span>
-            </Button>
+            <a
+              href={file.fileToUrl(
+                getDocument.data?.document?.physical_path || ""
+              )}
+            >
+              <Button size="large" icon={<DownloadOutlined rev={undefined} />}>
+                <span className="text-[#344054] font-semibold text-sm">
+                  Маяг татах
+                </span>
+              </Button>
+            </a>
             <Button
               type="primary"
               size="large"

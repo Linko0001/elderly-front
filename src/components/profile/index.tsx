@@ -14,8 +14,9 @@ export const Profile = ({ user }: Props) => {
       <Avatar
         style={{ backgroundColor: "#87d068" }}
         src={file.fileToUrl(user?.profile.physical_path || "")}
+        size={"small"}
       />
-      <Flex vertical>
+      <Flex vertical className="text-xs">
         <span>
           {firstLastNames(user?.last_name, user?.first_name) || "Нэр"}
         </span>

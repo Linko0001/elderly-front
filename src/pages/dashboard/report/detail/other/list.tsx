@@ -1,27 +1,27 @@
 import { SendOutlined } from "@ant-design/icons";
+import { useRequest } from "ahooks";
 import { Button, Card, Flex } from "antd";
-import { ITable } from "components/table";
-import { ReportDetailEmpty } from "../empty";
-import dayjs from "dayjs";
 import { Profile } from "components/profile";
-import { Update } from "../update";
+import { ITable } from "components/table";
+import dayjs from "dayjs";
 import { useAtom } from "jotai";
-import { reportDetailForm } from "../../store";
+import { useEffect, useState } from "react";
+import { FileInterface } from "service/file/types";
+import report from "service/report";
 import {
   ReportHalfYearBaseInterface,
   ReportMonthBaseInterface,
 } from "service/report/types";
-import report from "service/report";
-import { useRequest } from "ahooks";
-import { useEffect, useState } from "react";
+import { reportDetailForm } from "../../store";
 import { FileDetail } from "./file";
-import { FileInterface } from "service/file/types";
 
 export const ReportOtherList = () => {
   const [form] = useAtom(reportDetailForm);
   const [fileDetail, setFileDetail] = useState<FileInterface>();
 
   const getReport = useRequest(report.get, { manual: true });
+
+  const getDocument = useRequest(report.getDocument);
 
   useEffect(() => {
     if (form.reportParent) {
@@ -51,67 +51,76 @@ export const ReportOtherList = () => {
         </Flex>
       }
     >
-      {getReport.data?.length === 0 && (
+      {/* {getReport.data?.length === 0 && (
         <ReportDetailEmpty refresh={getReport.refresh} />
       )}
-      {(getReport.data?.length || 0) > 0 && (
-        <ITable<ReportHalfYearBaseInterface | ReportMonthBaseInterface>
-          columns={[
+      {(getReport.data?.length || 0) > 0 && ( */}
+      <ITable<ReportHalfYearBaseInterface | ReportMonthBaseInterface>
+        columns={[
+          {
+            title: "Хавсралт файл(PDF)",
+            dataIndex: "report_pdf",
+            // dataIndex: ["report_pdf", "original_name"],
+            key: "file",
+            renderText: (value, record) =>
+              (
+                <Button
+                  type="text"
+                  onClick={() => setFileDetail(record.report_pdf)}
+                >
+                  {" "}
+                  {value}
+                </Button>
+              ) || "Файл үүсгээгүй байна",
+          },
+          {
+            title: "Хавсралт файл(XLSX)",
+            dataIndex: "report_excel",
+            // dataIndex: ["report_excel", "original_name"],
+            key: "second",
+            renderText: (value, record) =>
+              (
+                <Button
+                  type="text"
+                  onClick={() => setFileDetail(record.report_excel)}
+                >
+                  {value}
+                </Button>
+              ) || "Файл үүсгээгүй байна",
+          },
+          {
+            title: "Үүсгэсэн огноо",
+            dataIndex: "created_at",
+            key: "created_at",
+            render: (_, record) =>
+              dayjs(record.created_at).format("YYYY-MM-DD"),
+          },
+          {
+            title: "Ажилтан",
+            dataIndex: "created_user",
+            render: (_, record) => <Profile user={record.created_employee} />,
+          },
+        ]}
+        actionWidth={"auto"}
+        dataSource={
+          ([
             {
-              title: "Хавсралт файл(PDF)",
-              dataIndex: ["report_pdf", "original_name"],
-              key: "file",
-              renderText: (value, record) =>
-                (
-                  <Button
-                    type="text"
-                    onClick={() => setFileDetail(record.report_pdf)}
-                  >
-                    {" "}
-                    {value}
-                  </Button>
-                ) || "Файл үүсгээгүй байна",
+              report_pdf: "Тайлан.pdf",
+              report_excel: "Тайлан.xlsx",
+              created_at: dayjs(),
             },
-            {
-              title: "Хавсралт файл(XLSX)",
-              dataIndex: ["report_excel", "original_name"],
-              key: "second",
-              renderText: (value, record) =>
-                (
-                  <Button
-                    type="text"
-                    onClick={() => setFileDetail(record.report_excel)}
-                  >
-                    {" "}
-                    {value}
-                  </Button>
-                ) || "Файл үүсгээгүй байна",
-            },
-            {
-              title: "Үүсгэсэн огноо",
-              dataIndex: "created_at",
-              key: "created_at",
-              render: (_, record) =>
-                dayjs(record.created_at).format("YYYY-MM-DD"),
-            },
-            {
-              title: "Ажилтан",
-              dataIndex: "created_user",
-              render: (_, record) => <Profile user={record.created_user} />,
-            },
-          ]}
-          actionWidth={"auto"}
-          dataSource={getReport.data || []}
-          // UpdateComponent={Update}
-          scroll={{
-            x: "max-content",
-          }}
-        />
-      )}
+          ] as any) || []
+        }
+        // UpdateComponent={Update}
+        scroll={{
+          x: "max-content",
+        }}
+      />
+      {/* )} */}
 
       <FileDetail
         open={!!fileDetail}
-        detail={fileDetail}
+        detail={getDocument.data}
         onCancel={() => setFileDetail(undefined)}
       />
     </Card>
