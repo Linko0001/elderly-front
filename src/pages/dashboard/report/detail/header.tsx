@@ -21,8 +21,6 @@ export const ReportDetailHeader = () => {
   const [form, setForm] = useAtom(reportDetailForm);
   const getDocument = useRequest(report.getDocument, { manual: true });
 
-  console.log(form);
-
   useEffect(() => {
     if (form.reportParent?.report_id)
       getDocument.run(form.reportParent?.report_id || 0);

@@ -1,12 +1,11 @@
-import { ProFormSelect } from "@ant-design/pro-form";
 import { Button, Card, Flex } from "antd";
-import React, { useState } from "react";
+import { CardSelect } from "components/card-select";
+import dayjs from "dayjs";
+import { useAtom } from "jotai";
+import React from "react";
 import { IoAddCircleOutline } from "react-icons/io5";
 import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
-import dayjs from "dayjs";
-import { CardSelect } from "components/card-select";
-import { useAtom } from "jotai";
 import { reportForm } from "./store";
 
 const ReportDetail: React.FC = () => {
