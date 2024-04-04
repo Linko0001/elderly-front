@@ -1,18 +1,5 @@
 import { Base } from "types";
 
-export interface MerchantService extends Base {
-  merchant_id?: number;
-  name: string;
-  logo?: string;
-  categories: string[];
-  banners?: string[];
-  photos?: string[];
-  menus?: string[];
-  description?: string;
-  description_mn?: string;
-  total_rating?: number;
-}
-
 export enum GenderType {
   male = "male",
   female = "female",

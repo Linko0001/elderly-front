@@ -1,20 +1,23 @@
-import { Tag } from 'antd';
-import { AccreditationStatus } from 'config';
-import dayjs from 'dayjs';
-import * as FileSaver from 'file-saver';
-import _ from 'lodash';
-import * as XLSX from 'xlsx';
-import { WorkBook, utils, write } from 'xlsx';
+import dayjs from "dayjs";
+import * as FileSaver from "file-saver";
+import _ from "lodash";
+import * as XLSX from "xlsx";
+import { WorkBook, utils, write } from "xlsx";
 
-const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-const EXCEL_EXTENSION = '.xlsx';
+const EXCEL_TYPE =
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
+const EXCEL_EXTENSION = ".xlsx";
 
 export const formatAPIDate = (date?: any): string => {
-  if (date) return dayjs(date).format('YYYY-MM-DDTHH:mm:ssZ');
-  return '';
+  if (date) return dayjs(date).format("YYYY-MM-DDTHH:mm:ssZ");
+  return "";
 };
 
-export const exportAsExcelFile = (headers: { [x: string]: string }, json: any[], excelFileName: string): void => {
+export const exportAsExcelFile = (
+  headers: { [x: string]: string },
+  json: any[],
+  excelFileName: string
+): void => {
   const convertedJson = json.map((obj) => {
     const res: any = {};
     const keys = Object.keys(headers);
@@ -28,24 +31,31 @@ export const exportAsExcelFile = (headers: { [x: string]: string }, json: any[],
   const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(convertedJson);
   const workbook: XLSX.WorkBook = {
     Sheets: { data: worksheet },
-    SheetNames: ['data'],
+    SheetNames: ["data"],
   };
   const excelBuffer: any = XLSX.write(workbook, {
-    bookType: 'xlsx',
-    type: 'array',
+    bookType: "xlsx",
+    type: "array",
   });
   const data: Blob = new Blob([excelBuffer], { type: EXCEL_TYPE });
-  FileSaver.saveAs(data, `${excelFileName} (${formatAPIDate(new Date())})${EXCEL_EXTENSION}`);
+  FileSaver.saveAs(
+    data,
+    `${excelFileName} (${formatAPIDate(new Date())})${EXCEL_EXTENSION}`
+  );
 };
 
-export const exportFromTable = async (filename: string[], tableWrapper?: HTMLElement, window?: Window): Promise<boolean> => {
+export const exportFromTable = async (
+  filename: string[],
+  tableWrapper?: HTMLElement,
+  window?: Window
+): Promise<boolean> => {
   return new Promise(async (resolve, reject) => {
     if (!tableWrapper) {
       resolve(false);
       return;
     }
 
-    let table = tableWrapper.querySelector('table') as HTMLTableElement;
+    let table = tableWrapper.querySelector("table") as HTMLTableElement;
     let keys: string[] = [];
     let rowArray = Array.from(table?.rows || []);
     Array.from(rowArray[0]?.cells).forEach((cell) => {
@@ -71,39 +81,52 @@ export const exportFromTable = async (filename: string[], tableWrapper?: HTMLEle
   });
 };
 
-type ExportType<T> = (dataSource?: T[], label?: string[], cols?: { idx: number; code: string }[]) => Promise<void>;
+type ExportType<T> = (
+  dataSource?: T[],
+  label?: string[],
+  cols?: { idx: number; code: string }[]
+) => Promise<void>;
 
 const getName = (obj?: any) => {
-  if ('name' in obj) {
-    return obj['name'];
+  if ("name" in obj) {
+    return obj["name"];
   }
-  if ('first_name' in obj && 'last_name' in obj) {
-    return obj['first_name'] + ' ' + obj['last_name'];
+  if ("first_name" in obj && "last_name" in obj) {
+    return obj["first_name"] + " " + obj["last_name"];
   }
 };
 
-export const exportXLSX: ExportType<any> = (dataSource = [], label = ['party'], cols = []) =>
+export const exportXLSX: ExportType<any> = (
+  dataSource = [],
+  label = ["party"],
+  cols = []
+) =>
   new Promise((resolve, reject) => {
     let realData = [];
     for (let obj of dataSource) {
       let one = {};
       Object.entries(obj).forEach(([key, value]) => {
-        if (value && typeof value === 'string' && value.includes('₮')) {
-          value = parseFloat(value.split('₮')[0].replace(/,/g, ''));
+        if (value && typeof value === "string" && value.includes("₮")) {
+          value = parseFloat(value.split("₮")[0].replace(/,/g, ""));
         }
-        if (value && typeof value === 'string' && value.includes('Preview')) {
+        if (value && typeof value === "string" && value.includes("Preview")) {
           value = value.substring(8);
         }
-        if (key.search('_path') !== -1 || key.search('_id') !== -1 || key.search('_uid') !== -1 || key === 'id') {
+        if (
+          key.search("_path") !== -1 ||
+          key.search("_id") !== -1 ||
+          key.search("_uid") !== -1 ||
+          key === "id"
+        ) {
           return;
         }
-        if (typeof value !== 'object') {
+        if (typeof value !== "object") {
           one = {
             ...one,
             [key]: value,
           };
         } else {
-          if (value && typeof value === 'object') {
+          if (value && typeof value === "object") {
             one = {
               ...one,
               [`${key}_name`]: getName(value),
@@ -116,7 +139,11 @@ export const exportXLSX: ExportType<any> = (dataSource = [], label = ['party'], 
     dataSource = realData;
     try {
       const source = [];
-      source.push([label.join('-') + ' | Exported Date: ' + dayjs().format('YYYY-MM-DD HH:mm')]);
+      source.push([
+        label.join("-") +
+          " | Exported Date: " +
+          dayjs().format("YYYY-MM-DD HH:mm"),
+      ]);
       const headers = Object.keys(dataSource[0]);
       source.push(headers);
       const datasourceRaw = dataSource.map((e) => Object.values(e));
@@ -125,23 +152,30 @@ export const exportXLSX: ExportType<any> = (dataSource = [], label = ['party'], 
 
       const wb = {
         Sheets: { data: ws },
-        SheetNames: ['data'],
+        SheetNames: ["data"],
       };
-      if (typeof cols === 'object' && cols.length > 0) {
+      if (typeof cols === "object" && cols.length > 0) {
         cols.length > 0 && addFormula(wb, dataSource, cols);
       }
-      const excelBuffer = write(wb, { bookType: 'xlsx', type: 'array' });
+      const excelBuffer = write(wb, { bookType: "xlsx", type: "array" });
       const data = new Blob([excelBuffer], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8',
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
       });
-      FileSaver.saveAs(data, `${`${label[0]}-${dayjs().format('YYYY-MM-DD')}`}.xlsx`);
+      FileSaver.saveAs(
+        data,
+        `${`${label[0]}-${dayjs().format("YYYY-MM-DD")}`}.xlsx`
+      );
       resolve();
     } catch (error) {
       reject(error);
     }
   });
 
-const addFormula = (wb: WorkBook, dataSource: any[], cols: { idx: number; code: string }[]) => {
+const addFormula = (
+  wb: WorkBook,
+  dataSource: any[],
+  cols: { idx: number; code: string }[]
+) => {
   const firstSheetName = wb.SheetNames[0];
   const sheet = wb.Sheets[firstSheetName];
   cols.forEach((e) => {
@@ -149,9 +183,13 @@ const addFormula = (wb: WorkBook, dataSource: any[], cols: { idx: number; code: 
     const cell = sheet[cellRef];
     if (!cell) {
       // add new cell
-      utils.sheet_add_aoa(sheet, [[{ t: 'n', f: `SUM(${e.code}2:${e.code}${dataSource.length + 1})` }]], {
-        origin: cellRef,
-      });
+      utils.sheet_add_aoa(
+        sheet,
+        [[{ t: "n", f: `SUM(${e.code}2:${e.code}${dataSource.length + 1})` }]],
+        {
+          origin: cellRef,
+        }
+      );
     }
   });
 };

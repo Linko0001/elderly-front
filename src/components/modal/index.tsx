@@ -9,7 +9,6 @@ import { Button, Typography, notification } from "antd";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdAddCircleOutline } from "react-icons/io";
-import { IoAddCircleOutline } from "react-icons/io5";
 
 type Props = ModalFormProps & {
   onRequest?: (body?: any) => Promise<any>;

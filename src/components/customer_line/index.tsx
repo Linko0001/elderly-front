@@ -1,6 +1,5 @@
 import { Avatar } from "antd";
 import React from "react";
-import { RenderProductStatus } from "..";
 import { PropsLatestCarest } from "components/render/status";
 
 interface CustomerLineProps {

@@ -1,7 +1,5 @@
-import { Avatar, Card, Tabs } from "antd";
-import dayjs from "dayjs";
+import { Card, Tabs } from "antd";
 import React from "react";
-import { WorkerList } from "service/workers/type";
 
 const RightDetail: React.FC<any> = ({ data, items }) => {
   return (

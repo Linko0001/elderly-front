@@ -15,3 +15,10 @@ export interface AntdFile {
   url: any;
   originFileObj?: File;
 }
+
+export enum LatestCarestType {
+  inprogress = "inprogress",
+  cancelled = "cancelled",
+  ended = "ended",
+  notStarted = "not_started",
+}

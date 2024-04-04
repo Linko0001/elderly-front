@@ -1,12 +1,8 @@
 import dayjs from "dayjs";
 import React from "react";
-import { MerchantServiceSchedule } from "service/merchantService/type";
 import { capitalizate } from "utils/index";
 
-type Props = {
-  hours?: MerchantServiceSchedule[];
-};
-export const RenderServiceSchedule = ({ hours }: Props) => {
+export const RenderServiceSchedule = ({ hours }: any) => {
   return (
     <div>
       {hours?.map((el, index) => (
