@@ -5,7 +5,6 @@ import ProForm, {
 } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
-import dayjs from "dayjs";
 import moment from "moment";
 
 const ResponsibilityType = () => {

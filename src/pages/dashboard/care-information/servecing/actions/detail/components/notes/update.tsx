@@ -4,19 +4,16 @@ import {
   ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
-import { IModalForm } from "components/modal";
-import dayjs from "dayjs";
-import { useEffect, useRef } from "react";
-import { ActionComponentProps } from "types";
-import { WorkerList } from "service/workers/type";
-import workers from "service/workers";
+import { useRequest } from "ahooks";
+import { notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
+import { IModalForm } from "components/modal";
+import moment from "moment";
+import { useEffect, useRef } from "react";
+import careInformation from "service/care-information";
 import { NoteListType } from "service/care-information/types";
 import file from "service/file";
-import careInformation from "service/care-information";
-import { UploadFile, notification } from "antd";
-import moment from "moment";
-import { useRequest } from "ahooks";
+import { ActionComponentProps, AntdFile } from "types";
 
 export const UpdateService = ({
   onCancel,
@@ -33,10 +30,23 @@ export const UpdateService = ({
         date: detail?.date ?? undefined,
         description: detail?.description ?? undefined,
         care_center_elderly_note_files:
-          detail?.care_center_elderly_note_files?.map((el) => ({
-            url: el?.physical_path,
-            name: el?.original_name,
-          })),
+          detail?.care_center_elderly_note_files?.reduce<AntdFile[]>(
+            (acc, record) => {
+              acc.push({
+                uid: record?.id.toString(),
+                name: record?.original_name,
+                fileName: record?.original_name,
+                status: "done",
+                url: `${import.meta.env.VITE_FILE_GET_URL}${
+                  record.physical_path
+                }`,
+                response: "done",
+                size: record.file_size,
+              });
+              return acc;
+            },
+            []
+          ),
       });
     }
   }, [open]);
@@ -49,18 +59,39 @@ export const UpdateService = ({
       }),
   });
 
+  const newFileUploads = async (files: any[]) => {
+    const oldFileIDs: number[] = [];
+
+    files.map((file) => {
+      if (!file?.uid.includes("rc-upload")) {
+        oldFileIDs.push(parseInt(file.uid));
+      }
+    });
+
+    const ids = await uploadMulti
+      .runAsync({
+        names: files?.reduce<string[]>((acc, record) => {
+          if (record?.uid.includes("rc-upload")) {
+            acc.push(record.fileName || "");
+            return acc;
+          }
+          return acc;
+        }, []),
+        files: files?.reduce<string[]>((acc, record) => {
+          if (record?.uid.includes("rc-upload")) {
+            acc.push(record);
+            return acc;
+          }
+          return acc;
+        }, []),
+      })
+      .then((el: any) => el.map((el: any) => el.id));
+
+    return oldFileIDs.concat(ids);
+  };
+
   const noteUpdateRequest = useRequest(careInformation.updateNoteList, {
     manual: true,
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      });
-    },
-    onError: (err) => {
-      notification.error({
-        message: err.message,
-      });
-    },
   });
 
   return (
@@ -76,25 +107,13 @@ export const UpdateService = ({
       title="Эрүүл мэндийн түүх засах"
       onRequest={async (values) => {
         if (!!values) {
-          if (
-            values.care_center_elderly_note_files &&
-            values.care_center_elderly_note_files.length > 0
-          ) {
-            values.care_center_elderly_note_files = await uploadMulti
-              .runAsync({
-                names: values.care_center_elderly_note_files?.map(
-                  (el: UploadFile) => el?.name
-                ),
-                files: values.care_center_elderly_note_files,
-              })
-              .then((el: any) => el.map((el: any) => el.id));
-          }
+          values.care_center_elderly_note_files = await newFileUploads(
+            values.care_center_elderly_note_files
+          );
           if (
             await noteUpdateRequest.runAsync(
               {
                 ...values,
-                care_center_elderly_note_files:
-                  values.care_center_elderly_note_files,
                 date: moment(values.date).toDate(),
                 elderly_id: detail?.elderly_id,
               },
@@ -108,6 +127,12 @@ export const UpdateService = ({
       onSuccess={onFinish}
     >
       <SectionContainer>
+        <ProFormText
+          name={"name"}
+          label="Нэр"
+          placeholder={"Нэр оруулна уу "}
+          rules={[{ required: true }]}
+        />
         <ProFormDatePicker
           fieldProps={{
             disabledDate: (current) => {

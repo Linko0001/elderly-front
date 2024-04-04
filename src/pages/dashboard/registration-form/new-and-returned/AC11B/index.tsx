@@ -3,18 +3,17 @@ import { useRequest } from "ahooks";
 import { Button, Spin, notification } from "antd";
 import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
-import React, { useEffect, useRef, useState } from "react";
-import register_form from "service/registration-form";
-import BuildingsFacilities from "./buildings-facilities";
-import Maintenance from "./is-maintenance";
-import dayjs from "dayjs";
 import waitCircle from "assets/icons/wait-circle.svg";
+import moment from "moment";
+import { useEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
-import { AC11B } from "service/registration-form/types";
-import moment from "moment";
+import register_form from "service/registration-form";
+import { AC11BTYPE } from "service/registration-form/types";
+import BuildingsFacilities from "./buildings-facilities";
+import Maintenance from "./is-maintenance";
 
-const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
+const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
 
@@ -58,7 +57,7 @@ const AC11B: React.FC<any> = ({ setCurrentAdd }) => {
             },
           }}
           formRef={formRef}
-          onFinish={async (value: AC11B) => {
+          onFinish={async (value: AC11BTYPE) => {
             createAC11B.runAsync({
               ...value,
               buildings: value?.buildings.map((el) => ({

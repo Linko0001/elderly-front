@@ -2,9 +2,7 @@ import { ProFormDigit, ProFormRadio } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { SectionField } from "components/index";
 import { useState } from "react";
-
 import { FORM_ITEM_RULE } from "config";
-
 import {
   FilterDisablityFromRoomButton,
   FilterDisablityFromRoomLine,

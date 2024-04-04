@@ -113,7 +113,7 @@ export const UploadButton = ({
                   </div>
                 </div>
                 <div className="flex flex-row gap-1">
-                  <Link to={file.fileToUrl(fileOne.name)} target="_blank">
+                  <Link to={fileOne?.url || ""} target="_blank">
                     <Button
                       icon={<EyeOutlined rev={undefined} />}
                       type="default"

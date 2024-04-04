@@ -1,6 +1,5 @@
 import ProForm, { ProFormDigit } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
-
 import { FORM_ITEM_RULE } from "config";
 import { moneyFormat } from "utils/index";
 

@@ -12,7 +12,6 @@ import finishCircle from "assets/icons/finish-circle.svg";
 import waitCircle from "assets/icons/wait-circle.svg";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
-import { AC12TYPE } from "service/registration-form/types";
 
 const AC12: React.FC<any> = ({ setOnSendRequest }) => {
   const formRef = useRef<ProFormInstance>();

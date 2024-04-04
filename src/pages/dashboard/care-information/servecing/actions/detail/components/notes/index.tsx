@@ -43,7 +43,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
 
   return (
     <div className="mt-5">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center mb-4">
         <p className="text-lg font-bold">Тэмдэглэл</p>
         <CreateButton
           size="large"

@@ -1,32 +1,9 @@
-import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
-import { useRequest } from "ahooks";
-import { Button, Col, Row, Spin, notification } from "antd";
-import React, { useEffect, useRef, useState } from "react";
-import register_form from "service/registration-form";
-import Expense from "./expense";
-import Income from "./income";
-import MovingProperty from "./moving-property";
-import RealState from "./real-state";
-import checkSvg from "assets/icons/check1.svg";
-import finishCircle from "assets/icons/finish-circle.svg";
-import waitCircle from "assets/icons/wait-circle.svg";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import { IoIosSave } from "react-icons/io";
-import { AC12TYPE } from "service/registration-form/types";
-import CustomCard from "components/custom-card";
 import { PageLoading } from "@ant-design/pro-layout";
-import dayjs from "dayjs";
-import {
-  HOT_WATERSUPPLY_TYPE,
-  PROPERTY_TYPE,
-  RESPONSIBILITY_TYPE,
-} from "config";
-import {
-  ownershipFormButtons,
-  propertyFormButtons,
-  roomNumberButtons,
-  sourceWaterButtons,
-} from "../../new-and-returned/AC11B/buildings-facilities";
+import { useRequest } from "ahooks";
+import { Col, Row, notification } from "antd";
+import CustomCard from "components/custom-card";
+import React, { useEffect } from "react";
+import register_form from "service/registration-form";
 
 const SentAC12: React.FC = () => {
   const getAC12 = useRequest(register_form.getdocumentAC12, {

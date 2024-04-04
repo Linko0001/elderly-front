@@ -5,16 +5,16 @@ import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
 import waitCircle from "assets/icons/wait-circle.svg";
 import dayjs from "dayjs";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
 import register_form from "service/registration-form";
-import { AC11A } from "service/registration-form/types";
+import { AC11ATYPE } from "service/registration-form/types";
 import AddressOfEnterprise from "./address-enterprise";
 import ContactPerson from "./contact-person";
 import ResponsibilityType from "./responsibility-type";
 
-const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
+const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
   const formRef = useRef<ProFormInstance>();
   const [current, setCurrent] = useState(0);
 
@@ -58,7 +58,7 @@ const AC11A: React.FC<any> = ({ setCurrentAdd, setOnSendRequest }) => {
             },
           }}
           formRef={formRef}
-          onFinish={async (value) => {
+          onFinish={async (value: AC11ATYPE) => {
             createAC11A.runAsync({
               ...value,
               start_date: dayjs(value?.start_date).toDate(),

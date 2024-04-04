@@ -30,7 +30,6 @@ export const UpdateService = ({
         date: detail?.date ?? undefined,
         description: detail?.description,
         order_files: detail?.order_files?.reduce<AntdFile[]>((acc, record) => {
-          console.log(record, "sdarec");
           acc.push({
             uid: record?.id.toString(),
             name: record?.original_name,

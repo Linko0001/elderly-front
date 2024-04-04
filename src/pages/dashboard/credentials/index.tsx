@@ -4,7 +4,7 @@ import { useRequest } from "ahooks";
 import { Button, Typography, notification } from "antd";
 import { AccreditationStatus } from "config";
 import dayjs from "dayjs";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import accreditation from "service/accreditation";
 import { Accreditation } from "service/accreditation/types";
