@@ -15,6 +15,9 @@ const StatusRender = ({ status, navigate, month }: Props) => {
   const isDisabled = month < currentMonth;
   let retVal = <img src={None} alt="None" />;
   switch (status) {
+    // case REPORT_STATUS.NOT_SENT:
+    //   retVal = <img src={Correct} alt="Correct" />;
+    //   break;
     case REPORT_STATUS.NOTIME_SUBMIT:
       retVal = <img src={None} alt="none" />;
       break;

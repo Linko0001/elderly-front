@@ -16,6 +16,7 @@ import { atomFinanceToDonationMoneyForm } from "utils/store";
 import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
+import { Profile } from "components/profile";
 
 const MoneyPage = () => {
   const [search, setSearch] = useState<string>("");
@@ -190,20 +191,7 @@ const MoneyPage = () => {
             dataIndex: "date",
             title: "Бүртгэсэн ажилтан",
             align: "left",
-            render: (_, record) => (
-              <div className="flex gap-2 items-center">
-                <Avatar
-                  shape="circle"
-                  size={25}
-                  src={file.fileToUrl(
-                    record?.created_employee?.profile?.physical_path || "AS"
-                  )}
-                />
-                <span className="text-sm text-[#475467] font-normal">
-                  {record?.created_employee?.first_name || "-"}
-                </span>
-              </div>
-            ),
+            render: (_, record) => <Profile user={record.created_employee} />,
           },
           {
             dataIndex: "updated_at",

@@ -77,8 +77,8 @@ export interface Base {
   updated_at: Date;
   created_user_id?: number;
   updated_user_id?: number;
-  created_user?: CreatedEmployee;
-  updated_user?: CreatedEmployee;
+  created_employee?: CreatedEmployee;
+  updated_employee?: CreatedEmployee;
 }
 
 export interface DeleteConfirm {

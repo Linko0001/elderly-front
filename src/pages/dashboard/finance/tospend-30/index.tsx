@@ -16,6 +16,7 @@ import { moneyFormat } from "utils/index";
 import { atomFinanceToSpend30Form } from "utils/store";
 import { CreateService } from "./actions/create";
 import { UpdateService } from "./actions/update";
+import { Profile } from "components/profile";
 
 // 30 % зарцуулалт хуудас
 const Spend30 = () => {
@@ -201,20 +202,7 @@ const Spend30 = () => {
               dataIndex: "description",
               title: "Бүртгэсэн ажилтан",
               align: "left",
-              render: (_, record) => (
-                <div className="flex gap-2 items-center">
-                  <Avatar
-                    shape="circle"
-                    size={25}
-                    src={file.fileToUrl(
-                      record?.created_employee?.profile?.physical_path || "AS"
-                    )}
-                  />
-                  <span className="text-sm text-[#475467] font-normal">
-                    {record?.created_employee?.first_name || "-"}
-                  </span>
-                </div>
-              ),
+              render: (_, record) => <Profile user={record.created_employee} />,
             },
             {
               dataIndex: "updated_at",

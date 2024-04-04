@@ -84,7 +84,7 @@ const HalfYear: React.FC = () => {
             align: "center",
             renderText: (value: any, record: ReportHalfYearInterface) => (
               <StatusRender
-                month={i + 1}
+                month={4}
                 status={value}
                 navigate={() =>
                   navigate(`/dashboard/report/${record.report_id}`, {

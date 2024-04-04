@@ -1,3 +1,4 @@
+import { CareCenterListInterface } from "service/dashboard/types";
 import { FileInterface } from "service/file/types";
 import { Base } from "types";
 
@@ -20,6 +21,7 @@ export interface FilterReportButton {
 }
 
 export enum REPORT_STATUS {
+  NOT_SENT = 0, // Мэдээ илгээгээгүй
   NOTIME_SUBMIT = 1, // Мэдээ оруулах хугацаа болоогүй
   AVAILABLE = 2, // Мэдээ оруулах хугацаа болсон
   LATE_SENT = 3, // Хоцорч оруулсан
@@ -84,4 +86,45 @@ export interface ReportHalfYearBaseInterface extends Base {
 export interface ReportMonthInterface {
   name: string;
   status: number;
+}
+
+// ReportPlan struct {
+//   Base
+//   IsDifficult           bool         gorm:"is_difficult" json:"is_difficult"                                  //
+//   Code                  string       gorm:"column:code" json:"code"                                           //
+//   CreatedUserID         uint         gorm:"column:created_user_id" json:"created_user_id,omitempty"           //
+//   CreatedUser           *User        gorm:"foreignKey:CreatedUserID" json:"created_user,omitempty"            //
+//   ModifiedUserID        *uint        gorm:"column:modified_user_id" json:"modified_user_id,omitempty"         //
+//   ModifiedUser          *User        gorm:"foreignKey:ModifiedUserID" json:"modified_user,omitempty"          //
+//   Name                  string       gorm:"column:name" json:"name"                                           //
+//   PlanType              uint         gorm:"column:plan_type" json:"plan_type"                                 // Гүйцэтгэл, Төлөвлөгөө, Мэдээ
+//   Frequency             uint         gorm:"column:frequency" json:"frequency"                                 // 1-monthly, 2-halfYear
+//   MonthlyDay            *uint        gorm:"column:monthly_day" json:"monthly_day"                             //
+//   HalfYearMonthStart    *uint        gorm:"column:half_year_month_start" json:"half_year_month_start"         //
+//   HalfYearMonthStartDay *uint        gorm:"column:half_year_month_start_day" json:"half_year_month_start_day" //
+//   HalfYearMonthEnd      *uint        gorm:"column:half_year_month_end" json:"half_year_month_end"             //
+//   HalfYearMonthEndDay   *uint        gorm:"column:half_year_month_end_day" json:"half_year_month_end_day"     //
+//   PropertyType          uint         gorm:"column:property_type" json:"property_type"                         // Өмчийн хэлбэр
+//   Description           string       gorm:"column:description" json:"description"                             //
+//   CareCenters           []CareCenter gorm:"many2many:report_plan_care_centers" json:"care_centers"            //
+//   DocumentID            uint         gorm:"column:document_id" json:"document_id"                             // Зураг
+//   Document              *File        gorm:"foreignKey:DocumentID" json:"document"                             //
+// }
+
+export interface ReportPlanInterface extends Base {
+  is_difficult: boolean;
+  code: string;
+  name: string;
+  plan_type: REPORT_PLAN_TYPE;
+  frequency: number;
+  monthly_day: number;
+  half_year_month_start: number;
+  half_year_month_start_day: number;
+  half_year_month_end: number;
+  half_year_month_end_day: number;
+  property_type: number;
+  description: string;
+  care_centers?: CareCenterListInterface[];
+  document_id: number;
+  document?: FileInterface;
 }
