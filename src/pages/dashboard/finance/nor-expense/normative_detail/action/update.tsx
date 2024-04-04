@@ -107,7 +107,6 @@ export const UpdateService = ({
 
   const newFileUploads = async (files: any[]) => {
     const oldFileIDs: number[] = [];
-
     files.map((file) => {
       if (!file?.uid.includes("rc-upload")) {
         oldFileIDs.push(parseInt(file.uid));
@@ -135,13 +134,14 @@ export const UpdateService = ({
 
     return oldFileIDs.concat(ids);
   };
+
   return (
     <IModalForm
       open={open}
       title="Засах"
       formRef={formRef}
       cancelText={"Буцах"}
-      width={1000}
+      width={800}
       okText={"Засах"}
       modalProps={{
         onCancel,
@@ -159,7 +159,7 @@ export const UpdateService = ({
             await UpdateDetailNor.runAsync(
               {
                 ...values,
-                date: moment(values.date).toDate(),
+                // date: moment(values.date).toDate(),
               },
               detail?.id
             )

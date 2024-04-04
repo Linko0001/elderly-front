@@ -1,5 +1,4 @@
 import {
-  ProFormDatePicker,
   ProFormDigit,
   ProFormSelect,
   ProFormTextArea,
@@ -7,16 +6,21 @@ import {
 import { Col, Row } from "antd";
 import { UploadButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
-import moment from "moment";
 import { useState } from "react";
 import { NormativeTypeArrayOptions } from "service/finance/type";
 import { moneyFormat } from "utils/index";
 
-export const Info = ({ formRef, amountProps, disabledOne }: any) => {
+export const Info = ({ amountProps, disabledOne }: any) => {
   const [amount, setAmount] = useState(amountProps || 0);
 
   return (
     <>
+      <div className="custom-ant-card-padding-remove py-3 pl-6 bg-[#FFFCF5] rounded-lg flex items-center justify-start border-solid border border-yellow-500 mb-4">
+        <span className="text-sm font-semibold text-center flex items-center justify-center text-[#B54708]">
+          20 саяаас дээш үнийн дүнтэй зарлагад заавал дээрх баримтуудыг
+          хавсаргана уу.
+        </span>
+      </div>
       {/* <ProFormDatePicker
         fieldProps={{
           disabledDate: (current) => {

@@ -1,8 +1,7 @@
-import { AiOutlineMinusCircle } from "react-icons/ai";
+import addSvg from "assets/icons/add_button.svg";
+import minusSvg from "assets/icons/minus-circle.svg";
 import dayjs from "dayjs"; // Import dayjs library
-import { ArrowLeftOutlined } from "@ant-design/icons";
 import { moneyFormat } from "utils/index";
-
 interface CustomRendererProps {
   record: {
     months?: {
@@ -11,27 +10,26 @@ interface CustomRendererProps {
     }[];
   };
   monthNumber: number;
+  setAddDetail?: (record: any) => void;
 }
 
 export const CustomRenderer: React.FC<CustomRendererProps> = ({
   record,
   monthNumber,
+  setAddDetail,
 }): any => {
-  // Check if record has months and if the month at index 10 is not the current month
   const isNotCurrentMonth =
     record?.months &&
     parseInt(record.months[monthNumber].name) !== dayjs().month() + 1;
 
-  // Check if the amount for the month at index 10 is 0
   const isAmountZero =
     record?.months && record?.months[monthNumber].amount === 0;
 
   if (isNotCurrentMonth) {
-    // If it's not the current month, render accordingly
     return isAmountZero ? (
-      <AiOutlineMinusCircle
-        color="gray"
-        size={22}
+      <img
+        src={minusSvg}
+        alt="minus"
         className="flex items-center justify-center"
       />
     ) : (
@@ -39,7 +37,12 @@ export const CustomRenderer: React.FC<CustomRendererProps> = ({
     );
   } else {
     return isAmountZero ? (
-      <ArrowLeftOutlined rev={undefined} />
+      <img
+        src={addSvg}
+        alt="add"
+        className="flex items-center justify-center"
+        onClick={() => setAddDetail && setAddDetail(record && record)}
+      />
     ) : (
       moneyFormat(record?.months && record.months[monthNumber].amount) + "₮"
     );

@@ -198,7 +198,7 @@ export const NormativeTypeArrayOptions = Object.freeze([
     value: NormativeTypeEnum.drug,
   },
   {
-    label: "Хоол хүнс",
+    label: "Хоол, хүнс",
     value: NormativeTypeEnum.food,
   },
   {

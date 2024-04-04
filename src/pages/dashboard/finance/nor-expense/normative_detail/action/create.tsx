@@ -3,13 +3,12 @@ import { useRequest } from "ahooks";
 import { notification } from "antd";
 import { UploadFile } from "antd/lib";
 import { IModalForm } from "components/modal";
-import moment from "moment";
 import { useRef } from "react";
 import file from "service/file";
 import finance from "service/finance";
+import { NormativeDetailList } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
-import { NormativeDetailList } from "service/finance/type";
 
 export const CreateService = ({
   ...rest
@@ -84,7 +83,7 @@ export const CreateService = ({
           if (
             await CreateDetailNor.runAsync({
               ...values,
-              date: moment(values.date).toDate(),
+              // date: moment(values.date).toDate(),
               order_files: values.order_files,
               contract_files: values.contract_files,
               meeting_note_files: values.meeting_note_files,

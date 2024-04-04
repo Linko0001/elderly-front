@@ -1,4 +1,3 @@
-import { ArrowLeftOutlined } from "@ant-design/icons";
 import ProForm, {
   ProFormDatePicker,
   ProFormInstance,
@@ -10,8 +9,7 @@ import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
 import moment from "moment";
-import { useEffect, useRef, useState } from "react";
-import { AiOutlineMinusCircle } from "react-icons/ai";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { IoSettingsOutline } from "react-icons/io5";
 import finance from "service/finance";
 import { NormativeBudgesTypeList } from "service/finance/type";
@@ -19,11 +17,10 @@ import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
 import { atomFinanceNormativeInfo } from "utils/store";
 import { AddBudget } from "./action/add_budge";
+import { CreateDetailNormative } from "./action/create_detail";
 import { UpdateBudget } from "./action/update_budge";
-import NormativeExpenseDetail from "./normative_detail";
-import { FaCommentsDollar } from "react-icons/fa";
-import dayjs from "dayjs";
 import { CustomRenderer } from "./component/custom_column";
+import NormativeExpenseDetail from "./normative_detail";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpense = () => {
@@ -32,6 +29,8 @@ const NormativeExpense = () => {
   const [addBudget, setAddBudget] = useState<boolean>();
   const [updateBudget, setUpdateBudget] = useState<any>();
   const [formInfo, setFormInfo] = useAtom(atomFinanceNormativeInfo);
+  const [addDetail, setAddDetail] = useState<NormativeBudgesTypeList>();
+  const [refresh, setRefresh] = useState<boolean>(false);
 
   const list = useRequest(finance.listNorBudget, {
     manual: true,
@@ -40,16 +39,11 @@ const NormativeExpense = () => {
         message: err.message,
       }),
   });
-
   const info = useRequest(finance.normative_info, {
     manual: true,
-    // onError: (err) =>
-    //   notification.error({
-    //     message: err.message,
-    //   }),
   });
 
-  const run = () => {
+  const run = useCallback(() => {
     list.run({
       ...formInfo,
       query: search,
@@ -57,15 +51,14 @@ const NormativeExpense = () => {
     info.run({
       ...formInfo,
     });
-  };
+  }, [formInfo]);
 
   useEffect(() => {
     run();
-  }, [formInfo]);
+  }, [run, formInfo]);
 
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
-  console.log(dayjs().month() + 1, "sd");
   return (
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
@@ -226,7 +219,11 @@ const NormativeExpense = () => {
               title: "4 сар",
               align: "left",
               render: (value, record) => (
-                <CustomRenderer record={record} monthNumber={3} />
+                <CustomRenderer
+                  record={record}
+                  monthNumber={3}
+                  setAddDetail={setAddDetail}
+                />
               ),
             },
             {
@@ -308,7 +305,11 @@ const NormativeExpense = () => {
         />
       </Card>
 
-      <NormativeExpenseDetail />
+      <NormativeExpenseDetail
+        refresh={refresh}
+        setRefresh={setRefresh}
+        parentRun={run}
+      />
 
       <AddBudget
         data={addBudget}
@@ -325,6 +326,19 @@ const NormativeExpense = () => {
           onFinish={async () => {
             run();
             setUpdateBudget(undefined);
+          }}
+        />
+      ) : (
+        ""
+      )}
+      {addDetail ? (
+        <CreateDetailNormative
+          data={addDetail}
+          onCancel={() => setAddDetail(undefined)}
+          onFinish={async () => {
+            run();
+            setRefresh(!refresh);
+            setAddDetail(undefined);
           }}
         />
       ) : (
