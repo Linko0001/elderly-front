@@ -9,7 +9,7 @@ import Form30Page from "./toform-30";
 import Spend30 from "./tospend-30";
 
 const TransictionsPage = () => {
-  const [tab, setTab] = useState<any>(FilterFinanceLine.norExpense);
+  const [tab, setTab] = useState<any>(FilterFinanceLine.toForm30);
 
   const Incomebuttons: FilterFinanceButton[] = [
     {
