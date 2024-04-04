@@ -54,10 +54,10 @@ const TransictionsPage = () => {
         initialValue={FilterFinanceLine.toForm30}
       />
 
-      {/* <IfCondition
+      <IfCondition
         condition={tab === FilterFinanceLine.toForm30}
         whenTrue={<Form30Page />}
-      /> */}
+      />
       <IfCondition
         condition={tab === FilterFinanceLine.toSpend30}
         whenTrue={<Spend30 />}

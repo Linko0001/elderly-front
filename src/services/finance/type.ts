@@ -183,6 +183,7 @@ export interface InfoType {
   year_budget: number;
   expense: number;
   id: number;
+  update_at: string;
 }
 
 export enum NormativeTypeEnum {
@@ -197,7 +198,7 @@ export const NormativeTypeArrayOptions = Object.freeze([
     value: NormativeTypeEnum.drug,
   },
   {
-    label: "Хоол хүнс",
+    label: "Хоол, хүнс",
     value: NormativeTypeEnum.food,
   },
   {
@@ -244,6 +245,7 @@ export interface NormativeDetailList {
   month: number;
   date: string;
   normative_type_id: number;
+  normative_type: number;
   amount: number;
   description: string;
   order_files: CareCenterElderlyNoteFile[];

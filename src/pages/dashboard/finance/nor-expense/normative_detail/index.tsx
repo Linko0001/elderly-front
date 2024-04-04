@@ -20,7 +20,15 @@ import { CreateService } from "./action/create";
 import { UpdateService } from "./action/update";
 
 // Норматив зарцуулалт хуудас
-const NormativeExpenseDetail = () => {
+const NormativeExpenseDetail = ({
+  refresh,
+  setRefresh,
+  parentRun,
+}: {
+  refresh: boolean;
+  parentRun: () => void;
+  setRefresh?: (record: any) => void;
+}) => {
   const [search, setSearch] = useState<string>("");
   const [create, setCreate] = useState<boolean>(false);
   const [form, setForm] = useAtom(atomFinanceNormativeInfo);
@@ -42,7 +50,7 @@ const NormativeExpenseDetail = () => {
 
   useEffect(() => {
     run();
-  }, [form]);
+  }, [form, refresh]);
 
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
@@ -80,7 +88,10 @@ const NormativeExpenseDetail = () => {
         total={list.data?.total}
         loading={list.loading}
         dataSource={list?.data?.items ?? []}
-        refresh={(values) => list.run({ ...form, ...values })}
+        refresh={(values) => {
+          list.run({ ...form, ...values });
+          parentRun();
+        }}
         form={form}
         setForm={setForm}
         CreateComponent={CreateService}
@@ -145,7 +156,7 @@ const NormativeExpenseDetail = () => {
           {
             dataIndex: "order_files",
             title: "Тушаал",
-            align: "left",
+            align: "center",
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
@@ -170,7 +181,7 @@ const NormativeExpenseDetail = () => {
           {
             dataIndex: "contract_files",
             title: "Гэрээ",
-            align: "left",
+            align: "center",
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
@@ -195,7 +206,7 @@ const NormativeExpenseDetail = () => {
           {
             dataIndex: "meeting_note_files",
             title: "Хурлын тэмдэглэл",
-            align: "left",
+            align: "center",
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
@@ -220,7 +231,7 @@ const NormativeExpenseDetail = () => {
           {
             dataIndex: "advice_files",
             title: "Зөвлөмж",
-            align: "left",
+            align: "center",
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>

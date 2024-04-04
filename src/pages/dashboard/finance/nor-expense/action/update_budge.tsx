@@ -93,7 +93,7 @@ export const UpdateBudget = ({
       {getNorBudge.loading ? (
         <PageLoading />
       ) : (
-        <Info actionRef={actionRef} formRef={formRef} />
+        <Info actionRef={actionRef} formRef={formRef} disabledOne={true} />
       )}
     </IModalForm>
   );

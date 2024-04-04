@@ -1,5 +1,8 @@
 import { CheckOutlined, UserOutlined } from "@ant-design/icons";
-import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
+import ProForm, {
+  ProFormDatePicker,
+  ProFormInstance,
+} from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
 import { Avatar, Button, Card, Tag, notification } from "antd";
 import None from "assets/icons/report/none.svg";
@@ -9,7 +12,7 @@ import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
 import moment from "moment";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoAddCircleOutline } from "react-icons/io5";
 import file from "service/file";
 import payment from "service/payment";
@@ -20,6 +23,7 @@ import { CreateService } from "../actions/create";
 import { DetailService } from "../actions/detail";
 
 const Form30Page = () => {
+  const formRef = useRef<ProFormInstance>();
   const [form, setForm] = useAtom(atomTransictionAllForm);
   const [create, setCreate] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
@@ -47,9 +51,9 @@ const Form30Page = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="my-1 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <ProForm submitter={false} className="flex gap-6">
-          <ProFormDatePicker.Year
+      <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
+        <ProForm submitter={false} className="flex gap-6" formRef={formRef}>
+          <ProFormDatePicker.Month
             name="month"
             placeholder={"Жил сарыг сонгоно уу"}
             fieldProps={{
@@ -57,7 +61,15 @@ const Form30Page = () => {
               disabledDate: (current) => {
                 return current && current > moment().endOf("day");
               },
+              onChange: (e: any) => {
+                setForm({
+                  ...form,
+                  // month: e.format("MM"),
+                  // year: parseInt(e.format("YYYY")),
+                });
+              },
             }}
+            initialValue={moment().toDate()}
           />
           <p className="text-gray-500 text-base font-medium mt-2">
             Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
@@ -70,15 +82,6 @@ const Form30Page = () => {
             <span className="text-gray-900">36'3000'00</span>
           </p>
         </ProForm>
-        <Button
-          className="flex items-center font-medium gap-1 mr-4"
-          icon={<IoAddCircleOutline size={20} />}
-          type="primary"
-          size="large"
-          onClick={() => setCreate(true)}
-        >
-          Зарцуулалт бүртгэх
-        </Button>
       </div>
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
@@ -132,12 +135,14 @@ const Form30Page = () => {
               align: "center",
               width: 40,
               render: (_, record) => {
-                return record?.care_center_elderly?.elderly?.profile?.physical_path ? (
+                return record?.care_center_elderly?.elderly?.profile
+                  ?.physical_path ? (
                   <Avatar
                     shape="circle"
                     size={25}
                     src={file.fileToUrl(
-                      record?.care_center_elderly?.elderly?.profile?.physical_path || "AS"
+                      record?.care_center_elderly?.elderly?.profile
+                        ?.physical_path || "AS"
                     )}
                   />
                 ) : (
@@ -174,9 +179,7 @@ const Form30Page = () => {
             {
               dataIndex: ["elderly", "rd"],
               title: "Төрөл",
-              render: (value) => (
-                <Tag>Тэтгэмж</Tag>
-              ),
+              render: (value) => <Tag>Тэтгэмж</Tag>,
             },
             {
               dataIndex: ["elderly", "age"],
@@ -184,7 +187,11 @@ const Form30Page = () => {
               align: "center",
               width: 65,
               render: () => (
-                <CheckOutlined color="red" style={{ color: "#027A48" }} rev={undefined} />
+                <CheckOutlined
+                  color="red"
+                  style={{ color: "#027A48" }}
+                  rev={undefined}
+                />
               ),
             },
             {
@@ -193,7 +200,11 @@ const Form30Page = () => {
               width: 65,
               align: "center",
               render: (_, record) => (
-                <CheckOutlined color="red" style={{ color: "#027A48" }} rev={undefined} />
+                <CheckOutlined
+                  color="red"
+                  style={{ color: "#027A48" }}
+                  rev={undefined}
+                />
               ),
             },
             {
@@ -202,7 +213,11 @@ const Form30Page = () => {
               align: "center",
               width: 65,
               render: (value) => (
-                <CheckOutlined color="red" style={{ color: "#027A48" }} rev={undefined} />
+                <CheckOutlined
+                  color="red"
+                  style={{ color: "#027A48" }}
+                  rev={undefined}
+                />
               ),
             },
             {
@@ -210,82 +225,63 @@ const Form30Page = () => {
               title: "4 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={Add} alt="none" />
-              ),
+              render: (value) => <img src={Add} alt="none" />,
             },
             {
               dataIndex: "unique_number",
               title: "5 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "received_employees",
               title: "6 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "created_at",
               title: "7 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "created_at",
               title: "8 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "created_at",
               title: "9 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "created_at",
               title: "10 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "created_at",
               title: "11 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
+              render: (value) => <img src={None} alt="none" />,
             },
             {
               dataIndex: "created_at",
               title: "12 сар",
               align: "center",
               width: 65,
-              render: (value) => (
-                <img src={None} alt="none" />
-              ),
-
+              render: (value) => <img src={None} alt="none" />,
             },
           ]}
         />

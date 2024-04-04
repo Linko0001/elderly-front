@@ -1,5 +1,3 @@
-import NotificationComponent from "layout/dashboard/notifcation";
-import { BsChevronRight } from "react-icons/bs";
 import { RiHome6Line } from "react-icons/ri";
 import { useLocation, useNavigate } from "react-router-dom";
 

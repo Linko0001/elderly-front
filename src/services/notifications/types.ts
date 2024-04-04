@@ -1,6 +1,3 @@
-import { Sorter } from "service/customers/types";
-import { Merchant } from "service/merchant/type";
-import { MerchantService } from "service/merchantService/type";
 import { Base } from "service/type";
 export enum NotificationType {
   customer = "customer",
@@ -21,11 +18,11 @@ export interface NotificationsModel extends Base {
   planned_date: string;
   reached_count: number;
   reach_count: number;
-  service: MerchantService;
+  service: any;
   service_id: number;
   title: string;
   merchant_id: number;
-  merchant: Merchant;
+  merchant: any;
   images: string[];
   is_registered: boolean;
   sales_min?: number;
@@ -69,7 +66,7 @@ export interface NotificationListInput {
   page?: number;
   planned_date?: string[];
   service_id?: number;
-  sorter?: Sorter;
+  sorter?: any;
   title?: string;
   updated_at?: string[];
 }

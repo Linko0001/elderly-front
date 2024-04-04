@@ -1,7 +1,6 @@
 import { decryptWithAES, encryptWithAES } from "utils/parse";
 import http from "..";
 import { LoginData, LoginResponse, Admin } from "./type";
-import { authService } from "service/firebase";
 const tokenKey = "app.token";
 const userKey = "app.user";
 namespace auth {

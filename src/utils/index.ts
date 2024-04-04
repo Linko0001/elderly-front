@@ -108,41 +108,6 @@ export const moneyFormat: (
   return format;
 };
 
-export const formatMoney = (
-  amount: any,
-  decimalCount = 2,
-  decimal = ".",
-  thousands = ",",
-  hasSymbol = true,
-  symbol = "₮"
-) => {
-  decimalCount = Math.abs(decimalCount);
-  const negativeSign = amount < 0 ? "-" : "";
-
-  const i = parseInt(
-    (amount = Math.abs(Number(amount) || 0).toFixed(decimalCount)),
-    10
-  ).toString();
-  const j = i.length > 3 ? i.length % 3 : 0;
-
-  let result = `${
-    negativeSign +
-    (j ? i.substr(0, j) + thousands : "") +
-    i.substr(j).replace(/(\d{3})(?=\d)/g, `$1${thousands}`) +
-    (decimalCount
-      ? decimal +
-        Math.abs(amount - parseInt(i, 10))
-          .toFixed(decimalCount)
-          .slice(2)
-      : "")
-  }`;
-
-  if (hasSymbol) {
-    result += ` ${symbol}`;
-  }
-
-  return result;
-};
 export const generateUniqueID = () => new Date().getTime().toString();
 
 export const convertFileToUploadFile = (path?: string): any[] | undefined =>
