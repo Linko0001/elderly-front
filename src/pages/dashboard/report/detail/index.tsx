@@ -9,6 +9,7 @@ import { ReportOtherList } from "./other/list";
 import { ExpenseList } from "./expense";
 import { ReportDetailHeader } from "./header";
 import { NormativeExpenseList } from "./normative-expense";
+import { UnitedList } from "./united";
 
 const ReportDetailtPage = () => {
   const [form, setForm] = useAtom(reportDetailForm);
@@ -42,6 +43,10 @@ const ReportDetailtPage = () => {
       <IfCondition
         condition={form?.code === REPORT_CODE.EXPENSE}
         whenTrue={<ExpenseList />}
+      />
+      <IfCondition
+        condition={form?.code === REPORT_CODE.UNITED}
+        whenTrue={<UnitedList />}
       />
       <IfCondition condition={!form?.code} whenTrue={<ReportOtherList />} />
     </div>

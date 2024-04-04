@@ -5,11 +5,18 @@ import { useState } from "react";
 import { Create } from "./create";
 import { reportDetailForm } from "../store";
 import { useAtom } from "jotai";
+import { ActionComponentProps } from "types";
 
 type Props = {
   refresh?: () => void;
+  create?: React.FC<ActionComponentProps<any>>;
+  createText?: string;
 };
-export const ReportDetailEmpty = ({ refresh }: Props) => {
+export const ReportDetailEmpty = ({
+  refresh,
+  create: CreateComponent,
+  createText = "Файл үүсгэх",
+}: Props) => {
   const [create, setCreate] = useState(false);
   const [form] = useAtom(reportDetailForm);
   return (
@@ -20,20 +27,22 @@ export const ReportDetailEmpty = ({ refresh }: Props) => {
           Хоосон байна
         </div>
         <Button type="primary" size="large" onClick={() => setCreate(true)}>
-          <FileExcelFilled rev={undefined} /> Файл үүсгэх
+          <FileExcelFilled rev={undefined} /> {createText}
         </Button>
       </div>
 
       {/* Modals */}
-      <Create
-        open={create}
-        onCancel={() => setCreate(false)}
-        onFinish={() => {
-          refresh?.();
-          setCreate(false);
-        }}
-        detail={form.reportParent}
-      />
+      {CreateComponent && (
+        <CreateComponent
+          open={create}
+          onCancel={() => setCreate(false)}
+          onFinish={() => {
+            refresh?.();
+            setCreate(false);
+          }}
+          detail={form.reportParent}
+        />
+      )}
     </>
   );
 };

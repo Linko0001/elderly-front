@@ -34,6 +34,7 @@ export enum REPORT_CODE {
   EXPENSE = "expense",
   NORMATIVE_EXPENSE = "normative_expense",
   DONATION = "donation",
+  UNITED = "united_report",
 }
 
 export interface ReportMonthlyInterface {
