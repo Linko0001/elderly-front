@@ -55,10 +55,8 @@ export const ReportDetailHeader = () => {
           gap={16}
           className=" justify-between w-full 2xl:justify-normal 2xl:w-fit"
         >
-          <div className="flex items-center gap-2 ">
-            <span className="text-[#344054] text-base  font-medium">
-              Төлөв :{" "}
-            </span>{" "}
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-[#344054]   font-medium">Төлөв : </span>{" "}
             <span className="text-base   text-[#F79009] font-medium">
               <RenderReportStatus status={form.reportMonth?.status} />
             </span>
@@ -105,15 +103,15 @@ export const ReportDetailHeader = () => {
           onChange={(value) => setForm({ ...form, period: value })}
           value={form.period}
         />
-        <div className="text-base">
+        <div className="text-sm">
           <span className="text-gray-500">Мэдээллийн төрөл: </span>
           <PlanTypeRender report={form.reportParent} />
         </div>
-        <div className="text-base">
+        <div className="text-sm">
           <span className="text-gray-500">Давтамж: </span>
           <span className=" font-medium text-gray-900 ">Тайлан</span>
         </div>
-        <div className="text-base">
+        <div className="text-sm">
           <span className="text-gray-500">Мэдээлэл оруулах хугацаа: </span>
           <span className=" font-medium text-gray-900 ">
             {dayjs().format("YYYY/MM/DD")}

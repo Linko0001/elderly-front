@@ -35,7 +35,7 @@ export const RenderReportStatus = ({ status }: Props) => {
       break;
   }
   return (
-    <div style={{ color }} className="text-base font-semibold">
+    <div style={{ color }} className="text-sm font-semibold">
       {text}
     </div>
   );
