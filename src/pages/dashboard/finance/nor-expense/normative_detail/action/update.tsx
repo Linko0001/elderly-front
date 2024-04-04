@@ -29,6 +29,7 @@ export const UpdateService = ({
         amount: detail?.amount ?? undefined,
         date: detail?.date ?? undefined,
         description: detail?.description,
+        normative_type_id: detail?.normative_type,
         order_files: detail?.order_files?.reduce<AntdFile[]>((acc, record) => {
           acc.push({
             uid: record?.id.toString(),
@@ -169,7 +170,7 @@ export const UpdateService = ({
       }}
       onSuccess={onFinish}
     >
-      <Info amountProps={detail?.amount} />
+      <Info amountProps={detail?.amount} disabledOne={true} />
     </IModalForm>
   );
 };

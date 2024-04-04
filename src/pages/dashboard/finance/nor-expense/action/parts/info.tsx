@@ -77,7 +77,6 @@ export const Info = ({ actionRef, formRef }: any) => {
                       "Нормын хувцас, зөөлөн эдлэл"
                     }
                     key={1}
-                    disabled
                   />
                 </Col>
                 <Col span={10}>

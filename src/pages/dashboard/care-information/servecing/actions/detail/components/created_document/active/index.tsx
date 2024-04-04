@@ -15,7 +15,7 @@ type DocumentsType = {
 };
 
 const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
-  const [viewModal, setViewModal] = useState<boolean>(false);
+  const [viewModal, setViewModal] = useState<number>();
   const list = useRequest(careInformation.getDPList, {
     manual: true,
     onError: (err) =>
@@ -86,7 +86,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                           type="primary"
                           size="small"
                           className="flex justify-center items-center gap-2 py-4"
-                          onClick={() => setViewModal(true)}
+                          onClick={() => setViewModal(data?.id)}
                         >
                           <img src={PlusMessage} alt="plus" /> 3
                         </Button>
@@ -99,13 +99,15 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
           );
         })}
       </div>
-      <AddDPDescriptionModal
-        data={viewModal}
-        onCancel={() => setViewModal(false)}
-        onFinish={async () => {
-          setViewModal(false);
-        }}
-      />
+      {viewModal && (
+        <AddDPDescriptionModal
+          data={viewModal}
+          onCancel={() => setViewModal(undefined)}
+          onFinish={async () => {
+            setViewModal(undefined);
+          }}
+        />
+      )}
     </div>
   );
 };

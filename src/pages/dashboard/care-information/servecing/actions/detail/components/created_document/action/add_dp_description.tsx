@@ -27,7 +27,7 @@ interface SelectOption {
 
 type PropsCancel = ModalFormProps & {
   onCancel: () => void;
-  data?: boolean;
+  data?: number;
   onFinish?: () => void;
 };
 
@@ -39,7 +39,7 @@ export const AddDPDescriptionModal = ({
 }: PropsCancel) => {
   const formRef = useRef<ProFormInstance>();
 
-  const addDevRequest = useRequest(careInformation.createDP, {
+  const onSubmit = useRequest(careInformation.createDPDetail, {
     manual: true,
     onSuccess: () => {
       onFinish && onFinish();
@@ -52,13 +52,23 @@ export const AddDPDescriptionModal = ({
     },
   });
 
-  const DPlist = useRequest(careInformation.getDPList, {
+  const dpDetailList = useRequest(careInformation.getDPDetailList, {
     manual: true,
     onError: (err) =>
       notification.error({
         message: err.message,
       }),
   });
+
+  const run = () => {
+    dpDetailList.run(data ?? 0);
+  };
+
+  useEffect(() => {
+    run();
+  }, []);
+
+  console.log("dpDetailList", dpDetailList.data);
 
   return (
     <ModalForm
@@ -149,6 +159,14 @@ export const AddDPDescriptionModal = ({
                   </>
                 );
               },
+            }}
+            onFinish={async (values) => {
+              if (!!values) {
+                onSubmit.runAsync({
+                  ...values,
+                  dp_id: data,
+                });
+              }
             }}
           >
             <ProFormTextArea

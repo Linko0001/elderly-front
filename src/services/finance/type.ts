@@ -245,6 +245,7 @@ export interface NormativeDetailList {
   month: number;
   date: string;
   normative_type_id: number;
+  normative_type: number;
   amount: number;
   description: string;
   order_files: CareCenterElderlyNoteFile[];

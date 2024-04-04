@@ -21,6 +21,9 @@ import { atomFinanceNormativeInfo } from "utils/store";
 import { AddBudget } from "./action/add_budge";
 import { UpdateBudget } from "./action/update_budge";
 import NormativeExpenseDetail from "./normative_detail";
+import { FaCommentsDollar } from "react-icons/fa";
+import dayjs from "dayjs";
+import { CustomRenderer } from "./component/custom_column";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpense = () => {
@@ -62,6 +65,7 @@ const NormativeExpense = () => {
 
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
+  console.log(dayjs().month() + 1, "sd");
   return (
     <div className="flex flex-col gap-4">
       <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg">
@@ -197,232 +201,97 @@ const NormativeExpense = () => {
               dataIndex: ["elderly", "age"],
               title: "1 сар",
               width: 100,
-              render: (value, record) =>
-                record?.months && record?.months.length > 0 ? (
-                  record?.months[0].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[0].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={1} />
+              ),
             },
             {
               dataIndex: ["elderly", "gender"],
               title: "2 сар",
               align: "left",
               render: (value, record) => (
-                <div className="flex items-center justify-start">
-                  {record?.months && record?.months.length > 1 ? (
-                    record?.months[1].amount === 0 ? (
-                      <AiOutlineMinusCircle
-                        color="gray"
-                        size={22}
-                        className="flex items-center justify-center"
-                      />
-                    ) : (
-                      moneyFormat(record.months[1].amount) + "₮"
-                    )
-                  ) : (
-                    <ArrowLeftOutlined rev={undefined} />
-                  )}
-                </div>
+                <CustomRenderer record={record} monthNumber={1} />
               ),
             },
             {
               dataIndex: ["elderly", "education"],
               title: "3 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 2 ? (
-                  record?.months[2].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[2].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={2} />
+              ),
             },
             {
               dataIndex: "movement_type",
               title: "4 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 3 ? (
-                  record?.months[3].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[3].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={3} />
+              ),
             },
             {
               dataIndex: "unique_number",
               title: "5 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 4 ? (
-                  record?.months[4].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[4].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={4} />
+              ),
             },
             {
               dataIndex: "unique_number",
               title: "6 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 5 ? (
-                  record?.months[5].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[5].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={5} />
+              ),
             },
             {
               dataIndex: "create",
               title: "7 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 6 ? (
-                  record?.months[6].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[6].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={6} />
+              ),
             },
             {
               dataIndex: "sa",
               title: "8 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 7 ? (
-                  record?.months[7].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[7].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={7} />
+              ),
             },
             {
               dataIndex: "s",
               title: "9 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 8 ? (
-                  record?.months[8].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[8].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={8} />
+              ),
             },
             {
               dataIndex: "as",
               title: "10 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 9 ? (
-                  record?.months[9].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[9].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={9} />
+              ),
             },
             {
               dataIndex: "as",
               title: "11 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 10 ? (
-                  record?.months[10].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[10].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={10} />
+              ),
             },
             {
               dataIndex: "as",
               title: "12 сар",
               align: "left",
-              render: (value, record) =>
-                record?.months && record?.months.length > 11 ? (
-                  record?.months[11].amount === 0 ? (
-                    <AiOutlineMinusCircle
-                      color="gray"
-                      size={22}
-                      className="flex items-center justify-center"
-                    />
-                  ) : (
-                    moneyFormat(record.months[11].amount) + "₮"
-                  )
-                ) : (
-                  <ArrowLeftOutlined rev={undefined} />
-                ),
+              render: (value, record) => (
+                <CustomRenderer record={record} monthNumber={11} />
+              ),
             },
             {
               dataIndex: "remaining",

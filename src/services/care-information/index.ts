@@ -65,6 +65,8 @@ namespace careInformation {
       hasAuth: true,
       body,
     });
+
+  // elderly develepor plan
   export const getDPList = (id: number) =>
     http.get<ElderlyDPlist[]>(
       `/carecenter/elderly_developer_plan/group/${id}`,
@@ -72,8 +74,17 @@ namespace careInformation {
         hasAuth: true,
       }
     );
+  export const getDPDetailList = (id: number) =>
+    http.get<any>(`/carecenter/elderly_developer_plan/${id}`, {
+      hasAuth: true,
+    });
   export const createDP = (body: any) =>
     http.post(`/carecenter/elderly_developer_plan`, {
+      hasAuth: true,
+      body,
+    });
+  export const createDPDetail = (body: any) =>
+    http.post(`/carecenter/elderly_developer_plan/dtl`, {
       hasAuth: true,
       body,
     });

@@ -12,22 +12,32 @@ import { useState } from "react";
 import { NormativeTypeArrayOptions } from "service/finance/type";
 import { moneyFormat } from "utils/index";
 
-export const Info = ({ formRef, amountProps }: any) => {
+export const Info = ({ formRef, amountProps, disabledOne }: any) => {
   const [amount, setAmount] = useState(amountProps || 0);
 
   return (
     <>
-      <ProFormDatePicker
+      {/* <ProFormDatePicker
         fieldProps={{
           disabledDate: (current) => {
-            return current && current > moment().endOf("day");
+            // Get the last day of the last month
+            const lastDayOfLastMonth = moment()
+              .subtract(1, "month")
+              .endOf("month");
+
+            // Disable months that are before the current month or after the last month
+            return (
+              current &&
+              (current.isBefore(moment().startOf("month")) ||
+                current.isAfter(lastDayOfLastMonth))
+            );
           },
         }}
         name={"date"}
         rules={FORM_ITEM_RULE()}
         placeholder={"Огноо сонгох"}
         label={"Огноо"}
-      />
+      /> */}
       <ProFormSelect
         name={"normative_type_id"}
         label="Норматив зардлын төрөл"
@@ -36,6 +46,7 @@ export const Info = ({ formRef, amountProps }: any) => {
           showSearch: true,
           filterOption: false,
         }}
+        disabled={disabledOne}
         required
         placeholder="Сонгох"
         options={NormativeTypeArrayOptions.map((el) => ({ ...el }))}
