@@ -13,17 +13,7 @@ export const CreateService = ({ ...rest }: ActionComponentProps<Spent30>) => {
   const formRef = useRef<ProFormInstance>();
 
   const CreateSpend30 = useRequest(finance.CreateDonationSpend, {
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      });
-    },
     manual: true,
-    onError: (err) => {
-      notification.error({
-        message: err.message,
-      });
-    },
   });
 
   return (

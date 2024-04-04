@@ -15,17 +15,7 @@ export const CreateService = ({
   const formRef = useRef<ProFormInstance>();
 
   const CreateDonationMoney = useRequest(finance.CreateDonationMoney, {
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай",
-      });
-    },
     manual: true,
-    onError: (err) => {
-      notification.error({
-        message: err.message,
-      });
-    },
   });
 
   return (

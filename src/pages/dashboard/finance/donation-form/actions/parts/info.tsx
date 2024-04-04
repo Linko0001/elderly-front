@@ -162,7 +162,7 @@ export const Info = ({ donation_type, goods }: InfoProps) => {
             label={"Нэр оруулна уу"}
             rules={FORM_ITEM_RULE()}
           />
-          <div className="bg-gray-200 p-3 border-gray-500 rounded-lg border-solid border">
+          <div className="bg-[#F5F8F8] p-3 border-gray-300 rounded-lg border-solid border-2">
             <ProFormList
               name={"goods"}
               creatorButtonProps={{
