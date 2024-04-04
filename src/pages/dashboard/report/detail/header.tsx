@@ -67,7 +67,7 @@ export const ReportDetailHeader = () => {
             >
               <Button size="large" icon={<DownloadOutlined rev={undefined} />}>
                 <span className="text-[#344054] font-semibold text-sm">
-                  Маяг татах
+                  Маягт татах
                 </span>
               </Button>
             </a>
