@@ -211,6 +211,7 @@ export const Info = ({ donation_type, goods }: InfoProps) => {
                               setUnitAmount(e === null ? 0 : e);
                             },
                           }}
+                          convertValue={(value) => moneyFormat(value)}
                         />
                       </>
                       <DeleteButton
@@ -235,7 +236,10 @@ export const Info = ({ donation_type, goods }: InfoProps) => {
                 Одоогоор нийт :
                 {moneyFormat(
                   total === 0
-                    ? goods?.reduce((acc, el) => acc + el.total_amount, 0) || 0
+                    ? goods?.reduce(
+                        (acc, el) => acc + el.total_amount,
+                        0 || 0
+                      ) || 0
                     : total
                 ) + "₮"}
               </p>
