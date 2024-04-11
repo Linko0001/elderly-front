@@ -3,7 +3,7 @@ import ProForm, {
   ProFormInstance,
 } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Button, Card, notification } from "antd";
+import { Button, Card, Flex, Tag, notification } from "antd";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
@@ -176,7 +176,7 @@ const NormativeExpense = () => {
                   dataIndex: "name",
                   title: "Нэр",
                   align: "left",
-                  width: 200,
+                  width: 250,
                   render: (value) => (
                     <div className="flex gap-2">
                       <span className="text-sm text-[#475467] font-normal">
@@ -188,111 +188,159 @@ const NormativeExpense = () => {
                 {
                   dataIndex: "budget",
                   title: "Батлагдсан төсөв",
-                  width: 200,
+                  align: "center",
+                  width: 150,
                   render: (value) => (
-                    <span className="text-sm text-[#475467] font-normal flex text-center">
+                    <span className="text-sm text-[#475467] font-normal flex text-center justify-center">
                       {moneyFormat(value as number) + " ₮" || "-"}
                     </span>
+                  ),
+                },
+                {
+                  dataIndex: "s",
+                  title: "Зарцуулсан хувь",
+                  align: "center",
+                  width: 100,
+                  render: (value, record) => (
+                    <Flex align="center" justify="center">
+                      <Tag bordered={false}>{(100 - ((record.remaining * 100) / record.budget)).toFixed(3)}%</Tag>
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: ["elderly", "age"],
                   title: "1 сар",
                   width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={1} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={1} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: ["elderly", "gender"],
                   title: "2 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={1} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={1} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: ["elderly", "education"],
                   title: "3 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={2} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={2} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "movement_type",
                   title: "4 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer
-                      record={record}
-                      monthNumber={3}
-                      setAddDetail={setAddDetail}
-                    />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer
+                        record={record}
+                        monthNumber={3}
+                        setAddDetail={setAddDetail}
+                      />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "unique_number",
                   title: "5 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={4} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={4} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "unique_number",
                   title: "6 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={5} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={5} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "create",
                   title: "7 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={6} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={6} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "sa",
                   title: "8 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={7} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={7} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "s",
                   title: "9 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={8} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={8} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "as",
                   title: "10 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={9} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={9} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "as",
                   title: "11 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={10} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={10} />
+                    </Flex>
                   ),
                 },
                 {
                   dataIndex: "as",
                   title: "12 сар",
-                  align: "left",
+                  width: 100,
+                  align: "center",
                   render: (value, record) => (
-                    <CustomRenderer record={record} monthNumber={11} />
+                    <Flex align="center" justify="center">
+                      <CustomRenderer record={record} monthNumber={11} />
+                    </Flex>
                   ),
                 },
                 {
@@ -313,6 +361,7 @@ const NormativeExpense = () => {
           <NormativeExpenseDetail
             refresh={refresh}
             setRefresh={setRefresh}
+            normativeTypes={list.data || []}
             parentRun={run}
           />
 
