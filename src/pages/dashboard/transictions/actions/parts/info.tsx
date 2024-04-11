@@ -2,6 +2,7 @@ import { UserOutlined } from "@ant-design/icons";
 import ProForm, {
   ProFormDatePicker,
   ProFormDateTimePicker,
+  ProFormInstance,
   ProFormSelect,
   ProFormText,
   ProFormTextArea,
@@ -16,6 +17,7 @@ import moment from "moment";
 import { useEffect, useState } from "react";
 import Address from "service/address";
 import careInformation from "service/care-information";
+import charityOrganization from "service/charity-organization";
 import file from "service/file";
 import workers from "service/workers";
 
@@ -24,7 +26,11 @@ interface SelectOption {
   label: React.ReactNode;
 }
 
-export const Info = ({}) => {
+type InfoProps = {
+  formRef: React.MutableRefObject<ProFormInstance<any> | undefined>;
+};
+
+export const Info: React.FC<InfoProps> = ({ formRef }) => {
   const city = useRequest(Address.city, {
     manual: true,
   });
@@ -77,10 +83,18 @@ export const Info = ({}) => {
         message: err.message,
       }),
   });
+  const charityOrgList = useRequest(charityOrganization.list, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
 
   useEffect(() => {
     elderies.run({ current: 1, pageSize: 20, status: 6 }); // Идвэхтэй үйлчлүүлэгчийн жагсаалтийг авахдаа status ийг 6 болгож дуудна
     getWorkers.run({ current: 1, pageSize: 20 });
+    charityOrgList.run({ current: 1, pageSize: 20 });
     allCareCenters.run({});
   }, []);
 
@@ -689,31 +703,47 @@ export const Info = ({}) => {
                     <h1 className="text-[#1D2939] text-lg ">Буяны ажил</h1>
                     <Row gutter={[24, 24]}>
                       <Col span={12}>
-                        <ProFormText
-                          name={["charity_work", "company_name"]}
+                        <ProFormSelect
+                          name={["charity_work", "charity_work_id"]}
+                          onChange={(value: number) => {
+                            formRef?.current?.setFieldValue(
+                              ["charity_work", "phone_number"],
+                              charityOrgList?.data?.items?.find(
+                                (val) => val.id === value
+                              )?.phone_numbers
+                            );
+                          }}
                           label="Буяны ажил гүйцэтгэгч байгууллага"
+                          options={charityOrgList?.data?.items?.map((val) => {
+                            return {
+                              label: val?.company_name,
+                              value: val.id,
+                            };
+                          })}
                           placeholder="Байгууллагын нэр оуулна уу"
                         />
                       </Col>
                       <Col span={12}>
-                        <ProFormText
+                        <ProFormSelect
                           name={["charity_work", "phone_number"]}
+                          disabled
                           label="Холбоо барих утасны дугаар"
                           placeholder="99122121"
-                          rules={
-                            (FORM_ITEM_RULE(),
-                            [
-                              {
-                                pattern: /^[1-9]{1}[0-9]{7}$/g,
-                                message: "Энэ талбар утасны дугаар байх ёстой",
-                              },
-                            ])
-                          }
+
+                          fieldProps={{
+                            // mode: "multiple",
+                            // size: "small",
+                          }}
                         />
                       </Col>
                     </Row>
                     <ProFormTextArea
-                      name={["charity_work", "description"]}
+                      name={"description"}
+                      label="Тайлбар"
+                      placeholder="Тайлбар"
+                    />
+                    <ProFormTextArea
+                      name={["charity_work", "burial_address"]}
                       label="Оршуулсан байршил"
                       placeholder="Оршуулсан газрын байршил"
                     />

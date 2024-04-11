@@ -10,7 +10,7 @@ import List from "assets/icons/list.svg";
 import Requested from "assets/icons/requests.svg";
 import UserRight from "assets/icons/user-right-01.svg";
 import Workers from "assets/icons/users-01.svg";
-
+import Organization from "assets/icons/organization.svg";
 export interface GroupedMenuProps {
   icon: any;
   path: string;
@@ -109,6 +109,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
         icon: <img src={UserRight} />,
         name: "Шилжилт хөдөлгөөн",
         path: "/dashboard/transictions",
+      },
+      {
+        icon: <img src={Organization} />,
+        name: "Буяны байгууллага",
+        path: "/dashboard/charity-organization",
       },
       {
         icon: <img src={Requested} />,

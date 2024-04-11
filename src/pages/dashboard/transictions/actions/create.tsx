@@ -102,7 +102,7 @@ export const CreateService = ({
       onSuccess={rest.onFinish}
     >
       <div className="bg-white rounded my-3">
-        <Info />
+        <Info formRef={formRef} />
       </div>
     </IModalForm>
   );
