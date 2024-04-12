@@ -1,33 +1,50 @@
+import { useRequest } from "ahooks";
+import { Skeleton } from "antd";
 import { CustomDashboardCard } from "components/card";
-import { ProgressChart } from "components/progress-chart";
-import { CareCenterDetail } from "service/dashboard/types";
+import { IfCondition } from "components/condition";
+import { useAtom } from "jotai";
+import { useEffect } from "react";
+import { BarChart } from "./bar";
+import { dashboardStore } from "../../store";
+import Dashboard from "service/dashboard";
 
-type Props = {
-  data?: CareCenterDetail;
-  loading?: boolean;
-};
-export const Customer = ({ data, loading }: Props) => {
+export const Customer = () => {
+  const [store] = useAtom(dashboardStore);
+
+  const fetch = useRequest(Dashboard.getTotalCustomer, {
+    manual: true,
+  });
+
+  useEffect(() => {
+    fetch.run({ ...store });
+  }, [store]);
+
   return (
     <CustomDashboardCard
       title="Нийт үйлчлүүлэгч"
-      rightTop={<>Сул орны тоо</>}
-      className="bg-white flex flex-col justify-between"
+      subTitle="Сүүлийн 1 жил"
+      rightTop={
+        <div className="flex gap-2 items-end">
+          <div className=" text-2xl leading-none text-gray-900 font-medium">
+            173
+          </div>
+          <div>/</div>
+          <div className="text-base  text-scale-600 leading-none">185</div>
+        </div>
+      }
+      className="bg-white flex flex-col justify-between relative w-full"
       bodyClassName="flex  flex-col justify-end"
-      loading={loading}
     >
-      <ProgressChart
-        items={[
-          {
-            label: ``,
-            value: data?.care_center.eldely.current,
-          },
-          {
-            label: ``,
-            value:
-              (data?.care_center.eldely?.total || 0) -
-              (data?.care_center.eldely?.current || 0),
-          },
-        ]}
+      <IfCondition
+        condition={fetch.loading}
+        whenTrue={
+          <Skeleton
+            loading={true}
+            active
+            paragraph={{ rows: 10, width: "100%" }}
+          />
+        }
+        whenFalse={<BarChart data={fetch.data} />}
       />
     </CustomDashboardCard>
   );

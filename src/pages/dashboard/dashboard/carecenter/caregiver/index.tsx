@@ -41,32 +41,36 @@ export const CareGiver = ({ loading, data }: Props) => {
       title="Асруулагчдын насны ангилал"
       className="bg-white"
       rightTop={<EllipsisOutlined rev={undefined} />}
-      bodyClassName="grid xl:grid-cols-2 gap-6"
+      bodyClassName="space-y-10"
       loading={loading}
     >
-      <Flex gap={24} className=" justify-center xl:justify-normal">
+      <div>
         <Pie {...config} height={200} width={200} />
-        <div className="space-y-[10px]">
-          <div className="font-semibold text-base text-gray-900">Нас</div>
-          {data?.map((el, key) => {
-            const color = colors?.find((dt) => dt.type === el.age_range)?.color;
-            return (
-              <div key={key}>
-                {/* Indicator */}
-                <div className="flex items-center gap-2 ">
-                  <div
-                    className="w-2 h-2  rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
-                  <div className="text-scale-600 text-sm ml-2">
-                    {el.age_range}
+        <div className="flex justify-center">
+          <div className="space-y-[10px]">
+            <div className="font-semibold text-base text-gray-900">Нас</div>
+            {data?.map((el, key) => {
+              const color = colors?.find(
+                (dt) => dt.type === el.age_range
+              )?.color;
+              return (
+                <div key={key}>
+                  {/* Indicator */}
+                  <div className="flex items-center gap-2 ">
+                    <div
+                      className="w-2 h-2  rounded-full"
+                      style={{ backgroundColor: color }}
+                    />
+                    <div className="text-scale-600 text-sm ml-2">
+                      {el.age_range}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </Flex>
+      </div>
 
       <div className="space-y-[12px]">
         <div className="font-semibold text-base text-gray-900 text-center">

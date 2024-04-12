@@ -1,30 +1,22 @@
 import ProFormDatePickerYear from "@ant-design/pro-form/es/components/DatePicker/YearPicker";
 import { Flex } from "antd";
 import { CareGiver } from "./caregiver";
-import { Customer } from "./customer";
-import { Donation } from "./donation";
-import { ExpenseGraphic } from "./expense";
 
 import { CustomDashboardCard } from "components/card";
 import dayjs from "dayjs";
-import { CustomerList } from "./customer-list";
+import { useAtom } from "jotai";
+import { dashboardStore } from "../store";
+import { Customer } from "./customer";
 import Movement from "./movement";
 import { SpecialCustomer } from "./special-customer";
-import { ThirtyPercentGraphic } from "./thirty-percent-expense";
 
 type Props = {
   data?: any;
   loading?: boolean;
-  setFilter: (body?: any) => void;
-  filter: any;
 };
 
-export const CareCenterGraphic = ({
-  data,
-  loading,
-  setFilter,
-  filter,
-}: Props) => {
+export const CareCenterGraphic = ({ data, loading }: Props) => {
+  const [store, setStore] = useAtom(dashboardStore);
   return (
     <CustomDashboardCard
       title="Асрамжийн газрын график үзүүлэлт"
@@ -32,42 +24,42 @@ export const CareCenterGraphic = ({
         <Flex gap={24}>
           <ProFormDatePickerYear
             fieldProps={{
-              value: dayjs().set("year", filter.year),
+              value: dayjs().set("year", store.year),
               onChange: (value) => {
-                setFilter({ ...filter, year: dayjs(value).year() });
+                setStore({ ...store, year: dayjs(value).year() });
               },
             }}
           />
         </Flex>
       }
+      bodyClassName="space-y-6"
     >
-      <div className="grid 2xl:grid-cols-2  gap-6">
-        {/* Expense */}
-        <ExpenseGraphic data={data} loading={loading} />
+      <div className="gap-6 grid grid-cols-1 2xl:grid-cols-5">
         {/* Customer  & Age  & Donation */}
-        <div className="space-y-6">
-          <div className="grid  md:grid-cols-2 gap-6">
-            <Customer data={data} loading={loading} />
-            <Donation data={data} loading={loading} />
+        <div className=" col-span-1 2xl:col-span-3 ">
+          <Customer />
+        </div>
+
+        <div className=" col-span-2 h-full">
+          <div className="grid grid-cols-2 2xl:grid-cols-5 gap-6 h-full">
+            {/* Disability Special */}
+            <div className=" col-span-1 2xl:col-span-3">
+              <SpecialCustomer data={data?.care_center} loading={loading} />
+            </div>
+
+            {/* CareGiver */}
+            <div className="col-span-1 2xl:col-span-2">
+              <CareGiver
+                data={data?.care_center.eldely.age_and_gender}
+                loading={loading}
+              />
+            </div>
           </div>
-          <CareGiver
-            data={data?.care_center.eldely.age_and_gender}
-            loading={loading}
-          />
         </div>
       </div>
-
-      {/* Disability Special */}
-      <SpecialCustomer data={data?.care_center} loading={loading} />
 
       {/* Expense Graphic & Movement & Carecenter List */}
-      <div className="grid grid-cols-1 2xl:grid-cols-2 gap-6 mt-6">
-        <ThirtyPercentGraphic data={data} loading={loading} />
-        <div className=" flex flex-col justify-between gap-6">
-          <Movement data={data?.care_center.movements} />
-          <CustomerList data={data?.care_center.list} loading={loading} />
-        </div>
-      </div>
+      <Movement data={data?.care_center.movements} />
     </CustomDashboardCard>
   );
 };
