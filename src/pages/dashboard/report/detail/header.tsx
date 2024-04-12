@@ -21,8 +21,6 @@ export const ReportDetailHeader = () => {
   const [form, setForm] = useAtom(reportDetailForm);
   const getDocument = useRequest(report.getDocument, { manual: true });
 
-  console.log(form);
-
   useEffect(() => {
     if (form.reportParent?.report_id)
       getDocument.run(form.reportParent?.report_id || 0);
@@ -69,7 +67,7 @@ export const ReportDetailHeader = () => {
             >
               <Button size="large" icon={<DownloadOutlined rev={undefined} />}>
                 <span className="text-[#344054] font-semibold text-sm">
-                  Маяг татах
+                  Маягт татах
                 </span>
               </Button>
             </a>

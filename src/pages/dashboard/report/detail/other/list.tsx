@@ -20,8 +20,10 @@ export const ReportOtherList = () => {
   const [fileDetail, setFileDetail] = useState<FileInterface>();
 
   const getReport = useRequest(report.get, { manual: true });
+  const getDocument = useRequest(report.getDocument, { manual: true });
 
-  const getDocument = useRequest(report.getDocument);
+  console.log("getDocument", getDocument)
+
 
   useEffect(() => {
     if (form.reportParent) {
@@ -31,6 +33,7 @@ export const ReportOtherList = () => {
         year: form?.year,
         isFirst: form?.isFirst,
       });
+      getDocument.run(form.reportParent?.report_id)
     }
   }, [form.reportParent]);
 
@@ -118,11 +121,12 @@ export const ReportOtherList = () => {
       />
       {/* )} */}
 
-      <FileDetail
-        open={!!fileDetail}
-        detail={getDocument.data}
-        onCancel={() => setFileDetail(undefined)}
-      />
+      {getDocument.data &&
+        <FileDetail
+          open={!!fileDetail}
+          detail={getDocument.data}
+          onCancel={() => setFileDetail(undefined)}
+        />}
     </Card>
   );
 };

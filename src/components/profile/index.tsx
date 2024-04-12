@@ -1,4 +1,3 @@
-import { UserOutlined } from "@ant-design/icons";
 import { Avatar, Flex } from "antd";
 import { CreatedEmployee } from "service/care-information/types";
 import file from "service/file";
@@ -13,12 +12,12 @@ export const Profile = ({ user }: Props) => {
     <Flex align="center" gap={10}>
       <Avatar
         style={{ backgroundColor: "#87d068" }}
-        src={file.fileToUrl(user?.profile.physical_path || "")}
+        src={user?.profile.physical_path ? file.fileToUrl(user?.profile.physical_path || "") : "https://api.dicebear.com/7.x/miniavs/svg?seed=3"}
         size={"small"}
       />
       <Flex vertical className="text-xs">
         <span>
-          {firstLastNames(user?.last_name, user?.first_name) || "Нэр"}
+          {firstLastNames(user?.last_name, user?.first_name) || "Админ"}
         </span>
         <span>{user?.position}</span>
       </Flex>

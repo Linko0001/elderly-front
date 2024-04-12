@@ -6,7 +6,7 @@ import {
 import { GenderType } from "service/workers/type";
 export const deleteConfirm = "delete me";
 export const deleteConfirmReg = /^delete me$/g;
-export const FieldRequireMessage = "Заавал бөглөх шаардлагтай";
+export const FieldRequireMessage = "Заавал бөглөх шаардлагатай";
 
 export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [
   { message: FieldRequireMessage, required: true, ...value },

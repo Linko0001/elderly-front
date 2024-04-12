@@ -23,6 +23,9 @@ const CareInformation = lazy(
 const DeveloperPlanPage = lazy(() => import("pages/dashboard/developer-plan"));
 const DashboardPage = lazy(() => import("pages/dashboard/dashboard"));
 const ReportDetailpage = lazy(() => import("pages/dashboard/report/detail"));
+const CharityOrganizationPage = lazy(
+  () => import("pages/dashboard/charity-organization")
+);
 
 const dashboardRoutes: IRoute[] = [
   {
@@ -96,6 +99,11 @@ const dashboardRoutes: IRoute[] = [
     key: "developer-plan",
     path: "developer-plan",
     component: <DeveloperPlanPage />,
+  },
+  {
+    key: "charity-organization",
+    path: "charity-organization",
+    component: <CharityOrganizationPage />,
   },
 ];
 
