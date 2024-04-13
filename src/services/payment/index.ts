@@ -9,7 +9,7 @@ namespace payment {
       body,
     });
   export const list = (body: any) =>
-    http.post<PaginationResponse<PaymentInterface>>('/carecenter/payment/list', {
+    http.post<PaymentInterface>('/carecenter/payment/list', {
       hasAuth: true,
       body,
     });

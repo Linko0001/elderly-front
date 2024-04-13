@@ -1,14 +1,22 @@
+import { Elderly } from 'service/care-information/types';
 import { Base } from 'types';
 
 export interface PaymentInterface extends Base {
-  care_center_id: number;
-  care_center_elderly_id: number;
-  care_center_elderly: any;
-  year: number;
-  month: number;
+  register: number;
+  expense: number;
+  elderlies: PaymentElderly[];
+}
+
+export interface PaymentElderly {
+  elderly: Elderly;
+  total_paid: number;
+  payment_type: string;
+  months: Month[];
+}
+
+export interface Month {
+  id: number;
+  name: string;
   amount: number;
-  date: string;
-  delivered_type: number;
-  credentials: any;
-  created_employee_id: number;
+  status: number;
 }

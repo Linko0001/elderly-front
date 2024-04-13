@@ -12,7 +12,7 @@ import { useEffect, useRef } from "react";
 import careInformation from "service/care-information";
 import file from "service/file";
 import payment from "service/payment";
-import { PaymentInterface } from "service/payment/type";
+import { PaymentElderly } from "service/payment/type";
 import { ActionComponentProps } from "types";
 
 interface SelectOption {
@@ -23,7 +23,7 @@ interface SelectOption {
 
 export const CreateService = ({
   ...rest
-}: ActionComponentProps<PaymentInterface>) => {
+}: ActionComponentProps<PaymentElderly>) => {
   const formRef = useRef<ProFormInstance>();
   const uploadMulti = useRequest(file.uploads, {
     manual: true,

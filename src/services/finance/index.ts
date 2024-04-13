@@ -1,14 +1,13 @@
 import { PaginationResponse, SuccessResponse } from 'types';
 import http from '..';
 import {
-  CashDonationType,
+  DonationExpensePaginzation,
   DonationPaginzation,
   ExpensePaginzation,
   GetNormativeType,
   InfoType,
   NormativeBudgesTypeList,
-  NormativeDetailList,
-  Spent30,
+  NormativeDetailList
 } from './type';
 // import { TransictiontypeList } from "./types";
 
@@ -61,7 +60,7 @@ namespace finance {
 
   // Хандивийн зарцуулалт
   export const listDonationSpend = (body: any) =>
-    http.post<PaginationResponse<any>>(`/carecenter/dontation_expense/list`, {
+    http.post<DonationExpensePaginzation>(`/carecenter/dontation_expense/list`, {
       hasAuth: true,
       body,
     });

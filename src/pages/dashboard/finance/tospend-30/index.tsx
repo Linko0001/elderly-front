@@ -54,43 +54,41 @@ const Spend30 = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="my-3 custom-ant-card-padding-remove p-4 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <div className="flex gap-6">
-          <ProForm submitter={false} className="flex gap-6">
-            <CardSelect
-              label={"Он"}
-              onChange={(e) => setForm({ ...form, year: e })}
-              value={form.year}
-              options={Array.from({ length: dayjs().year() - 1999 }, (_, i) => ({
-                label: `${dayjs().year() - i}`,
-                value: dayjs().year() - i,
-              }))}
-            />
-            <CardSelect
-              label={"Сар"}
-              onChange={(e) => setForm({ ...form, month: e })}
-              value={form.month}
-              options={Array.from({ length: 12 }, (_, i) => ({
-                label: i + 1,
-                value: i + 1,
-              }))}
-            />
-            <p className="text-gray-500 text-base font-medium mt-2">
-              Бүрдүүлэлт: <span className="text-gray-900">{moneyFormat(list.data?.register)}</span>
-            </p>
-            <p className="text-gray-500 text-base font-medium mt-2">
-              Зарцуулалт: <span className="text-gray-900">{list.data?.expense ? moneyFormat(list.data?.expense) : 0}</span>
-            </p>
-            <p className="text-gray-500 text-base font-medium mt-2">
-              Сүүлд шинэчилсэн:
-              <span className="text-gray-900 ml-1">{dayjs(list.data?.updated_at).format("YYYY/MM/DD")}</span>
-            </p>
-            {/* <p className="text-gray-500 text-base font-medium mt-2">
+      <div className="custom-ant-card-padding-remove p-4 pl-6 bg-[#fff] rounded-lg flex justify-between">
+        <ProForm submitter={false} className="flex gap-6">
+          <CardSelect
+            label={"Он"}
+            onChange={(e) => setForm({ ...form, year: e })}
+            value={form.year}
+            options={Array.from({ length: dayjs().year() - 1999 }, (_, i) => ({
+              label: `${dayjs().year() - i}`,
+              value: dayjs().year() - i,
+            }))}
+          />
+          <CardSelect
+            label={"Сар"}
+            onChange={(e) => setForm({ ...form, month: e })}
+            value={form.month}
+            options={Array.from({ length: 12 }, (_, i) => ({
+              label: i + 1,
+              value: i + 1,
+            }))}
+          />
+          <p className="text-gray-500 text-base font-medium mt-2">
+            Бүрдүүлэлт: <span className="text-gray-900">{moneyFormat(list.data?.register)}</span>
+          </p>
+          <p className="text-gray-500 text-base font-medium mt-2">
+            Зарцуулалт: <span className="text-gray-900">{list.data?.expense ? moneyFormat(list.data?.expense) : 0}</span>
+          </p>
+          <p className="text-gray-500 text-base font-medium mt-2">
+            Сүүлд шинэчилсэн:
+            <span className="text-gray-900 ml-1">{dayjs(list.data?.updated_at).format("YYYY/MM/DD")}</span>
+          </p>
+          {/* <p className="text-gray-500 text-base font-medium mt-2">
               Мэдээ оруулах эцсийн огноо:
               <span className="text-gray-900">2023/02/08</span>
             </p> */}
-          </ProForm>
-        </div>
+        </ProForm>
       </div>
       <Card className="custom-ant-card-padding-remove">
         <div className="p-4 pb-0">
@@ -239,7 +237,7 @@ const Spend30 = () => {
           }}
         />
       </Card>
-    </div>
+    </div >
   );
 };
 

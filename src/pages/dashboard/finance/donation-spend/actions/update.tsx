@@ -2,7 +2,7 @@ import { ProFormInstance } from "@ant-design/pro-form";
 import { IModalForm } from "components/modal";
 import { useEffect, useRef } from "react";
 import finance from "service/finance";
-import { Spent30 } from "service/finance/type";
+import { DonationExpenseInterface } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
 
@@ -11,7 +11,7 @@ export const UpdateService = ({
   onFinish,
   open,
   detail,
-}: ActionComponentProps<Spent30>) => {
+}: ActionComponentProps<DonationExpenseInterface>) => {
   const formRef = useRef<ProFormInstance>();
 
   useEffect(() => {

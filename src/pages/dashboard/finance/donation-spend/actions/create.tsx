@@ -1,15 +1,14 @@
 import { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { notification } from "antd";
 import { IModalForm } from "components/modal";
 import moment from "moment";
 import { useRef } from "react";
 import finance from "service/finance";
-import { Spent30 } from "service/finance/type";
+import { DonationExpenseInterface } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
 
-export const CreateService = ({ ...rest }: ActionComponentProps<Spent30>) => {
+export const CreateService = ({ ...rest }: ActionComponentProps<DonationExpenseInterface>) => {
   const formRef = useRef<ProFormInstance>();
 
   const CreateSpend30 = useRequest(finance.CreateDonationSpend, {

@@ -1,38 +1,40 @@
-import { CheckOutlined, UserOutlined } from "@ant-design/icons";
 import ProForm, {
   ProFormDatePicker,
-  ProFormInstance,
+  ProFormInstance
 } from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Tag, notification } from "antd";
+import { Avatar, Card, Flex, Table, notification } from "antd";
 import Add from "assets/icons/report/add.svg";
+import Check from "assets/icons/report/check.svg";
 import None from "assets/icons/report/none.svg";
 import { ExportButton } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import { useAtom } from "jotai";
-import moment from "moment";
+import dayjs from "dayjs";
+import { atom, useAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import file from "service/file";
 import payment from "service/payment";
-import { PaymentInterface } from "service/payment/type";
+import { PaymentElderly } from "service/payment/type";
 import { exportFromTable } from "utils/export";
-import { atomTransictionAllForm } from "utils/store";
+import { firstLastNames, moneyFormat } from "utils/index";
 import { CreateService } from "../actions/create";
 import { DetailService } from "../actions/detail";
+import { FormInterface } from "../tospend-30";
+
+const paramForm = atom<FormInterface>({ year: dayjs().year(), month: dayjs().month() + 1 });
 
 const Form30Page = () => {
   const formRef = useRef<ProFormInstance>();
-  const [form, setForm] = useAtom(atomTransictionAllForm);
+  const [form, setForm] = useAtom(paramForm);
   const [create, setCreate] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
 
   const list = useRequest(payment.list, {
     manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
+    onError: (err) => notification.error({
+      message: err.message,
+    }),
   });
 
   const run = () => {
@@ -46,39 +48,50 @@ const Form30Page = () => {
     run();
   }, [form]);
 
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
+  const searchRun = useDebounceFn(list.run, { wait: 500 });
+
+  const returnStatusIcon = (status: number, year: number, month: number) => {
+    let retVal = null;
+    switch (status) {
+      case 0:
+        retVal = <img src={None} alt="none" />;
+        if (year === dayjs().year() && month === dayjs().month() + 1) {
+          retVal = <img src={Add} alt="none" />;
+        }
+        break;
+      case 1:
+        retVal = <img src={Check} alt="none" />;
+        break;
+    }
+    return <Flex align="center" justify="center">{retVal}</Flex>;
+  };
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <ProForm submitter={false} className="flex gap-6" formRef={formRef}>
-          <ProFormDatePicker.Month
-            name="month"
-            placeholder={"Жил сарыг сонгоно уу"}
+      <div className="custom-ant-card-padding-remove p-4 pl-6 bg-[#fff] rounded-lg flex justify-between">
+        <ProForm submitter={false} className="flex gap-6" formRef={formRef} layout="inline">
+          <ProFormDatePicker
+            placeholder={"Он"}
             fieldProps={{
-              size: "large",
-              disabledDate: (current) => {
-                return current && current > moment().endOf("day");
-              },
-              onChange: (e: any) => {
-                setForm({
-                  ...form,
-                  // month: e.format("MM"),
-                  // year: parseInt(e.format("YYYY")),
-                });
-              },
-            }}
-            initialValue={moment().toDate()}
-          />
+              picker: "year",
+              nextIcon: false,
+              prevIcon: false,
+              suffixIcon: false,
+              format: value => dayjs(value).format("YYYY"),
+              value: dayjs(new Date(form.year, 1, 1)),
+              onChange: (event) => {
+                setForm({ ...form, year: dayjs(event).year() });
+              }
+            }} />
           <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
+            Бүрдүүлэлт: <span className="text-gray-900">{moneyFormat(list?.data?.register, 'mnt')}</span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт: <span className="text-gray-900">36'3000'00</span>
+            Зарцуулалт: <span className="text-gray-900">{moneyFormat(list?.data?.expense, 'mnt')}</span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
             Мэдээ оруулсан огноо:
-            <span className="text-gray-900">36'3000'00</span>
+            <span className="text-gray-900">{dayjs(list?.data?.updated_at).format("YYYY/MM/DD")}</span>
           </p>
         </ProForm>
       </div>
@@ -95,30 +108,27 @@ const Form30Page = () => {
             refresh={() => list.run({ ...form })}
             setCreate={setCreate}
             addButtonName={"Нэмэх"}
-            toolbarItems={
-              <div className="flex">
-                <ExportButton
-                  onClick={() => {
-                    exportFromTable(
-                      [
-                        "Үйлчлүүлэгчдийн тэтгэвэр,тэтгэмжийн 30 хувийн бүрдүүлэлт",
-                      ],
-                      window.document.getElementById(
-                        "main-table"
-                      ) as HTMLElement,
-                      window
-                    );
-                  }}
-                />
-              </div>
-            }
-          />
+            toolbarItems={<div className="flex">
+              <ExportButton
+                onClick={() => {
+                  exportFromTable(
+                    [
+                      "Үйлчлүүлэгчдийн тэтгэвэр,тэтгэмжийн 30 хувийн бүрдүүлэлт",
+                    ],
+                    window.document.getElementById(
+                      "main-table"
+                    ) as HTMLElement,
+                    window
+                  );
+                }} />
+            </div>} />
         </div>
-        <ITable<PaymentInterface>
+        <ITable<PaymentElderly>
           scroll={{ x: 1400 }}
-          total={list.data?.total}
+          // total={list.data?.total}
+          hidePagination
           loading={list.loading}
-          dataSource={list?.data?.items ?? []}
+          dataSource={list?.data?.elderlies ?? []}
           refresh={(values) => list.run({ ...form, ...values })}
           DetailComponent={DetailService}
           form={form}
@@ -132,161 +142,240 @@ const Form30Page = () => {
               dataIndex: "received_employees",
               title: "",
               align: "center",
-              width: 40,
               render: (_, record) => {
-                return record?.care_center_elderly?.elderly?.profile
-                  ?.physical_path ? (
+                return <Flex align="center" gap={10}>
                   <Avatar
-                    shape="circle"
-                    size={25}
-                    src={file.fileToUrl(
-                      record?.care_center_elderly?.elderly?.profile
-                        ?.physical_path || "AS"
-                    )}
-                  />
-                ) : (
-                  <Avatar
-                    shape="circle"
-                    size={25}
-                    icon={<UserOutlined rev={undefined} />}
-                  />
-                );
+                    style={{ backgroundColor: "#87d068" }}
+                    src={record?.elderly?.profile?.physical_path ? file.fileToUrl(record?.elderly?.profile?.physical_path || "") : "https://api.dicebear.com/7.x/miniavs/svg?seed=3"}
+                    size={"small"} />
+                  <Flex vertical className="text-sm" align="flex-start">
+                    <span className="font-semibold">
+                      {firstLastNames(record?.elderly?.last_name, record?.elderly?.first_name) || "-"}
+                    </span>
+                    <span>{record?.elderly?.rd}</span>
+                  </Flex>
+                </Flex>;
               },
             },
             {
               dataIndex: ["elderly", "family_name"],
-              title: "Үйлчлүүлэгчдийн нэрс",
+              title: "Нийт төлсөн дүн",
               align: "left",
-              render: (value, record) => (
-                <div className="flex gap-2">
-                  <span className="text-sm text-[#475467] font-normal">
-                    {record?.care_center_elderly?.elderly?.first_name || "-"}
-                  </span>
-                </div>
-              ),
+              width: 120,
+              render: (value, record) => {
+                return record.total_paid ? moneyFormat(record.total_paid, 'mnt') : "0 ₮";
+              }
             },
             {
               dataIndex: ["elderly", "first_name"],
-              title: "Нийт төлсөн дүн",
+              width: 100,
+              title: "Төрөл",
               align: "left",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal flex text-center">
-                  {"300,000" || "-"}
-                </span>
+              render: (value, record) => (
+                record.payment_type
               ),
             },
             {
-              dataIndex: ["elderly", "rd"],
-              title: "Төрөл",
-              render: (value) => <Tag>Тэтгэмж</Tag>,
-            },
-            {
-              dataIndex: ["elderly", "age"],
+              dataIndex: "jan",
               title: "1 сар",
               align: "center",
-              width: 65,
-              render: () => (
-                <CheckOutlined
-                  color="red"
-                  style={{ color: "#027A48" }}
-                  rev={undefined}
-                />
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[0].status, form.year, 1)
               ),
             },
             {
-              dataIndex: ["elderly", "gender"],
+              dataIndex: "feb",
               title: "2 сар",
-              width: 65,
               align: "center",
-              render: (_, record) => (
-                <CheckOutlined
-                  color="red"
-                  style={{ color: "#027A48" }}
-                  rev={undefined}
-                />
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[1].status, form.year, 2)
               ),
             },
             {
-              dataIndex: ["elderly", "education"],
+              dataIndex: "march",
               title: "3 сар",
               align: "center",
-              width: 65,
-              render: (value) => (
-                <CheckOutlined
-                  color="red"
-                  style={{ color: "#027A48" }}
-                  rev={undefined}
-                />
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[2].status, form.year, 3)
               ),
             },
             {
-              dataIndex: "movement_type",
+              dataIndex: "april",
               title: "4 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={Add} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[3].status, form.year, 4)
+              ),
             },
             {
-              dataIndex: "unique_number",
+              dataIndex: "may",
               title: "5 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[4].status, form.year, 5)
+              ),
             },
             {
-              dataIndex: "received_employees",
+              dataIndex: "june",
               title: "6 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[5].status, form.year, 6)
+              ),
             },
             {
-              dataIndex: "created_at",
+              dataIndex: "jul",
               title: "7 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[6].status, form.year, 7)
+              ),
             },
             {
-              dataIndex: "created_at",
+              dataIndex: "au",
               title: "8 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[7].status, form.year, 8)
+              ),
             },
             {
-              dataIndex: "created_at",
+              dataIndex: "sep",
               title: "9 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[8].status, form.year, 9)
+              ),
             },
             {
-              dataIndex: "created_at",
+              dataIndex: "oct",
               title: "10 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[9].status, form.year, 10)
+              ),
             },
             {
-              dataIndex: "created_at",
+              dataIndex: "nov",
               title: "11 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[10].status, form.year, 11)
+              ),
             },
             {
-              dataIndex: "created_at",
+              dataIndex: "dec",
               title: "12 сар",
               align: "center",
-              width: 65,
-              render: (value) => <img src={None} alt="none" />,
+              width: 90,
+              render: (value, record) => (
+                returnStatusIcon(record.months[11].status, form.year, 12)
+              ),
             },
           ]}
-        />
+          summary={(pageData) => {
+            let totalElderlyPaidAmount = 0;
+            let janMonth = 0;
+            let febMonth = 0;
+            let marMonth = 0;
+            let aprMonth = 0;
+            let mayMonth = 0;
+            let junMonth = 0;
+            let julMonth = 0;
+            let augMonth = 0;
+            let sepMonth = 0;
+            let octMonth = 0;
+            let novMonth = 0;
+            let decMonth = 0;
+
+            pageData.forEach(({ months, elderly, total_paid }) => {
+              totalElderlyPaidAmount += total_paid
+              months.map((month, index) => {
+                switch (index) {
+                  case 0:
+                    janMonth += month.amount;
+                    break;
+                  case 1:
+                    febMonth += month.amount;
+                    break;
+                  case 2:
+                    marMonth += month.amount;
+                    break;
+                  case 3:
+                    aprMonth += month.amount;
+                    break;
+                  case 4:
+                    mayMonth += month.amount;
+                    break;
+                  case 5:
+                    junMonth += month.amount;
+                    break;
+                  case 6:
+                    julMonth += month.amount;
+                    break;
+                  case 7:
+                    augMonth += month.amount;
+                    break;
+                  case 8:
+                    sepMonth += month.amount;
+                    break;
+                  case 9:
+                    octMonth += month.amount;
+                    break;
+                  case 10:
+                    novMonth += month.amount;
+                    break;
+                  case 11:
+                    decMonth += month.amount;
+                    break;
+                }
+              });
+            });
+
+            return (
+              <>
+                <Table.Summary.Row>
+                  <Table.Summary.Cell index={0}>Нийт</Table.Summary.Cell>
+                  <Table.Summary.Cell index={1}>
+                    {list?.data?.elderlies.length}
+                  </Table.Summary.Cell>
+                  <Table.Summary.Cell align="left" index={2} className="text-xs">
+                    {totalElderlyPaidAmount ? moneyFormat(totalElderlyPaidAmount, 'mnt') : '0 ₮'}
+                  </Table.Summary.Cell>
+                  <Table.Summary.Cell index={3} />
+
+                  <Table.Summary.Cell className="text-xs" align="center" index={4}>{janMonth ? moneyFormat(janMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={5}>{febMonth ? moneyFormat(febMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={6}>{marMonth ? moneyFormat(marMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={7}>{aprMonth ? moneyFormat(aprMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={8}>{mayMonth ? moneyFormat(mayMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={9}>{junMonth ? moneyFormat(junMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={10}>{julMonth ? moneyFormat(julMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={11}>{augMonth ? moneyFormat(augMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={12}>{sepMonth ? moneyFormat(sepMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={13}>{octMonth ? moneyFormat(octMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={14}>{novMonth ? moneyFormat(novMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+                  <Table.Summary.Cell className="text-xs" align="center" index={15}>{decMonth ? moneyFormat(decMonth, 'mnt') : '0 ₮'}</Table.Summary.Cell>
+
+                </Table.Summary.Row>
+              </>
+            );
+          }} />
       </Card>
     </div>
   );
 };
 
-export default Form30Page;
+
+export default Form30Page

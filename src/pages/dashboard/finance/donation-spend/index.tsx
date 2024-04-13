@@ -1,25 +1,27 @@
-import ProForm, { ProFormDatePicker } from "@ant-design/pro-form";
+import ProForm from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
 import { Card, notification } from "antd";
+import { CardSelect } from "components/card-select";
 import { ExportButton } from "components/index";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
-import { useAtom } from "jotai";
-import moment from "moment";
+import { atom, useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import finance from "service/finance";
-import { Spent30 } from "service/finance/type";
+import { DonationExpenseInterface } from "service/finance/type";
 import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
-import { atomFinanceToDonationSpend } from "utils/store";
+import { FormInterface } from "../tospend-30";
 import { CreateService } from "./actions/create";
 import { UpdateService } from "./actions/update";
 
+const paramForm = atom<FormInterface>({ year: dayjs().year(), month: dayjs().month() + 1 });
+
 const DonationToSpend = () => {
   const [search, setSearch] = useState<string>("");
-  const [form, setForm] = useAtom(atomFinanceToDonationSpend);
+  const [form, setForm] = useAtom(paramForm);
   const [create, setCreate] = useState<boolean>(false);
 
   const list = useRequest(finance.listDonationSpend, {
@@ -45,33 +47,39 @@ const DonationToSpend = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="my-3 custom-ant-card-padding-remove pt-6 pl-6 bg-[#fff] rounded-lg flex justify-between">
+      <div className="custom-ant-card-padding-remove p-4 pl-6 bg-[#fff] rounded-lg flex justify-between">
         <ProForm submitter={false} className="flex gap-6">
-          <ProFormDatePicker.Month
-            name="month"
-            placeholder={"Жил сарыг сонгоно уу"}
-            fieldProps={{
-              size: "large",
-              disabledDate: (current) => {
-                return current && current > moment().endOf("day");
-              },
-            }}
-            initialValue={moment().toDate()}
-          />
+          <CardSelect
+            label={"Он"}
+            onChange={(e) => setForm({ ...form, year: e })}
+            value={form.year}
+            options={Array.from({ length: dayjs().year() - 1999 }, (_, i) => ({
+              label: `${dayjs().year() - i}`,
+              value: dayjs().year() - i,
+            }))}
+            size="md" />
+          <CardSelect
+            label={"Сар"}
+            onChange={(e) => setForm({ ...form, month: e })}
+            value={form.month}
+            options={Array.from({ length: 12 }, (_, i) => ({
+              label: i + 1,
+              value: i + 1,
+            }))} />
           <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт: <span className="text-gray-900">36'3000'00</span>
+            Бүрдүүлэлт: <span className="text-gray-900">{moneyFormat(list?.data?.register)}</span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт: <span className="text-gray-900">36'3000'00</span>
+            Зарцуулалт: <span className="text-gray-900">{moneyFormat(list?.data?.expense)}</span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
             Сүүлд шинэчилсэн:
-            <span className="text-gray-900">36'3000'00</span>
+            <span className="text-gray-900 ml-1">{dayjs(list?.data?.updated_at).format("YYYY/MM/DD")}</span>
           </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
+          {/* <p className="text-gray-500 text-base font-medium mt-2">
             Мэдээ оруулах эцсийн огноо:
             <span className="text-gray-900">2023/02/08</span>
-          </p>
+          </p> */}
         </ProForm>
       </div>
       <Card className="custom-ant-card-padding-remove">
@@ -104,7 +112,7 @@ const DonationToSpend = () => {
             }
           />
         </div>
-        <ITable<Spent30>
+        <ITable<DonationExpenseInterface>
           scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
@@ -155,7 +163,7 @@ const DonationToSpend = () => {
             action: finance.deleteDonationSpend,
             config: (record) => ({
               uniqueKey: record?.id,
-              display: record?.title,
+              display: record?.description,
               title: "Remove",
             }),
           }}

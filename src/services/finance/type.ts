@@ -255,3 +255,16 @@ export interface DonationPaginzation extends PaginationResponse<CashDonationType
   register: number;
   updated_at: Date;
 }
+
+export interface DonationExpensePaginzation extends PaginationResponse<DonationExpenseInterface> {
+  expense: number;
+  register: number;
+  updated_at: Date;
+}
+
+export interface DonationExpenseInterface extends Base {
+  amount: number;
+  care_center_id: number;
+  date: Date;
+  description: string;
+}
