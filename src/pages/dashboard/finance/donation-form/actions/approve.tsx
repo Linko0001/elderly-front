@@ -9,6 +9,7 @@ import { Button, notification } from "antd";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import finance from "service/finance";
 import { CashDonationType } from "service/finance/type";
 import requested from "service/requested";
 
@@ -25,7 +26,7 @@ export const ApproveDonation = ({
   ...rest
 }: PropsWait) => {
   const formRef = useRef<ProFormInstance>();
-  const waitRequest = useRequest(requested.waitRequest, {
+  const approveDon = useRequest(finance.approveDonation, {
     manual: true,
     onSuccess: () => {
       notification.success({
@@ -89,7 +90,7 @@ export const ApproveDonation = ({
         },
       }}
       onFinish={async () => {
-        if (!!data && (await waitRequest.runAsync(data.id, { status: 4 }))) {
+        if (!!data && (await approveDon.runAsync(data.id))) {
           return true;
         }
         return false;

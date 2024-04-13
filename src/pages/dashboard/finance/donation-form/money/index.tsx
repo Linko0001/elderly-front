@@ -1,71 +1,54 @@
-import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Tag, notification } from "antd";
+import { Card, Tag } from "antd";
+import { RenderDonationType } from "components/donation-type";
 import { ExportButton } from "components/index";
+import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import { useAtom } from "jotai";
 import moment from "moment";
-import { useEffect, useState } from "react";
+import { FC, useState } from "react";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
-import file from "service/file";
 import finance from "service/finance";
-import { CashDonationType, FilterMoneyline } from "service/finance/type";
+import { CashDonationType } from "service/finance/type";
 import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
-import { atomFinanceToDonationMoneyForm } from "utils/store";
+// import { FormInterface } from "..";
+import { PaginationResponse } from "types";
+import { FormInterface } from "../../tospend-30";
 import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
-import { Profile } from "components/profile";
-import { RenderDonationType } from "components/donation-type";
 
-const MoneyPage = () => {
+interface Props {
+  form: FormInterface
+  data?: PaginationResponse<CashDonationType>;
+  loading: boolean
+  refresh: () => void;
+}
+
+const MoneyPage: FC<Props> = ({ form, data, refresh, loading }) => {
   const [search, setSearch] = useState<string>("");
-  const [form, setForm] = useAtom(atomFinanceToDonationMoneyForm);
   const [create, setCreate] = useState<boolean>(false);
   const [approve, setApprove] = useState<CashDonationType>();
 
-  const list = useRequest(finance.listDonationMoney, {
-    manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
-
-  const run = () => {
-    list.run({
-      ...form,
-      query: search,
-      donation_type: FilterMoneyline.Money,
-    });
-  };
-
-  useEffect(() => {
-    run();
-  }, [form]);
-
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
-
   return (
     <Card className="custom-ant-card-padding-remove">
-      <div className="p-4 pb-0">
+      <div className="p-4 pb-0 mb-4">
         <InitTableHeader
           search={search}
           setSearch={(e) => {
             setSearch(e);
-            searchRun.run({
-              ...form,
-              query: e,
-              donation_type: FilterMoneyline.Money,
-            });
+            // searchRun.run({
+            //   ...form,
+            //   query: e,
+            //   donation_type: FilterMoneyline.Money,
+            // });
           }}
+          hideSearch
           customHeaderTitle="Мөнгөн хандив"
           searchPlaceHolder="Овог, нэр "
-          refresh={() =>
-            list.run({ ...form, donation_type: FilterMoneyline.Money })
-          }
+          refresh={refresh}
           setCreate={setCreate}
+          // className="mt-2"
           addButtonName={"Нэмэх"}
           toolbarItems={
             <div className="flex">
@@ -84,14 +67,15 @@ const MoneyPage = () => {
       </div>
       <ITable<CashDonationType>
         scroll={{ x: 1400 }}
-        total={list.data?.total}
-        loading={list.loading}
-        dataSource={list?.data?.items ?? []}
+        total={data?.total}
+        loading={loading}
+        dataSource={data?.items ?? []}
         refresh={(values) =>
-          list.run({ ...form, ...values, donation_type: FilterMoneyline.Money })
+          // list.run({ ...form, ...values, donation_type: FilterMoneyline.Money })
+          refresh
         }
         form={form}
-        setForm={setForm}
+        // setForm={setForm}
         CreateComponent={CreateService}
         UpdateComponent={UpdateService}
         create={create as boolean}
@@ -100,9 +84,8 @@ const MoneyPage = () => {
         customActions={(record) => {
           return (
             <div
-              className={`flex items-center cursor-pointer ${
-                record?.is_approved ? "hidden" : ""
-              }`}
+              className={`flex items-center cursor-pointer ${record?.is_approved ? "hidden" : ""
+                }`}
             >
               <IoMdCheckmarkCircleOutline
                 size={20}
@@ -208,7 +191,7 @@ const MoneyPage = () => {
         data={approve}
         onCancel={() => setApprove(undefined)}
         onFinish={async () => {
-          run();
+          refresh();
           setApprove(undefined);
         }}
       />

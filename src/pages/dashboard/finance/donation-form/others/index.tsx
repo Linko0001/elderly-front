@@ -1,66 +1,49 @@
-import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Tag, notification } from "antd";
-import { ExportButton, ITable } from "components/index";
-import { useAtom } from "jotai";
-import { FC, useEffect, useState } from "react";
-import { exportFromTable } from "utils/export";
-import finance from "service/finance";
-import { CashDonationType, FilterMoneyline } from "service/finance/type";
-import { atomFinanceToDonationOtherForm } from "utils/store";
-import InitTableHeader from "components/table-header";
-import { CreateService } from "../actions/create";
-import { isValidDate, moneyFormat } from "utils/index";
-import moment from "moment";
-import file from "service/file";
-import { UpdateService } from "../actions/update";
+import { Card, Tag } from "antd";
 import { RenderDonationType } from "components/donation-type";
-import dayjs from "dayjs";
+import { ExportButton, ITable } from "components/index";
 import { Profile } from "components/profile";
+import InitTableHeader from "components/table-header";
+import dayjs from "dayjs";
+import moment from "moment";
+import { FC, useState } from "react";
+import finance from "service/finance";
+import { CashDonationType } from "service/finance/type";
+import { PaginationResponse } from "types";
+import { exportFromTable } from "utils/export";
+import { isValidDate, moneyFormat } from "utils/index";
+import { FormInterface } from "../../tospend-30";
+import { CreateService } from "../actions/create";
+import { UpdateService } from "../actions/update";
 
-const OtherPage: FC = () => {
+interface Props {
+  form: FormInterface
+  data?: PaginationResponse<CashDonationType>;
+  loading: boolean
+  refresh: () => void;
+}
+
+const OtherPage: FC<Props> = ({ form, data, loading, refresh }) => {
   const [search, setSearch] = useState<string>("");
-  const [form, setForm] = useAtom(atomFinanceToDonationOtherForm);
   const [create, setCreate] = useState<boolean>(false);
-
-  const list = useRequest(finance.listDonationMoney, {
-    manual: true,
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
-
-  const run = () => {
-    list.run({
-      ...form,
-      query: search,
-      donation_type: FilterMoneyline.Other,
-    });
-  };
-
-  useEffect(() => {
-    run();
-  }, [form]);
-
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <Card className="custom-ant-card-padding-remove">
-      <div className="p-4 pb-0">
+      <div className="p-4 pb-0 mb-4">
         <InitTableHeader
           search={search}
+          hideSearch
           setSearch={(e) => {
             setSearch(e);
-            searchRun.run({
-              ...form,
-              query: e,
-              donation_type: FilterMoneyline.Other,
-            });
+            // searchRun.run({
+            //   ...form,
+            //   query: e,
+            //   donation_type: FilterMoneyline.Other,
+            // });
           }}
           customHeaderTitle="Бусад (Эд материал, хувцас гэх мэт...)"
           searchPlaceHolder="Овог, нэр "
           refresh={() =>
-            list.run({ ...form, donation_type: FilterMoneyline.Other })
+            refresh()
           }
           setCreate={setCreate}
           addButtonName={"Нэмэх"}
@@ -81,14 +64,14 @@ const OtherPage: FC = () => {
       </div>
       <ITable<CashDonationType>
         scroll={{ x: 1400 }}
-        total={list.data?.total}
-        loading={list.loading}
-        dataSource={list?.data?.items ?? []}
+        total={data?.total}
+        loading={loading}
+        dataSource={data?.items ?? []}
         refresh={(values) =>
-          list.run({ ...form, ...values, donation_type: FilterMoneyline.Other })
+          refresh()
         }
         form={form}
-        setForm={setForm}
+        // setForm={setForm}
         CreateComponent={CreateService}
         UpdateComponent={UpdateService}
         create={create as boolean}

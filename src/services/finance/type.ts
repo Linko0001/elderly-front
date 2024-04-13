@@ -1,6 +1,7 @@
 import { CareCenterElderlyNoteFile, CreatedEmployee, Elderly } from 'service/care-information/types';
+import { Expenses } from 'service/registration-form/types';
 import { Profile } from 'service/workers/type';
-import { Base } from 'types';
+import { Base, PaginationResponse } from 'types';
 
 export enum FilterFinanceLine {
   toForm30 = 'toForm30',
@@ -238,7 +239,19 @@ export interface NormativeDetailList extends Base {
   meeting_note_files: CareCenterElderlyNoteFile[];
   contract_files: CareCenterElderlyNoteFile[];
   advice_files: CareCenterElderlyNoteFile[];
-  tender_gov_mn?: string
+  tender_gov_mn?: string;
   created_employee_id: number;
   created_employee: CreatedEmployee;
+}
+
+export interface ExpensePaginzation extends PaginationResponse<Spent30> {
+  expense: number;
+  register: number;
+  updated_at: Date;
+}
+
+export interface DonationPaginzation extends PaginationResponse<CashDonationType> {
+  expense: number;
+  register: number;
+  updated_at: Date;
 }

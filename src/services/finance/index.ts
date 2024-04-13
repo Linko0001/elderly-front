@@ -1,24 +1,26 @@
-import { PaginationResponse, SuccessResponse } from "types";
-import http from "..";
+import { PaginationResponse, SuccessResponse } from 'types';
+import http from '..';
 import {
   CashDonationType,
+  DonationPaginzation,
+  ExpensePaginzation,
   GetNormativeType,
   InfoType,
   NormativeBudgesTypeList,
   NormativeDetailList,
   Spent30,
-} from "./type";
+} from './type';
 // import { TransictiontypeList } from "./types";
 
 namespace finance {
   // З0%  ийн зарцуулалт api-service
   export const listSpend30 = (body: any) =>
-    http.post<PaginationResponse<Spent30>>(`/carecenter/expense/list`, {
+    http.post<ExpensePaginzation>(`/carecenter/expense/list`, {
       hasAuth: true,
       body,
     });
   export const CreateSpend30 = (body: any) =>
-    http.post<SuccessResponse>("/carecenter/expense", {
+    http.post<SuccessResponse>('/carecenter/expense', {
       hasAuth: true,
       body,
     });
@@ -34,15 +36,16 @@ namespace finance {
 
   // Хандивийн бүрдүүлэлт төрөл : Мөнгөн хандив
   export const listDonationMoney = (body: any) =>
-    http.post<PaginationResponse<CashDonationType>>(
-      `/carecenter/donation/list`,
-      {
-        hasAuth: true,
-        body,
-      }
-    );
+    http.post<DonationPaginzation>(`/carecenter/donation/list`, {
+      hasAuth: true,
+      body,
+    });
+  export const approveDonation = (id: number) =>
+    http.put<SuccessResponse>(`/carecenter/donation/approve/${id}`, {
+      hasAuth: true,
+    });
   export const CreateDonationMoney = (body: any) =>
-    http.post<SuccessResponse>("/carecenter/donation", {
+    http.post<SuccessResponse>('/carecenter/donation', {
       hasAuth: true,
       body,
     });
@@ -64,7 +67,7 @@ namespace finance {
     });
 
   export const CreateDonationSpend = (body: any) =>
-    http.post<SuccessResponse>("/carecenter/dontation_expense", {
+    http.post<SuccessResponse>('/carecenter/dontation_expense', {
       hasAuth: true,
       body,
     });
@@ -80,15 +83,12 @@ namespace finance {
 
   // Норматив
   export const listNorBudget = (body: any) =>
-    http.post<NormativeBudgesTypeList[]>(
-      `/carecenter/normative_expense_budget/list`,
-      {
-        hasAuth: true,
-        body,
-      }
-    );
+    http.post<NormativeBudgesTypeList[]>(`/carecenter/normative_expense_budget/list`, {
+      hasAuth: true,
+      body,
+    });
   export const CreateNorBudget = (body: any) =>
-    http.post<SuccessResponse>("/carecenter/normative_expense_budget", {
+    http.post<SuccessResponse>('/carecenter/normative_expense_budget', {
       hasAuth: true,
       body,
     });
@@ -109,15 +109,12 @@ namespace finance {
 
   // Detail normative
   export const listNorDetail = (body: any) =>
-    http.post<PaginationResponse<NormativeDetailList>>(
-      `/carecenter/normative_expense/list`,
-      {
-        hasAuth: true,
-        body,
-      }
-    );
+    http.post<PaginationResponse<NormativeDetailList>>(`/carecenter/normative_expense/list`, {
+      hasAuth: true,
+      body,
+    });
   export const CreateNorDetail = (body: any) =>
-    http.post<SuccessResponse>("/carecenter/normative_expense", {
+    http.post<SuccessResponse>('/carecenter/normative_expense', {
       hasAuth: true,
       body,
     });

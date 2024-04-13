@@ -17,7 +17,7 @@ export const Profile = ({ user }: Props) => {
       />
       <Flex vertical className="text-xs">
         <span>
-          {firstLastNames(user?.last_name, user?.first_name) || "Админ"}
+          {firstLastNames(user?.last_name, user?.first_name) || "-"}
         </span>
         <span>{user?.position}</span>
       </Flex>
