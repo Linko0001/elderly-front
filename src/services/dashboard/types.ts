@@ -3,9 +3,6 @@ import { City, Citys } from "service/requested/types";
 import { PaginationResponse } from "types";
 
 export interface DashboardFilter {
-  current: number;
-  pageSize: number;
-  query?: string;
   care_center_id?: number;
   year?: string | number;
 }
@@ -99,4 +96,30 @@ export interface CareCenterListInterface {
   door_number: string;
   is_accreditation: boolean;
   payment: Payment;
+}
+
+// Dashboard Customer Interface
+export interface DashboardCustomerInterface {
+  care_center_id: number;
+  care_center_name: string;
+  current_year: DashboardCustomerYearInterface[];
+  prev_year: DashboardCustomerYearInterface[];
+}
+
+export interface DashboardCustomerYearInterface {
+  name: string;
+  amount: number;
+}
+
+// Dashboard Normative Expense
+export interface DashboarExpenseInterface {
+  year: number;
+  month: number;
+  care_centers: NormativeExpenseCareCenterInterface[];
+}
+
+export interface NormativeExpenseCareCenterInterface {
+  name: string;
+  amount: number;
+  color: string;
 }

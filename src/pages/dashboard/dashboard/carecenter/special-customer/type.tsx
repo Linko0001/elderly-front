@@ -35,7 +35,7 @@ export const SpecialNeedType = ({ data }: Props) => {
   };
 
   return (
-    <Flex gap={24} className=" min-h-[200px]  justify-center xl:justify-normal">
+    <div className=" min-h-[200px]">
       <Pie {...config} height={200} width={200} />
       <div className="space-y-2">
         <div className="font-semibold text-base text-gray-900 ">
@@ -60,6 +60,6 @@ export const SpecialNeedType = ({ data }: Props) => {
           );
         })}
       </div>
-    </Flex>
+    </div>
   );
 };

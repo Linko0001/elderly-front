@@ -1,37 +1,38 @@
 import { useRequest } from "ahooks";
-import { useEffect, useState } from "react";
+import { useAtom } from "jotai";
+import { useEffect } from "react";
 import Dashboard from "service/dashboard";
-import { DashboardFilter } from "service/dashboard/types";
 import { CareCenterGraphic } from "./carecenter";
+import { dashboardStore } from "./store";
+import { ExpenseGraphic } from "./expense";
+import { ThirtyPercentExpenseGraphic } from "./thirty-percent-expense";
+import { Donation } from "./donation";
 
 const GovDashboard = () => {
-  const [filter, setFilter] = useState<DashboardFilter>({
-    current: 0,
-    pageSize: 10,
-    year: 2023,
-    care_center_id: 2,
-  });
+  const [store] = useAtom(dashboardStore);
 
   const fetch = useRequest(Dashboard.getCareCenter, {
     manual: true,
   });
 
   useEffect(() => {
-    fetch.run({
-      ...filter,
-      year: Number(filter.year),
-    });
-  }, [filter]);
+    fetch.run({ ...store });
+  }, [store]);
 
   return (
-    <div className="mt-4">
-      <div className=" space-y-6">
-        <CareCenterGraphic
-          data={fetch.data}
-          loading={fetch.loading}
-          filter={filter}
-          setFilter={(body) => setFilter(body)}
-        />
+    <div className="mt-4 space-y-6">
+      <div className=" ">
+        <CareCenterGraphic data={fetch.data} loading={fetch.loading} />
+      </div>
+
+      <div>
+        <ExpenseGraphic />
+      </div>
+      <div>
+        <ThirtyPercentExpenseGraphic />
+      </div>
+      <div>
+        <Donation />
       </div>
     </div>
   );
