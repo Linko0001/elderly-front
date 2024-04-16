@@ -12,7 +12,6 @@ type Props = {
   props?: any;
 };
 const DashboardLayout: FC<Props> = ({}) => {
-  const [state, setState] = useContext(AuthContext);
   const [{ authorized, user }] = useAuthContext();
   const navigate = useNavigate();
   if (!authorized) return <Navigate to={"/auth/login"} />;
@@ -101,7 +100,7 @@ const DashboardLayout: FC<Props> = ({}) => {
         }}
         layout="side"
         colorWeak={false}
-        logo={<Logo user={user || state?.user} />}
+        logo={<Logo user={user} />}
         logoStyle={{
           marginTop: "3vh",
           display: "flex",
