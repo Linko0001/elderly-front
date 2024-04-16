@@ -129,7 +129,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
         },
       }}
     >
-      <div className="w-full flex gap-4">
+      <div className="w-full flex gap-4 bg-[#F5F8F8] pt-4">
         <div className="w-[35%]">
           <LeftItemsDetail list={list} rest={rest} />
         </div>
