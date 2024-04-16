@@ -1,5 +1,6 @@
 import { RiHome6Line } from "react-icons/ri";
 import { useLocation, useNavigate } from "react-router-dom";
+import INotification from "./notification";
 
 export type Props = {
   title?: String;
@@ -95,9 +96,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
           })}
         </div>
       </div>
-      {/* <div>
-        <NotificationComponent />
-      </div> */}
+      <div>
+        <INotification />
+      </div>
     </div>
   );
 };
