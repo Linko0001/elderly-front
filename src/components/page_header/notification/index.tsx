@@ -1,7 +1,7 @@
 import { useRequest } from "ahooks";
 import { Badge, Popover, Skeleton, notification } from "antd";
 import CheckIcon from "assets/government/icons/check-square-broken.svg";
-import BellIcon from "assets/icons/bell.svg";
+import BellIcon from "assets/icons/Bell.svg";
 import { IfCondition } from "components/condition";
 import { useEffect, useState } from "react";
 import notificationService from "service/notification";
