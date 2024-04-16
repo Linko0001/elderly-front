@@ -34,26 +34,22 @@ export const CareCenterGraphic = ({ data, loading }: Props) => {
       }
       bodyClassName="space-y-6"
     >
-      <div className="gap-6 grid grid-cols-1 2xl:grid-cols-5">
+      <div className="space-y-6">
         {/* Customer  & Age  & Donation */}
-        <div className=" col-span-1 2xl:col-span-3 ">
-          <Customer />
-        </div>
+        <Customer />
 
-        <div className=" col-span-2 h-full">
-          <div className="grid grid-cols-2 2xl:grid-cols-5 gap-6 h-full">
-            {/* Disability Special */}
-            <div className=" col-span-1 2xl:col-span-3">
-              <SpecialCustomer data={data?.care_center} loading={loading} />
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Disability Special */}
+          <div className=" col-span-1">
+            <SpecialCustomer data={data?.care_center} loading={loading} />
+          </div>
 
-            {/* CareGiver */}
-            <div className="col-span-1 2xl:col-span-2">
-              <CareGiver
-                data={data?.care_center.eldely.age_and_gender}
-                loading={loading}
-              />
-            </div>
+          {/* CareGiver */}
+          <div className="col-span-1 ">
+            <CareGiver
+              data={data?.care_center.eldely.age_and_gender}
+              loading={loading}
+            />
           </div>
         </div>
       </div>
