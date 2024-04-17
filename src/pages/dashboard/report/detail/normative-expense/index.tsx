@@ -1,11 +1,11 @@
 import { useRequest } from "ahooks";
 import { Card, message } from "antd";
-import { ExportButton } from "components/index";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import file from "service/file";
 import finance from "service/finance";
@@ -13,10 +13,8 @@ import {
   NormativeDetailList,
   NormativeTypeArrayOptions,
 } from "service/finance/type";
-import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
 import { reportDetailForm } from "../../store";
-import { useEffect } from "react";
 
 export const NormativeExpenseList = () => {
   const [form] = useAtom(reportDetailForm);
@@ -27,40 +25,21 @@ export const NormativeExpenseList = () => {
 
   useEffect(() => {
     list.run({ ...form });
-  }, [form.reportParent]);
+  }, [form.plan]);
 
   return (
     <Card className="custom-ant-card-padding-remove mt-6">
       <div className="p-4 pb-0">
         <InitTableHeader
-          // search={search}
-          // setSearch={(e) => {
-          //   setSearch(e);
-          //   searchRun.run({ ...form, query: e });
-          // }}
-          // setCreate={setCreate}
           customHeaderTitle="Норматив зардалын дэлгэрэнгүй"
           searchPlaceHolder="Хайх"
           refresh={() => list.run({ ...form })}
           hideCreate
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Норматив зардалын дэлгэрэнгүй"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
+          fileName="Норматив зардалын дэлгэрэнгүй"
           search={""}
         />
       </div>
       <ITable<NormativeDetailList>
-        scroll={{ x: 1400 }}
         total={list.data?.total}
         loading={list.loading}
         dataSource={list?.data?.items ?? []}

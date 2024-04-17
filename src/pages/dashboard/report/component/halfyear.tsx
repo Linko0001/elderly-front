@@ -1,5 +1,5 @@
 import { useRequest } from "ahooks";
-import { Card } from "antd";
+import { Card, Tag } from "antd";
 import { ITable } from "components/index";
 import SymbolInformation from "components/symbol-information";
 import InitTableHeader from "components/table-header";
@@ -32,15 +32,16 @@ const HalfYear: React.FC = () => {
     list.run({ ...form });
   }, []);
 
-  const navigation = (record: ReportHalfYearInterface, month: number) => {
-    navigate(`/dashboard/report/${record.report_id}`, {
-      state: {
-        report: record,
-        reportMonth: record?.half_year[month],
-        month,
-        code: record.code,
-      },
-    });
+  const navigation = (
+    record: ReportHalfYearInterface,
+    month: number,
+    code: string
+  ) => {
+    navigate(
+      `/dashboard/report/${record.report_id}?isFirst=${
+        month === 1
+      }&code=${code}`
+    );
   };
 
   return (
@@ -64,15 +65,39 @@ const HalfYear: React.FC = () => {
           {
             title: "Төрөл",
             dataIndex: "plan_type",
-            width: 100,
             renderText: (_, record) => <PlanTypeRender report={record} />,
           },
           {
             title: "Мэдээлэл оруулах хугацаа",
             dataIndex: "monthly_day",
-            width: 300,
-            render: (_, record) =>
-              `${record.half_year_month_start} сарын ${record.half_year_month_start_day} болон ${record.half_year_month_end} сарын ${record.half_year_month_end_day}-н дотор`,
+            render: (_, record) => (
+              <div className="space-y-2">
+                <div className="flex item-center gap-2 ">
+                  <span className="text-xs text-gray-700">Хагас жил : </span>{" "}
+                  <Tag className="h-fit ml-4">
+                    {record.half_year_month_start} сарын{" "}
+                    {record.half_year_month_start_day}
+                  </Tag>
+                  <div>-</div>
+                  <Tag className="h-fit">
+                    {record?.half_year_month_start_deadline} сарын{" "}
+                    {record.half_year_month_start_day_deadline}
+                  </Tag>
+                </div>
+                <div className="flex item-center gap-2">
+                  <span className="text-xs text-gray-700">Жилийн эцэс :</span>
+                  <Tag className="h-fit">
+                    {record.half_year_month_end} сарын{" "}
+                    {record.half_year_month_end_day}
+                  </Tag>
+                  <div>-</div>
+                  <Tag className="h-fit">
+                    {record?.half_year_month_end_deadline} сарын{" "}
+                    {record.half_year_month_end_day_deadline}
+                  </Tag>{" "}
+                </div>
+              </div>
+            ),
           },
           {
             title: "Хагас жил",
@@ -80,8 +105,8 @@ const HalfYear: React.FC = () => {
             renderText: (value, record) => (
               <StatusRender
                 status={value}
-                month={1}
-                navigate={() => navigation(record, 0)}
+                isHalfYear
+                navigate={() => navigation(record, 0, record?.code || "")}
               />
             ),
           },
@@ -91,8 +116,8 @@ const HalfYear: React.FC = () => {
             renderText: (value, record) => (
               <StatusRender
                 status={value}
-                month={2}
-                navigate={() => navigation(record, 1)}
+                isHalfYear
+                navigate={() => navigation(record, 1, record?.code || "")}
               />
             ),
           },
@@ -101,9 +126,6 @@ const HalfYear: React.FC = () => {
         pagination={false}
         loading={list.loading}
         dataSource={list.data}
-        scroll={{
-          x: "max-content",
-        }}
         hideAction
       />
     </Card>

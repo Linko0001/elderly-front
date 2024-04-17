@@ -1,45 +1,21 @@
 import { SendOutlined } from "@ant-design/icons";
-import { useRequest } from "ahooks";
 import { Button, Card, Flex } from "antd";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FileInterface } from "service/file/types";
-import report from "service/report";
 import {
   ReportHalfYearBaseInterface,
   ReportMonthBaseInterface,
 } from "service/report/types";
 import { reportDetailForm } from "../../store";
 import { FileDetail } from "./file";
-import reportDetail from "service/report-detail";
 
 export const ReportOtherList = () => {
   const [form] = useAtom(reportDetailForm);
   const [fileDetail, setFileDetail] = useState<FileInterface>();
-
-  const getGeneralReport = useRequest(reportDetail.getHalfYearReportDetail, {
-    manual: true,
-  });
-
-  const getReport = useRequest(report.get, { manual: true });
-  const getDocument = useRequest(report.getDocument, { manual: true });
-
-  console.log("getDocument", getDocument);
-
-  useEffect(() => {
-    if (form.reportParent) {
-      getReport.run({
-        month: form?.month,
-        report_id: form.reportParent?.report_id,
-        year: form?.year,
-        isFirst: form?.isFirst,
-      });
-      getDocument.run(form.reportParent?.report_id);
-    }
-  }, [form.reportParent]);
 
   return (
     <div className="space-y-6">
@@ -47,7 +23,7 @@ export const ReportOtherList = () => {
         className="mt-6 custom-ant-card-padding-remove  "
         title={
           <div className=" font-bold text-base text-scale-700 pl-6">
-            {form.reportParent?.name}
+            {form.plan?.report_plan?.name}
           </div>
         }
         extra={
@@ -126,10 +102,10 @@ export const ReportOtherList = () => {
         />
         {/* )} */}
       </Card>
-      {getDocument.data && (
+      {form.plan?.report_plan?.document && (
         <FileDetail
           open={!!fileDetail}
-          detail={getDocument.data}
+          detail={form.plan?.report_plan}
           onCancel={() => setFileDetail(undefined)}
         />
       )}

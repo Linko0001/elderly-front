@@ -29,7 +29,7 @@ namespace report {
     http.put(`/carecenter/report/${id}`, { hasAuth: true, body });
   export const remove = () =>
     http.del("/carecenter/report/delete", { hasAuth: true });
-  export const getDocument = (id: number) =>
+  export const getPlan = (id: number) =>
     http.get<ReportPlanInterface>(`/carecenter/report/report_plan/${id}`, {
       hasAuth: true,
     });

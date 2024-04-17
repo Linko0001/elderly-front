@@ -3,28 +3,24 @@ import {
   DownloadOutlined,
   SendOutlined,
 } from "@ant-design/icons";
-import { Button, Card, Flex } from "antd";
+import { Button, Card, Flex, Tag } from "antd";
 import { CardSelect } from "components/card-select";
+import { RenderReportStatus } from "components/report-status";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { useNavigate } from "react-router-dom";
-import { reportDetailForm } from "../store";
-import { RenderReportStatus } from "components/report-status";
-import { PlanTypeRender } from "../component/plan-type-render";
-import { REPORT_STATUS } from "service/report/types";
-import { useRequest } from "ahooks";
-import report from "service/report";
 import file from "service/file";
-import { useEffect } from "react";
+import {
+  REPORT_CODE,
+  REPORT_PLAN_FREQUENCY,
+  REPORT_STATUS,
+} from "service/report/types";
+import { PlanTypeRender } from "../component/plan-type-render";
+import { reportDetailForm } from "../store";
+import { IfCondition } from "components/condition";
 
 export const ReportDetailHeader = () => {
   const [form, setForm] = useAtom(reportDetailForm);
-  const getDocument = useRequest(report.getDocument, { manual: true });
-
-  useEffect(() => {
-    if (form.reportParent?.report_id)
-      getDocument.run(form.reportParent?.report_id || 0);
-  }, [form.reportParent]);
 
   const navigate = useNavigate();
 
@@ -45,7 +41,7 @@ export const ReportDetailHeader = () => {
             Буцах
           </Button>
           <div className="font-semibold  text-base  text-gray-700">
-            {form.reportParent?.name}
+            {form.plan?.report_plan?.name}
           </div>
         </Flex>
         <Flex
@@ -56,14 +52,15 @@ export const ReportDetailHeader = () => {
           <div className="flex items-center gap-2 text-sm">
             <span className="text-[#344054]   font-medium">Төлөв : </span>{" "}
             <span className="text-base   text-[#F79009] font-medium">
-              <RenderReportStatus status={form.reportMonth?.status} />
+              <RenderReportStatus status={form.plan?.status} />
             </span>
           </div>
           <Flex align="center" gap={16}>
             <a
               href={file.fileToUrl(
-                getDocument.data?.document?.physical_path || ""
+                form.plan?.report_plan?.document?.physical_path || ""
               )}
+              target="_blank"
             >
               <Button size="large" icon={<DownloadOutlined rev={undefined} />}>
                 <span className="text-[#344054] font-semibold text-sm">
@@ -74,7 +71,7 @@ export const ReportDetailHeader = () => {
             <Button
               type="primary"
               size="large"
-              disabled={form.reportMonth?.status !== REPORT_STATUS.AVAILABLE}
+              disabled={form.plan?.status !== REPORT_STATUS.AVAILABLE}
             >
               <span>Тайлан илгээх</span>
               <SendOutlined rev={undefined} />
@@ -103,17 +100,71 @@ export const ReportDetailHeader = () => {
         />
         <div className="text-sm">
           <span className="text-gray-500">Мэдээллийн төрөл: </span>
-          <PlanTypeRender report={form.reportParent} />
+          <PlanTypeRender report={form.plan?.report_plan} />
         </div>
         <div className="text-sm">
           <span className="text-gray-500">Давтамж: </span>
-          <span className=" font-medium text-gray-900 ">Тайлан</span>
-        </div>
-        <div className="text-sm">
-          <span className="text-gray-500">Мэдээлэл оруулах хугацаа: </span>
           <span className=" font-medium text-gray-900 ">
-            {dayjs().format("YYYY/MM/DD")}
+            {form.plan?.report_plan?.frequency === REPORT_PLAN_FREQUENCY.MONTHLY
+              ? "Сар"
+              : "Хагас жил"}
           </span>
+        </div>
+        <div className="text-sm flex items-center gap-2">
+          <span className="text-gray-500">Мэдээлэл оруулах хугацаа: </span>
+          <div className="flex item-center gap-2 ">
+            <IfCondition
+              condition={
+                form.isFirst !== undefined &&
+                (form.code === REPORT_CODE.UNITED || !form.code)
+              }
+              whenTrue={
+                <>
+                  <Tag className="h-fit" bordered={false}>
+                    {form.plan?.report_plan?.half_year_month_start} сарын{" "}
+                    {form.plan?.report_plan?.half_year_month_start_day}
+                  </Tag>
+                  <div>-</div>
+                  <Tag className="h-fit" bordered={false}>
+                    {form.plan?.report_plan?.half_year_month_start_deadline}{" "}
+                    сарын{" "}
+                    {form.plan?.report_plan?.half_year_month_start_day_deadline}
+                  </Tag>
+                </>
+              }
+            />
+            <IfCondition
+              condition={
+                form.isFirst === undefined &&
+                (form.code === REPORT_CODE.UNITED || !form.code)
+              }
+              whenTrue={
+                <>
+                  <Tag className="h-fit" bordered={false}>
+                    {form.plan?.report_plan?.half_year_month_end} сарын{" "}
+                    {form.plan?.report_plan?.half_year_month_end_day}
+                  </Tag>
+                  <div>-</div>
+                  <Tag className="h-fit" bordered={false}>
+                    {form.plan?.report_plan?.half_year_month_end_deadline} сарын{" "}
+                    {form.plan?.report_plan?.half_year_month_end_day_deadline}
+                  </Tag>
+                </>
+              }
+            />
+            <IfCondition
+              condition={
+                form.plan?.report_plan?.frequency ===
+                REPORT_PLAN_FREQUENCY.MONTHLY
+              }
+              whenTrue={
+                <Tag bordered={false}>
+                  Сар бүрийн {form.plan?.report_plan?.monthly_day_start} -{" "}
+                  {form.plan?.report_plan?.monthly_day_end} хооронд
+                </Tag>
+              }
+            />
+          </div>
         </div>
       </Flex>
     </Card>
