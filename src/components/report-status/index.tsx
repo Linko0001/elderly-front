@@ -31,6 +31,10 @@ export const RenderReportStatus = ({ status }: Props) => {
       color = "red";
       text = "Буцаасан тайлан";
       break;
+    case REPORT_STATUS.NOT_SENT:
+      color = "red";
+      text = "Мэдээ илгээгээгүй";
+      break;
     default:
       break;
   }

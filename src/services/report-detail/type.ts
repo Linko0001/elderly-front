@@ -8,8 +8,8 @@ export interface ReportUniteDetailInterface extends Base {
   numbers: ReportUniteNumberInterface[];
 }
 
-export interface ReportUniteNumberInterface {
-  name: string;
+export interface ReportUniteNumberInterface extends Base {
+  category_name: string;
   service: {
     count: number;
     count_female: number;
@@ -28,4 +28,10 @@ export interface ReportUniteNumberInterface {
     amount: number;
     amount_female: number;
   };
+}
+
+export interface ReportPlanOtherInterface {
+  report_plan_id: number;
+  report_plan?: ReportPlanInterface;
+  status: number;
 }

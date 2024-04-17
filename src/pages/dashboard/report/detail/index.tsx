@@ -1,7 +1,10 @@
+import { useRequest } from "ahooks";
 import { IfCondition } from "components/condition";
+import { useQueryParam } from "hook/useQueryParam";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
+import reportDetail from "service/report-detail";
 import { REPORT_CODE } from "service/report/types";
 import { reportDetailForm } from "../store";
 import { DonationList } from "./donation";
@@ -13,43 +16,56 @@ import { UnitedList } from "./united";
 
 const ReportDetailtPage = () => {
   const [form, setForm] = useAtom(reportDetailForm);
+  const param = useParams<{ id?: string }>();
 
-  const { state } = useLocation();
+  const query = useQueryParam();
+  const code = query.get("code");
+  const isFirst = query.get("isFirst");
 
-  if (!state.report) return <Navigate to={"/dashboard/report"} />;
+  if (!isFirst || !param.id) return <Navigate to="/dashboard/report" />;
+
+  const getPlan = useRequest(reportDetail.getPlan, {
+    manual: true,
+    onSuccess: (data) => {
+      setForm({
+        ...form,
+        code: code ?? "",
+        isFirst: isFirst ? isFirst === "true" : undefined,
+        plan: data,
+      });
+    },
+  });
 
   useEffect(() => {
-    setForm({
-      ...form,
-      reportMonth: state?.reportMonth,
-      code: state?.code,
-      reportParent: state?.report,
-      isFirst: state?.isFirst,
-      month: state?.month,
+    getPlan.run({
+      report_plan_id: parseInt((param?.id || "0") as string),
+      isFirst: isFirst === "true",
+      year: form.year,
+      month: form.month,
     });
-  }, [state.report]);
+  }, [query]);
 
   return (
     <div className="mt-6">
       <ReportDetailHeader />
 
       <IfCondition
-        condition={form.code === REPORT_CODE.NORMATIVE_EXPENSE}
+        condition={code === REPORT_CODE.NORMATIVE_EXPENSE}
         whenTrue={<NormativeExpenseList />}
       />
       <IfCondition
-        condition={form?.code === REPORT_CODE.DONATION}
+        condition={code === REPORT_CODE.DONATION}
         whenTrue={<DonationList />}
       />
       <IfCondition
-        condition={form?.code === REPORT_CODE.EXPENSE}
+        condition={code === REPORT_CODE.EXPENSE}
         whenTrue={<ExpenseList />}
       />
       <IfCondition
-        condition={form?.code === REPORT_CODE.UNITED}
+        condition={code === REPORT_CODE.UNITED}
         whenTrue={<UnitedList />}
       />
-      <IfCondition condition={!form?.code} whenTrue={<ReportOtherList />} />
+      <IfCondition condition={!code} whenTrue={<ReportOtherList />} />
     </div>
   );
 };

@@ -106,7 +106,7 @@ export const ITable = <T extends {}>({
           density: false,
         }}
         rowKey={`id`}
-        scroll={scroll}
+        scroll={scroll ?? { x: "max-content" }}
         size="small"
         search={false}
         style={{ borderRadius: 0 }}

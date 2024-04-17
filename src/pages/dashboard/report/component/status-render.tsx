@@ -1,18 +1,18 @@
 import Add from "assets/icons/report/add.svg";
-import Correct from "assets/icons/report/correct.svg";
+import Check from "assets/icons/report/check.svg";
 import None from "assets/icons/report/none.svg";
 import Repeat from "assets/icons/report/repeat.svg";
 import Warning from "assets/icons/report/warning.svg";
-import Check from "assets/icons/report/check.svg";
 import { REPORT_STATUS } from "service/report/types";
 type Props = {
   status: number;
   navigate?: () => void;
-  month: number;
+  month?: number;
+  isHalfYear?: boolean;
 };
-const StatusRender = ({ status, navigate, month }: Props) => {
+const StatusRender = ({ status, navigate, month, isHalfYear }: Props) => {
   const currentMonth = new Date().getMonth() + 1;
-  const isDisabled = month < currentMonth;
+  const isDisabled = (month || 0) < currentMonth;
   let retVal = <img src={None} alt="None" />;
   switch (status) {
     // case REPORT_STATUS.NOT_SENT:
@@ -26,8 +26,10 @@ const StatusRender = ({ status, navigate, month }: Props) => {
         <img
           src={Add}
           alt="Add"
-          className={`${!isDisabled && "cursor-pointer"}`}
-          onClick={() => !isDisabled && navigate?.()}
+          className={`${!isDisabled && "cursor-pointer"} ${
+            isHalfYear && "cursor-pointer"
+          }`}
+          onClick={() => (!isDisabled || isHalfYear) && navigate?.()}
         />
       );
       break;

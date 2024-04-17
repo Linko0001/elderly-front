@@ -1,12 +1,14 @@
-import { SendOutlined } from "@ant-design/icons";
+import { SaveOutlined, SendOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
-import { Button, Card, Flex } from "antd";
+import { Button, Flex, notification } from "antd";
+import { PageCard } from "components/card";
 import { ITable } from "components/table";
 import { useAtom } from "jotai";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import reportDetail from "service/report-detail";
 import { ReportUniteNumberInterface } from "service/report-detail/type";
 import { reportDetailForm } from "../../store";
+import { moneyFormat } from "utils/index";
 
 const moneyField = () => {
   return () => ({
@@ -25,110 +27,81 @@ const numberField = () => {
 export const UnitedList = () => {
   const [form] = useAtom(reportDetailForm);
   const [editableKeys, setEditableRowKeys] = useState<React.Key>();
-
+  const [data, setData] = useState<ReportUniteNumberInterface[]>([]);
   const getUniteReport = useRequest(reportDetail.getUniteReportDetail, {
     manual: true,
+    onSuccess: (data) => {
+      setData(data?.numbers || []);
+    },
   });
 
-  const [data, setData] = useState<ReportUniteNumberInterface[]>([
-    {
-      name: "0-4",
-      service: {
-        count: 12,
-        count_female: 2,
-        amount: 223,
-        amount_female: 100,
-      },
-      elderly: {
-        count: 12,
-        count_female: 20,
-        amount: 10000,
-        amount_female: 2300,
-      },
-      disability: {
-        count: 12,
-        count_female: 20,
-        amount: 10000,
-        amount_female: 2300,
-      },
+  const update = useRequest(
+    async (value) => {
+      const res = await reportDetail.updateUniteReportDetail(value);
+      return new Promise((resolve) => setTimeout(() => resolve(res), 3000));
     },
     {
-      name: "5-9",
-      service: {
-        count: 12,
-        count_female: 2,
-        amount: 223,
-        amount_female: 100,
-      },
-      elderly: {
-        count: 12,
-        count_female: 20,
-        amount: 10000,
-        amount_female: 2300,
-      },
-      disability: {
-        count: 12,
-        count_female: 20,
-        amount: 10000,
-        amount_female: 2300,
-      },
-    },
-    {
-      name: "10-14",
+      manual: true,
+      debounceWait: 500,
+      onError: (err) => notification.error({ message: err.message }),
+    }
+  );
 
-      service: {
-        count: 12,
-        count_female: 2,
-        amount: 223,
-        amount_female: 100,
-      },
-      elderly: {
-        count: 12,
-        count_female: 20,
-        amount: 10000,
-        amount_female: 2300,
-      },
-      disability: {
-        count: 12,
-        count_female: 20,
-        amount: 10000,
-        amount_female: 2300,
-      },
-    },
-  ]);
+  useEffect(() => {
+    getUniteReport.run({
+      ...form,
+      is_first: form.isFirst,
+      report_plan_id: form.plan?.report_plan_id,
+    });
+  }, [form]);
 
   return (
-    <Card
+    <PageCard
       className="mt-6"
-      title={
-        <div className=" font-bold text-base text-scale-700">
-          {form.reportParent?.name}
-        </div>
-      }
+      title={form.plan?.report_plan?.name}
       extra={
         <Flex align="center" gap={12} className="my-[20px]">
-          <Button size="large">Шинэчлэх</Button>
-          <Button type="primary" size="large">
-            Тайлан илгээх <SendOutlined rev={undefined} />
+          <Button
+            type="primary"
+            size="large"
+            loading={update.loading}
+            icon={<SaveOutlined rev={undefined} />}
+            onClick={() =>
+              update.run({
+                report_plan_id: form.plan?.report_plan_id,
+                numbers: data,
+                year: form.year,
+              })
+            }
+          >
+            Хадгалах
           </Button>
         </Flex>
       }
     >
       <ITable<ReportUniteNumberInterface>
-        scroll={{ x: "max-content" }}
         hideAction
         bordered
         dataSource={data || []}
         headerTitle={
-          <div className="text-xs text-gray-400">Хадгалж байна...</div>
+          <div className="text-xs text-gray-400">
+            {update.loading
+              ? ` Хадгалж байна...`
+              : "Таны сүүлийн өөрчлөлтийг амжилттай хадгаллаа."}
+          </div>
         }
         editable={{
-          onValuesChange: (record) => {
-            const item = data.find((item) => item.name === record.name);
+          onValuesChange: async (record, dataSource) => {
+            const item = data.find((item) => item.id === record.id);
             if (item) {
               const index = data.indexOf(item);
               data[index] = { ...item, ...record };
               setData([...data]);
+              update.run({
+                report_plan_id: form.plan?.report_plan_id,
+                numbers: data,
+                year: form.year,
+              });
             }
           },
           editableKeys: editableKeys ? [editableKeys] : [],
@@ -136,11 +109,12 @@ export const UnitedList = () => {
             return [defaultDom.save, defaultDom.cancel];
           },
         }}
+        hidePagination
         rowClassName={() => "editable-row"}
-        onRow={(_, index) => {
+        onRow={(record) => {
           return {
             onDoubleClick: () => {
-              setEditableRowKeys(index);
+              setEditableRowKeys(record.id);
             },
             className: "cursor-pointer",
           };
@@ -152,7 +126,7 @@ export const UnitedList = () => {
               {
                 title: "Насны бүлэг",
                 valueType: "text",
-                dataIndex: "name",
+                dataIndex: "category_name",
                 editable: () => false,
               },
               {
@@ -177,6 +151,8 @@ export const UnitedList = () => {
                 dataIndex: ["service", "amount"],
                 valueType: "money",
                 fieldProps: moneyField(),
+                render: (_, record) =>
+                  moneyFormat(record.service.amount, "mnt"),
               },
               {
                 title: <div className="h-[20px]" />,
@@ -186,6 +162,8 @@ export const UnitedList = () => {
                     dataIndex: ["service", "amount_female"],
                     valueType: "money",
                     fieldProps: moneyField(),
+                    render: (_, record) =>
+                      moneyFormat(record.service.amount_female, "mnt"),
                   },
                 ],
               },
@@ -217,6 +195,8 @@ export const UnitedList = () => {
                 dataIndex: ["elderly", "amount"],
                 valueType: "money",
                 fieldProps: moneyField(),
+                render: (_, record) =>
+                  moneyFormat(record.elderly.amount, "mnt"),
               },
               {
                 title: <div className="h-[20px]" />,
@@ -227,6 +207,8 @@ export const UnitedList = () => {
                     valueType: "money",
 
                     fieldProps: moneyField(),
+                    render: (_, record) =>
+                      moneyFormat(record.elderly.amount_female, "mnt"),
                   },
                 ],
               },
@@ -259,6 +241,8 @@ export const UnitedList = () => {
                 dataIndex: ["disability", "amount"],
                 valueType: "money",
                 fieldProps: moneyField(),
+                render: (_, record) =>
+                  moneyFormat(record.disability.amount, "mnt"),
               },
               {
                 title: <div className="h-[20px]" />,
@@ -268,6 +252,8 @@ export const UnitedList = () => {
                     dataIndex: ["disability", "amount_female"],
                     valueType: "money",
                     fieldProps: moneyField(),
+                    render: (_, record) =>
+                      moneyFormat(record.disability.amount_female, "mnt"),
                   },
                 ],
               },
@@ -275,6 +261,6 @@ export const UnitedList = () => {
           },
         ]}
       />
-    </Card>
+    </PageCard>
   );
 };

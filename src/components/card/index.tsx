@@ -129,14 +129,28 @@ type PageCardProps = {
   className?: string;
   xR?: boolean;
   yR?: boolean;
+  title?: string;
+  extra?: ReactNode;
 };
-export const PageCard = ({ children, className, xR, yR }: PageCardProps) => {
+export const PageCard = ({
+  children,
+  className,
+  xR,
+  yR,
+  title,
+  extra,
+}: PageCardProps) => {
   return (
     <Card
       bodyStyle={{ padding: 0 }}
+      headStyle={{ display: "none" }}
       className={`p-4 ${xR && "px-0"} ${yR && "py-0"} ${className} `}
       bordered={false}
     >
+      <div className="flex items-center justify-between">
+        <div className="font-bold text-base text-scale-700">{title}</div>
+        {extra}
+      </div>
       {children}
     </Card>
   );

@@ -42,16 +42,28 @@ const Monthly: React.FC = () => {
     list.run({ ...form });
   }, []);
 
+  const navigation = (
+    record: ReportMonthlyInterface,
+    month: number,
+    code: string
+  ) => {
+    navigate(
+      `/dashboard/report/${record.report_id}?isFirst=${
+        month === 1
+      }&code=${code}`
+    );
+  };
+
   return (
     <PageCard xR>
       <InitTableHeader
         customHeaderTitle="Сар бүр"
-        hideCreate
         refresh={list.refresh}
-        hideFormFilter
-        fileName="Сар бүр"
         toolbarItems={<SymbolInformation />}
         search={""}
+        fileName="Сар бүр"
+        hideCreate
+        hideFormFilter
       />
 
       <ITable<ReportMonthlyInterface>
@@ -70,7 +82,8 @@ const Monthly: React.FC = () => {
             title: "Мэдээлэл оруулах хугацаа",
             dataIndex: "monthly_day",
             width: 200,
-            render: (_, record) => `Сар бүрийн ${record.monthly_day}-ны дотор`,
+            render: (_, record) =>
+              `Сар бүрийн ${record.monthly_day_start} - ${record.monthly_day_end} хооронд`,
           },
           ...(Array.from({ length: 12 }, (_, i) => ({
             title: `${i + 1} сар`,
@@ -80,16 +93,7 @@ const Monthly: React.FC = () => {
             renderText: (value: any, record: ReportMonthlyInterface) => (
               <StatusRender
                 status={value}
-                navigate={() =>
-                  navigate(`/dashboard/report/${record.report_id}`, {
-                    state: {
-                      report: record,
-                      reportMonth: record.months[i],
-                      month: i + 1,
-                      code: record.code,
-                    },
-                  })
-                }
+                navigate={() => navigation(record, i + 1, record?.code || "")}
                 month={i + 1}
               />
             ),
