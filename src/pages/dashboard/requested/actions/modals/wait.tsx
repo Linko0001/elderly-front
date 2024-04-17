@@ -7,7 +7,7 @@ import {
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import { SectionContainer } from "components/index";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { MdAccessTime } from "react-icons/md";
 import requested from "service/requested";
@@ -21,6 +21,7 @@ type PropsWait = ModalFormProps & {
 
 export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
   const formRef = useRef<ProFormInstance>();
+  const [descCount, setDescCount] = useState<number>(0);
   const waitRequest = useRequest(requested.waitRequest, {
     manual: true,
     onSuccess: () => {
@@ -85,8 +86,19 @@ export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
         return false;
       }}
     >
-      <SectionContainer label="Үйлчлүүлэгчийг хүлээлэгт оруулах?">
-        <ProFormTextArea name="description" placeholder="Тайлбар оруулах" />
+      <SectionContainer label="Үйлчлүүлэгчийг хүлээлэгт оруулах">
+        <ProFormTextArea
+          fieldProps={{
+            onChange: (e) => setDescCount(e.target.value.length),
+          }}
+          name="description"
+          placeholder="Тайлбар оруулах"
+          extra={`${
+            descCount <= 275
+              ? 275 - descCount + " тэмдэгт үлдсэн"
+              : "275 тэмдэгтээс давсан байна."
+          } `}
+        />
       </SectionContainer>
     </ModalForm>
   );

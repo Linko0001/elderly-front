@@ -250,7 +250,6 @@ export const ApproveModal = ({
           <Row gutter={[24, 24]}>
             <Col span={12}>
               <UploadButton
-                required={false}
                 rules={FORM_ITEM_RULE()}
                 name={"three_way_contract"}
                 label="3 талт гэрээ"
@@ -258,7 +257,6 @@ export const ApproveModal = ({
             </Col>
             <Col span={12}>
               <UploadButton
-                required={false}
                 rules={FORM_ITEM_RULE()}
                 name={"jewelry_registry"}
                 label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл"
@@ -269,13 +267,16 @@ export const ApproveModal = ({
             <Col span={24}>
               <UploadButton
                 rules={FORM_ITEM_RULE()}
-                required={false}
                 name={"social_worker_situational"}
                 label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
               />
             </Col>
           </Row>
-          <ProFormCheckbox className="mb-3" name="is_see_internal_regulations">
+          <ProFormCheckbox
+            className="mb-3"
+            name="is_see_internal_regulations"
+            rules={FORM_ITEM_RULE()}
+          >
             Дотоод дүрэм журамтай танилцсан эсэх
           </ProFormCheckbox>
           <ProFormText
@@ -290,15 +291,20 @@ export const ApproveModal = ({
           <Row gutter={[24, 24]}>
             <Col span={8}>
               <ProFormSelect
+                placeholder="Сонгох"
                 name={["delivered_person", "city_id"]}
                 rules={FORM_ITEM_RULE()}
                 label="Аймаг / Нийслэл"
                 onChange={(val) => {
                   district.run(val);
-                  formRef.current?.setFieldsValue({
-                    district_id: undefined,
-                    khoroo_id: undefined,
-                  });
+                  formRef.current?.setFieldValue(
+                    ["delivered_person", "district_id"],
+                    undefined
+                  );
+                  formRef.current?.setFieldValue(
+                    ["delivered_person", "khoroo_id"],
+                    undefined
+                  );
                 }}
                 request={async () => {
                   const data = await city.runAsync();
@@ -313,10 +319,15 @@ export const ApproveModal = ({
             </Col>
             <Col span={8} className="w-full">
               <ProFormSelect
+                placeholder="Сонгох"
                 name={["delivered_person", "district_id"]}
                 rules={FORM_ITEM_RULE()}
                 label="Сум / Дүүрэг"
                 onChange={(value) => {
+                  formRef.current?.setFieldValue(
+                    ["delivered_person", "khoroo_id"],
+                    undefined
+                  );
                   khoroo.run(value);
                 }}
                 options={district.data?.map((item: any) => {
@@ -329,10 +340,10 @@ export const ApproveModal = ({
             </Col>
             <Col span={8} className="w-full">
               <ProFormSelect
+                placeholder="Сонгох"
                 name={["delivered_person", "khoroo_id"]}
                 rules={FORM_ITEM_RULE()}
                 label="Баг / Хороо"
-                placeholder="Баг / Хороо"
                 options={khoroo?.data?.map((item: any) => {
                   return {
                     label: item?.name,
