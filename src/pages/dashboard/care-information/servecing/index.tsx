@@ -14,6 +14,7 @@ import { exportFromTable } from "utils/export";
 import { atomElderlysServicingForm } from "utils/store";
 import { DetailService } from "./actions/detail";
 import { TransictionAction } from "./actions/modal";
+import { PageCard } from "components/card";
 
 const Servecing: FC = () => {
   const [form, setForm] = useAtom(atomElderlysServicingForm);
@@ -50,8 +51,8 @@ const Servecing: FC = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -218,7 +219,7 @@ const Servecing: FC = () => {
             setTransictionAction(undefined);
           }}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

@@ -18,6 +18,7 @@ import { getColor } from "..";
 import { TransictionsStatus } from "config";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
+import { PageCard } from "components/card";
 
 const Died = () => {
   const [filter, setFilter] = useState<any>({
@@ -57,8 +58,8 @@ const Died = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -257,7 +258,7 @@ const Died = () => {
             },
           ]}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

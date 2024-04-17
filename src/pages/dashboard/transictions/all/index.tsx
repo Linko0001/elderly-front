@@ -16,6 +16,7 @@ import { getColor } from "..";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 import { CreateService } from "../actions/create";
+import { PageCard } from "components/card";
 
 const All = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);
@@ -55,8 +56,8 @@ const All = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -244,7 +245,7 @@ const All = () => {
             },
           ]}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

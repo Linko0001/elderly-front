@@ -46,7 +46,7 @@ export const CreateService = ({
         onCancel: rest.onCancel,
       }}
       cancelText={"Буцах"}
-      okText={"Нэмэх"}
+      okText={"Хадгалах"}
       className="px-3"
       onRequest={async (values) => {
         if (!!values) {

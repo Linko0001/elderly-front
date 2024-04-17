@@ -134,7 +134,7 @@ export const workersGenderArray = Object.freeze([
     value: GenderType.male,
   },
   {
-    label: "эм",
+    label: "Эм",
     value: GenderType.female,
   },
 ]);

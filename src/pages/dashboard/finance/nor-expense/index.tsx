@@ -22,6 +22,7 @@ import { UpdateBudget } from "./action/update_budge";
 import { CustomRenderer } from "./component/custom_column";
 import NormativeExpenseDetail from "./normative_detail";
 import { PageLoading } from "@ant-design/pro-layout";
+import { PageCard } from "components/card";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpense = () => {
@@ -133,8 +134,8 @@ const NormativeExpense = () => {
               )}
             </div>
           </div>
-          <Card className="custom-ant-card-padding-remove">
-            <div className="p-4 pb-0">
+          <PageCard xR>
+            <div className="px-2 py-0">
               <InitTableHeader
                 search={search}
                 setSearch={(e) => {
@@ -203,7 +204,13 @@ const NormativeExpense = () => {
                   width: 100,
                   render: (value, record) => (
                     <Flex align="center" justify="center">
-                      <Tag bordered={false}>{(100 - ((record.remaining * 100) / record.budget)).toFixed(3)}%</Tag>
+                      <Tag bordered={false}>
+                        {(
+                          100 -
+                          (record.remaining * 100) / record.budget
+                        ).toFixed(3)}
+                        %
+                      </Tag>
                     </Flex>
                   ),
                 },
@@ -356,7 +363,7 @@ const NormativeExpense = () => {
                 },
               ]}
             />
-          </Card>
+          </PageCard>
 
           <NormativeExpenseDetail
             refresh={refresh}

@@ -40,6 +40,9 @@ export const UpdateService = ({
             url: file.fileToUrl(detail?.profile?.physical_path as string),
             id: detail?.profile?.id as any,
             name: detail?.profile?.original_name,
+            size: detail?.profile?.file_size,
+            uid: `${detail?.profile?.id}`,
+            type: detail?.profile?.extention,
           },
         ],
       });
@@ -60,7 +63,7 @@ export const UpdateService = ({
       formRef={formRef}
       cancelText={"Буцах"}
       width={1000}
-      okText={"Засах"}
+      okText={"Хадгалах"}
       modalProps={{
         onCancel,
       }}

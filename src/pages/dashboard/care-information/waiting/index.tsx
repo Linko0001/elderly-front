@@ -14,6 +14,7 @@ import { DetailService } from "./actions/detail";
 import { ApproveModal } from "./modals/approve";
 import file from "service/file";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { PageCard } from "components/card";
 
 const Waiting: FC = () => {
   const [form, setForm] = useAtom(atomElderlysWaitingForm);
@@ -50,8 +51,8 @@ const Waiting: FC = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             refresh={() => list.run({ ...form, status: 4, query: search })}
@@ -215,7 +216,7 @@ const Waiting: FC = () => {
             setApproveAction(undefined);
           }}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

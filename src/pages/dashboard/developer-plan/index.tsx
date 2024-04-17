@@ -11,6 +11,7 @@ import { exportFromTable } from "utils/export";
 import { atomDeveloperPlan } from "utils/store";
 import { CreateForm } from "./action/create";
 import { EditForm } from "./action/edit";
+import { PageCard } from "components/card";
 
 const DeveloperPlan: React.FC = () => {
   const [form, setForm] = useAtom(atomDeveloperPlan);
@@ -38,105 +39,109 @@ const DeveloperPlan: React.FC = () => {
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
-    <Card
-      className="custom-ant-card-padding-border-remove mt-7"
-      loading={list?.loading}
-    >
-      <div className="p-4">
-        <InitTableHeader
-          search={search}
-          setSearch={(e) => {
-            setSearch(e);
-            searchRun.run({ ...form, query: e });
-          }}
-          customHeaderTitle="Хөгжлийн төлөвлөгөө"
-          hideSearch
-          refresh={() => list.run({ ...form })}
-          addButtonName={"Нэмэх"}
-          setCreate={setCreate}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Хөгжлийн төлөвлөгөө"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
-          hideFormFilter={true}
-        />
-      </div>
-      <div>
-        <ITable<PlanList>
-          scroll={{ x: 1200 }}
-          dataSource={list?.data?.items ?? []}
-          total={list?.data?.total}
-          loading={list?.loading}
-          UpdateComponent={EditForm}
-          refresh={(values) => list.run({ ...form, ...values })}
-          setForm={setForm}
-          columns={[
-            {
-              title: "Бүтэц",
-              dataIndex: "structure",
-              key: "structure",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
-              ),
-            },
-            {
-              title: "Зорилт",
-              dataIndex: "purpose",
-              key: "purpose",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
-              ),
-            },
-            {
-              title: "Үйл ажиллагаа",
-              dataIndex: "activity",
-              key: "activity",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
-              ),
-            },
-            {
-              title: "Хугацаа",
-              dataIndex: "duration",
-              key: "duration",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {DevelopmentPlanOption?.find((x) => x.value === value)?.label}
-                </span>
-              ),
-            },
-          ]}
-          CreateComponent={CreateForm}
-          setCreate={setCreate}
-          form={form}
-          create={create}
-          actionWidth={100}
-          RemoveModelConfig={{
-            action: developerPlan.deletePlan,
-            config: (record) => ({
-              uniqueKey: record?.id,
-              display: record?.structure,
-              title: "Remove",
-            }),
-          }}
-        />
-      </div>
-    </Card>
+    <div className="pt-7">
+      <PageCard xR>
+        <div className="px-2 py-0">
+          <InitTableHeader
+            search={search}
+            setSearch={(e) => {
+              setSearch(e);
+              searchRun.run({ ...form, query: e });
+            }}
+            customHeaderTitle="Хөгжлийн төлөвлөгөө"
+            hideSearch
+            refresh={() => list.run({ ...form })}
+            addButtonName={"Нэмэх"}
+            setCreate={setCreate}
+            toolbarItems={
+              <div className="flex">
+                <ExportButton
+                  onClick={() => {
+                    exportFromTable(
+                      ["Хөгжлийн төлөвлөгөө"],
+                      window.document.getElementById(
+                        "main-table"
+                      ) as HTMLElement,
+                      window
+                    );
+                  }}
+                />
+              </div>
+            }
+            hideFormFilter={true}
+          />
+        </div>
+        <div>
+          <ITable<PlanList>
+            scroll={{ x: 1200 }}
+            dataSource={list?.data?.items ?? []}
+            total={list?.data?.total}
+            loading={list?.loading}
+            UpdateComponent={EditForm}
+            refresh={(values) => list.run({ ...form, ...values })}
+            setForm={setForm}
+            columns={[
+              {
+                title: "Бүтэц",
+                dataIndex: "structure",
+                key: "structure",
+                render: (value) => (
+                  <span className="text-sm text-[#475467] font-normal">
+                    {value || "-"}
+                  </span>
+                ),
+              },
+              {
+                title: "Зорилт",
+                dataIndex: "purpose",
+                key: "purpose",
+                render: (value) => (
+                  <span className="text-sm text-[#475467] font-normal">
+                    {value || "-"}
+                  </span>
+                ),
+              },
+              {
+                title: "Үйл ажиллагаа",
+                dataIndex: "activity",
+                key: "activity",
+                render: (value) => (
+                  <span className="text-sm text-[#475467] font-normal">
+                    {value || "-"}
+                  </span>
+                ),
+              },
+              {
+                title: "Хугацаа",
+                dataIndex: "duration",
+                key: "duration",
+                render: (value) => (
+                  <span className="text-sm text-[#475467] font-normal">
+                    {
+                      DevelopmentPlanOption?.find((x) => x.value === value)
+                        ?.label
+                    }
+                  </span>
+                ),
+              },
+            ]}
+            CreateComponent={CreateForm}
+            setCreate={setCreate}
+            form={form}
+            create={create}
+            actionWidth={100}
+            RemoveModelConfig={{
+              action: developerPlan.deletePlan,
+              config: (record) => ({
+                uniqueKey: record?.id,
+                display: record?.structure,
+                title: "Remove",
+              }),
+            }}
+          />
+        </div>
+      </PageCard>
+    </div>
   );
 };
 

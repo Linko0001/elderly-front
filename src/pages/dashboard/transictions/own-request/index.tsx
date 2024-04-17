@@ -18,6 +18,7 @@ import {
 } from "service/transictions/types";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
+import { PageCard } from "components/card";
 
 const OwnRequest = () => {
   const [filter, setFilter] = useState<any>({
@@ -56,8 +57,8 @@ const OwnRequest = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -256,7 +257,7 @@ const OwnRequest = () => {
             },
           ]}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

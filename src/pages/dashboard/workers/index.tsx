@@ -13,6 +13,7 @@ import { atomWorkersForm } from "../../../utils/store";
 import { CreateService } from "./actons/create";
 import { UpdateService } from "./actons/update";
 import { moneyFormat } from "utils/index";
+import { PageCard } from "components/card";
 
 const WorkersPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -48,8 +49,8 @@ const WorkersPage: FC = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 pb-0">
           <InitTableHeader
             addButtonName="Нэмэх"
             customHeaderTitle="Ажилчдын жагсаалт"
@@ -280,7 +281,7 @@ const WorkersPage: FC = () => {
             }),
           }}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

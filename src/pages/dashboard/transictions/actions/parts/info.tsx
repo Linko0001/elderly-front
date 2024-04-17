@@ -157,6 +157,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     },
                   }}
                   required
+                  rules={FORM_ITEM_RULE()}
                   placeholder="Сонгох"
                   options={elderies?.data?.items.reduce<SelectOption[]>(
                     (acc, record) => {
@@ -207,6 +208,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"toCareCenterID"}
                       label="Асрамжийн газар"
                       shouldUpdate
+                      rules={FORM_ITEM_RULE()}
                       fieldProps={{
                         showSearch: true,
                         loading: allCareCenters.loading,
@@ -243,9 +245,11 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     <ProFormText
                       name={"unique_number"}
                       label="Дугаар"
+                      rules={FORM_ITEM_RULE()}
                       placeholder="008"
                     />
                     <ProFormDatePicker
+                      rules={FORM_ITEM_RULE()}
                       fieldProps={{
                         disabledDate: (current) => {
                           return current && current > moment().endOf("day");
@@ -261,6 +265,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       label="Файл хавсаргах"
                     />
                     <ProFormTextArea
+                      rules={FORM_ITEM_RULE()}
                       name={"description"}
                       label="Шилжих шалтгаан"
                       placeholder="Шилжих болсон шалтгаан"
@@ -329,6 +334,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       </span> */}
                     </h1>
                     <ProFormSelect
+                      required
                       name={"received_employees"}
                       label="Албан тушаалтнууд"
                       shouldUpdate
@@ -386,11 +392,13 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormTextArea
                       name={"description"}
                       label="Шалтгаан"
                       placeholder="Гарах болсон шалтгаан"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormDatePicker
                       fieldProps={{
@@ -401,6 +409,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       required={false}
@@ -414,6 +423,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                           name={["received_person", "first_name"]}
                           label="Нэр"
                           placeholder="Нэр оруулна уу"
+                          rules={FORM_ITEM_RULE()}
                         />
                       </Col>
                       <Col span={8}>
@@ -421,6 +431,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                           name={["received_person", "who"]}
                           label="Хэн болох"
                           placeholder="Хүүхэд"
+                          rules={FORM_ITEM_RULE()}
                         />
                       </Col>
                       <Col span={8}>
@@ -428,15 +439,13 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                           name={["received_person", "phone_number"]}
                           label="Холбоо барих утасны дугаар"
                           placeholder="94112725"
-                          rules={
-                            (FORM_ITEM_RULE(),
-                            [
-                              {
-                                pattern: /^[1-9]{1}[0-9]{7}$/g,
-                                message: "Энэ талбар утасны дугаар байх ёстой",
-                              },
-                            ])
-                          }
+                          rules={[
+                            {
+                              pattern: /^[1-9]{1}[0-9]{7}$/g,
+                              message: "Энэ талбар утасны дугаар байх ёстой",
+                            },
+                            ...FORM_ITEM_RULE(),
+                          ]}
                         />
                       </Col>
                     </Row>
@@ -446,6 +455,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       label="Албан тушаалтнууд"
                       shouldUpdate
                       mode="multiple"
+                      rules={FORM_ITEM_RULE()}
                       className="mupltiple-selecter"
                       fieldProps={{
                         showSearch: true,
@@ -492,15 +502,18 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormTextArea
                       name={"description"}
                       label="Шалтгаан"
                       placeholder="Гарах болсон шалтгаан"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormSelect
                       name={"note_ids"}
                       label="Тэмдэглэл"
+                      rules={FORM_ITEM_RULE()}
                       mode="multiple"
                       className="mupltiple-selecter"
                       shouldUpdate
@@ -537,6 +550,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       required={false}
@@ -548,8 +562,8 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                         <Col span={8}>
                           <ProFormSelect
                             name={["received_place", "city_id"]}
-                            // rules={FORM_ITEM_RULE()}
                             label="Аймаг / Нийслэл"
+                            rules={FORM_ITEM_RULE()}
                             onChange={(val) => {
                               district.run(val);
                             }}
@@ -567,7 +581,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                         <Col span={8} className="w-full">
                           <ProFormSelect
                             name={["received_place", "district_id"]}
-                            // rules={FORM_ITEM_RULE()}
+                            rules={FORM_ITEM_RULE()}
                             label="Сум / Дүүрэг"
                             onChange={(value) => {
                               khoroo.run(value);
@@ -583,7 +597,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                         <Col span={8} className="w-full">
                           <ProFormSelect
                             name={["received_place", "khoroo_id"]}
-                            // rules={FORM_ITEM_RULE()}
+                            rules={FORM_ITEM_RULE()}
                             label="Баг / Хороо"
                             placeholder="Баг / Хороо"
                             options={khoroo?.data?.map((item: any) => {
@@ -601,7 +615,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                             name={["received_place", "first_name"]}
                             placeholder={"Нэр оруулна уу"}
                             label={"Нэр"}
-                            // rules={FORM_ITEM_RULE()}
+                            rules={FORM_ITEM_RULE()}
                           />
                         </Col>
                         <Col span={8} className="w-full">
@@ -609,7 +623,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                             name={["received_place", "position"]}
                             placeholder={"Албан тушаал"}
                             label={"Албан тушаал"}
-                            // rules={FORM_ITEM_RULE()}
+                            rules={FORM_ITEM_RULE()}
                           />
                         </Col>
                         <Col span={8} className="w-full">
@@ -617,16 +631,13 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                             name={["received_place", "phone_number"]}
                             placeholder={"94112725"}
                             label={"Холбоо барих утасны дугаар"}
-                            rules={
-                              (FORM_ITEM_RULE(),
-                              [
-                                {
-                                  pattern: /^[1-9]{1}[0-9]{7}$/g,
-                                  message:
-                                    "Энэ талбар утасны дугаар байх ёстой",
-                                },
-                              ])
-                            }
+                            rules={[
+                              {
+                                pattern: /^[1-9]{1}[0-9]{7}$/g,
+                                message: "Энэ талбар утасны дугаар байх ёстой",
+                              },
+                              ...FORM_ITEM_RULE(),
+                            ]}
                           />
                         </Col>
                       </Row>
@@ -683,12 +694,14 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormDateTimePicker
                       initialValue={dayjs().format("YYYY-MM-DD HH:mm:ss")}
                       name={"death_date"}
                       label="Нас барсан огноо"
                       placeholder={"Огноо сонгох"}
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       name={"death_certificate"}
@@ -714,6 +727,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                             );
                           }}
                           label="Буяны ажил гүйцэтгэгч байгууллага"
+                          rules={FORM_ITEM_RULE()}
                           options={charityOrgList?.data?.items?.map((val) => {
                             return {
                               label: val?.company_name,
@@ -729,11 +743,12 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                           disabled
                           label="Холбоо барих утасны дугаар"
                           placeholder="99122121"
-
-                          fieldProps={{
-                            // mode: "multiple",
-                            // size: "small",
-                          }}
+                          fieldProps={
+                            {
+                              // mode: "multiple",
+                              // size: "small",
+                            }
+                          }
                         />
                       </Col>
                     </Row>
@@ -741,11 +756,13 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       name={"description"}
                       label="Тайлбар"
                       placeholder="Тайлбар"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormTextArea
                       name={["charity_work", "burial_address"]}
                       label="Оршуулсан байршил"
                       placeholder="Оршуулсан газрын байршил"
+                      rules={FORM_ITEM_RULE()}
                     />
                   </>
                 )}

@@ -59,19 +59,18 @@ export const CreateService = ({
       okText={"Нэмэх"}
       onRequest={async (values) => {
         if (values.certifcateImages && !values.certifcateImages[0]?.isBefore) {
-          values.certifcateImages = await upload
-            .runAsync({
-              file: values.certifcateImages[0].originFileObj,
-            })
-            .then((el: any) =>
-              training.create({
-                ...values,
-                certificate_id: el[0].id,
-                is_certificate: values.is_certificate ? true : false,
-                start_date: dayjs(values.start_date).toDate(),
-                end_date: dayjs(values.end_date).toDate(),
-              })
-            );
+          values.certifcateImages = await upload.runAsync({
+            file: values.certifcateImages[0].originFileObj,
+          });
+          // .then((el: any) =>
+          //   training.create({
+          //     ...values,
+          //     certificate_id: el[0].id,
+          //     is_certificate: values.is_certificate ? true : false,
+          //     start_date: dayjs(values.start_date).toDate(),
+          //     end_date: dayjs(values.end_date).toDate(),
+          //   })
+          // );
         }
         return training.create({
           ...values,

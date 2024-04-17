@@ -89,7 +89,7 @@ export const TransictionAction = ({
                 onClick={CreateTransictions}
               >
                 <IoMdAddCircleOutline size={18} />
-                Нэмэх
+                Хадгалах
               </Button>
             </div>
           );

@@ -16,6 +16,7 @@ import { atomRequestedForm } from "utils/store";
 import { DetailService } from "./actions/detail";
 import { CancelModal } from "./actions/modals/cancel";
 import { WaitModal } from "./actions/modals/wait";
+import { PageCard } from "components/card";
 
 const DeceasedCitizensPage: React.FC = () => {
   const [form, setForm] = useAtom(atomRequestedForm);
@@ -67,8 +68,8 @@ const DeceasedCitizensPage: React.FC = () => {
         }}
         hideFilters
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -246,7 +247,7 @@ const DeceasedCitizensPage: React.FC = () => {
             setWaitAction(undefined);
           }}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

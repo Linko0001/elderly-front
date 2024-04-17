@@ -10,6 +10,7 @@ import InitTableHeader from "components/table-header";
 import { atomWorkersForm } from "utils/store";
 import training from "service/training";
 import dayjs from "dayjs";
+import { PageCard } from "components/card";
 
 const TrainingPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -17,9 +18,6 @@ const TrainingPage: FC = () => {
   const [search, setSearch] = useState<string>("");
   const list = useRequest(training.getTraining, {
     manual: true,
-    onSuccess: (hello) => {
-      console.log(hello, "hello");
-    },
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -47,8 +45,8 @@ const TrainingPage: FC = () => {
         }}
         setselecteddate={setForm}
       />
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             addButtonName="Нэмэх"
             search={search}
@@ -116,11 +114,11 @@ const TrainingPage: FC = () => {
               ),
             },
             {
-              dataIndex: "phone",
+              dataIndex: ["employee", "total_worked_year"],
               title: "Ажилласан жил",
-              render: (_, record) => (
+              render: (val) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {record.phone}
+                  {val}
                 </span>
               ),
             },
@@ -152,11 +150,11 @@ const TrainingPage: FC = () => {
               ),
             },
             {
-              dataIndex: "phone",
+              dataIndex: "is_certificate",
               title: "Сертификаттай эсэх",
-              render: (_, record) => (
+              render: (val) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {record.phone} -
+                  {val ? "Байгаа" : "Байхгүй"}
                 </span>
               ),
             },
@@ -174,7 +172,7 @@ const TrainingPage: FC = () => {
             }),
           }}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

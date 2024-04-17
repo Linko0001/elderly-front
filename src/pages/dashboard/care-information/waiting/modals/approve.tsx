@@ -375,15 +375,13 @@ export const ApproveModal = ({
                 name={["delivered_person", "phone_number"]}
                 placeholder={"94112725"}
                 label={"Холбоо барих утасны дугаар"}
-                rules={
-                  (FORM_ITEM_RULE(),
-                  [
-                    {
-                      pattern: /^[1-9]{1}[0-9]{7}$/g,
-                      message: "Энэ талбар утасны дугаар байх ёстой",
-                    },
-                  ])
-                }
+                rules={[
+                  {
+                    pattern: /^[1-9]{1}[0-9]{7}$/g,
+                    message: "Энэ талбар утасны дугаар байх ёстой",
+                  },
+                  ...FORM_ITEM_RULE(),
+                ]}
               />
             </Col>
           </Row>

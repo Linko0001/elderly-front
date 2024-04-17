@@ -8,6 +8,7 @@ import {
 import { Elderlys } from "service/requested/types";
 import { ClientDoc } from "./client_doc";
 import { HealthDoc } from "./health_doc";
+import { ContractDoc } from "./contract_doc";
 
 type DocumentsType = {
   data?: Elderlys;
@@ -54,11 +55,15 @@ export const Documents: React.FC<DocumentsType> = ({ data }) => {
         />
       </div>
       <IfCondition
-        condition={tab === 1}
+        condition={tab === FilterDocumentline.contract}
+        whenTrue={<ContractDoc data={data} />}
+      />
+      <IfCondition
+        condition={tab === FilterDocumentline.client_doc}
         whenTrue={<ClientDoc data={data?.documents} />}
       />
       <IfCondition
-        condition={tab === 2}
+        condition={tab === FilterDocumentline.health_doc}
         whenTrue={<HealthDoc data={data?.laboratory_tests} />}
       />
     </>

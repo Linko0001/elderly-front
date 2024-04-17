@@ -17,13 +17,17 @@ import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
 import { CreateService } from "./actions/create";
 import { UpdateService } from "./actions/update";
+import { PageCard } from "components/card";
 
 export interface FormInterface {
   year: number;
-  month: number
+  month: number;
 }
 
-const paramForm = atom<FormInterface>({ year: dayjs().year(), month: dayjs().month() + 1 });
+const paramForm = atom<FormInterface>({
+  year: dayjs().year(),
+  month: dayjs().month() + 1,
+});
 
 // 30 % зарцуулалт хуудас
 const Spend30 = () => {
@@ -75,14 +79,22 @@ const Spend30 = () => {
             }))}
           />
           <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт: <span className="text-gray-900">{moneyFormat(list.data?.register)}</span>
+            Бүрдүүлэлт:{" "}
+            <span className="text-gray-900">
+              {moneyFormat(list.data?.register)}
+            </span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт: <span className="text-gray-900">{list.data?.expense ? moneyFormat(list.data?.expense) : 0}</span>
+            Зарцуулалт:{" "}
+            <span className="text-gray-900">
+              {list.data?.expense ? moneyFormat(list.data?.expense) : 0}
+            </span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
             Сүүлд шинэчилсэн:
-            <span className="text-gray-900 ml-1">{dayjs(list.data?.updated_at).format("YYYY/MM/DD")}</span>
+            <span className="text-gray-900 ml-1">
+              {dayjs(list.data?.updated_at).format("YYYY/MM/DD")}
+            </span>
           </p>
           {/* <p className="text-gray-500 text-base font-medium mt-2">
               Мэдээ оруулах эцсийн огноо:
@@ -90,8 +102,8 @@ const Spend30 = () => {
             </p> */}
         </ProForm>
       </div>
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -236,8 +248,8 @@ const Spend30 = () => {
             }),
           }}
         />
-      </Card>
-    </div >
+      </PageCard>
+    </div>
   );
 };
 

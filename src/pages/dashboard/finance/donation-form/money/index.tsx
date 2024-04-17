@@ -17,11 +17,12 @@ import { FormInterface } from "../../tospend-30";
 import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
+import { PageCard } from "components/card";
 
 interface Props {
-  form: FormInterface
+  form: FormInterface;
   data?: PaginationResponse<CashDonationType>;
-  loading: boolean
+  loading: boolean;
   refresh: () => void;
 }
 
@@ -31,8 +32,8 @@ const MoneyPage: FC<Props> = ({ form, data, refresh, loading }) => {
   const [approve, setApprove] = useState<CashDonationType>();
 
   return (
-    <Card className="custom-ant-card-padding-remove">
-      <div className="p-4 pb-0 mb-4">
+    <PageCard xR>
+      <div className="px-2 py-0 mb-4">
         <InitTableHeader
           search={search}
           setSearch={(e) => {
@@ -84,8 +85,9 @@ const MoneyPage: FC<Props> = ({ form, data, refresh, loading }) => {
         customActions={(record) => {
           return (
             <div
-              className={`flex items-center cursor-pointer ${record?.is_approved ? "hidden" : ""
-                }`}
+              className={`flex items-center cursor-pointer ${
+                record?.is_approved ? "hidden" : ""
+              }`}
             >
               <IoMdCheckmarkCircleOutline
                 size={20}
@@ -195,7 +197,7 @@ const MoneyPage: FC<Props> = ({ form, data, refresh, loading }) => {
           setApprove(undefined);
         }}
       />
-    </Card>
+    </PageCard>
   );
 };
 

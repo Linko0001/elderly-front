@@ -49,7 +49,7 @@ export const CreateService = ({
       scrollToFirstError={true}
       onOpenChange={() => formRef.current?.resetFields()}
       cancelText={"Буцах"}
-      okText={"Нэмэх"}
+      okText={"Хадгалах"}
       className="px-1"
       onRequest={async (values) => {
         if (!!values) {

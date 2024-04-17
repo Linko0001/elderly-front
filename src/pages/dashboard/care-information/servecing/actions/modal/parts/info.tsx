@@ -166,8 +166,10 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormDatePicker
+                      rules={FORM_ITEM_RULE()}
                       fieldProps={{
                         disabledDate: (current) => {
                           return current && current > moment().endOf("day");
@@ -183,6 +185,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       label="Файл хавсаргах"
                     />
                     <ProFormTextArea
+                      rules={FORM_ITEM_RULE()}
                       name={"description"}
                       label="Шилжих шалтгаан"
                       placeholder="Шилжих болсон шалтгаан"
@@ -264,6 +267,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                         onSearch: debouncedChoisenWorkers,
                       }}
                       placeholder="Сонгох"
+                      rules={FORM_ITEM_RULE()}
                       options={choisonCentersEmployes?.data?.reduce<
                         SelectOption[]
                       >((acc, record) => {
@@ -308,11 +312,13 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormTextArea
                       name={"description"}
                       label="Шалтгаан"
                       placeholder="Гарах болсон шалтгаан"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormDatePicker
                       fieldProps={{
@@ -323,6 +329,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       required={false}
@@ -337,6 +344,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                           name={["received_person", "first_name"]}
                           label="Нэр"
                           placeholder="Нэр оруулна уу"
+                          rules={FORM_ITEM_RULE()}
                         />
                       </Col>
                       <Col span={8}>
@@ -344,6 +352,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                           name={["received_person", "who"]}
                           label="Хэн болох"
                           placeholder="Хүүхэд"
+                          rules={FORM_ITEM_RULE()}
                         />
                       </Col>
                       <Col span={8}>
@@ -351,15 +360,13 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                           name={["received_person", "phone_number"]}
                           label="Холбоо барих утасны дугаар"
                           placeholder="94112725"
-                          rules={
-                            (FORM_ITEM_RULE(),
-                            [
-                              {
-                                pattern: /^[1-9]{1}[0-9]{7}$/g,
-                                message: "Энэ талбар утасны дугаар байх ёстой",
-                              },
-                            ])
-                          }
+                          rules={[
+                            {
+                              pattern: /^[1-9]{1}[0-9]{7}$/g,
+                              message: "Энэ талбар утасны дугаар байх ёстой",
+                            },
+                            ...FORM_ITEM_RULE(),
+                          ]}
                         />
                       </Col>
                     </Row>
@@ -415,16 +422,19 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormTextArea
                       name={"description"}
                       label="Шалтгаан"
                       placeholder="Гарах болсон шалтгаан"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormSelect
                       name={"note_ids"}
                       label="Тэмдэглэл"
                       mode="multiple"
+                      rules={FORM_ITEM_RULE()}
                       className="mupltiple-selecter"
                       shouldUpdate
                       fieldProps={{
@@ -460,6 +470,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"out_date"}
                       label="Огноо"
                       placeholder={"Огноо сонгох"}
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       required={false}
@@ -476,6 +487,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                             onChange={(val) => {
                               district.run(val);
                             }}
+                            rules={FORM_ITEM_RULE()}
                             request={async () => {
                               const data = await city.runAsync();
                               return data?.map((item: any) => {
@@ -492,6 +504,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                             name={["received_place", "district_id"]}
                             // rules={FORM_ITEM_RULE()}
                             label="Сум / Дүүрэг"
+                            rules={FORM_ITEM_RULE()}
                             onChange={(value) => {
                               khoroo.run(value);
                             }}
@@ -508,6 +521,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                             name={["received_place", "khoroo_id"]}
                             // rules={FORM_ITEM_RULE()}
                             label="Баг / Хороо"
+                            rules={FORM_ITEM_RULE()}
                             placeholder="Баг / Хороо"
                             options={khoroo?.data?.map((item: any) => {
                               return {
@@ -524,7 +538,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                             name={["received_place", "first_name"]}
                             placeholder={"Нэр оруулна уу"}
                             label={"Нэр"}
-                            // rules={FORM_ITEM_RULE()}
+                            rules={FORM_ITEM_RULE()}
                           />
                         </Col>
                         <Col span={8} className="w-full">
@@ -532,7 +546,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                             name={["received_place", "position"]}
                             placeholder={"Албан тушаал"}
                             label={"Албан тушаал"}
-                            // rules={FORM_ITEM_RULE()}
+                            rules={FORM_ITEM_RULE()}
                           />
                         </Col>
                         <Col span={8} className="w-full">
@@ -540,16 +554,13 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                             name={["received_place", "phone_number"]}
                             placeholder={"94112725"}
                             label={"Холбоо барих утасны дугаар"}
-                            rules={
-                              (FORM_ITEM_RULE(),
-                              [
-                                {
-                                  pattern: /^[1-9]{1}[0-9]{7}$/g,
-                                  message:
-                                    "Энэ талбар утасны дугаар байх ёстой",
-                                },
-                              ])
-                            }
+                            rules={[
+                              {
+                                pattern: /^[1-9]{1}[0-9]{7}$/g,
+                                message: "Энэ талбар утасны дугаар байх ёстой",
+                              },
+                              ...FORM_ITEM_RULE(),
+                            ]}
                           />
                         </Col>
                       </Row>
@@ -606,22 +617,26 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"unique_number"}
                       label="Дугаар"
                       placeholder="008"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <ProFormDateTimePicker
                       initialValue={dayjs().format("YYYY-MM-DD HH:mm:ss")}
                       name={"death_date"}
                       label="Нас барсан огноо"
                       placeholder={"Огноо сонгох"}
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       name={"death_certificate"}
                       label="Нас барсны гэрчилгээ"
                       placeholder="Гарах болсон шалтгаан"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <UploadButton
                       name={"forensic_definition"}
                       label="Шүүх эмнэлгийн тодорхойлолт"
                       placeholder="Гарах болсон шалтгаан"
+                      rules={FORM_ITEM_RULE()}
                     />
                     <h1 className="text-[#1D2939] text-lg ">Буяны ажил</h1>
                     <Row gutter={[24, 24]}>
@@ -630,6 +645,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                           name={["charity_work", "company_name"]}
                           label="Буяны ажил гүйцэтгэгч байгууллага"
                           placeholder="Байгууллагын нэр оуулна уу"
+                          rules={FORM_ITEM_RULE()}
                         />
                       </Col>
                       <Col span={12}>
@@ -637,15 +653,13 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                           name={["charity_work", "phone_number"]}
                           label="Холбоо барих утасны дугаар"
                           placeholder="99122121"
-                          rules={
-                            (FORM_ITEM_RULE(),
-                            [
-                              {
-                                pattern: /^[1-9]{1}[0-9]{7}$/g,
-                                message: "Энэ талбар утасны дугаар байх ёстой",
-                              },
-                            ])
-                          }
+                          rules={[
+                            {
+                              pattern: /^[1-9]{1}[0-9]{7}$/g,
+                              message: "Энэ талбар утасны дугаар байх ёстой",
+                            },
+                            ...FORM_ITEM_RULE(),
+                          ]}
                         />
                       </Col>
                     </Row>
@@ -653,6 +667,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={["charity_work", "description"]}
                       label="Оршуулсан байршил"
                       placeholder="Оршуулсан газрын байршил"
+                      rules={FORM_ITEM_RULE()}
                     />
                   </>
                 )}

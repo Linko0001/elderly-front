@@ -100,6 +100,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                   type="primary"
                   onClick={() => {
                     rest.setCloseModal(rest.detail);
+                    rest?.onCancel();
                   }}
                 >
                   <IoMdClose
@@ -119,6 +120,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                   }
                   onClick={() => {
                     rest.setWaitModal(rest.detail);
+                    rest?.onCancel();
                   }}
                 >
                   Хүлээлэгт оруулах

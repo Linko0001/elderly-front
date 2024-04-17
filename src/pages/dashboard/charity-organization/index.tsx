@@ -15,6 +15,7 @@ import { CharityOrganizationList } from "service/charity-organization/type";
 import { UpdateForm } from "./action/update";
 import file from "service/file";
 import Badge from "components/badge";
+import { PageCard } from "components/card";
 
 const CharityOrganizationPage: React.FC = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);
@@ -41,8 +42,8 @@ const CharityOrganizationPage: React.FC = () => {
   }, [form]);
   return (
     <div className="mt-10">
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -160,7 +161,7 @@ const CharityOrganizationPage: React.FC = () => {
             },
           ]}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

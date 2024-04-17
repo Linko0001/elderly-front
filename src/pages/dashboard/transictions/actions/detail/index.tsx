@@ -1,12 +1,10 @@
 import { ModalForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, notification } from "antd";
+import { notification } from "antd";
 import Badge from "components/badge";
 import RightDetail from "components/detail-modal/right-detail";
 import { LeftItemsDetail } from "components/left-modal";
 import { TransictionsStatus } from "config";
-import { IoMdCheckmark } from "react-icons/io";
-import { TbSwitchHorizontal } from "react-icons/tb";
 import transictions from "service/transictions";
 import { ActionComponentProps } from "types";
 import { getColor } from "../..";
@@ -29,6 +27,12 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
 
   const rightItems = [
     {
+      key: "5",
+      label: "Үйл явдал",
+      children: <HealthConditionDocument data={list?.data?.elderly} />,
+      disabled: true,
+    },
+    {
       key: "1",
       label: "Бичиг баримт",
       children: <Documents data={list?.data?.elderly} />,
@@ -47,12 +51,6 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
       key: "4",
       label: "Тэмдэглэл",
       children: <Notes data={list?.data?.elderly} />,
-    },
-    {
-      key: "5",
-      label: "Үйл явдал",
-      children: <HealthConditionDocument data={list?.data?.elderly} />,
-      disabled: true,
     },
   ];
 
@@ -96,31 +94,30 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
       }}
       submitter={{
         render: ({ submit }) => {
-          return (
-            <div className="flex items-center justify-end w-full px-5 border-t border-solid border-b-0 border-l-0 border-r-0 border-gray-300 pt-3">
-              <div className="flex items-center gap-1">
-                <Button
-                  size="large"
-                  className="w-1/2 text-sm flex items-center justify-center"
-                  onClick={() => {
-                    rest.setWaitModal(rest?.detail);
-                  }}
-                >
-                  <IoMdCheckmark color="" size={15} className="mx-2" />
-                  Мэдээлэл засах
-                </Button>
-                <Button
-                  size="large"
-                  className="text-sm flex items-center justify-center"
-                  type="primary"
-                  icon={<TbSwitchHorizontal size={15} />}
-                  onClick={() => rest.setTransictionModal(rest?.detail)}
-                >
-                  Шилжилт хөдөлгөөн хийх
-                </Button>
-              </div>
-            </div>
-          );
+          return; /* Шилжилт хөдөлгөөн дээр үйлдэл хийхгүй гэж үзсэн*/
+          // <div className="flex items-center justify-end w-full px-5 border-t border-solid border-b-0 border-l-0 border-r-0 border-gray-300 pt-3">
+          //   <div className="flex items-center gap-1">
+          //     <Button
+          //       size="large"
+          //       className="w-1/2 text-sm flex items-center justify-center"
+          //       onClick={() => {
+          //         rest.setWaitModal(rest?.detail);
+          //       }}
+          //     >
+          //       <IoMdCheckmark color="" size={15} className="mx-2" />
+          //       Мэдээлэл засах
+          //     </Button>
+          //     <Button
+          //       size="large"
+          //       className="text-sm flex items-center justify-center"
+          //       type="primary"
+          //       icon={<TbSwitchHorizontal size={15} />}
+          //       onClick={() => rest.setTransictionModal(rest?.detail)}
+          //     >
+          //       Шилжилт хөдөлгөөн хийх
+          //     </Button>
+          //   </div>
+          // </div>
         },
       }}
     >

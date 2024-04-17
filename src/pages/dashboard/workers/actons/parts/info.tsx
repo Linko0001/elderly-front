@@ -69,6 +69,29 @@ export const Info = () => {
           }
           title="Файл оруулах"
           name="profile_id"
+          label="Цээж зураг (3x4 хэмжээтэй)"
+          rules={[
+            {
+              validator: (_, file) => {
+                if (file && file.length > 0) {
+                  if (
+                    file[0].type === "image/jpeg" ||
+                    file[0].type === "image/png" ||
+                    file[0].type === "png" ||
+                    file[0].type === "jpg"
+                  ) {
+                    return Promise.resolve();
+                  }
+                  return Promise.reject(
+                    "Зөвхөн JPG, PNG файлыг оруулах боломжтой"
+                  );
+                } else {
+                  return Promise.resolve();
+                }
+              },
+            },
+            ...FORM_ITEM_RULE(),
+          ]}
         >
           {uploadButton}
         </ProFormUploadButton>
@@ -99,7 +122,12 @@ export const Info = () => {
           />
         </Col>
         <Col span={8}>
-          <ProFormText name={"first_name"} placeholder={"Нэр"} label="Нэр" />
+          <ProFormText
+            name={"first_name"}
+            placeholder={"Нэр"}
+            label="Нэр"
+            rules={FORM_ITEM_RULE()}
+          />
         </Col>
       </Row>
       <Row gutter={[24, 24]}>
@@ -108,15 +136,13 @@ export const Info = () => {
             name={"rd"}
             placeholder={"Регистр"}
             label="Регистрийн дугаар"
-            rules={
-              (FORM_ITEM_RULE(),
-              [
-                {
-                  pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
-                  message: "Энэ талбар РД байх ёстой",
-                },
-              ])
-            }
+            rules={[
+              {
+                pattern: /^[а-яА-Я]{2}[0-9]{1}[0-9]{7}$/,
+                message: "Энэ талбар РД байх ёстой",
+              },
+              ...FORM_ITEM_RULE(),
+            ]}
           />
         </Col>
         <Col span={8}>
@@ -139,6 +165,7 @@ export const Info = () => {
             options={workersGenderArray.map((el) => ({ ...el }))}
             rules={FORM_ITEM_RULE()}
             label="Хүйс"
+            placeholder={"Хүйс сонгох"}
           />
         </Col>
       </Row>
@@ -148,15 +175,13 @@ export const Info = () => {
             name={"email"}
             placeholder={"sample@example.cг"}
             label="Цахим шуудан"
-            rules={
-              (FORM_ITEM_RULE(),
-              [
-                {
-                  pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
-                  message: "Энэ талбар и-мэйл хаяг байх ёстой",
-                },
-              ])
-            }
+            rules={[
+              {
+                pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+                message: "Энэ талбар и-мэйл хаяг байх ёстой",
+              },
+              ...FORM_ITEM_RULE(),
+            ]}
           />
         </Col>
         <Col span={8}>
@@ -166,15 +191,13 @@ export const Info = () => {
             fieldProps={{
               addonBefore: "+976",
             }}
-            rules={
-              (FORM_ITEM_RULE(),
-              [
-                {
-                  pattern: /^[1-9]{1}[0-9]{7}$/g,
-                  message: "Энэ талбар утасны дугаар байх ёстой",
-                },
-              ])
-            }
+            rules={[
+              {
+                pattern: /^[1-9]{1}[0-9]{7}$/g,
+                message: "Энэ талбар утасны дугаар байх ёстой",
+              },
+              ...FORM_ITEM_RULE(),
+            ]}
             label="Утас"
           />
         </Col>
@@ -250,6 +273,7 @@ export const Info = () => {
             name={"worker_year"}
             placeholder={"Жишээ нь: 3 Сар"}
             label="Ажилласан жил"
+            rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>

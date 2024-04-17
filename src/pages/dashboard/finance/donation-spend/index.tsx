@@ -1,6 +1,6 @@
 import ProForm from "@ant-design/pro-form";
 import { useDebounceFn, useRequest } from "ahooks";
-import { Card, notification } from "antd";
+import { notification } from "antd";
 import { CardSelect } from "components/card-select";
 import { ExportButton } from "components/index";
 import { Profile } from "components/profile";
@@ -16,8 +16,12 @@ import { moneyFormat } from "utils/index";
 import { FormInterface } from "../tospend-30";
 import { CreateService } from "./actions/create";
 import { UpdateService } from "./actions/update";
+import { PageCard } from "components/card";
 
-const paramForm = atom<FormInterface>({ year: dayjs().year(), month: dayjs().month() + 1 });
+const paramForm = atom<FormInterface>({
+  year: dayjs().year(),
+  month: dayjs().month() + 1,
+});
 
 const DonationToSpend = () => {
   const [search, setSearch] = useState<string>("");
@@ -57,7 +61,8 @@ const DonationToSpend = () => {
               label: `${dayjs().year() - i}`,
               value: dayjs().year() - i,
             }))}
-            size="md" />
+            size="md"
+          />
           <CardSelect
             label={"Сар"}
             onChange={(e) => setForm({ ...form, month: e })}
@@ -65,16 +70,25 @@ const DonationToSpend = () => {
             options={Array.from({ length: 12 }, (_, i) => ({
               label: i + 1,
               value: i + 1,
-            }))} />
+            }))}
+          />
           <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт: <span className="text-gray-900">{moneyFormat(list?.data?.register)}</span>
+            Бүрдүүлэлт:{" "}
+            <span className="text-gray-900">
+              {moneyFormat(list?.data?.register)}
+            </span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт: <span className="text-gray-900">{moneyFormat(list?.data?.expense)}</span>
+            Зарцуулалт:{" "}
+            <span className="text-gray-900">
+              {moneyFormat(list?.data?.expense)}
+            </span>
           </p>
           <p className="text-gray-500 text-base font-medium mt-2">
             Сүүлд шинэчилсэн:
-            <span className="text-gray-900 ml-1">{dayjs(list?.data?.updated_at).format("YYYY/MM/DD")}</span>
+            <span className="text-gray-900 ml-1">
+              {dayjs(list?.data?.updated_at).format("YYYY/MM/DD")}
+            </span>
           </p>
           {/* <p className="text-gray-500 text-base font-medium mt-2">
             Мэдээ оруулах эцсийн огноо:
@@ -82,8 +96,8 @@ const DonationToSpend = () => {
           </p> */}
         </ProForm>
       </div>
-      <Card className="custom-ant-card-padding-remove">
-        <div className="p-4 pb-0">
+      <PageCard xR>
+        <div className="px-2 py-0">
           <InitTableHeader
             search={search}
             setSearch={(e) => {
@@ -168,7 +182,7 @@ const DonationToSpend = () => {
             }),
           }}
         />
-      </Card>
+      </PageCard>
     </div>
   );
 };

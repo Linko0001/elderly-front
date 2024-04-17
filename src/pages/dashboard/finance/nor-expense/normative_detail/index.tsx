@@ -21,6 +21,7 @@ import { atomFinanceNormativeInfo } from "utils/store";
 import { CreateService } from "./action/create";
 import { UpdateService } from "./action/update";
 import { LinkOutlined } from "@ant-design/icons";
+import { PageCard } from "components/card";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpenseDetail = ({
@@ -29,7 +30,7 @@ const NormativeExpenseDetail = ({
   setRefresh,
   parentRun,
 }: {
-  normativeTypes: NormativeBudgesTypeList[]
+  normativeTypes: NormativeBudgesTypeList[];
   refresh: boolean;
   parentRun: () => void;
   setRefresh?: (record: any) => void;
@@ -60,13 +61,15 @@ const NormativeExpenseDetail = ({
   const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   const findBudgePercent = (amount: number, normative_type: number) => {
-    const budget = normativeTypes.find(x => x.normative_type === normative_type)?.budget || 0
-    return ((amount * 100) / budget).toFixed(3)
-  }
+    const budget =
+      normativeTypes.find((x) => x.normative_type === normative_type)?.budget ||
+      0;
+    return ((amount * 100) / budget).toFixed(3);
+  };
 
   return (
-    <Card className="custom-ant-card-padding-remove">
-      <div className="p-4 pb-0">
+    <PageCard xR>
+      <div className="px-2 py-0">
         <InitTableHeader
           search={search}
           setSearch={(e) => {
@@ -141,7 +144,9 @@ const NormativeExpenseDetail = ({
             width: 100,
             render: (value, record) => (
               <Flex align="center" justify="center">
-                <Tag bordered={false}>{findBudgePercent(record.amount, record.normative_type)}%</Tag>
+                <Tag bordered={false}>
+                  {findBudgePercent(record.amount, record.normative_type)}%
+                </Tag>
               </Flex>
             ),
           },
@@ -173,17 +178,17 @@ const NormativeExpenseDetail = ({
                 <ul>
                   {record?.order_files.length > 0
                     ? record?.order_files?.map((noteFile, index) => {
-                      return (
-                        <Link
-                          to={file.fileToUrl(noteFile?.physical_path)}
-                          className="cursor-pointer  text-gray-700"
-                          target="blank"
-                          download
-                        >
-                          <li> {noteFile?.original_name}</li>
-                        </Link>
-                      );
-                    })
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li> {noteFile?.original_name}</li>
+                          </Link>
+                        );
+                      })
                     : "-"}
                 </ul>
               </span>
@@ -199,17 +204,17 @@ const NormativeExpenseDetail = ({
                 <ul>
                   {record?.contract_files.length > 0
                     ? record?.contract_files?.map((noteFile, index) => {
-                      return (
-                        <Link
-                          to={file.fileToUrl(noteFile?.physical_path)}
-                          className="cursor-pointer  text-gray-700"
-                          target="blank"
-                          download
-                        >
-                          <li>{noteFile?.original_name}</li>
-                        </Link>
-                      );
-                    })
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li>{noteFile?.original_name}</li>
+                          </Link>
+                        );
+                      })
                     : "-"}
                 </ul>
               </span>
@@ -225,17 +230,17 @@ const NormativeExpenseDetail = ({
                 <ul>
                   {record?.meeting_note_files.length > 0
                     ? record?.meeting_note_files?.map((noteFile, index) => {
-                      return (
-                        <Link
-                          to={file.fileToUrl(noteFile?.physical_path)}
-                          className="cursor-pointer  text-gray-700"
-                          target="blank"
-                          download
-                        >
-                          <li>{noteFile?.original_name}</li>
-                        </Link>
-                      );
-                    })
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li>{noteFile?.original_name}</li>
+                          </Link>
+                        );
+                      })
                     : "-"}
                 </ul>
               </span>
@@ -251,17 +256,17 @@ const NormativeExpenseDetail = ({
                 <ul>
                   {record?.advice_files.length > 0
                     ? record?.advice_files?.map((noteFile, index) => {
-                      return (
-                        <Link
-                          to={file.fileToUrl(noteFile?.physical_path)}
-                          className="cursor-pointer  text-gray-700"
-                          target="blank"
-                          download
-                        >
-                          <li>{noteFile?.original_name}</li>
-                        </Link>
-                      );
-                    })
+                        return (
+                          <Link
+                            to={file.fileToUrl(noteFile?.physical_path)}
+                            className="cursor-pointer  text-gray-700"
+                            target="blank"
+                            download
+                          >
+                            <li>{noteFile?.original_name}</li>
+                          </Link>
+                        );
+                      })
                     : "-"}
                 </ul>
               </span>
@@ -283,13 +288,22 @@ const NormativeExpenseDetail = ({
             title: "Tender.gov.mn",
             width: 120,
             align: "left",
-            render: (value, record) => (
-              record.tender_gov_mn ? <Link to={record.tender_gov_mn || ''}>
-                <Flex justify="left" align="center" gap={5} className="underline">
-                  <LinkOutlined rev={undefined} />
-                  <span>Холбоос</span>
-                </Flex></Link> : '-'
-            ),
+            render: (value, record) =>
+              record.tender_gov_mn ? (
+                <Link to={record.tender_gov_mn || ""}>
+                  <Flex
+                    justify="left"
+                    align="center"
+                    gap={5}
+                    className="underline"
+                  >
+                    <LinkOutlined rev={undefined} />
+                    <span>Холбоос</span>
+                  </Flex>
+                </Link>
+              ) : (
+                "-"
+              ),
           },
         ]}
         RemoveModelConfig={{
@@ -301,7 +315,7 @@ const NormativeExpenseDetail = ({
           }),
         }}
       />
-    </Card>
+    </PageCard>
   );
 };
 

@@ -7,10 +7,9 @@ import {
 } from "@ant-design/pro-form";
 import { Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
-import { FORM_ITEM_RULE, PRODUCT_CATEGORY_ARRAY } from "config";
-import dayjs from "dayjs";
+import { FORM_ITEM_RULE } from "config";
 import moment from "moment";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 interface InfoProps {
   data: DataProps[];
 }

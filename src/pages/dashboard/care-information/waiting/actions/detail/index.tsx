@@ -97,7 +97,10 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
                   size="large"
                   className="text-sm flex items-center justify-center"
                   type="primary"
-                  onClick={() => rest.setApproveModal(rest.detail)}
+                  onClick={() => {
+                    rest.setApproveModal(rest.detail);
+                    rest?.onCancel();
+                  }}
                   icon={<IoMdCheckmark color="#fff" size={13} className="" />}
                 >
                   Хүлээж авах
