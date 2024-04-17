@@ -6,10 +6,9 @@ import None from "assets/icons/report/none.svg";
 import Repeat from "assets/icons/report/repeat.svg";
 import Warning from "assets/icons/report/warning.svg";
 
-
-const items: MenuProps['items'] = [
+const items: MenuProps["items"] = [
   {
-    key: '1',
+    key: "1",
     label: (
       <div className="flex gap-4">
         <img src={None} alt="none" />
@@ -18,7 +17,7 @@ const items: MenuProps['items'] = [
     ),
   },
   {
-    key: '2',
+    key: "2",
     label: (
       <div className="flex gap-4">
         <img src={Add} alt="none" />
@@ -27,7 +26,7 @@ const items: MenuProps['items'] = [
     ),
   },
   {
-    key: '3',
+    key: "3",
     label: (
       <div className="flex gap-4">
         <img src={Warning} alt="none" />
@@ -36,7 +35,7 @@ const items: MenuProps['items'] = [
     ),
   },
   {
-    key: '4',
+    key: "4",
     label: (
       <div className="flex gap-4">
         <img src={Correct} alt="none" />
@@ -45,7 +44,7 @@ const items: MenuProps['items'] = [
     ),
   },
   {
-    key: '5',
+    key: "5",
     label: (
       <div className="flex gap-4">
         <img src={Repeat} alt="none" />
@@ -58,7 +57,10 @@ const items: MenuProps['items'] = [
 const SymbolInformation = () => {
   return (
     <Dropdown menu={{ items }} placement="bottom" arrow>
-      <Button size="large" className="flex items-center">
+      <Button
+        size="large"
+        className="flex items-center bg-primary-100 border-none text-primary-500"
+      >
         <div className="flex items-center gap-2 justify-center">
           <img width={25} height={25} src={Info} alt="info" />
           <span className="font-semibold">Тэмдэглэгээний нэршил</span>

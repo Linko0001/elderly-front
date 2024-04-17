@@ -1,6 +1,6 @@
 import { useRequest } from "ahooks";
-import { Card } from "antd";
-import { ExportButton, ITable } from "components/index";
+import { PageCard } from "components/card";
+import { ITable } from "components/index";
 import SymbolInformation from "components/symbol-information";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import report from "service/report";
 import { ReportMonthlyInterface } from "service/report/types";
-import { exportFromTable } from "utils/export";
 import { reportForm } from "../store";
 import { PlanTypeRender } from "./plan-type-render";
 import StatusRender from "./status-render";
@@ -44,32 +43,18 @@ const Monthly: React.FC = () => {
   }, []);
 
   return (
-    <Card bodyStyle={{ padding: 0 }} className="mt-4">
-      <div style={{ borderBottom: "1px solid #EAECF0" }} className="mt-3 mx-5">
-        <InitTableHeader
-          customHeaderTitle="Сар бүр"
-          hideCreate
-          refresh={list.refresh}
-          toolbarItems={
-            <div className="flex gap-2">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Ажилчдын жагсаалт"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-              <SymbolInformation />
-            </div>
-          }
-          search={""}
-        />
-      </div>
+    <PageCard xR>
+      <InitTableHeader
+        customHeaderTitle="Сар бүр"
+        hideCreate
+        refresh={list.refresh}
+        hideFormFilter
+        fileName="Сар бүр"
+        toolbarItems={<SymbolInformation />}
+        search={""}
+      />
 
       <ITable<ReportMonthlyInterface>
-        create={false}
         columns={[
           {
             title: "Нэр",
@@ -119,7 +104,7 @@ const Monthly: React.FC = () => {
           x: "max-content",
         }}
       />
-    </Card>
+    </PageCard>
   );
 };
 

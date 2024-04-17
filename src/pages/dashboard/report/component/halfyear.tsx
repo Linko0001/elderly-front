@@ -1,6 +1,6 @@
 import { useRequest } from "ahooks";
 import { Card } from "antd";
-import { ExportButton, ITable } from "components/index";
+import { ITable } from "components/index";
 import SymbolInformation from "components/symbol-information";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import report from "service/report";
 import { ReportHalfYearInterface } from "service/report/types";
-import { exportFromTable } from "utils/export";
 import { reportForm } from "../store";
 import { PlanTypeRender } from "./plan-type-render";
 import StatusRender from "./status-render";
@@ -32,33 +31,31 @@ const HalfYear: React.FC = () => {
   useEffect(() => {
     list.run({ ...form });
   }, []);
+
+  const navigation = (record: ReportHalfYearInterface, month: number) => {
+    navigate(`/dashboard/report/${record.report_id}`, {
+      state: {
+        report: record,
+        reportMonth: record?.half_year[month],
+        month,
+        code: record.code,
+      },
+    });
+  };
+
   return (
-    <Card bodyStyle={{ padding: 0 }} className="mt-4 p-2 ">
-      <div style={{ borderBottom: "1px solid #EAECF0" }} className="mt-3 mx-5">
-        <InitTableHeader
-          search=""
-          customHeaderTitle="Хагас жил бүр"
-          hideCreate
-          refresh={list.refresh}
-          toolbarItems={
-            <div className="flex gap-2">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Ажилчдын жагсаалт"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-              <SymbolInformation />
-            </div>
-          }
-        />
-      </div>
+    <Card bodyStyle={{ padding: 0 }} className="py-4 " bordered={false}>
+      <InitTableHeader
+        search=""
+        customHeaderTitle="Хагас жил бүр"
+        hideCreate
+        refresh={list.refresh}
+        hideFormFilter
+        fileName="Хагас жил бүр"
+        toolbarItems={<SymbolInformation />}
+      />
 
       <ITable<ReportHalfYearInterface>
-        create={false}
         columns={[
           {
             title: "Нэр",
@@ -73,32 +70,32 @@ const HalfYear: React.FC = () => {
           {
             title: "Мэдээлэл оруулах хугацаа",
             dataIndex: "monthly_day",
-            width: 200,
+            width: 300,
             render: (_, record) =>
               `${record.half_year_month_start} сарын ${record.half_year_month_start_day} болон ${record.half_year_month_end} сарын ${record.half_year_month_end_day}-н дотор`,
           },
-          ...(Array.from({ length: 2 }, (_, i) => ({
-            title: `${i + 1} сар`,
-            dataIndex: ["half_year", i, "status"],
-            width: 50,
-            align: "center",
-            renderText: (value: any, record: ReportHalfYearInterface) => (
+          {
+            title: "Хагас жил",
+            dataIndex: ["half_year", 0, "status"],
+            renderText: (value, record) => (
               <StatusRender
-                month={4}
                 status={value}
-                navigate={() =>
-                  navigate(`/dashboard/report/${record.report_id}`, {
-                    state: {
-                      report: record,
-                      reportMonth: record?.half_year[i],
-                      month: i + 1,
-                      code: record.code,
-                    },
-                  })
-                }
+                month={1}
+                navigate={() => navigation(record, 0)}
               />
             ),
-          })) as any),
+          },
+          {
+            title: "Жилийн эцэс",
+            dataIndex: ["half_year", 1, "status"],
+            renderText: (value, record) => (
+              <StatusRender
+                status={value}
+                month={2}
+                navigate={() => navigation(record, 1)}
+              />
+            ),
+          },
         ]}
         hidePagination
         pagination={false}

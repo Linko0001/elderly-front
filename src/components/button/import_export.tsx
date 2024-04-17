@@ -40,7 +40,9 @@ export const ExportButton = ({ loading, ...rest }: PropsExport) => {
   return (
     <Button
       {...rest}
-      className="flex items-center text-md font-semibold"
+      className={`flex items-center text-md font-semibold ${
+        rest.hidden && "hidden"
+      }`}
       loading={loading}
       size="large"
       icon={
