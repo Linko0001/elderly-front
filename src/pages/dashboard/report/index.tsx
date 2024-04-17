@@ -7,6 +7,7 @@ import { IoAddCircleOutline } from "react-icons/io5";
 import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
 import { reportForm } from "./store";
+import { PageCard } from "components/card";
 
 const ReportDetail: React.FC = () => {
   const [form, setForm] = useAtom(reportForm);
@@ -21,7 +22,7 @@ const ReportDetail: React.FC = () => {
           value: dayjs().year() - i,
         }))}
       />
-      <Card>
+      <PageCard>
         <div className="flex justify-between items-center">
           <div>
             <div className="text-lg font-semibold text-scale-700">
@@ -59,7 +60,7 @@ const ReportDetail: React.FC = () => {
             </Flex>
           </Flex>
         </div>
-      </Card>
+      </PageCard>
 
       <Monthly />
       <div className="mt-5">

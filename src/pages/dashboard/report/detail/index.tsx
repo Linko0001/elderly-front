@@ -5,14 +5,15 @@ import { Navigate, useLocation } from "react-router-dom";
 import { REPORT_CODE } from "service/report/types";
 import { reportDetailForm } from "../store";
 import { DonationList } from "./donation";
-import { ReportOtherList } from "./other/list";
 import { ExpenseList } from "./expense";
 import { ReportDetailHeader } from "./header";
 import { NormativeExpenseList } from "./normative-expense";
+import { ReportOtherList } from "./other/list";
 import { UnitedList } from "./united";
 
 const ReportDetailtPage = () => {
   const [form, setForm] = useAtom(reportDetailForm);
+
   const { state } = useLocation();
 
   if (!state.report) return <Navigate to={"/dashboard/report"} />;

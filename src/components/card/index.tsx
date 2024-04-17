@@ -1,4 +1,4 @@
-import { Skeleton } from "antd";
+import { Card, Skeleton } from "antd";
 import { ReactNode } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 
@@ -121,5 +121,23 @@ export const WhiteCard = ({
         <div>{children}</div>
       </div>
     </Skeleton>
+  );
+};
+
+type PageCardProps = {
+  children: ReactNode;
+  className?: string;
+  xR?: boolean;
+  yR?: boolean;
+};
+export const PageCard = ({ children, className, xR, yR }: PageCardProps) => {
+  return (
+    <Card
+      bodyStyle={{ padding: 0 }}
+      className={`p-4 ${xR && "px-0"} ${yR && "py-0"} ${className} `}
+      bordered={false}
+    >
+      {children}
+    </Card>
   );
 };

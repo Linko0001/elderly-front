@@ -1,12 +1,12 @@
-import { CareCenterListInterface } from 'service/dashboard/types';
-import { FileInterface } from 'service/file/types';
-import { Base } from 'types';
+import { CareCenterListInterface } from "service/dashboard/types";
+import { FileInterface } from "service/file/types";
+import { Base } from "types";
 
 export enum FilterTypeline {
-  A13 = 'A13', // AC-1.3
-  A14 = 'A14', // AC-1.4",
-  A15 = 'A15', // "AC-1.5",
-  A16 = 'A16', // "AC-1.6",
+  A13 = "A13", // AC-1.3
+  A14 = "A14", // AC-1.4",
+  A15 = "A15", // "AC-1.5",
+  A16 = "A16", // "AC-1.6",
 }
 
 export enum REPORT_PLAN_TYPE {
@@ -31,10 +31,10 @@ export enum REPORT_STATUS {
 }
 
 export enum REPORT_CODE {
-  EXPENSE = 'expense',
-  NORMATIVE_EXPENSE = 'normative_expense',
-  DONATION = 'donation',
-  UNITED = 'united_report',
+  EXPENSE = "expense",
+  NORMATIVE_EXPENSE = "normative_expense",
+  DONATION = "donation",
+  UNITED = "united_report",
 }
 
 export interface ReportMonthlyInterface {
