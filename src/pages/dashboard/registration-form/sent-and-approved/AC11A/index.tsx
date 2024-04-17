@@ -3,6 +3,7 @@ import { useRequest } from "ahooks";
 import { Col, Row, notification } from "antd";
 import CustomCard from "components/custom-card";
 import { PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
+import { useAuthContext } from "context/auth";
 import dayjs from "dayjs";
 import React, { useEffect } from "react";
 import register_form from "service/registration-form";
@@ -16,7 +17,9 @@ const SentAC11A: React.FC = () => {
       });
     },
   });
-
+  const [user] = useAuthContext();
+  console.log(user, "jdfjjjfjfj");
+  console.log(user?.user?.care_center?.payment?.bank_name, "bank");
   useEffect(() => {
     getAC11A.runAsync();
   }, []);
@@ -29,7 +32,7 @@ const SentAC11A: React.FC = () => {
         <div className="flex flex-col gap-5">
           <Row gutter={[24, 24]}>
             <Col span={24}>
-              <div className="bg-[#F5F8F8] p-[24px] rounded-xl">
+              <div className="bg-[#F5F8F8] p-[24px] rounded-xl break-all">
                 <span className="text-base font-medium text-[#101828]">
                   Аж ахуйн нэгж, байгууллагын хаяг
                 </span>
@@ -179,15 +182,21 @@ const SentAC11A: React.FC = () => {
                 <div className="w-full col-span-1 flex flex-col gap-4 mt-5">
                   <CustomCard
                     title="Банкны нэр"
-                    children={getAC11A.data?.payment?.bank_name || "-"}
+                    children={
+                      user?.user?.care_center?.payment?.bank_name || "-"
+                    }
                   />
                   <CustomCard
                     title="Дансны дугаар"
-                    children={getAC11A.data?.payment?.account_number || "-"}
+                    children={
+                      user?.user?.care_center?.payment?.account_number || "-"
+                    }
                   />
                   <CustomCard
                     title="Хүлээн авагчийн нэр"
-                    children={getAC11A.data?.payment?.receiver_name || "-"}
+                    children={
+                      user?.user?.care_center?.payment?.receiver_name || "-"
+                    }
                   />
                 </div>
               </div>

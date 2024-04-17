@@ -54,7 +54,7 @@ export const CreateForm: React.FC<
         }}
         placeholder={"Дугаар нэмэх"}
         label="Утасны дугаар"
-        // initialValue={["999", "37274747"]}
+        extra="Утасны дугаараа оруулаад “Enter” дарна уу"
         rules={[
           {
             required: true,
@@ -62,9 +62,6 @@ export const CreateForm: React.FC<
           },
         ]}
       />
-      <div className="text-gray-600">
-        Утасны дугаараа оруулаад “Enter” дарна уу
-      </div>
       <ProFormTextArea
         name="Address"
         placeholder={"Дэлгэрэнгүй хаяг"}
