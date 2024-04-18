@@ -18,11 +18,12 @@ export const CardSelect = ({
 }: Props) => {
   return (
     <div
-      className={`flex items-center gap-2 custom-ant-form-item-m0 bg-white w-fit  rounded-lg border border-solid   flex-nowrap  border-[#D0D5DD] px-4 ${(size === "large" && "p-2") ||
+      className={`flex items-center gap-2 custom-ant-form-item-m0 bg-white w-fit  rounded-lg border border-solid   flex-nowrap  border-[#D0D5DD] px-4 ${
+        (size === "large" && "p-2") ||
         (size === "small" && "p-0") ||
         (size === "md" && "p-1") ||
         (size === "default" && "px-[10px] py-[2px]")
-        }`}
+      }`}
     >
       <div className=" text-gray-500 font-medium text-nowrap">{label} : </div>
       <ProFormSelect
@@ -35,7 +36,6 @@ export const CardSelect = ({
         allowClear={false}
         options={options}
         onChange={onChange}
-        width={80}
       />
     </div>
   );

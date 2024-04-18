@@ -1,6 +1,10 @@
-import { SaveOutlined, SendOutlined } from "@ant-design/icons";
+import {
+  CheckCircleOutlined,
+  SaveOutlined,
+  SendOutlined,
+} from "@ant-design/icons";
 import { useRequest } from "ahooks";
-import { Button, Flex, notification } from "antd";
+import { Alert, Button, Flex, notification } from "antd";
 import { PageCard } from "components/card";
 import { ITable } from "components/table";
 import { useAtom } from "jotai";
@@ -79,6 +83,22 @@ export const UnitedList = () => {
         </Flex>
       }
     >
+      <Alert
+        message={
+          <div className=" text-success-700 text-sm  flex items-center gap-2">
+            <CheckCircleOutlined rev={undefined} className="text-[20px]" />
+            <span className=" font-semibold">Балансын шалгалт</span>
+          </div>
+        }
+        description={
+          <span className="text-success-700 ml-[28px]">
+            багана(1)=багана(5+9), багана(2)=багана(6+10),
+            багана(3)=багана(7+11), багана(4)=багана(8+12)
+          </span>
+        }
+        type="success"
+        className="bg-success-25 border-success-300  rounded-xl p-4"
+      />
       <ITable<ReportUniteNumberInterface>
         hideAction
         bordered
