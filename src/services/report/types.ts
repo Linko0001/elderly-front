@@ -28,6 +28,7 @@ export enum REPORT_STATUS {
   SENT = 4, // Мэдээ илгээсэн / Хугацаандаа оуулсан
   CONFIRMED = 5, // Батлагдсан
   RETURNED = 6, // Буцаасан тайлан
+  SAVED = 7, // Хадгалсан
 }
 
 export enum REPORT_CODE {

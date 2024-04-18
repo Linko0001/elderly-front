@@ -21,6 +21,12 @@ namespace reportDetail {
       hasAuth: true,
       body,
     });
+  export const create = (body: any) =>
+    http.post("/carecenter/report/create", { hasAuth: true, body });
+  export const update = (body: any) =>
+    http.put("/carecenter/report/update", { hasAuth: true, body });
+  export const send = (body: any) =>
+    http.post("/carecenter/report/send_request", { hasAuth: true, body });
 }
 
 export default reportDetail;

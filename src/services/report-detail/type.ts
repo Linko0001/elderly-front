@@ -1,3 +1,4 @@
+import { FileInterface } from "service/file/types";
 import { ReportPlanInterface } from "service/report/types";
 import { Base } from "types";
 
@@ -30,8 +31,14 @@ export interface ReportUniteNumberInterface extends Base {
   };
 }
 
-export interface ReportPlanOtherInterface {
+export interface ReportPlanOtherInterface extends Base {
   report_plan_id: number;
   report_plan?: ReportPlanInterface;
   status: number;
+  approved_date?: Date;
+  report_excel?: FileInterface;
+  report_pdf?: FileInterface;
+  report_excel_id?: number;
+  report_pdf_id?: number;
+  approved_user_id?: number;
 }

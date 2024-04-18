@@ -39,14 +39,14 @@ const ReportDetailtPage = () => {
   useEffect(() => {
     getPlan.run({
       report_plan_id: parseInt((param?.id || "0") as string),
-      isFirst: isFirst === "true",
+      is_first: isFirst === "true",
       year: form.year,
       month: form.month,
     });
   }, [query]);
 
   return (
-    <div className="mt-6">
+    <div className="space-y-6 mt-6">
       <ReportDetailHeader />
 
       <IfCondition

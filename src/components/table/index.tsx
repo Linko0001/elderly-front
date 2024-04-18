@@ -159,7 +159,7 @@ export const ITable = <T extends {}>({
             fixed: "right",
             dataIndex: "action",
             align: "right",
-            width: actionWidth || 200,
+            width: "auto",
             render: (_, record) => {
               return (
                 <StopPagination>

@@ -23,8 +23,6 @@ namespace report {
       `/carecenter/report/get`,
       { hasAuth: true, body }
     );
-  export const create = (body: any) =>
-    http.post("/carecenter/report/create", { hasAuth: true, body });
   export const update = (id: number, body: any) =>
     http.put(`/carecenter/report/${id}`, { hasAuth: true, body });
   export const remove = () =>

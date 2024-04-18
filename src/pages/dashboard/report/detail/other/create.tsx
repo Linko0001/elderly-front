@@ -3,21 +3,19 @@ import { useRequest } from "ahooks";
 import { Flex, message } from "antd";
 import { UploadButton } from "components/index";
 import { IModalForm } from "components/modal";
+import { useAtom } from "jotai";
 import { useEffect, useRef } from "react";
 import file from "service/file";
-import report from "service/report";
-import {
-  ReportHalfYearInterface,
-  ReportMonthlyInterface,
-} from "service/report/types";
+import reportDetail from "service/report-detail";
 import { ActionComponentProps } from "types";
+import { reportDetailForm } from "../../store";
 
 export const Create = ({
   open,
   onCancel,
   onFinish,
-  detail,
-}: ActionComponentProps<ReportMonthlyInterface | ReportHalfYearInterface>) => {
+}: ActionComponentProps<any>) => {
+  const [form] = useAtom(reportDetailForm);
   const formRef = useRef<ProFormInstance>();
   const upload = useRequest(file.upload, {
     manual: true,
@@ -37,7 +35,6 @@ export const Create = ({
       title="Худалдан авах ажиллагааны төлөвлөгөө"
       onSuccess={() => {
         onFinish?.();
-        message.success("Амжилттай үүсгэлээ");
         return;
       }}
       onRequest={async (values) => {
@@ -54,8 +51,9 @@ export const Create = ({
           });
           values.pdf_file_id = uploadedFile?.[0]?.id;
         }
-        values.report_id = detail?.report_id || 0;
-        return await report.create(values);
+        values.report_id = form?.plan?.report_plan_id || 0;
+        values.is_first = form.isFirst;
+        return await reportDetail.create({ ...values });
       }}
     >
       <Flex align="start" gap={24} wrap="nowrap" className=" my-[32px]">

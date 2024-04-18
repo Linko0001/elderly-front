@@ -3,7 +3,7 @@ import {
   DownloadOutlined,
   SendOutlined,
 } from "@ant-design/icons";
-import { Button, Card, Flex, Tag } from "antd";
+import { Button, Card, Flex, Tag, notification } from "antd";
 import { CardSelect } from "components/card-select";
 import { RenderReportStatus } from "components/report-status";
 import dayjs from "dayjs";
@@ -18,14 +18,39 @@ import {
 import { PlanTypeRender } from "../component/plan-type-render";
 import { reportDetailForm } from "../store";
 import { IfCondition } from "components/condition";
+import { useRequest } from "ahooks";
+import reportDetail from "service/report-detail";
 
 export const ReportDetailHeader = () => {
   const [form, setForm] = useAtom(reportDetailForm);
-
+  const getReport = useRequest(reportDetail.getPlan, {
+    manual: true,
+    onSuccess: (data) => {
+      setForm({ ...form, plan: data });
+    },
+  });
   const navigate = useNavigate();
 
+  const send = useRequest(reportDetail.send, {
+    manual: true,
+    onSuccess: () => {
+      getReport.run({
+        ...form,
+        report_plan_id: form.plan?.report_plan_id,
+        is_first: form.isFirst,
+        year: form.year,
+        month: form.month,
+      });
+      notification.success({
+        message: "Амжилттай",
+        description: "Тайлан илгээгдлээ",
+      });
+    },
+    onError: (err) => notification.error({ message: err.message }),
+  });
+
   return (
-    <Card>
+    <Card bordered={false}>
       <Flex align="center" justify="space-between" wrap="wrap" gap={12}>
         <Flex
           align="center"
@@ -71,7 +96,18 @@ export const ReportDetailHeader = () => {
             <Button
               type="primary"
               size="large"
-              disabled={form.plan?.status !== REPORT_STATUS.AVAILABLE}
+              disabled={
+                form.plan?.status !== REPORT_STATUS.SAVED &&
+                form.plan?.status !== REPORT_STATUS.RETURNED
+              }
+              loading={send.loading}
+              onClick={() =>
+                send.run({
+                  ...form,
+                  report_plan_id: form.plan?.report_plan_id,
+                  is_first: form.isFirst,
+                })
+              }
             >
               <span>Тайлан илгээх</span>
               <SendOutlined rev={undefined} />

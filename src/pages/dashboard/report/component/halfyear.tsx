@@ -39,7 +39,7 @@ const HalfYear: React.FC = () => {
   ) => {
     navigate(
       `/dashboard/report/${record.report_id}?isFirst=${
-        month === 1
+        month === 0
       }&code=${code}`
     );
   };

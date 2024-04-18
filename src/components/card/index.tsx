@@ -147,7 +147,7 @@ export const PageCard = ({
       className={`p-4 ${xR && "px-0"} ${yR && "py-0"} ${className} `}
       bordered={false}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between pb-4">
         <div className="font-bold text-base text-scale-700">{title}</div>
         {extra}
       </div>

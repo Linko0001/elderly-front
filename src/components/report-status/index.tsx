@@ -21,7 +21,7 @@ export const RenderReportStatus = ({ status }: Props) => {
       break;
     case REPORT_STATUS.SENT:
       color = "green";
-      text = "Мэдээ илгээсэн / Хугацаандаа оуулсан";
+      text = "Мэдээ илгээсэн";
       break;
     case REPORT_STATUS.CONFIRMED:
       color = "green";
@@ -34,6 +34,10 @@ export const RenderReportStatus = ({ status }: Props) => {
     case REPORT_STATUS.NOT_SENT:
       color = "red";
       text = "Мэдээ илгээгээгүй";
+      break;
+    case REPORT_STATUS.SAVED:
+      color = "gray";
+      text = "Хадгалсан";
       break;
     default:
       break;

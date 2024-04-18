@@ -1,111 +1,110 @@
-import { SendOutlined } from "@ant-design/icons";
-import { Button, Card, Flex } from "antd";
+import { useRequest } from "ahooks";
+import { Button } from "antd";
+import { PageCard } from "components/card";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { useState } from "react";
 import { FileInterface } from "service/file/types";
-import {
-  ReportHalfYearBaseInterface,
-  ReportMonthBaseInterface,
-} from "service/report/types";
+import reportDetail from "service/report-detail";
+import { ReportPlanOtherInterface } from "service/report-detail/type";
 import { reportDetailForm } from "../../store";
+import { ReportDetailEmpty } from "../empty";
+import { Create } from "./create";
 import { FileDetail } from "./file";
+import { Update } from "./update";
+import { REPORT_STATUS } from "service/report/types";
 
 export const ReportOtherList = () => {
-  const [form] = useAtom(reportDetailForm);
+  const [form, setForm] = useAtom(reportDetailForm);
   const [fileDetail, setFileDetail] = useState<FileInterface>();
+  const getReport = useRequest(reportDetail.getPlan, {
+    manual: true,
+    onSuccess: (data) => {
+      setForm({ ...form, plan: data });
+    },
+  });
 
   return (
     <div className="space-y-6">
-      <Card
-        className="mt-6 custom-ant-card-padding-remove  "
-        title={
-          <div className=" font-bold text-base text-scale-700 pl-6">
-            {form.plan?.report_plan?.name}
-          </div>
-        }
-        extra={
-          <Flex align="center" gap={12} className="my-[20px] pr-6">
-            <Button size="large">Шинэчлэх</Button>
-            <Button type="primary" size="large">
-              Тайлан илгээх <SendOutlined rev={undefined} />
-            </Button>
-          </Flex>
-        }
-      >
-        {/* {getReport.data?.length === 0 && (
-        <ReportDetailEmpty refresh={getReport.refresh} />
-      )}
-      {(getReport.data?.length || 0) > 0 && ( */}
-        <ITable<ReportHalfYearBaseInterface | ReportMonthBaseInterface>
-          columns={[
-            {
-              title: "Хавсралт файл(PDF)",
-              dataIndex: "report_pdf",
-              // dataIndex: ["report_pdf", "original_name"],
-              key: "file",
-              renderText: (value, record) =>
-                (
-                  <Button
-                    type="text"
-                    onClick={() => setFileDetail(record.report_pdf)}
-                  >
-                    {" "}
-                    {value}
-                  </Button>
-                ) || "Файл үүсгээгүй байна",
-            },
-            {
-              title: "Хавсралт файл(XLSX)",
-              dataIndex: "report_excel",
-              // dataIndex: ["report_excel", "original_name"],
-              key: "second",
-              renderText: (value, record) =>
-                (
-                  <Button
-                    type="text"
-                    onClick={() => setFileDetail(record.report_excel)}
-                  >
-                    {value}
-                  </Button>
-                ) || "Файл үүсгээгүй байна",
-            },
-            {
-              title: "Үүсгэсэн огноо",
-              dataIndex: "created_at",
-              key: "created_at",
-              render: (_, record) =>
-                dayjs(record.created_at).format("YYYY-MM-DD"),
-            },
-            {
-              title: "Ажилтан",
-              dataIndex: "created_user",
-              render: (_, record) => <Profile user={record.created_employee} />,
-            },
-          ]}
-          actionWidth={"auto"}
-          dataSource={
-            ([
+      <PageCard title={form.plan?.report_plan?.name}>
+        {form?.plan?.report_excel_id === 0 && (
+          <ReportDetailEmpty
+            refresh={() => setForm({ ...form })}
+            create={Create}
+          />
+        )}
+        {(form?.plan?.report_excel_id || 0) > 0 && (
+          <ITable<ReportPlanOtherInterface>
+            loading={getReport.loading}
+            refresh={() =>
+              getReport.run({
+                ...form,
+                report_plan_id: form.plan?.report_plan_id,
+                is_first: form.isFirst,
+                year: form.year,
+                month: form.month,
+              })
+            }
+            columns={[
               {
-                report_pdf: "Тайлан.pdf",
-                report_excel: "Тайлан.xlsx",
-                created_at: dayjs(),
+                title: "Хавсралт файл(PDF)",
+                dataIndex: "report_pdf",
+                key: "file",
+                renderText: (value, record) =>
+                  (
+                    <Button
+                      type="text"
+                      onClick={() => setFileDetail(record.report_pdf)}
+                    >
+                      {record.report_pdf?.original_name}
+                    </Button>
+                  ) || "Файл үүсгээгүй байна",
               },
-            ] as any) || []
-          }
-          // UpdateComponent={Update}
-          scroll={{
-            x: "max-content",
-          }}
-        />
-        {/* )} */}
-      </Card>
+              {
+                title: "Хавсралт файл(XLSX)",
+                dataIndex: "report_excel",
+                key: "second",
+                renderText: (value, record) =>
+                  (
+                    <Button
+                      type="text"
+                      onClick={() => setFileDetail(record.report_excel)}
+                    >
+                      {record.report_excel?.original_name}
+                    </Button>
+                  ) || "Файл үүсгээгүй байна",
+              },
+              {
+                title: "Үүсгэсэн огноо",
+                dataIndex: "created_at",
+                key: "created_at",
+                render: (_, record) =>
+                  dayjs(record.created_at).format("YYYY-MM-DD"),
+              },
+              {
+                title: "Ажилтан",
+                dataIndex: "created_user",
+                render: (_, record) => (
+                  <Profile user={record.created_employee} />
+                ),
+              },
+            ]}
+            dataSource={([{ ...form.plan }] as any) || []}
+            UpdateComponent={
+              form.plan?.status === REPORT_STATUS.SAVED ||
+              form.plan?.status === REPORT_STATUS.RETURNED
+                ? Update
+                : undefined
+            }
+          />
+        )}
+      </PageCard>
       {form.plan?.report_plan?.document && (
         <FileDetail
           open={!!fileDetail}
-          detail={form.plan?.report_plan}
+          // detail={form.plan?.report_plan}
           onCancel={() => setFileDetail(undefined)}
         />
       )}
