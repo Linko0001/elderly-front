@@ -11,6 +11,7 @@ import { useRequest } from "ahooks";
 import { Avatar, Col, Row, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
 import { FORM_ITEM_RULE, TransictionsStatusArray } from "config";
+import { useAuthContext } from "context/auth";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
 import moment from "moment";
@@ -31,6 +32,7 @@ type InfoProps = {
 };
 
 export const Info: React.FC<InfoProps> = ({ formRef }) => {
+  const [user] = useAuthContext();
   const city = useRequest(Address.city, {
     manual: true,
   });
@@ -134,7 +136,10 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
       elderly_id: elderlyId,
     });
   }, 1000);
-
+  console.log(user, "sda");
+  const filteredCareCenter = allCareCenters?.data?.filter(
+    (val) => val?.id !== user.user.care_center.id
+  );
   return (
     <>
       <div>
@@ -221,7 +226,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       }}
                       required
                       placeholder="Сонгох"
-                      options={allCareCenters?.data?.reduce<SelectOption[]>(
+                      options={filteredCareCenter?.reduce<SelectOption[]>(
                         (acc, record) => {
                           acc.push({
                             label: (

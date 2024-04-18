@@ -11,6 +11,8 @@ import { atomWorkersForm } from "utils/store";
 import training from "service/training";
 import dayjs from "dayjs";
 import { PageCard } from "components/card";
+import { TrainingList } from "service/training/type";
+import moment from "moment";
 
 const TrainingPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -75,7 +77,7 @@ const TrainingPage: FC = () => {
             }
           />
         </div>
-        <ITable<any>
+        <ITable<TrainingList>
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -143,11 +145,14 @@ const TrainingPage: FC = () => {
             {
               dataIndex: "phone",
               title: "Хугацаа /хоног/",
-              render: (_, record) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {record.phone} -
-                </span>
-              ),
+              render: (_, record) => {
+                return (
+                  <span className="text-sm text-[#475467] font-normal">
+                    {parseInt(moment(record?.end_date).date().toString()) -
+                      parseInt(moment(record?.start_date).date().toString())}
+                  </span>
+                );
+              },
             },
             {
               dataIndex: "is_certificate",
@@ -160,7 +165,7 @@ const TrainingPage: FC = () => {
             },
           ]}
           // DetailComponent={DetailService}
-          CreateComponent={create ? CreateService : undefined}
+          CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}
           RemoveModelConfig={{

@@ -1,5 +1,6 @@
 import {
   ProFormDatePicker,
+  ProFormInstance,
   ProFormSelect,
   ProFormSwitch,
   ProFormText,
@@ -12,6 +13,7 @@ import moment from "moment";
 import { useState } from "react";
 interface InfoProps {
   data: DataProps[];
+  formRef?: ProFormInstance;
 }
 
 interface DataProps {
@@ -19,8 +21,10 @@ interface DataProps {
   label: string;
 }
 
-export const Info = ({ data }: InfoProps) => {
-  const [readonly, setReadonly] = useState(false);
+export const Info = ({ data, formRef }: InfoProps) => {
+  const [readonly, setReadonly] = useState(
+    formRef?.getFieldValue("is_certificate") || false
+  );
   // useEffect(() => {
   //   if (data.is_certificate) {
   //     setReadonly(true);
@@ -43,6 +47,7 @@ export const Info = ({ data }: InfoProps) => {
           label={"Сургалтын нэр"}
           name="name"
           placeholder="Сургалтын нэр"
+          rules={FORM_ITEM_RULE()}
           //   fieldProps={inputTextAreaProps}
         />
       </>
@@ -62,10 +67,12 @@ export const Info = ({ data }: InfoProps) => {
           />
         </Col>
         <Col span={12}>
-          <ProFormText
-            label="Үргэлжилсэн хугацаа"
+          <ProFormDatePicker
+            label="Сургалт дууссан огноо"
             name={"end_date"}
-            placeholder={"Хоног оруулна уу."}
+            rules={FORM_ITEM_RULE()}
+            placeholder={"Огноо сонгох"}
+            width={300}
             //   width={250}
           />
         </Col>
@@ -82,15 +89,16 @@ export const Info = ({ data }: InfoProps) => {
           },
         }}
       />
-      <SectionContainer
-        children={
-          <UploadDraggerButton
-            name={"certifcateImages"}
-            required={false}
-            // readonly={!readonly}
-          />
-        }
-      />
+      {readonly && (
+        <SectionContainer
+          children={
+            <UploadDraggerButton
+              label={"Сертификат хавсаргах"}
+              name={"certifcateImages"}
+            />
+          }
+        />
+      )}
     </>
   );
 };

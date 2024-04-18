@@ -9,7 +9,7 @@ namespace training {
       body,
     });
   export const getTraining = (body: any) =>
-    http.post<PaginationResponse<any>>("/carecenter/training/list", {
+    http.post<PaginationResponse<TrainingList>>("/carecenter/training/list", {
       hasAuth: true,
       body,
     });

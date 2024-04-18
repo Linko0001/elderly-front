@@ -83,7 +83,7 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
       {tab === FilterDevelopmentline.active ? (
         <ActiveDevPlan data={data} reRender={reRender} />
       ) : (
-        <div>test page</div>
+        <></>
       )}
     </div>
   );

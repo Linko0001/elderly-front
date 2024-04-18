@@ -44,7 +44,6 @@ ActionComponentProps<any>) => {
         message: err.message,
       }),
   });
-
   useEffect(() => {
     if (open) {
       formRef.current?.setFieldsValue({
@@ -58,6 +57,8 @@ ActionComponentProps<any>) => {
           {
             url: file.fileToUrl(detail?.certificate?.physical_path),
             name: detail?.certificate?.original_name,
+            uid: detail?.certificate?.id,
+            size: detail?.certifiate?.size,
           },
         ],
       });
@@ -105,7 +106,7 @@ ActionComponentProps<any>) => {
       }}
       onSuccess={onFinish}
     >
-      <Info data={data || []} />
+      <Info data={data || []} formRef={formRef.current} />
     </IModalForm>
   );
 };
