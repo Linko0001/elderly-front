@@ -1,16 +1,7 @@
-import {
-  ProFormDigit,
-  ProFormInstance,
-  ProFormList,
-  ProFormText,
-} from "@ant-design/pro-form";
-import { useRequest } from "ahooks";
-import { Col, Flex, Row, message } from "antd";
-import { UploadButton } from "components/index";
+import { ProFormDigit, ProFormInstance } from "@ant-design/pro-form";
+import { Col, Row, message } from "antd";
 import { IModalForm } from "components/modal";
 import { useEffect, useRef } from "react";
-import file from "service/file";
-import report from "service/report";
 import {
   ReportHalfYearInterface,
   ReportMonthlyInterface,
@@ -21,7 +12,6 @@ export const Create = ({
   open,
   onCancel,
   onFinish,
-  detail,
 }: ActionComponentProps<ReportMonthlyInterface | ReportHalfYearInterface>) => {
   const formRef = useRef<ProFormInstance>();
 

@@ -11,7 +11,7 @@ import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import reportDetail from "service/report-detail";
 import { ReportUniteNumberInterface } from "service/report-detail/type";
-import { reportDetailForm } from "../../store";
+import { reportDetailForm } from "../store";
 import { moneyFormat } from "utils/index";
 
 const moneyField = () => {

@@ -6,7 +6,7 @@ import { useAtom } from "jotai";
 import { useState } from "react";
 import reportDetail from "service/report-detail";
 import { ActionComponentProps } from "types";
-import { reportDetailForm } from "../store";
+import { reportDetailForm } from "./store";
 
 type Props = {
   refresh?: () => void;
@@ -14,7 +14,6 @@ type Props = {
   createText?: string;
 };
 export const ReportDetailEmpty = ({
-  refresh,
   create: CreateComponent,
   createText = "Файл үүсгэх",
 }: Props) => {

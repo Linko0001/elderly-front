@@ -31,7 +31,12 @@ module.exports = {
     },
     extend: {
       colors: {
+        scale: {
+          600: "#475467",
+        },
         primary: {
+          3: "#A0B6BA",
+          6: "#F5F8F8",
           25: "#FCFAFF",
           50: "#F9F5FF",
           100: "#F5F8F8",

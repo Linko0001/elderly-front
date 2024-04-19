@@ -9,7 +9,7 @@ import { useState } from "react";
 import { FileInterface } from "service/file/types";
 import reportDetail from "service/report-detail";
 import { ReportPlanOtherInterface } from "service/report-detail/type";
-import { reportDetailForm } from "../../store";
+import { reportDetailForm } from "../store";
 import { ReportDetailEmpty } from "../empty";
 import { Create } from "./create";
 import { FileDetail } from "./file";
@@ -27,8 +27,8 @@ export const ReportOtherList = () => {
   });
 
   return (
-    <div className="space-y-6">
-      <PageCard title={form.plan?.report_plan?.name}>
+    <div>
+      <PageCard bodyClassName="space-y-6" title={form.plan?.report_plan?.name}>
         {form?.plan?.report_excel_id === 0 && (
           <ReportDetailEmpty
             refresh={() => setForm({ ...form })}

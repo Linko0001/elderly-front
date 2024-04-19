@@ -285,6 +285,27 @@ export const RESPONSIBILITY_TYPE = Object.freeze([
   },
 ]);
 
+export const POSSESSION_TYPE_ENUM = Object.freeze({
+  PERSONAL: 1,
+  RENT: 2,
+  RENT_FREE: 3,
+});
+
+export const POSSESSION_TYPE = Object.freeze([
+  {
+    label: "Өөрийн",
+    value: POSSESSION_TYPE_ENUM.PERSONAL,
+  },
+  {
+    label: "Түрээсийн",
+    value: POSSESSION_TYPE_ENUM.RENT,
+  },
+  {
+    label: "Хөлсгүй түрээсийн",
+    value: POSSESSION_TYPE_ENUM.RENT_FREE,
+  },
+]);
+
 export const PROPERTY_TYPE = Object.freeze([
   {
     label: "Төрийн өмчийн",
@@ -324,6 +345,63 @@ export const PROPERTY_TYPE = Object.freeze([
   },
 ]);
 
+export const ROOM_TYPE_ENUM = Object.freeze({
+  ONE_TO_THREE: 1,
+  FOUR_TO_FIVE: 2,
+  UP_SIX: 3,
+});
+
+export const ROOM_TYPE = Object.freeze([
+  {
+    label: "1-3",
+    value: ROOM_TYPE_ENUM.ONE_TO_THREE,
+  },
+  {
+    label: "4-5",
+    value: ROOM_TYPE_ENUM.FOUR_TO_FIVE,
+  },
+  {
+    label: "6-с дээш",
+    value: ROOM_TYPE_ENUM.UP_SIX,
+  },
+]);
+
+export const SOURCE_OF_WATER_ENUM = Object.freeze({
+  FOCUSED: 1,
+  UNFOCUSED: 2,
+});
+export const SOURCE_OF_WATER_TYPE = Object.freeze([
+  {
+    label: "Төвлөрсөн",
+    value: SOURCE_OF_WATER_ENUM.FOCUSED,
+  },
+  {
+    label: "Төвлөрсөн бус",
+    value: SOURCE_OF_WATER_ENUM.UNFOCUSED,
+  },
+]);
+
+export const HEAT_SOURCE_ENUM = Object.freeze({
+  FOCUSED: 1,
+  UNFOCUSED: 2,
+  INDEPENDENT: 3,
+});
+
+export const HEAT_SOURCE_TYPE = Object.freeze([
+  {
+    label: "Төвлөрсөн",
+    value: HEAT_SOURCE_ENUM.FOCUSED,
+  },
+  {
+    label: "Төвлөрсөн бус",
+    value: HEAT_SOURCE_ENUM.UNFOCUSED,
+  },
+  {
+    label: "Бие даасан",
+    value: HEAT_SOURCE_ENUM.INDEPENDENT,
+  },
+]);
+
 export const DevelopmentPlanOption = Object.freeze([
   {
     label: "Хуваарийн дагуу",
@@ -359,5 +437,25 @@ export const HOT_WATERSUPPLY_TYPE = Object.freeze([
   {
     label: "Халуун усгүй",
     value: 3,
+  },
+]);
+
+export const PROPERTY_REPORT_TYPE_ENUM = Object.freeze({
+  STATE: 111,
+  LOCAL: 222,
+  PRIVATE: 333,
+});
+export const PROPERTY_REPORT_TYPE = Object.freeze([
+  {
+    label: "Төрийн",
+    value: PROPERTY_REPORT_TYPE_ENUM.STATE,
+  },
+  {
+    label: "Орон нутгийн",
+    value: PROPERTY_REPORT_TYPE_ENUM.LOCAL,
+  },
+  {
+    label: "Хувийн",
+    value: PROPERTY_REPORT_TYPE_ENUM.PRIVATE,
   },
 ]);

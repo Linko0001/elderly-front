@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { FinanceStatusToSpend30Array, Spent30 } from "service/finance/type";
 import { moneyFormat } from "utils/index";
-import { reportDetailForm } from "../../store";
+import { reportDetailForm } from "../store";
 import InitTableHeader from "components/table-header";
 import { ExportButton } from "components/index";
 import { exportFromTable } from "utils/export";
@@ -23,7 +23,7 @@ export const ExpenseList = () => {
 
   useEffect(() => {
     list.run({ ...form });
-  }, [form.reportParent]);
+  }, [form.plan]);
 
   return (
     <Card className="custom-ant-card-padding-remove mt-6">

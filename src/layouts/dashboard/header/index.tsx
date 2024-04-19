@@ -1,4 +1,5 @@
-import { Avatar, Popover } from "antd";
+import { EllipsisOutlined } from "@ant-design/icons";
+import { Avatar, Button, Popover } from "antd";
 import { useAuthContext } from "context/auth";
 import { Action } from "context/type";
 import { FC } from "react";
@@ -16,26 +17,38 @@ const Header: FC = () => {
     <>
       <div className="p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden">
         <div className="flex flex-row justify-center items-center gap-3">
-          <Avatar shape="circle" style={{ backgroundColor: color }} size={40}>
+          <Avatar
+            shape="circle"
+            style={{ backgroundColor: color }}
+            className="text-xs"
+            size={32}
+          >
             {avatar.toUpperCase()}
           </Avatar>
-          <div className="flex flex-col justify-start gap-1">
-            <p className="m-0">{user.user?.care_center?.contact?.first_name}</p>
-            <p className="m-0 text-[#A0B6BA]">
+          <div className="flex flex-col justify-start ">
+            <p className="m-0 text-sm">
+              {user.user?.care_center?.contact?.first_name}
+            </p>
+            <p className="m-0 text-[#A0B6BA] text-[10px]">
               {user.user?.care_center?.contact?.position}
             </p>
           </div>
         </div>
-        <div
-          className="p-2 rounded-md text-black md:text-white  hover:bg-gray-300 cursor-pointer"
+
+        <Button
+          type="link"
           onClick={() => {
             auth.removeToken();
             setAuth([Action.SIGN_OUT]);
             navigate("/auth/login");
           }}
-        >
-          <RxExit size={16} />
-        </div>
+          icon={
+            <EllipsisOutlined
+              rev={undefined}
+              className=" text-xl text-primary-3  rotate-90"
+            />
+          }
+        />
       </div>
       <Popover
         className="lg:hidden block"
@@ -53,7 +66,12 @@ const Header: FC = () => {
           </div>
         }
       >
-        <Avatar shape="circle" style={{ backgroundColor: color }} size={40}>
+        <Avatar
+          shape="circle"
+          style={{ backgroundColor: color }}
+          size={32}
+          className="text-xs"
+        >
           {avatar.toUpperCase()}
         </Avatar>
       </Popover>

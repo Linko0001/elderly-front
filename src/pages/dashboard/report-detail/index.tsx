@@ -6,13 +6,14 @@ import { useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import reportDetail from "service/report-detail";
 import { REPORT_CODE } from "service/report/types";
-import { reportDetailForm } from "../store";
+import { reportDetailForm } from "./store";
 import { DonationList } from "./donation";
 import { ExpenseList } from "./expense";
 import { ReportDetailHeader } from "./header";
 import { NormativeExpenseList } from "./normative-expense";
 import { ReportOtherList } from "./other/list";
 import { UnitedList } from "./united";
+import { ActivityList } from "./activity";
 
 const ReportDetailtPage = () => {
   const [form, setForm] = useAtom(reportDetailForm);
@@ -64,6 +65,10 @@ const ReportDetailtPage = () => {
       <IfCondition
         condition={code === REPORT_CODE.UNITED}
         whenTrue={<UnitedList />}
+      />
+      <IfCondition
+        condition={code === REPORT_CODE.ACTIVITY}
+        whenTrue={<ActivityList />}
       />
       <IfCondition condition={!code} whenTrue={<ReportOtherList />} />
     </div>
