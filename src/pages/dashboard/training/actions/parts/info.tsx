@@ -14,6 +14,8 @@ import { useState } from "react";
 interface InfoProps {
   data: DataProps[];
   formRef?: ProFormInstance;
+  readonly?: boolean;
+  changeReadonly?: (value: boolean) => void;
 }
 
 interface DataProps {
@@ -21,10 +23,7 @@ interface DataProps {
   label: string;
 }
 
-export const Info = ({ data, formRef }: InfoProps) => {
-  const [readonly, setReadonly] = useState(
-    formRef?.getFieldValue("is_certificate") || false
-  );
+export const Info = ({ data, formRef,readonly,changeReadonly }: InfoProps) => {
   // useEffect(() => {
   //   if (data.is_certificate) {
   //     setReadonly(true);
@@ -84,15 +83,14 @@ export const Info = ({ data, formRef }: InfoProps) => {
           display: "flex",
         }}
         fieldProps={{
-          onChange: (checked) => {
-            setReadonly(checked);
-          },
+          onChange: changeReadonly
         }}
       />
       {readonly && (
         <SectionContainer
           children={
             <UploadDraggerButton
+            max={1}
               label={"Сертификат хавсаргах"}
               name={"certifcateImages"}
             />

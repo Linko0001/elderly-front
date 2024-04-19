@@ -3,7 +3,7 @@ import { useRequest } from "ahooks";
 import { notification } from "antd";
 import { IModalForm } from "components/modal";
 import dayjs from "dayjs";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
 import { TrainingList } from "service/training/type";
@@ -15,6 +15,12 @@ export const CreateService = ({
   ...rest
 }: ActionComponentProps<TrainingList>) => {
   const formRef = useRef<ProFormInstance>();
+  const [readonly, setReadonly] = useState(
+    formRef?.current?.getFieldValue("is_certificate") || false
+  );
+  const changeReadonly = (value: boolean) => {
+    setReadonly(value);
+  }
 
   const list = useRequest(() => workers.getWorkers({}), {
     onSuccess: (hello) => {
@@ -49,6 +55,7 @@ export const CreateService = ({
       formRef={formRef}
       onOpenChange={() => {
         formRef.current?.resetFields();
+        setReadonly(false);
       }}
       width={700}
       scrollToFirstError={true}
@@ -61,7 +68,7 @@ export const CreateService = ({
         if (values.certifcateImages && !values.certifcateImages[0]?.isBefore) {
           values.certifcateImages = await upload
             .runAsync({
-              file: values.certifcateImages[0].originFileObj,
+              file: values.certifcateImages[0].originFileObj, 
             })
             .then((el: any) =>
               training.create({
@@ -82,7 +89,7 @@ export const CreateService = ({
       }}
       onSuccess={rest.onFinish}
     >
-      <Info data={data || []} />
+      <Info data={data || []}  readonly={readonly} changeReadonly={changeReadonly}/>
     </IModalForm>
   );
 };
