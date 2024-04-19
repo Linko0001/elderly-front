@@ -3,9 +3,6 @@ import { Modal } from "antd";
 import file from "service/file";
 import { FileInterface } from "service/file/types";
 import { ActionComponentProps } from "types";
-import { useEffect, useState } from "react";
-import * as jose from "jose";
-import { ReportPlanInterface } from "service/report/types";
 type Props = ActionComponentProps<FileInterface> & {
   target?: FileInterface;
 };

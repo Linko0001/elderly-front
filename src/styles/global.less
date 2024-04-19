@@ -34,6 +34,9 @@
   font-weight: 400 !important;
   padding: 2px 8px !important;
 }
+.ant-layout-sider-children > div:nth-child(2) {
+  scrollbar-width: none !important;
+}
 .ant-table-wrapper
   .ant-table-container
   table
@@ -129,20 +132,29 @@
 
 .ant-menu-item {
   //hover
-  &:hover {
-    background: #416d74 !important;
-  }
+  // &:hover {
+  //   background: #416d74 !important;
+  // }
 
-  padding-top: 1.25rem !important;
-  padding-bottom: 1.25rem !important;
-  margin-top: 0.25rem !important;
-
-  //media query
-  @media (max-width: 986px) {
-    padding-top: 0rem !important;
-    padding-bottom: 0rem !important;
-  }
+  // padding-top: 1.25rem !important;
+  // padding-bottom: 1.25rem !important;
 }
+.ant-pro-base-menu-inline-item-title {
+  color: #f5f8f8 !important;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.ant-pro-base-menu-inline-group-item-title {
+  color: #a0b6ba !important;
+  font-weight: 600;
+  font-size: 10px;
+}
+
+.ant-pro-base-menu-vertical-item-icon {
+  justify-content: center !important;
+}
+
 .ant-menu-submenu-arrow {
   display: none !important;
 }

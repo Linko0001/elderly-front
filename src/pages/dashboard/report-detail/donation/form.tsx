@@ -10,7 +10,7 @@ import { useEffect } from "react";
 import finance from "service/finance";
 import { CashDonationType } from "service/finance/type";
 import { exportFromTable } from "utils/export";
-import { reportDetailForm } from "../../store";
+import { reportDetailForm } from "../store";
 import { isValidDate, moneyFormat } from "utils/index";
 import { RenderDonationType } from "components/donation-type";
 

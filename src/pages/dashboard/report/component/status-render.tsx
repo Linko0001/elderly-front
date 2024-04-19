@@ -37,7 +37,14 @@ const StatusRender = ({ status, navigate, month, isHalfYear }: Props) => {
       retVal = <img src={Warning} alt="Warning" />;
       break;
     case REPORT_STATUS.SENT:
-      retVal = <img src={Check} alt="Check" onClick={() => navigate?.()} />;
+      retVal = (
+        <img
+          src={Check}
+          className="cursor-pointer"
+          alt="Check"
+          onClick={() => navigate?.()}
+        />
+      );
       break;
     case REPORT_STATUS.RETURNED:
       retVal = <img src={Repeat} alt="Repeat" />;

@@ -22,7 +22,7 @@ const CareInformation = lazy(
 );
 const DeveloperPlanPage = lazy(() => import("pages/dashboard/developer-plan"));
 const DashboardPage = lazy(() => import("pages/dashboard/dashboard"));
-const ReportDetailpage = lazy(() => import("pages/dashboard/report/detail"));
+const ReportDetailpage = lazy(() => import("pages/dashboard/report-detail"));
 const CharityOrganizationPage = lazy(
   () => import("pages/dashboard/charity-organization")
 );

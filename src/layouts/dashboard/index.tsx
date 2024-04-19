@@ -1,11 +1,11 @@
 import ProLayout from "@ant-design/pro-layout";
 import { PageHeader } from "components/page_header";
-import { AuthContext, useAuthContext } from "context/auth";
-import { FC, useContext } from "react";
+import { useAuthContext } from "context/auth";
+import { FC } from "react";
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
+import file from "service/file";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
-import file from "service/file";
 
 type Props = {
   children?: any;
@@ -14,6 +14,7 @@ type Props = {
 const DashboardLayout: FC<Props> = ({}) => {
   const [{ authorized, user }] = useAuthContext();
   const navigate = useNavigate();
+
   if (!authorized) return <Navigate to={"/auth/login"} />;
 
   const Logo = ({ user }: { user: any }) => {
@@ -22,7 +23,7 @@ const DashboardLayout: FC<Props> = ({}) => {
       : "/images/logo.jpg";
     return (
       <div className="w-full">
-        <div className="flex justify-center ml-2">
+        <div className="flex justify-center">
           <img
             src={imgSrc}
             alt="logo"
@@ -39,56 +40,21 @@ const DashboardLayout: FC<Props> = ({}) => {
     );
   };
 
-  const ModifiedMenu = GroupedMenu.map((item) => {
-    return {
-      ...item,
-      disabled: user?.care_center?.status !== 3,
-    };
-  });
-
   return (
     <div id="pro-layout">
       <ProLayout
         siderWidth={280}
         collapsedButtonRender={false}
         menuDataRender={() => GroupedMenu}
-        menuItemRender={(item: any) => {
-          const itemDisabled =
-            item.name === "Байгууллагын мэдээлэл" ? false : item.disabled;
-          return (
-            <Link
-              to={item.path || "/dashboard/dashboard"}
-              // to={item.path || "/dashboard/dashboard"}
-              // style={{
-              //   pointerEvents: itemDisabled ? "none" : "auto",
-              //   opacity: itemDisabled ? 0.5 : 1,
-              // }}
-            >
-              <div
-                className={`text-white flex font-semibold items-center gap-4 rounded-lg px-1 `}
-              >
-                <div className="flex items-center">{item.icon}</div>
-                <div>{item.name}</div>
-              </div>
-            </Link>
-          );
+        menuItemRender={(item: any, dom) => {
+          return <Link to={item.path}>{dom}</Link>;
         }}
         disableMobile={false}
-        onMenuHeaderClick={() =>
-          // user?.care_center?.status !== 3
-          navigate("/dashboard/dashboard")
-        }
-        menuProps={{}}
+        onMenuHeaderClick={() => navigate("/dashboard/dashboard")}
         menu={{
           defaultOpenAll: true,
           autoClose: false,
-        }}
-        subMenuItemRender={(item) => {
-          return (
-            <div className="text-[#A0B6BA] flex font-semibold  items-center gap-4  rounded-lg px-1 text-xs mt-6 pb-2 pt-2">
-              <div>{item.name}</div>
-            </div>
-          );
+          type: "group",
         }}
         rightContentRender={() => <Header />}
         contentStyle={{
@@ -97,6 +63,7 @@ const DashboardLayout: FC<Props> = ({}) => {
           height: "calc(100vh - 1px)",
           fontFamily: "'Inter', sans-serif",
           background: "#E7EDEE",
+          scrollbarWidth: "none",
         }}
         layout="side"
         colorWeak={false}

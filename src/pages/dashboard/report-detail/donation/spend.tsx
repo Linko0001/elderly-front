@@ -1,16 +1,16 @@
 import { useRequest } from "ahooks";
 import { Card, message } from "antd";
+import { ExportButton, ITable } from "components/index";
+import { Profile } from "components/profile";
 import InitTableHeader from "components/table-header";
+import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 import finance from "service/finance";
-import { reportDetailForm } from "../../store";
-import { ExportButton, ITable } from "components/index";
+import { DonationExpenseInterface } from "service/finance/type";
 import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
-import { Profile } from "components/profile";
-import dayjs from "dayjs";
-import { Spent30 } from "service/finance/type";
+import { reportDetailForm } from "../store";
 
 export const SpendList = () => {
   const [form] = useAtom(reportDetailForm);
@@ -21,7 +21,7 @@ export const SpendList = () => {
 
   useEffect(() => {
     list.run({ ...form });
-  }, [form.reportParent]);
+  }, [form.plan]);
   return (
     <Card className="custom-ant-card-padding-remove">
       <div className="p-4 pb-0">
@@ -46,7 +46,7 @@ export const SpendList = () => {
           }
         />
       </div>
-      <ITable<Spent30>
+      <ITable<DonationExpenseInterface>
         scroll={{ x: "max-content" }}
         total={list.data?.total}
         loading={list.loading}

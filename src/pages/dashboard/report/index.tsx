@@ -1,4 +1,5 @@
-import { Button, Card, Flex } from "antd";
+import { Button, Flex } from "antd";
+import { PageCard } from "components/card";
 import { CardSelect } from "components/card-select";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
@@ -7,7 +8,6 @@ import { IoAddCircleOutline } from "react-icons/io5";
 import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
 import { reportForm } from "./store";
-import { PageCard } from "components/card";
 
 const ReportDetail: React.FC = () => {
   const [form, setForm] = useAtom(reportForm);

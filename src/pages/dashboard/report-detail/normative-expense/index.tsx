@@ -14,7 +14,7 @@ import {
   NormativeTypeArrayOptions,
 } from "service/finance/type";
 import { moneyFormat } from "utils/index";
-import { reportDetailForm } from "../../store";
+import { reportDetailForm } from "../store";
 
 export const NormativeExpenseList = () => {
   const [form] = useAtom(reportDetailForm);
