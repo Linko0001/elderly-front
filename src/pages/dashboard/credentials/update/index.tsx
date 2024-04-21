@@ -231,8 +231,6 @@ const AccreditationUpdate: React.FC<any> = () => {
             year_end_report: any;
           }>
             onFinish={async (values) => {
-              console.log(values);
-
               values.letter_of_request = await newFileUploads(
                 values.letter_of_request
               );
@@ -263,8 +261,6 @@ const AccreditationUpdate: React.FC<any> = () => {
               values.year_end_report = await newFileUploads(
                 values.year_end_report
               );
-
-              console.log(values);
 
               if (accreditationData?.data?.id) {
                 update.run(values, accreditationData?.data?.id);

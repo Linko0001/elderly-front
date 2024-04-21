@@ -68,8 +68,6 @@ export const AddDPDescriptionModal = ({
     run();
   }, []);
 
-  console.log("dpDetailList", dpDetailList.data);
-
   return (
     <ModalForm
       {...rest}

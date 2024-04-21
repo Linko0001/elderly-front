@@ -89,7 +89,6 @@ const Accreditations: React.FC = () => {
         prefixCls=""
         editable={{
           onSave: async (key, record, originRow) => {
-            console.log(key, record, originRow);
             return true;
           },
         }}

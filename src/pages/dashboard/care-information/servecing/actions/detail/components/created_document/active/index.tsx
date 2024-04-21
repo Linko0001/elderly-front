@@ -32,8 +32,6 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
     run();
   }, [data?.id, reRender]);
 
-  console.log("data", list.data)
-
   return (
     <div>
       <div className="flex flex-col gap-3">

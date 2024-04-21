@@ -22,13 +22,11 @@ ActionComponentProps<any>) => {
   const [readonly, setReadonly] = useState(
     formRef?.current?.getFieldValue("is_certificate") || false
   );
-  console.log(formRef?.current?.getFieldValue("is_certificate"), "readonly");
   const changeReadonly = (value: boolean) => {
     setReadonly(value);
   }
   const list = useRequest(() => workers.getWorkers({}), {
     onSuccess: (hello) => {
-      console.log(hello, "hello");
     },
     onError: (err) =>
       notification.error({

@@ -24,7 +24,6 @@ export const CreateService = ({
 
   const list = useRequest(() => workers.getWorkers({}), {
     onSuccess: (hello) => {
-      console.log(hello, "hello");
     },
     onError: (err) =>
       notification.error({

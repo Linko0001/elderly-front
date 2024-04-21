@@ -136,7 +136,6 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
       elderly_id: elderlyId,
     });
   }, 1000);
-  console.log(user, "sda");
   const filteredCareCenter = allCareCenters?.data?.filter(
     (val) => val?.id !== user.user.care_center.id
   );
