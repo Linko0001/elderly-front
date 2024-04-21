@@ -98,7 +98,6 @@ const Force = () => {
           />
         </div>
         <ITable<TransictiontypeList>
-          scroll={{ x: 1500 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -110,7 +109,6 @@ const Force = () => {
             })
           }
           setForm={setForm}
-          actionWidth={80}
           DetailComponent={DetailService}
           columns={[
             {

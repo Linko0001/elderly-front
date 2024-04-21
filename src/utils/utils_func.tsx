@@ -2,38 +2,33 @@ import { Tag } from "antd";
 import { AccreditationStatus } from "config";
 
 export const AccreditationStatusTag = (status: number) => {
+  let text = "";
+  let className = "text-[14px] px-3 py-1 rounded-2xl font-medium ";
   switch (status) {
     case AccreditationStatus.Approved:
-      return (
-        <Tag bordered={false} color="green" className="font-normal text-[14px]">
-          Магадлан итгэмжлэгдсэн
-        </Tag>
-      );
+      text = "Магадлан итгэмжлэгдсэн";
+      className += "text-success-700 bg-success-50";
+      break;
     case AccreditationStatus.Temprary:
-      return (
-        <Tag
-          bordered={false}
-          color="default"
-          className="font-normal text-[14px]"
-        >
-          Хадгалсан
-        </Tag>
-      );
+      text = "Хадгалсан";
+      className += "text-gray-700 bg-gray-100";
+      break;
     case AccreditationStatus.SentRequest:
-      return (
-        <Tag bordered={false} color="cyan" className="font-normal text-[14px]">
-          Хүсэлт илгээсэн
-        </Tag>
-      );
+      text = "Хүсэлт илгээсэн";
+      className += "text-warning-700 bg-warning-50";
+      break;
     case AccreditationStatus.Rejected:
-      return (
-        <Tag bordered={false} color="red" className="font-normal text-[14px]">
-          Татгалзсан
-        </Tag>
-      );
+      text = "Татгалзсан";
+      className += "text-error-700 bg-error-50";
     default:
       break;
   }
+
+  return (
+    <Tag bordered={false} className={className}>
+      {text}
+    </Tag>
+  );
 };
 
 export const getRegisterColor = (status: number) => {

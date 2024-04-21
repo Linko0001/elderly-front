@@ -73,7 +73,6 @@ const DeveloperPlan: React.FC = () => {
         </div>
         <div>
           <ITable<PlanList>
-            scroll={{ x: 1200 }}
             dataSource={list?.data?.items ?? []}
             total={list?.data?.total}
             loading={list?.loading}
@@ -129,7 +128,6 @@ const DeveloperPlan: React.FC = () => {
             setCreate={setCreate}
             form={form}
             create={create}
-            actionWidth={100}
             RemoveModelConfig={{
               action: developerPlan.deletePlan,
               config: (record) => ({

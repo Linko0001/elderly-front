@@ -1,10 +1,9 @@
+import { extend } from "lodash";
 import { User } from "service/auth/type";
 import { FileInterface } from "service/file/types";
+import { Base } from "types";
 
-export interface Accreditation {
-  id: number;
-  created_at: string;
-  updated_at: string;
+export interface Accreditation extends Base {
   care_center_id: number;
   start_year: number;
   end_year: number;
@@ -18,18 +17,18 @@ export interface Accreditation {
   financial_statement: FileInterface[];
   activity_report: FileInterface[];
   year_end_report: FileInterface[];
-  created_employee_id: number;
-  created_employee: EdEmployee;
-  modified_employee_id: number;
-  modified_employee: EdEmployee;
+  // created_employee_id: number;
+  // created_employee: EdEmployee;
+  // modified_employee_id: number;
+  // modified_employee: EdEmployee;
   user_id: null;
   status: number;
   return_description: string;
-  approved_date: string;
+  approved_date: Date;
   protocols: FileInterface[];
   certificates: FileInterface[];
   status_histories: StatusHistory[];
-  certificate_date: string;
+  certificate_date: Date;
   user: any;
 }
 

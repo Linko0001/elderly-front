@@ -97,7 +97,6 @@ const OwnRequest = () => {
           />
         </div>
         <ITable<TransictiontypeList>
-          scroll={{ x: 1500 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -110,7 +109,6 @@ const OwnRequest = () => {
           }
           DetailComponent={DetailService}
           setForm={setForm}
-          actionWidth={80}
           columns={[
             {
               dataIndex: "received_employees",

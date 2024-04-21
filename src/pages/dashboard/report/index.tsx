@@ -23,29 +23,29 @@ const ReportDetail: React.FC = () => {
         }))}
       />
       <PageCard>
-        <div className="flex justify-between items-center">
-          <div>
-            <div className="text-lg font-semibold text-scale-700">
+        <Flex justify="space-between" align="center" wrap="wrap" gap={24}>
+          <div className="space-y-2">
+            <div className="text-base font-semibold text-scale-700">
               Худалдан авах ажиллагааны тайлан мэдээ
             </div>
-            <div className="text-sm text-[#144E5A] font-semibold">
+            <div className="text-xs text-[#144E5A] font-semibold">
               Тухай бүр
             </div>
           </div>
           <Flex align="center" gap={24} wrap="wrap">
             <div>
-              <div className="flex gap-1 items-center text-base ">
-                <div className="text-base font-semibold ">Төлөв {` : `}</div>
-                <div className="text-[#F79009] text-base font-semibold ">
+              <Flex gap={4} align="center" className="text-sm" wrap="wrap">
+                <div className="text-sm font-semibold ">Төлөв {` : `}</div>
+                <div className="text-[#F79009] text-sm font-semibold ">
                   Тайлан оруулах хугацаа болсон
                 </div>
-              </div>
-              <div className=" text-right">
+              </Flex>
+              <div className="xl:text-right">
                 <span className=" font-light">Сүүлд шинэчилсэн : </span>{" "}
                 <b>{dayjs().format("YYYY-MM-DD")}</b>
               </div>
             </div>
-            <Flex gap={12} align="center">
+            <Flex gap={12} align="center" wrap="wrap">
               <Button size="large" className="flex items-center font-semibold">
                 Харах
               </Button>
@@ -59,7 +59,7 @@ const ReportDetail: React.FC = () => {
               </Button>
             </Flex>
           </Flex>
-        </div>
+        </Flex>
       </PageCard>
 
       <Monthly />

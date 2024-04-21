@@ -1,14 +1,18 @@
-import { CareCenterElderlyNoteFile, CreatedEmployee, Elderly } from 'service/care-information/types';
-import { Expenses } from 'service/registration-form/types';
-import { Profile } from 'service/workers/type';
-import { Base, PaginationResponse } from 'types';
+import {
+  CareCenterElderlyNoteFile,
+  CreatedEmployee,
+  Elderly,
+} from "service/care-information/types";
+import { Expenses } from "service/registration-form/types";
+import { Profile } from "service/workers/type";
+import { Base, PaginationResponse } from "types";
 
 export enum FilterFinanceLine {
-  toForm30 = 'toForm30',
-  toSpend30 = 'toSpend30',
-  donationtoForm = 'donationtoForm',
-  donationToSpend = 'donationToSpend',
-  norExpense = 'noExpense',
+  toForm30 = "toForm30",
+  toSpend30 = "toSpend30",
+  donationtoForm = "donationtoForm",
+  donationToSpend = "donationToSpend",
+  norExpense = "noExpense",
 }
 
 export interface FilterFinanceButton {
@@ -18,43 +22,43 @@ export interface FilterFinanceButton {
 
 export const FinanceStatusToSpend30Array = Object.freeze([
   {
-    label: 'Баяр ёслол',
+    label: "Баяр ёслол",
     value: 1,
   },
   {
-    label: 'Эмчилгээ',
+    label: "Эмчилгээ",
     value: 2,
   },
   {
-    label: 'Засвар үйлчилгээ',
+    label: "Засвар үйлчилгээ",
     value: 3,
   },
   {
-    label: 'Замын зардал',
+    label: "Замын зардал",
     value: 4,
   },
   {
-    label: 'Эм тариа',
+    label: "Эм тариа",
     value: 5,
   },
   {
-    label: 'Үзвэр',
+    label: "Үзвэр",
     value: 6,
   },
   {
-    label: 'Бусад',
+    label: "Бусад",
     value: 7,
   },
 ]);
 
 export const FinanceDonationTypeArray = Object.freeze([
   {
-    label: 'Хандивийн хэлбэр: Мөнгөн',
-    value: 'money',
+    label: "Хандивийн хэлбэр: Мөнгөн",
+    value: "money",
   },
   {
-    label: 'Хандивийн хэлбэр: Бусад',
-    value: 'other',
+    label: "Хандивийн хэлбэр: Бусад",
+    value: "other",
   },
 ]);
 
@@ -173,7 +177,7 @@ export interface InfoType {
   year_budget: number;
   expense: number;
   id: number;
-  update_at: string;
+  update_at: Date;
 }
 
 export enum NormativeTypeEnum {
@@ -184,15 +188,15 @@ export enum NormativeTypeEnum {
 
 export const NormativeTypeArrayOptions = Object.freeze([
   {
-    label: 'Эм бэлдмэл эмнэлгийн хэрэгсэл',
+    label: "Эм бэлдмэл эмнэлгийн хэрэгсэл",
     value: NormativeTypeEnum.drug,
   },
   {
-    label: 'Хоол, хүнс',
+    label: "Хоол, хүнс",
     value: NormativeTypeEnum.food,
   },
   {
-    label: 'Нормын хувцас, зөөлөн эдлэл',
+    label: "Нормын хувцас, зөөлөн эдлэл",
     value: NormativeTypeEnum.clothes,
   },
 ]);
@@ -250,13 +254,15 @@ export interface ExpensePaginzation extends PaginationResponse<Spent30> {
   updated_at: Date;
 }
 
-export interface DonationPaginzation extends PaginationResponse<CashDonationType> {
+export interface DonationPaginzation
+  extends PaginationResponse<CashDonationType> {
   expense: number;
   register: number;
   updated_at: Date;
 }
 
-export interface DonationExpensePaginzation extends PaginationResponse<DonationExpenseInterface> {
+export interface DonationExpensePaginzation
+  extends PaginationResponse<DonationExpenseInterface> {
   expense: number;
   register: number;
   updated_at: Date;

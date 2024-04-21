@@ -1,5 +1,4 @@
 import dayjs, { QUnitType } from "dayjs";
-import { HTMLAttributes } from "react";
 import file from "service/file";
 import { FilterDeadline } from "types";
 
@@ -35,13 +34,6 @@ export const calculateTableRowSpan = (
     );
   return obj;
 };
-export const tableCellFixed: (width: number) => {
-  width: number;
-  onCell: () => HTMLAttributes<HTMLElement>;
-} = (width) => ({
-  width,
-  onCell: () => ({ style: { maxWidth: width, minWidth: width } }),
-});
 
 export const firstLastNames = (lastName?: string, firstName?: string) => {
   if (!firstName || !lastName) return "";
@@ -49,47 +41,6 @@ export const firstLastNames = (lastName?: string, firstName?: string) => {
   let sliced_name =
     (firstName || "").charAt(0).toUpperCase() + (firstName || "").slice(1);
   return `${lastName?.substring(0, 1).toUpperCase()}. ${sliced_name}`;
-};
-
-export interface ISorter {
-  //method to list all the keys of the object
-  toList: () => SortOption[];
-}
-
-export interface SortOption {
-  selector: string;
-  direction: "asc" | "desc";
-}
-
-export interface DataLoadRequest {
-  pageNumber?: number;
-  pageSize?: number;
-  orders?: Array<SortOption>;
-}
-export const tablePagination: (
-  params: Partial<{
-    pageSize?: number;
-    current?: number;
-    [x: string]: any;
-  }>,
-  sort: any
-) => { limit: number; page: number; sorter: any; [x: string]: any } = (
-  { pageSize, current, ...rest },
-  sort
-) => {
-  return {
-    limit: pageSize || 20,
-    page: (current || 1) - 1,
-    sorter: sort,
-    ...rest,
-  };
-};
-
-export const isStringValid = (value?: string) => {
-  if (!value) return false;
-  if (!value.trim()) return false;
-  if (value.length <= 0) return false;
-  return true;
 };
 
 export const isDateValid = (date?: Date) => {
@@ -108,8 +59,6 @@ export const moneyFormat: (
   if (currency) return `${format} ${currency === "mnt" ? "₮" : "$"}`;
   return format;
 };
-
-export const generateUniqueID = () => new Date().getTime().toString();
 
 export const convertFileToUploadFile = (path?: string): any[] | undefined =>
   path
@@ -135,15 +84,6 @@ export const getImageSeperate = (
   return { unChangedImages, changedImages };
 };
 
-export const formatTimeToDate = (str: string) => {
-  let value = str.split(":");
-  if (!value || value?.length !== 3) return undefined;
-  return dayjs()
-    .set("hour", parseInt(value[0].trim()))
-    .set("minute", parseInt(value[1].trim()))
-    .set("second", parseInt(value[2].trim()));
-};
-
 export const calculateDeadlineDate = (deadline: FilterDeadline) => {
   switch (deadline) {
     case FilterDeadline.FullHours:
@@ -166,40 +106,6 @@ export const calculateDeadlineDate = (deadline: FilterDeadline) => {
   }
 };
 
-export const calculatePreviousDeadline = (
-  deadline?: FilterDeadline,
-  dates?: dayjs.Dayjs[]
-) => {
-  if (!dates || dates.length <= 0 || (deadline && deadline < 0))
-    return undefined;
-
-  let date = dates[0].add(-1, "day");
-  switch (deadline) {
-    case FilterDeadline.FullHours:
-      return [date.add(-1, "day"), date];
-    case FilterDeadline.Week:
-      return [date.add(-1, "week"), date];
-
-    case FilterDeadline.Month:
-      return [date.add(-30, "day"), date];
-
-    case FilterDeadline.ThreeMonth:
-      return [date.add(-2, "month"), date];
-
-    case FilterDeadline.SixMonth:
-      return [date.add(-5, "month"), date];
-
-    case FilterDeadline.Year:
-      return [date.add(-1, "year"), date];
-
-    case FilterDeadline.OneMonth:
-      return [date.add(-1, "month"), date];
-
-    default:
-      return [date.add(-6, "month"), date];
-  }
-};
-
 export const diffDates = (start?: Date, end?: Date, field?: QUnitType) => {
   return dayjs(start).diff(end, field);
 };
@@ -207,89 +113,8 @@ export const diffDates = (start?: Date, end?: Date, field?: QUnitType) => {
 export const capitalizate = (value?: string) =>
   value ? value?.charAt(0).toUpperCase() + value?.slice(1, value?.length) : "";
 
-export const fillDollar = (value?: number) =>
-  value ? new Array(value).fill("$").join("") : "";
-
-export const validateEmail = (value?: string) =>
-  /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(value || "")
-    ? true
-    : false;
-
 export const isValidDate = (value?: Date) =>
   value ? new Date(value).getFullYear() > 1 : false;
-
-export const renderEnDate = (value?: Date | string, withTime?: boolean) => {
-  if (!value) return "";
-  if (dayjs(value).year() <= 1) return "";
-  if (withTime) return dayjs(value).format("MMM DD, YYYY HH:mm");
-  return dayjs(value).format("MMM DD, YYYY");
-};
-
-export const getDeadlineType = (type: FilterDeadline) => {
-  switch (type) {
-    case FilterDeadline.FullHours:
-      return "hour";
-    case FilterDeadline.Week:
-      return "day";
-    case FilterDeadline.Month:
-      return "day";
-    case FilterDeadline.ThreeMonth:
-      return "month";
-    case FilterDeadline.SixMonth:
-      return "month";
-    case FilterDeadline.Year:
-      return "month";
-    case FilterDeadline.OneMonth:
-      return "day";
-    default:
-      return "";
-  }
-};
-
-export const getDateByDeadline = (type?: FilterDeadline, date?: string) => {
-  switch (type) {
-    case FilterDeadline.FullHours:
-      return dayjs(date).format("HH:00");
-    case FilterDeadline.Week:
-      return dayjs(date).format("ddd");
-    case FilterDeadline.Month:
-      return dayjs(date).format("D");
-    case FilterDeadline.ThreeMonth:
-      return dayjs(date).format("MMM");
-    case FilterDeadline.SixMonth:
-      return dayjs(date).format("MMM");
-    case FilterDeadline.Year:
-      return dayjs(date).format("MMM");
-    case FilterDeadline.OneMonth:
-      return dayjs(date).format("D");
-    default:
-      return "";
-  }
-};
-
-export const getTitleByDeadline = (
-  type?: FilterDeadline,
-  current?: boolean
-) => {
-  switch (type) {
-    case FilterDeadline.FullHours:
-      return current ? "Today" : "Yesterday";
-    case FilterDeadline.Week:
-      return current ? "This week" : "Last week";
-    case FilterDeadline.Month:
-      return current ? "This month" : "Last month";
-    case FilterDeadline.ThreeMonth:
-      return current ? "This 3 months" : "Last 3 months";
-    case FilterDeadline.SixMonth:
-      return current ? "This 6 months" : "Last 6 months";
-    case FilterDeadline.Year:
-      return current ? "This year" : "Last year";
-    case FilterDeadline.OneMonth:
-      return current ? "This month" : "Last month";
-    default:
-      return "";
-  }
-};
 
 export const formatNumber = (value?: number) => {
   if (!value) return 0;
@@ -304,30 +129,6 @@ export const formatNumber = (value?: number) => {
     return (value / 1000000000).toFixed(1) + "B";
   }
   return value.toFixed(1);
-};
-
-export const getDatePeriodType = (gapDays?: number) => {
-  if (!gapDays) return "";
-  if (gapDays <= 1) return "hour";
-  if (gapDays <= 7) return "day";
-  if (gapDays <= 31) return "day";
-  return "month";
-};
-
-export const getDeadlineByRangeDate = (fullDate?: string[]) => {
-  if (!fullDate || fullDate?.length <= 0) return "";
-  let gapDays = diffDates(
-    dayjs(fullDate[1]).toDate(),
-    dayjs(fullDate[0]).toDate(),
-    "days"
-  );
-
-  if (gapDays <= 1) return FilterDeadline.FullHours;
-  if (gapDays <= 7) return FilterDeadline.Week;
-  if (gapDays <= 31) return FilterDeadline.Month;
-  if (gapDays <= 90) return FilterDeadline.ThreeMonth;
-  if (gapDays <= 6 * 30) return FilterDeadline.SixMonth;
-  return FilterDeadline.Year;
 };
 
 export const formatKB = (value: number, decimals = 1) => {
@@ -350,8 +151,12 @@ export const formatMB = (value = 0, decimals = 2) => {
   return `${parseFloat((value / tmp).toFixed(dm))} ${sizes[i]}`;
 };
 
-export const calculatePercentage = (value?: number, total?: number) => {
-  if (!value || !total) return 0;
-  if (total === 0) return 0;
-  return (value / total) * 100;
+export const dateFormat = (
+  date?: Date,
+  format: string = "YYYY-MM-DD",
+  showEmpty: boolean = true
+): string => {
+  if (!isDateValid(date)) return showEmpty ? "-" : "";
+
+  return dayjs(date).format(format);
 };

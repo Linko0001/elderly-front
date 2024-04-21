@@ -1,32 +1,22 @@
-import ProForm from "@ant-design/pro-form";
-import { useDebounceFn, useRequest } from "ahooks";
+import { useRequest } from "ahooks";
 import { notification } from "antd";
-import { CardSelect } from "components/card-select";
-import { ExportButton } from "components/index";
+import { PageCard } from "components/card";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
-import { atom, useAtom } from "jotai";
+import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import finance from "service/finance";
 import { DonationExpenseInterface } from "service/finance/type";
-import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
-import { FormInterface } from "../tospend-30";
 import { CreateService } from "./actions/create";
 import { UpdateService } from "./actions/update";
-import { PageCard } from "components/card";
-
-const paramForm = atom<FormInterface>({
-  year: dayjs().year(),
-  month: dayjs().month() + 1,
-});
+import { Header } from "./header";
+import { storeDonationSpend } from "./store";
 
 const DonationToSpend = () => {
-  const [search, setSearch] = useState<string>("");
-  const [form, setForm] = useAtom(paramForm);
-  const [create, setCreate] = useState<boolean>(false);
+  const [store] = useAtom(storeDonationSpend);
 
   const list = useRequest(finance.listDonationSpend, {
     manual: true,
@@ -36,108 +26,30 @@ const DonationToSpend = () => {
       }),
   });
 
-  const run = () => {
-    list.run({
-      ...form,
-      query: search,
-    });
-  };
-
   useEffect(() => {
-    run();
-  }, [form]);
-
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
+    list.run({ ...store });
+  }, [store]);
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="custom-ant-card-padding-remove p-4 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <ProForm submitter={false} className="flex gap-6">
-          <CardSelect
-            label={"Он"}
-            onChange={(e) => setForm({ ...form, year: e })}
-            value={form.year}
-            options={Array.from({ length: dayjs().year() - 1999 }, (_, i) => ({
-              label: `${dayjs().year() - i}`,
-              value: dayjs().year() - i,
-            }))}
-            size="md"
-          />
-          <CardSelect
-            label={"Сар"}
-            onChange={(e) => setForm({ ...form, month: e })}
-            value={form.month}
-            options={Array.from({ length: 12 }, (_, i) => ({
-              label: i + 1,
-              value: i + 1,
-            }))}
-          />
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт:{" "}
-            <span className="text-gray-900">
-              {moneyFormat(list?.data?.register)}
-            </span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт:{" "}
-            <span className="text-gray-900">
-              {moneyFormat(list?.data?.expense)}
-            </span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Сүүлд шинэчилсэн:
-            <span className="text-gray-900 ml-1">
-              {dayjs(list?.data?.updated_at).format("YYYY/MM/DD")}
-            </span>
-          </p>
-          {/* <p className="text-gray-500 text-base font-medium mt-2">
-            Мэдээ оруулах эцсийн огноо:
-            <span className="text-gray-900">2023/02/08</span>
-          </p> */}
-        </ProForm>
-      </div>
+      <Header data={list.data} />
       <PageCard xR>
         <div className="px-2 py-0">
           <InitTableHeader
-            search={search}
-            setSearch={(e) => {
-              setSearch(e);
-              searchRun.run({ ...form, query: e });
-            }}
             customHeaderTitle="Хандивын зарцуулалт"
             searchPlaceHolder="Хайх..."
-            refresh={() => list.run({ ...form })}
-            setCreate={setCreate}
+            refresh={list.refresh}
             addButtonName={"Нэмэх"}
-            toolbarItems={
-              <div className="flex">
-                <ExportButton
-                  onClick={() => {
-                    exportFromTable(
-                      ["Хандивын зарцуулалт"],
-                      window.document.getElementById(
-                        "main-table"
-                      ) as HTMLElement,
-                      window
-                    );
-                  }}
-                />
-              </div>
-            }
+            fileName="Хандивын зарцуулалт"
+            CreateComponent={CreateService}
+            store={storeDonationSpend}
           />
         </div>
         <ITable<DonationExpenseInterface>
-          scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
-          refresh={(values) => list.run({ ...form, ...values })}
-          form={form}
-          setForm={setForm}
-          CreateComponent={CreateService}
-          create={create as boolean}
-          setCreate={setCreate}
-          actionWidth={80}
+          refresh={(values) => list.run({ ...store, ...values })}
           UpdateComponent={UpdateService}
           columns={[
             {

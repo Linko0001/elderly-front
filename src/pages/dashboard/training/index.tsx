@@ -82,7 +82,6 @@ const TrainingPage: FC = () => {
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
           refresh={(values) => list.run({ ...form, ...values })}
-          scroll={{ x: 1300 }}
           UpdateComponent={UpdateService}
           form={form}
           setForm={setForm}
@@ -164,7 +163,6 @@ const TrainingPage: FC = () => {
               ),
             },
           ]}
-          // DetailComponent={DetailService}
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}

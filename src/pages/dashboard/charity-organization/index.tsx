@@ -73,7 +73,6 @@ const CharityOrganizationPage: React.FC = () => {
           />
         </div>
         <ITable<CharityOrganizationList>
-          scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -88,7 +87,6 @@ const CharityOrganizationPage: React.FC = () => {
           }}
           form={form}
           setForm={setForm}
-          actionWidth={80}
           CreateComponent={CreateForm}
           UpdateComponent={UpdateForm}
           create={create as boolean}

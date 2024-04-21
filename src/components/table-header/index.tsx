@@ -1,10 +1,13 @@
 import { FilterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ProFormInstance, ProFormText } from "@ant-design/pro-form";
 import { Button } from "antd"; // Import your component library
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { BiSearch } from "react-icons/bi";
 import { CreateButton, ExportButton } from "..";
 import { exportFromTable } from "utils/export";
+import { ActionComponentProps } from "types";
+import { PrimitiveAtom, atom, useAtom } from "jotai";
+import { useDebounceFn } from "ahooks";
 
 interface TableHeaderProps {
   customHeaderTitle: string;
@@ -20,11 +23,13 @@ interface TableHeaderProps {
   refresh?: () => void;
   toolbarItems?: React.ReactNode;
   setCreate?: (value: boolean) => void;
-  search: string;
+  search?: string;
   setSearch?: (value: string) => void;
   actions?: React.ReactNode;
   fileName?: string;
   tableID?: string;
+  CreateComponent?: React.FC<ActionComponentProps<any>>;
+  store?: any;
 }
 
 const InitTableHeader: React.FC<TableHeaderProps> = ({
@@ -42,7 +47,12 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   actions,
   fileName = undefined,
   tableID = "main-table",
+  CreateComponent,
+  store,
 }) => {
+  const [stre, setStore] = useAtom<any>(store || atom<any>({}));
+  const [createShow, setCreateShow] = useState(false);
+
   const form = useRef<ProFormInstance>();
 
   const checkIfChanged = () => {
@@ -52,16 +62,20 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
     return arr.some((el: any) => (el?.length || 0) > 0 && el);
   };
 
+  const searchDebounce = useDebounceFn(
+    (value) => {
+      store && setStore?.({ ...(stre || {}), query: value });
+      setSearch?.(value);
+    },
+    { wait: 500 }
+  );
+
   return (
     <>
-      <div className="flex justify-between pt-2 pb-4 flex-wrap px-4 ">
-        <>
-          <div className="flex space-x-2 py-1.5">
-            <span className="text-gray-900 text-lg font-medium ">
-              {customHeaderTitle}
-            </span>
-          </div>
-        </>
+      <div className="flex justify-between pt-2 pb-4 flex-wrap px-4 gap-4  items-center ">
+        <div className="text-scale-700 text-base font-medium ">
+          {customHeaderTitle}
+        </div>
         <div className="flex gap-2 flex-wrap ant-form-item-margin-remove">
           <Button
             size="large"
@@ -79,9 +93,10 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
             hidden={hideSearch}
             fieldProps={{
               size: "large",
-              prefix: <BiSearch color="#66708066" size={20} />, // Add the icon as a prefix here
-              value: search,
-              onChange: (e) => setSearch && setSearch(e.target.value),
+              prefix: <BiSearch color="#66708066" size={20} />,
+              onChange: (e) => {
+                searchDebounce.run(e.target.value);
+              },
             }}
           />
           <Button
@@ -104,13 +119,28 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
           {toolbarItems}
           <CreateButton
             size="large"
-            hidden={hideCreate}
-            onClick={() => setCreate?.(true)}
+            className={`${hideCreate && "hidden"}`}
+            onClick={() =>
+              setCreate ? setCreate?.(true) : setCreateShow(true)
+            }
             addButtonName={addButtonName}
           />
           {actions}
         </div>
       </div>
+
+      {CreateComponent && (
+        <CreateComponent
+          open={createShow}
+          onCancel={() => {
+            setCreateShow(false);
+          }}
+          onFinish={() => {
+            setCreateShow(false);
+            refresh?.();
+          }}
+        />
+      )}
     </>
   );
 };

@@ -1,57 +1,17 @@
-import { ArrowRightOutlined, PlusCircleOutlined } from "@ant-design/icons";
-import { ProList } from "@ant-design/pro-list";
+import { PlusCircleOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
-import { Button, Typography, notification } from "antd";
-import { AccreditationStatus } from "config";
-import dayjs from "dayjs";
-import React, { useState } from "react";
+import { Button, notification } from "antd";
+import { ITableList } from "components/table-list";
+import React from "react";
 import { Link } from "react-router-dom";
 import accreditation from "service/accreditation";
 import { Accreditation } from "service/accreditation/types";
 import { AccreditationStatusTag } from "utils/utils_func";
-import { Detail } from "./detail";
+import { ActionRender } from "./components/action-render";
+import { Info } from "./components/info";
 
 const Accreditations: React.FC = () => {
-  const [isModalOpen, setModalOpen] = useState<any | undefined>(undefined);
-
-  const {
-    data,
-    loading,
-    run: fetch,
-  } = useRequest(accreditation.list, {
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
-
-  const accreditationData = useRequest(accreditation.get, {
-    manual: true,
-    onSuccess: (data) => {
-      setModalOpen(data);
-    },
-    onError: (err) =>
-      notification.error({
-        message: err.message,
-      }),
-  });
-
-  // const accreditationData = useRequest(accreditation.get, {
-  //   manual: true,
-  //   onError: (err) =>
-  //     notification.error({
-  //       message: err.message,
-  //     }),
-  // });
-
-  const sendRequest = useRequest(accreditation.sendRequest, {
-    manual: true,
-    onSuccess: () => {
-      notification.success({
-        message: "Амжилттай хүсэлт илгээлээ",
-      });
-      fetch({} as any);
-    },
+  const { data, loading } = useRequest(accreditation.list, {
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -66,35 +26,21 @@ const Accreditations: React.FC = () => {
             key="3"
             size="large"
             type="primary"
-            disabled={
-              data?.length !== 0
-              // ||
-              // (dayjs().toDate().getFullYear() === data?.pop()?.end_year
-              //   ? false
-              //   : true)
-            }
+            disabled={data?.length !== 0}
             icon={<PlusCircleOutlined rev={undefined} />}
           >
             Итгэмжлэл үүсгэх
           </Button>
         </Link>
       </div>
-
-      <ProList<Accreditation>
-        rowKey="id"
-        loading={loading}
-        className="crediantialsCardBody rounded-lg"
+      <ITableList<Accreditation>
         dataSource={data}
-        showActions="hover"
-        prefixCls=""
-        editable={{
-          onSave: async (key, record, originRow) => {
-            console.log(key, record, originRow);
-            return true;
-          },
-        }}
-        metas={{
-          title: {
+        loading={loading}
+        pagination
+        seperate
+        gap={4}
+        columns={[
+          {
             dataIndex: "start_year",
             render: (value) => {
               return (
@@ -102,86 +48,26 @@ const Accreditations: React.FC = () => {
               );
             },
           },
-          subTitle: {
+          {
+            dataIndex: "status",
             render: (_value, record) => {
               return AccreditationStatusTag(record.status);
             },
           },
-          actions: {
-            render: (text, row, index, action) => [
-              <div className="flex gap-2 align-middle items-center ">
-                {row.status !== AccreditationStatus.Temprary ? (
-                  <Typography.Text className="text-base">
-                    Илгээсэн:{" "}
-                    <span className="font-semibold">
-                      {dayjs(row.updated_at).format("YYYY-MM-DD")}
-                    </span>
-                  </Typography.Text>
-                ) : (
-                  <Typography.Text className="text-base">
-                    Хадгалсан:
-                    <span className="font-semibold">
-                      {dayjs(row.updated_at).format("YYYY-MM-DD")}
-                    </span>
-                  </Typography.Text>
-                )}
-
-                {row.status !== AccreditationStatus.Temprary &&
-                  row.status !== AccreditationStatus.SentRequest && (
-                    <Typography.Text className="text-base">
-                      Шийдвэрлэсэн:{" "}
-                      {row.status === AccreditationStatus.Approved ? (
-                        <span className="font-semibold">
-                          {row.approved_date
-                            ? dayjs(row.approved_date).format("YYYY-MM-DD")
-                            : "-"}
-                        </span>
-                      ) : (
-                        <span className="font-semibold">
-                          {row.updated_at
-                            ? dayjs(row.updated_at).format("YYYY-MM-DD")
-                            : "-"}
-                        </span>
-                      )}
-                    </Typography.Text>
-                  )}
-                <Link to={`/dashboard/credentials/${row.id}`}>
-                  <Button type="default" size="large">
-                    {row.status === AccreditationStatus.Temprary
-                      ? "Засварлах"
-                      : "Дэлгэрэнгүй"}
-                  </Button>
-                </Link>
-                {(row.status === AccreditationStatus.Temprary ||
-                  row.status === AccreditationStatus.Rejected) && (
-                  <Button
-                    type="primary"
-                    size="large"
-                    // icon={<ArrowRightOutlined rev="" />}
-                    onClick={() => sendRequest.run(row.id)}
-                  >
-                    {row.status === AccreditationStatus.Rejected
-                      ? "Дахин илгээх"
-                      : "Хүсэлт илгээх"}
-                    <ArrowRightOutlined rev="" />
-                  </Button>
-                )}
-                {row.status === AccreditationStatus.Approved && (
-                  <Button
-                    type="primary"
-                    size="large"
-                    onClick={() => accreditationData.run(row.id)}
-                  >
-                    Гэрчилгээ харах
-                  </Button>
-                )}
-              </div>,
-            ],
+          {
+            dataIndex: "status",
+            className: "xl:flex-1 xl:flex xl:justify-end",
+            render: (_, record) => {
+              return <Info data={record} />;
+            },
           },
-        }}
+          {
+            render: (_, record) => {
+              return <ActionRender data={record} />;
+            },
+          },
+        ]}
       />
-
-      <Detail data={isModalOpen} onCancel={() => setModalOpen(undefined)} />
     </div>
   );
 };
