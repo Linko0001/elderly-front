@@ -89,8 +89,6 @@ const AccreditationCreate: React.FC<any> = () => {
         year_end_report: any;
       }>
         onFinish={async (values) => {
-          console.log(values);
-
           if (
             values.letter_of_request &&
             values.letter_of_request?.length > 0

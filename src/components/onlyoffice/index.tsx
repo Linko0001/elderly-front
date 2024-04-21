@@ -14,8 +14,6 @@ export const DocumentOnlyOffice = ({ document }: Props) => {
     errorCode: unknown,
     errorDescription: unknown
   ) {
-    console.log(errorDescription);
-
     switch (errorCode) {
       case -1: // Unknown error loading component
         console.log(errorDescription);

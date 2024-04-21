@@ -18,8 +18,6 @@ const SentAC11A: React.FC = () => {
     },
   });
   const [user] = useAuthContext();
-  console.log(user, "jdfjjjfjfj");
-  console.log(user?.user?.care_center?.payment?.bank_name, "bank");
   useEffect(() => {
     getAC11A.runAsync();
   }, []);

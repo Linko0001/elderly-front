@@ -3,7 +3,7 @@ import { useRequest } from "ahooks";
 import { notification } from "antd";
 import { IModalForm } from "components/modal";
 import dayjs from "dayjs";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import fileService from "service/file";
 import { ActionComponentProps } from "types";
 import workers from "service/workers";
@@ -19,9 +19,14 @@ export const UpdateService = ({
 }: // }: ActionComponentProps<TrainingList>) => {
 ActionComponentProps<any>) => {
   const formRef = useRef<ProFormInstance>();
+  const [readonly, setReadonly] = useState(
+    formRef?.current?.getFieldValue("is_certificate") || false
+  );
+  const changeReadonly = (value: boolean) => {
+    setReadonly(value);
+  }
   const list = useRequest(() => workers.getWorkers({}), {
     onSuccess: (hello) => {
-      console.log(hello, "hello");
     },
     onError: (err) =>
       notification.error({
@@ -44,6 +49,15 @@ ActionComponentProps<any>) => {
         message: err.message,
       }),
   });
+  const newFileUpload = async (files: any[]) => {
+    if(!files[0]?.uid.includes("rc-upload")){  
+      return parseInt(files[0]?.uid) 
+    }
+    const file=await upload.runAsync({
+      file: files[0].originFileObj,
+    });
+    return file[0].id;
+  };
   useEffect(() => {
     if (open) {
       formRef.current?.setFieldsValue({
@@ -57,7 +71,7 @@ ActionComponentProps<any>) => {
           {
             url: file.fileToUrl(detail?.certificate?.physical_path),
             name: detail?.certificate?.original_name,
-            uid: detail?.certificate?.id,
+            uid: `${detail?.certificate?.id}`,
             size: detail?.certifiate?.size,
           },
         ],
@@ -70,34 +84,23 @@ ActionComponentProps<any>) => {
       open={open}
       title="Засах"
       formRef={formRef}
+      onOpenChange={
+        () => {
+          formRef.current?.resetFields();
+        }
+      }
       modalProps={{
         onCancel,
       }}
       cancelText={"Буцах"}
       okText={"Засах"}
       onRequest={async (values) => {
-        if (values.certifcateImages && !values.certifcateImages[0]?.isBefore) {
-          values.certifcateImages = await upload
-            .runAsync({
-              file: values.certifcateImages[0].originFileObj,
-            })
-            .then((el: any) =>
-              training.updateTraining(
-                {
-                  ...values,
-                  certificate_id: el[0].id,
-                  is_certificate: values.is_certificate ? true : false,
-                  start_date: dayjs(values.start_date).toDate(),
-                  end_date: dayjs(values.end_date).toDate(),
-                },
-                detail?.id || 0
-              )
-            );
-        }
+        const fileId = await newFileUpload(values.certifcateImages);
         return training.updateTraining(
           {
             ...values,
             is_certificate: values.is_certificate ? true : false,
+            certificate_id:fileId,
             start_date: dayjs(values.start_date).toDate(),
             end_date: dayjs(values.end_date).toDate(),
           },
@@ -106,7 +109,7 @@ ActionComponentProps<any>) => {
       }}
       onSuccess={onFinish}
     >
-      <Info data={data || []} formRef={formRef.current} />
+      <Info data={data || []} changeReadonly={changeReadonly} readonly={readonly}/>
     </IModalForm>
   );
 };

@@ -13,14 +13,6 @@ import file from "service/file";
 import { AntdFile } from "types";
 import { AccreditationStatusTag } from "utils/utils_func";
 
-const waitTime = (time: number = 100) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(true);
-    }, time);
-  });
-};
-
 const AccreditationUpdate: React.FC<any> = () => {
   const formRef = useRef<
     ProFormInstance<{
@@ -127,11 +119,10 @@ const AccreditationUpdate: React.FC<any> = () => {
       ) : (
         <>
           <Card
-            className={`${
-              accreditationData?.data?.status === AccreditationStatus.Rejected
+            className={`${accreditationData?.data?.status === AccreditationStatus.Rejected
                 ? " border-red-300"
                 : ""
-            }`}
+              }`}
           >
             <div className="flex justify-between">
               <div className="flex gap-5 items-center">
@@ -153,7 +144,7 @@ const AccreditationUpdate: React.FC<any> = () => {
                 <div>
                   <Typography.Text className="text-base">
                     {accreditationData?.data?.status !==
-                    AccreditationStatus.Temprary ? (
+                      AccreditationStatus.Temprary ? (
                       <>Илгээсэн: </>
                     ) : (
                       <>Хадгалсан: </>
@@ -168,7 +159,7 @@ const AccreditationUpdate: React.FC<any> = () => {
                   {accreditationData?.data?.status !==
                     AccreditationStatus.Temprary &&
                     accreditationData?.data?.status !==
-                      AccreditationStatus.SentRequest && (
+                    AccreditationStatus.SentRequest && (
                       <Typography.Text className="text-base ml-3">
                         Шийдвэрлэсэн:{" "}
                         <span className="font-semibold">
@@ -177,8 +168,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                               ? dayjs(approvedDate).format("YYYY-MM-DD")
                               : "-"
                             : updatedAt
-                            ? dayjs(updatedAt).format("YYYY-MM-DD")
-                            : "-"}
+                              ? dayjs(updatedAt).format("YYYY-MM-DD")
+                              : "-"}
                         </span>
                       </Typography.Text>
                     )}
@@ -186,7 +177,7 @@ const AccreditationUpdate: React.FC<any> = () => {
                 <div>
                   {accreditationData.data?.status ===
                     AccreditationStatus.Temprary ||
-                  accreditationData?.data?.status ===
+                    accreditationData?.data?.status ===
                     AccreditationStatus?.Rejected ? (
                     <Button
                       className="ml-4"
@@ -197,7 +188,7 @@ const AccreditationUpdate: React.FC<any> = () => {
                       }
                     >
                       {accreditationData.data?.status ===
-                      AccreditationStatus.Temprary
+                        AccreditationStatus.Temprary
                         ? "Хүсэлт илгээх"
                         : "Дахин илгээх"}
                     </Button>
@@ -231,8 +222,6 @@ const AccreditationUpdate: React.FC<any> = () => {
             year_end_report: any;
           }>
             onFinish={async (values) => {
-              console.log(values);
-
               values.letter_of_request = await newFileUploads(
                 values.letter_of_request
               );
@@ -264,8 +253,6 @@ const AccreditationUpdate: React.FC<any> = () => {
                 values.year_end_report
               );
 
-              console.log(values);
-
               if (accreditationData?.data?.id) {
                 update.run(values, accreditationData?.data?.id);
               }
@@ -283,9 +270,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                       name: record.original_name,
                       fileName: record.original_name,
                       status: "done",
-                      url: `${import.meta.env.VITE_FILE_GET_URL}${
-                        record.physical_path
-                      }`,
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                        }`,
                       response: "done",
                       size: record.file_size,
                     });
@@ -301,9 +287,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                   name: record.original_name,
                   fileName: record.original_name,
                   status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${
-                    record.physical_path
-                  }`,
+                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                    }`,
                   response: "done",
                   size: record.file_size,
                 });
@@ -318,9 +303,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                     name: record.original_name,
                     fileName: record.original_name,
                     status: "done",
-                    url: `${import.meta.env.VITE_FILE_GET_URL}${
-                      record.physical_path
-                    }`,
+                    url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                      }`,
                     response: "done",
                     size: record.file_size,
                   });
@@ -334,9 +318,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                       name: record.original_name,
                       fileName: record.original_name,
                       status: "done",
-                      url: `${import.meta.env.VITE_FILE_GET_URL}${
-                        record.physical_path
-                      }`,
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                        }`,
                       response: "done",
                       size: record.file_size,
                     });
@@ -353,9 +336,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                     name: record.original_name,
                     fileName: record.original_name,
                     status: "done",
-                    url: `${import.meta.env.VITE_FILE_GET_URL}${
-                      record.physical_path
-                    }`,
+                    url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                      }`,
                     response: "done",
                     size: record.file_size,
                   });
@@ -369,9 +351,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                       name: record.original_name,
                       fileName: record.original_name,
                       status: "done",
-                      url: `${import.meta.env.VITE_FILE_GET_URL}${
-                        record.physical_path
-                      }`,
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                        }`,
                       response: "done",
                       size: record.file_size,
                     });
@@ -387,9 +368,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                       name: record.original_name,
                       fileName: record.original_name,
                       status: "done",
-                      url: `${import.meta.env.VITE_FILE_GET_URL}${
-                        record.physical_path
-                      }`,
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                        }`,
                       response: "done",
                       size: record.file_size,
                     });
@@ -405,9 +385,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                       name: record.original_name,
                       fileName: record.original_name,
                       status: "done",
-                      url: `${import.meta.env.VITE_FILE_GET_URL}${
-                        record.physical_path
-                      }`,
+                      url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                        }`,
                       response: "done",
                       size: record.file_size,
                     });
@@ -423,9 +402,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                   name: record.original_name,
                   fileName: record.original_name,
                   status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${
-                    record.physical_path
-                  }`,
+                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                    }`,
                   response: "done",
                   size: record.file_size,
                 });
@@ -439,9 +417,8 @@ const AccreditationUpdate: React.FC<any> = () => {
                   name: record.original_name,
                   fileName: record.original_name,
                   status: "done",
-                  url: `${import.meta.env.VITE_FILE_GET_URL}${
-                    record.physical_path
-                  }`,
+                  url: `${import.meta.env.VITE_FILE_GET_URL}${record.physical_path
+                    }`,
                   response: "done",
                   size: record.file_size,
                 });

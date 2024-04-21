@@ -13,6 +13,9 @@ const CredentialsCreate = lazy(
 const CredentialsUpdate = lazy(
   () => import("pages/dashboard/credentials/update")
 );
+const CredentialsView = lazy(
+  () => import("pages/dashboard/credentials/view")
+);
 const RegistrationFormPage = lazy(
   () => import("pages/dashboard/registration-form")
 );
@@ -63,6 +66,11 @@ const dashboardRoutes: IRoute[] = [
     key: "credentials/:id",
     path: "credentials/:id",
     component: <CredentialsUpdate />,
+  },
+  {
+    key: "credentials/view/:id",
+    path: "credentials/view/:id",
+    component: <CredentialsView />,
   },
   {
     key: "finance",

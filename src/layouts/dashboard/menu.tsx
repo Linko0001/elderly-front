@@ -22,13 +22,13 @@ export const GroupedMenu: GroupedMenuProps[] = [
   {
     icon: <img src={HomeIcon} />,
     name: "Нүүр хуудас",
-    path: "/dashboard/dashboard",
+    path: "/asramj/dashboard/dashboard",
     children: [],
   },
   // {
   //   icon: <img src={Bell} />,
   //   name: "Мэдэгдэл",
-  //   path: "/dashboard/information",
+  //   path: "/asramj/dashboard/information",
   //   children: [],
   // },
   {
@@ -39,32 +39,32 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={File04} />,
         name: "Байгууллагын мэдээлэл",
-        path: "/dashboard/registration",
+        path: "/asramj/dashboard/registration",
       },
       {
         icon: <img src={File03} />,
         name: "Тайлан мэдээ",
-        path: "/dashboard/report",
+        path: "/asramj/dashboard/report",
       },
       {
         icon: <img src={Credentials} />,
         name: "Магадлан итгэмжлэл",
-        path: "/dashboard/credentials",
+        path: "/asramj/dashboard/credentials",
       },
       // {
       //   icon: <img src={Currency} />,
       //   name: "Орлого",
-      //   path: "/dashboard/income",
+      //   path: "/asramj/dashboard/income",
       // },
       // {
       //   icon: <img src={Currency} />,
       //   name: "Санхүүү",
-      //   path: "/dashboard/donation",
+      //   path: "/asramj/dashboard/donation",
       // },
       {
         icon: <img src={Currency} />,
         name: "Санхүү",
-        path: "/dashboard/finance",
+        path: "/asramj/dashboard/finance",
       },
     ],
   },
@@ -76,22 +76,22 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={Workers} />,
         name: "Ажилчдын жагсаалт",
-        path: "/dashboard/workers",
+        path: "/asramj/dashboard/workers",
       },
       {
         icon: <img src={Certifcate} />,
         name: "Сургалт хөгжил",
-        path: "/dashboard/training",
+        path: "/asramj/dashboard/training",
       },
       // {
       //   icon: <img src={Trophy} />,
       //   name: "Шагнал",
-      //   path: "/dashboard/reward",
+      //   path: "/asramj/dashboard/reward",
       // },
       // {
       //   icon: <img src={Currency} />,
       //   name: "Цалин хөлс",
-      //   path: "/dashboard/salary",
+      //   path: "/asramj/dashboard/salary",
       // },
     ],
   },
@@ -103,22 +103,22 @@ export const GroupedMenu: GroupedMenuProps[] = [
       {
         icon: <img src={List} />,
         name: "Үйлчлүүлэгчдийн жагсаалт",
-        path: "/dashboard/care-information",
+        path: "/asramj/dashboard/care-information",
       },
       {
         icon: <img src={UserRight} />,
         name: "Шилжилт хөдөлгөөн",
-        path: "/dashboard/transictions",
+        path: "/asramj/dashboard/transictions",
       },
       {
         icon: <img src={Organization} />,
         name: "Буяны байгууллага",
-        path: "/dashboard/charity-organization",
+        path: "/asramj/dashboard/charity-organization",
       },
       {
         icon: <img src={Requested} />,
         name: "Хүсэлт",
-        path: "/dashboard/requested",
+        path: "/asramj/dashboard/requested",
       },
     ],
   },
@@ -130,12 +130,12 @@ export const GroupedMenu: GroupedMenuProps[] = [
       // {
       //   icon: <img src={List} />,
       //   name: "Эрхийн тохиргоо",
-      //   path: "/dashboard/settings",
+      //   path: "/asramj/dashboard/settings",
       // },
       {
         icon: <img src={DeveloperPlan} />,
         name: "Хөгжлийн төлөвлөгөө",
-        path: "/dashboard/developer-plan",
+        path: "/asramj/dashboard/developer-plan",
       },
     ],
   },

@@ -2,7 +2,7 @@ import ProLayout from "@ant-design/pro-layout";
 import { PageHeader } from "components/page_header";
 import { useAuthContext } from "context/auth";
 import { FC } from "react";
-import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
+import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import file from "service/file";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
@@ -11,8 +11,9 @@ type Props = {
   children?: any;
   props?: any;
 };
-const DashboardLayout: FC<Props> = ({}) => {
+const DashboardLayout: FC<Props> = ({ }) => {
   const [{ authorized, user }] = useAuthContext();
+  const location = useLocation();
   const navigate = useNavigate();
 
   if (!authorized) return <Navigate to={"/auth/login"} />;
@@ -40,6 +41,13 @@ const DashboardLayout: FC<Props> = ({}) => {
     );
   };
 
+  const checkActiveMenu = (path: string) => {
+    if (location.pathname.includes(path)) {
+      return "active-menu"
+    }
+    return ""
+  }
+
   return (
     <div id="pro-layout">
       <ProLayout
@@ -47,7 +55,7 @@ const DashboardLayout: FC<Props> = ({}) => {
         collapsedButtonRender={false}
         menuDataRender={() => GroupedMenu}
         menuItemRender={(item: any, dom) => {
-          return <Link to={item.path}>{dom}</Link>;
+          return <Link className={checkActiveMenu(item.path)} to={item.path.replace("/asramj", "")}>{dom}</Link>;
         }}
         disableMobile={false}
         onMenuHeaderClick={() => navigate("/dashboard/dashboard")}

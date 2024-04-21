@@ -48,9 +48,8 @@ export const HealthDoc: React.FC<DocumentsType> = ({ data }) => {
             render: (value, record) => (
               <div className="flex flex-col justify-center">
                 <span
-                  className={`text-base font-bold flex text-center ${
-                    record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                  }`}
+                  className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                    }`}
                 >
                   {value || "-"}
                 </span>
@@ -80,7 +79,7 @@ export const HealthDoc: React.FC<DocumentsType> = ({ data }) => {
           },
         ]}
         customActions={(record) => {
-          return (
+          return record.isHave && (
             <div className="flex gap-2 items-center">
               <div className="p-4 cursor-pointer">
                 <AiOutlineEye
