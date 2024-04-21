@@ -12,7 +12,8 @@ import { AccreditationStatusTag } from "utils/utils_func";
 import { Detail } from "./detail";
 
 const Accreditations: React.FC = () => {
-  const [isModalOpen, setModalOpen] = useState<any | undefined>(undefined);
+  const [isModalOpen, setModalOpen] = useState<Accreditation | undefined>(undefined);
+  const [view, setView] = useState<Accreditation | undefined>(undefined);
 
   const {
     data,
@@ -144,27 +145,33 @@ const Accreditations: React.FC = () => {
                       )}
                     </Typography.Text>
                   )}
-                <Link to={`/dashboard/credentials/${row.id}`}>
-                  <Button type="default" size="large">
-                    {row.status === AccreditationStatus.Temprary
-                      ? "Засварлах"
-                      : "Дэлгэрэнгүй"}
-                  </Button>
-                </Link>
+
+                {row.status === AccreditationStatus.Temprary ?
+                  <Link to={`/dashboard/credentials/${row.id}`}>
+                    <Button type="default" size="large">
+                      Засварлах
+                    </Button>
+                  </Link> : <Link to={`/dashboard/credentials/view/${row.id}`}>
+                    <Button type="default" size="large">
+                      Дэлгэрэнгүй
+                    </Button>
+                  </Link>}
+
+
                 {(row.status === AccreditationStatus.Temprary ||
                   row.status === AccreditationStatus.Rejected) && (
-                  <Button
-                    type="primary"
-                    size="large"
-                    // icon={<ArrowRightOutlined rev="" />}
-                    onClick={() => sendRequest.run(row.id)}
-                  >
-                    {row.status === AccreditationStatus.Rejected
-                      ? "Дахин илгээх"
-                      : "Хүсэлт илгээх"}
-                    <ArrowRightOutlined rev="" />
-                  </Button>
-                )}
+                    <Button
+                      type="primary"
+                      size="large"
+                      // icon={<ArrowRightOutlined rev="" />}
+                      onClick={() => sendRequest.run(row.id)}
+                    >
+                      {row.status === AccreditationStatus.Rejected
+                        ? "Дахин илгээх"
+                        : "Хүсэлт илгээх"}
+                      <ArrowRightOutlined rev="" />
+                    </Button>
+                  )}
                 {row.status === AccreditationStatus.Approved && (
                   <Button
                     type="primary"
@@ -181,6 +188,7 @@ const Accreditations: React.FC = () => {
       />
 
       <Detail data={isModalOpen} onCancel={() => setModalOpen(undefined)} />
+      {/* <View data={isModalOpen} onCancel={() => setModalOpen(undefined)} /> */}
     </div>
   );
 };

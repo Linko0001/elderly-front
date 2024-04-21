@@ -4,7 +4,7 @@ import { ITable } from "components/table";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaArrowLeft, FaCheck } from "react-icons/fa";
-import { IoAddCircleOutline } from "react-icons/io5";
+import None from "assets/icons/report/none.svg";
 import { Link } from "react-router-dom";
 import file from "service/file";
 import { Documents } from "service/requested/types";
@@ -126,9 +126,8 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
             render: (value, record) => (
               <div className="flex flex-col justify-center">
                 <span
-                  className={`text-base font-bold flex text-center ${
-                    record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                  }`}
+                  className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                    }`}
                 >
                   {value || "-"}
                 </span>
@@ -149,7 +148,7 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
                   {value ? (
                     <FaCheck size={14} color="green" className="ml-1" />
                   ) : (
-                    <IoAddCircleOutline size={20} color="gray" />
+                    <img src={None} />
                   )}
                 </span>
               </div>
@@ -157,7 +156,7 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
           },
         ]}
         customActions={(record) => {
-          return (
+          return record.isHave && (
             <div className="flex gap-2 items-center">
               <div className="p-4 cursor-pointer">
                 <AiOutlineEye
