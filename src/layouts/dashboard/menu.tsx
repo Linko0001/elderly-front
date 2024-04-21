@@ -101,6 +101,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
     path: "",
     children: [
       {
+        icon: <img src={Requested} />,
+        name: "Хүсэлт",
+        path: "/asramj/dashboard/requested",
+      },
+      {
         icon: <img src={List} />,
         name: "Үйлчлүүлэгчдийн жагсаалт",
         path: "/asramj/dashboard/care-information",
@@ -109,16 +114,6 @@ export const GroupedMenu: GroupedMenuProps[] = [
         icon: <img src={UserRight} />,
         name: "Шилжилт хөдөлгөөн",
         path: "/asramj/dashboard/transictions",
-      },
-      {
-        icon: <img src={Organization} />,
-        name: "Буяны байгууллага",
-        path: "/asramj/dashboard/charity-organization",
-      },
-      {
-        icon: <img src={Requested} />,
-        name: "Хүсэлт",
-        path: "/asramj/dashboard/requested",
       },
     ],
   },
@@ -136,6 +131,11 @@ export const GroupedMenu: GroupedMenuProps[] = [
         icon: <img src={DeveloperPlan} />,
         name: "Хөгжлийн төлөвлөгөө",
         path: "/asramj/dashboard/developer-plan",
+      },
+      {
+        icon: <img src={Organization} />,
+        name: "Буяны байгууллага",
+        path: "/asramj/dashboard/charity-organization",
       },
     ],
   },

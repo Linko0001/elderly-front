@@ -1,5 +1,5 @@
-import { EllipsisOutlined } from "@ant-design/icons";
-import { Avatar, Button, Popover } from "antd";
+import { EllipsisOutlined, LogoutOutlined } from "@ant-design/icons";
+import { Avatar, Button, Popover, Tooltip } from "antd";
 import { useAuthContext } from "context/auth";
 import { Action } from "context/type";
 import { FC } from "react";
@@ -35,20 +35,22 @@ const Header: FC = () => {
           </div>
         </div>
 
-        <Button
-          type="link"
-          onClick={() => {
-            auth.removeToken();
-            setAuth([Action.SIGN_OUT]);
-            navigate("/auth/login");
-          }}
-          icon={
-            <EllipsisOutlined
-              rev={undefined}
-              className=" text-xl text-primary-3  rotate-90"
-            />
-          }
-        />
+        <Tooltip title="Гарах">
+          <Button
+            type="link"
+            onClick={() => {
+              auth.removeToken();
+              setAuth([Action.SIGN_OUT]);
+              navigate("/auth/login");
+            }}
+            icon={
+              <LogoutOutlined
+                rev={undefined}
+                className="text-xl text-primary-3"
+              />
+            }
+          />
+        </Tooltip>
       </div>
       <Popover
         className="lg:hidden block"
