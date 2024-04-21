@@ -83,11 +83,9 @@ const DeceasedCitizensPage: React.FC = () => {
           />
         </div>
         <ITable<RequestItem>
-          scroll={{ x: 1300 }}
           dataSource={list?.data?.items ?? []}
           total={list.data?.total}
           loading={list.loading}
-          actionWidth={120}
           form={form}
           setForm={setForm}
           columns={[

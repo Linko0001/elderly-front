@@ -13,82 +13,45 @@ import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
 // import { FormInterface } from "..";
 import { PaginationResponse } from "types";
-import { FormInterface } from "../../tospend-30";
 import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
 import { PageCard } from "components/card";
 
 interface Props {
-  form: FormInterface;
   data?: PaginationResponse<CashDonationType>;
   loading: boolean;
   refresh: () => void;
 }
 
-const MoneyPage: FC<Props> = ({ form, data, refresh, loading }) => {
-  const [search, setSearch] = useState<string>("");
-  const [create, setCreate] = useState<boolean>(false);
+const MoneyPage: FC<Props> = ({ data, refresh, loading }) => {
   const [approve, setApprove] = useState<CashDonationType>();
 
   return (
     <PageCard xR>
       <div className="px-2 py-0 mb-4">
         <InitTableHeader
-          search={search}
-          setSearch={(e) => {
-            setSearch(e);
-            // searchRun.run({
-            //   ...form,
-            //   query: e,
-            //   donation_type: FilterMoneyline.Money,
-            // });
-          }}
           hideSearch
           customHeaderTitle="Мөнгөн хандив"
           searchPlaceHolder="Овог, нэр "
           refresh={refresh}
-          setCreate={setCreate}
-          // className="mt-2"
           addButtonName={"Нэмэх"}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Мөнгөн хандив"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
+          fileName="Мөнгөн хандив"
+          CreateComponent={CreateService}
         />
       </div>
       <ITable<CashDonationType>
-        scroll={{ x: 1400 }}
         total={data?.total}
         loading={loading}
         dataSource={data?.items ?? []}
         refresh={(values) =>
           // list.run({ ...form, ...values, donation_type: FilterMoneyline.Money })
-          refresh
+          {}
         }
-        form={form}
-        // setForm={setForm}
-        CreateComponent={CreateService}
         UpdateComponent={UpdateService}
-        create={create as boolean}
-        setCreate={setCreate}
-        actionWidth={80}
         customActions={(record) => {
           return (
-            <div
-              className={`flex items-center cursor-pointer ${
-                record?.is_approved ? "hidden" : ""
-              }`}
-            >
+            <div className={`flex items-center cursor-pointer`}>
               <IoMdCheckmarkCircleOutline
                 size={20}
                 className={" text-green-700"}

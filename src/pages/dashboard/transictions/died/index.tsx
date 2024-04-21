@@ -98,7 +98,6 @@ const Died = () => {
           />
         </div>
         <ITable<TransictiontypeList>
-          scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -111,7 +110,6 @@ const Died = () => {
           }
           DetailComponent={DetailService}
           setForm={setForm}
-          actionWidth={80}
           columns={[
             {
               dataIndex: "received_employees",

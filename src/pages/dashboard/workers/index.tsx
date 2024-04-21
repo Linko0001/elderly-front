@@ -85,11 +85,9 @@ const WorkersPage: FC = () => {
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
           refresh={(values) => list.run({ ...form, ...values })}
-          scroll={{ x: 2000 }}
           UpdateComponent={UpdateService}
           form={form}
           setForm={setForm}
-          actionWidth={100}
           columns={[
             {
               dataIndex: ["elderly", "profile", "physical_path"],

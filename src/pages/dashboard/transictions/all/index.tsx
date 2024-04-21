@@ -87,7 +87,6 @@ const All = () => {
           />
         </div>
         <ITable<TransictiontypeList>
-          scroll={{ x: 1400 }}
           total={list.data?.total}
           loading={list.loading}
           dataSource={list?.data?.items ?? []}
@@ -95,7 +94,6 @@ const All = () => {
           DetailComponent={DetailService}
           form={form}
           setForm={setForm}
-          actionWidth={80}
           CreateComponent={CreateService}
           create={create as boolean}
           setCreate={setCreate}

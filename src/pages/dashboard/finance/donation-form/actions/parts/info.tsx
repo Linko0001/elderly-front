@@ -11,7 +11,7 @@ import {
 import { Button, Col, Row } from "antd";
 import { DeleteButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
-import dayjs from "dayjs";
+import { useAtom } from "jotai";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -22,14 +22,18 @@ import {
   Goods,
 } from "service/finance/type";
 import { moneyFormat } from "utils/index";
+import { storeDonationForm } from "../../store";
 
 interface InfoProps {
-  donation_type: number;
   goods?: Goods[];
 }
-export const Info = ({ donation_type, goods }: InfoProps) => {
+export const Info = ({ goods }: InfoProps) => {
+  const [store] = useAtom(storeDonationForm);
+
   const [tab, setTab] = useState<any>(
-    donation_type ? donation_type : FilterMoneyline.Money
+    store.donation_type === "money"
+      ? FilterMoneyline.Money
+      : FilterMoneyline.Other
   );
   const actionRef = useRef<FormListActionType>();
   const [addMoney, setAddingMoney] = useState<number[]>([]);
@@ -71,14 +75,13 @@ export const Info = ({ donation_type, goods }: InfoProps) => {
             setTab(e.target.value);
           },
         }}
-        disabled={!!donation_type}
+        // disabled={!!store.donation_type}
         options={Moneybuttons?.map((el) => ({
           ...el,
           onChange: (e) => {
             setTab(e);
           },
         }))}
-        // initialValue={FilterMoneyline.Money}
       />
       <ProFormRadio.Group
         fieldProps={{

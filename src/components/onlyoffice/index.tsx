@@ -33,18 +33,31 @@ export const DocumentOnlyOffice = ({ document }: Props) => {
       <DocumentEditor
         id="docxEditor"
         documentServerUrl="https://new.onlyoffice.fibo.mn"
+        events_onDocumentStateChange={(data: any) => {
+          console.log(data, "SDFSDF");
+        }}
+        events_onRequestSaveAs={(data: any) => {
+          console.log(data, "SDF");
+        }}
+        events_onInfo={(data: any) => {
+          console.log(data, "INFO");
+        }}
         config={{
           document: {
             fileType: "xlsx",
-            key: "apiwh9875b688-7a5a-4381-a4sdfd7-f7225841e46ffff5df",
+            key: "23423423423234-asdffff",
             permissions: {
               edit: true,
             },
             title: "Example Title",
             url: "http://103.41.112.73:9000/images/clul0mg0d000001p2c1mla3al.xlsx",
           },
+          editorConfig: {
+            callbackUrl:
+              "http://103.41.112.73:8082/api/v1/public/only_office/save",
+          },
           token:
-            "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJkb2N1bWVudCI6eyJmaWxlVHlwZSI6Inhsc3giLCJrZXkiOiJhcGl3aDk4NzViNjg4LTdhNWEtNDM4MS1hNHNkZmQ3LWY3MjI1ODQxZTQ2ZmZmZjVkZiIsInBlcm1pc3Npb25zIjp7ImVkaXQiOnRydWV9LCJ0aXRsZSI6IkV4YW1wbGUgVGl0bGUiLCJ1cmwiOiJodHRwOi8vMTAzLjQxLjExMi43Mzo5MDAwL2ltYWdlcy9jbHVsMG1nMGQwMDAwMDFwMmMxbWxhM2FsLnhsc3gifX0.pRayLfRIq6t681QW0q3NKs9PwXpe6aU26O62HFO1w6w",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkb2N1bWVudCI6eyJmaWxlVHlwZSI6Inhsc3giLCJrZXkiOiIyMzQyMzQyMzQyMzIzNC1hc2RmZmZmIiwicGVybWlzc2lvbnMiOnsiZWRpdCI6dHJ1ZX0sInRpdGxlIjoiRXhhbXBsZSBUaXRsZSIsInVybCI6Imh0dHA6Ly8xMDMuNDEuMTEyLjczOjkwMDAvaW1hZ2VzL2NsdWwwbWcwZDAwMDAwMXAyYzFtbGEzYWwueGxzeCJ9LCJlZGl0b3JDb25maWciOnsiY2FsbGJhY2tVcmwiOiJodHRwOi8vMTAzLjQxLjExMi43Mzo4MDgyL2FwaS92MS9wdWJsaWMvb25seV9vZmZpY2Uvc2F2ZSJ9fQ.lBV3T1rcfnHzcK_QqPFdNl9HRjKo_Noypv3L85lF1pI",
         }}
         events_onDocumentReady={onDocumentReady}
         onLoadComponentError={onLoadComponentError}

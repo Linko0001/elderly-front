@@ -1,17 +1,19 @@
 import { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { notification } from "antd";
 import { IModalForm } from "components/modal";
 import moment from "moment";
 import { useRef } from "react";
 import finance from "service/finance";
-import { CashDonationType } from "service/finance/type";
+import { CashDonationType, FilterMoneyline } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import { storeDonationForm } from "../store";
+import { useAtom } from "jotai";
 
 export const CreateService = ({
   ...rest
 }: ActionComponentProps<CashDonationType>) => {
+  const [store] = useAtom(storeDonationForm);
   const formRef = useRef<ProFormInstance>();
 
   const CreateDonationMoney = useRequest(finance.CreateDonationMoney, {
@@ -32,6 +34,12 @@ export const CreateService = ({
       cancelText={"Буцах"}
       okText={"Нэмэх"}
       className="px-1"
+      initialValues={{
+        donation_type:
+          store.donation_type === "money"
+            ? FilterMoneyline.Money
+            : FilterMoneyline.Other,
+      }}
       onRequest={async (values) => {
         if (!!values) {
           if (
@@ -47,7 +55,7 @@ export const CreateService = ({
       onSuccess={rest.onFinish}
     >
       <div className="bg-white rounded my-3">
-        <Info donation_type={0} />
+        <Info />
       </div>
     </IModalForm>
   );

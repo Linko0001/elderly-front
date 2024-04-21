@@ -1,41 +1,27 @@
-import {
-  FormListActionType,
-  ModalFormProps,
-  ProFormInstance,
-} from "@ant-design/pro-form";
+import { FormListActionType, ProFormInstance } from "@ant-design/pro-form";
+import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
+import { notification } from "antd";
 import { IModalForm } from "components/modal";
 import dayjs from "dayjs";
 import { useEffect, useRef } from "react";
 import finance from "service/finance";
+import { NormativeBudgesTypeList } from "service/finance/type";
+import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
-import { PageLoading } from "@ant-design/pro-layout";
-import { notification } from "antd";
-
-type PropsCancel = ModalFormProps & {
-  onCancel: () => void;
-  id?: any;
-  data?: number;
-  onFinish?: () => void;
-};
 
 export const UpdateBudget = ({
   onCancel,
-  data,
+  detail,
   onFinish,
-  id,
-  ...rest
-}: PropsCancel) => {
+  open,
+}: ActionComponentProps<NormativeBudgesTypeList>) => {
   const formRef = useRef<ProFormInstance>();
   const actionRef = useRef<FormListActionType<any>>();
 
   const updateAddBudge = useRequest(finance.updateNorBudget, {
     manual: true,
     onSuccess: () => {
-      onFinish && onFinish();
-    },
-
-    onError: (err) => {
       onFinish && onFinish();
     },
   });
@@ -45,27 +31,22 @@ export const UpdateBudget = ({
     onError: (err) => {
       notification.error({
         message: err.message,
-      }),
-        onFinish && onFinish();
+      });
+    },
+    onSuccess: (data) => {
+      formRef.current?.setFieldsValue({
+        ...data,
+        amount: data?.budget ?? undefined,
+      });
     },
   });
 
   useEffect(() => {
-    getNorBudge?.run(data);
-  }, [data]);
-
-  useEffect(() => {
-    if (!!getNorBudge.data) {
-      formRef.current?.setFieldsValue({
-        ...getNorBudge.data,
-        amount: getNorBudge.data?.budget ?? undefined,
-      });
-    }
-  }, [getNorBudge.data]);
+    if (detail) getNorBudge?.run(detail);
+  }, [detail]);
 
   return (
     <IModalForm
-      {...rest}
       title="Норматив зардлын төсөв засварлах"
       modalProps={{ onCancel: onCancel }}
       okText="Нэмэх"
@@ -73,7 +54,7 @@ export const UpdateBudget = ({
       width={550}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
-      open={!!data}
+      open={open}
       onRequest={async (values) => {
         if (
           !!values &&
@@ -82,7 +63,7 @@ export const UpdateBudget = ({
               ...values,
               year: dayjs().year(),
             },
-            data
+            detail?.id
           ))
         ) {
           return true;

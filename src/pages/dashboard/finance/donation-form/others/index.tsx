@@ -1,82 +1,43 @@
 import { Card, Tag } from "antd";
 import { RenderDonationType } from "components/donation-type";
-import { ExportButton, ITable } from "components/index";
+import { ITable } from "components/index";
 import { Profile } from "components/profile";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
 import moment from "moment";
-import { FC, useState } from "react";
+import { FC } from "react";
 import finance from "service/finance";
 import { CashDonationType } from "service/finance/type";
 import { PaginationResponse } from "types";
-import { exportFromTable } from "utils/export";
 import { isValidDate, moneyFormat } from "utils/index";
-import { FormInterface } from "../../tospend-30";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
 
 interface Props {
-  form: FormInterface
   data?: PaginationResponse<CashDonationType>;
-  loading: boolean
+  loading: boolean;
   refresh: () => void;
 }
 
-const OtherPage: FC<Props> = ({ form, data, loading, refresh }) => {
-  const [search, setSearch] = useState<string>("");
-  const [create, setCreate] = useState<boolean>(false);
-
+const OtherPage: FC<Props> = ({ data, loading, refresh }) => {
   return (
     <Card className="custom-ant-card-padding-remove">
       <div className="p-4 pb-0 mb-4">
         <InitTableHeader
-          search={search}
-          hideSearch
-          setSearch={(e) => {
-            setSearch(e);
-            // searchRun.run({
-            //   ...form,
-            //   query: e,
-            //   donation_type: FilterMoneyline.Other,
-            // });
-          }}
           customHeaderTitle="Бусад (Эд материал, хувцас гэх мэт...)"
           searchPlaceHolder="Овог, нэр "
-          refresh={() =>
-            refresh()
-          }
-          setCreate={setCreate}
+          refresh={refresh}
           addButtonName={"Нэмэх"}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Бусад (Эд материал, хувцас гэх мэт...)"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
+          fileName="Бусад (Эд материал, хувцас гэх мэт...)"
+          CreateComponent={CreateService}
         />
       </div>
       <ITable<CashDonationType>
-        scroll={{ x: 1400 }}
         total={data?.total}
         loading={loading}
         dataSource={data?.items ?? []}
-        refresh={(values) =>
-          refresh()
-        }
-        form={form}
-        // setForm={setForm}
-        CreateComponent={CreateService}
+        refresh={(values) => refresh()}
         UpdateComponent={UpdateService}
-        create={create as boolean}
-        setCreate={setCreate}
-        actionWidth={80}
         columns={[
           {
             dataIndex: "first_name",

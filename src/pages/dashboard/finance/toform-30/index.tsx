@@ -1,38 +1,24 @@
-import ProForm, {
-  ProFormDatePicker,
-  ProFormInstance,
-} from "@ant-design/pro-form";
-import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Flex, Table, notification } from "antd";
+import { useRequest } from "ahooks";
+import { Avatar, Flex, Table, notification } from "antd";
 import Add from "assets/icons/report/add.svg";
 import Check from "assets/icons/report/check.svg";
 import None from "assets/icons/report/none.svg";
-import { ExportButton } from "components/index";
+import { PageCard } from "components/card";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import dayjs from "dayjs";
-import { atom, useAtom } from "jotai";
-import { useEffect, useRef, useState } from "react";
+import { useAtom } from "jotai";
+import { useEffect } from "react";
 import file from "service/file";
 import payment from "service/payment";
 import { PaymentElderly } from "service/payment/type";
-import { exportFromTable } from "utils/export";
 import { firstLastNames, moneyFormat } from "utils/index";
 import { CreateService } from "../actions/create";
-import { DetailService } from "../actions/detail";
-import { FormInterface } from "../tospend-30";
-import { PageCard } from "components/card";
-
-const paramForm = atom<FormInterface>({
-  year: dayjs().year(),
-  month: dayjs().month() + 1,
-});
+import { financeStore } from "./store";
+import { Header } from "./header";
 
 const Form30Page = () => {
-  const formRef = useRef<ProFormInstance>();
-  const [form, setForm] = useAtom(paramForm);
-  const [create, setCreate] = useState<boolean>(false);
-  const [search, setSearch] = useState<string>("");
+  const [store] = useAtom(financeStore);
 
   const list = useRequest(payment.list, {
     manual: true,
@@ -42,18 +28,11 @@ const Form30Page = () => {
       }),
   });
 
-  const run = () => {
-    list.run({
-      ...form,
-      query: search,
-    });
-  };
-
   useEffect(() => {
-    run();
-  }, [form]);
-
-  const searchRun = useDebounceFn(list.run, { wait: 500 });
+    list.run({
+      ...store,
+    });
+  }, [store]);
 
   const returnStatusIcon = (status: number, year: number, month: number) => {
     let retVal = null;
@@ -77,93 +56,25 @@ const Form30Page = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="custom-ant-card-padding-remove p-4 pl-6 bg-[#fff] rounded-lg flex justify-between">
-        <ProForm
-          submitter={false}
-          className="flex gap-6"
-          formRef={formRef}
-          layout="inline"
-        >
-          <ProFormDatePicker
-            placeholder={"Он"}
-            fieldProps={{
-              picker: "year",
-              nextIcon: false,
-              prevIcon: false,
-              suffixIcon: false,
-              format: (value) => dayjs(value).format("YYYY"),
-              value: dayjs(new Date(form.year, 1, 1)),
-              onChange: (event) => {
-                setForm({ ...form, year: dayjs(event).year() });
-              },
-            }}
-          />
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Бүрдүүлэлт:{" "}
-            <span className="text-gray-900">
-              {moneyFormat(list?.data?.register, "mnt")}
-            </span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Зарцуулалт:{" "}
-            <span className="text-gray-900">
-              {moneyFormat(list?.data?.expense, "mnt")}
-            </span>
-          </p>
-          <p className="text-gray-500 text-base font-medium mt-2">
-            Мэдээ оруулсан огноо:
-            <span className="text-gray-900">
-              {dayjs(list?.data?.updated_at).format("YYYY/MM/DD")}
-            </span>
-          </p>
-        </ProForm>
-      </div>
+      <Header data={list.data} />
       <PageCard xR>
         <div className="px-2 py-0">
           <InitTableHeader
-            search={search}
-            setSearch={(e) => {
-              setSearch(e);
-              searchRun.run({ ...form, query: e });
-            }}
+            store={financeStore}
             customHeaderTitle="Үйлчлүүлэгчдийн тэтгэвэр,тэтгэмжийн 30 хувийн бүрдүүлэлт"
             searchPlaceHolder="Овог, нэр , регистрийн дугаар "
-            refresh={() => list.run({ ...form })}
-            setCreate={setCreate}
+            refresh={list.refresh}
             addButtonName={"Нэмэх"}
-            toolbarItems={
-              <div className="flex">
-                <ExportButton
-                  onClick={() => {
-                    exportFromTable(
-                      [
-                        "Үйлчлүүлэгчдийн тэтгэвэр,тэтгэмжийн 30 хувийн бүрдүүлэлт",
-                      ],
-                      window.document.getElementById(
-                        "main-table"
-                      ) as HTMLElement,
-                      window
-                    );
-                  }}
-                />
-              </div>
-            }
+            fileName="Үйлчлүүлэгчдийн тэтгэвэр,тэтгэмжийн 30 хувийн бүрдүүлэлт"
+            CreateComponent={CreateService}
           />
         </div>
         <ITable<PaymentElderly>
-          scroll={{ x: 1400 }}
-          // total={list.data?.total}
           hidePagination
           loading={list.loading}
           dataSource={list?.data?.elderlies ?? []}
-          refresh={(values) => list.run({ ...form, ...values })}
-          DetailComponent={DetailService}
-          form={form}
+          refresh={(values) => list.run({ ...store, ...values })}
           hideAction
-          setForm={setForm}
-          CreateComponent={CreateService}
-          create={create as boolean}
-          setCreate={setCreate}
           columns={[
             {
               dataIndex: "received_employees",
@@ -220,7 +131,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[0].status, form.year, 1),
+                returnStatusIcon(record.months[0].status, store.year, 1),
             },
             {
               dataIndex: "feb",
@@ -228,7 +139,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[1].status, form.year, 2),
+                returnStatusIcon(record.months[1].status, store.year, 2),
             },
             {
               dataIndex: "march",
@@ -236,7 +147,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[2].status, form.year, 3),
+                returnStatusIcon(record.months[2].status, store.year, 3),
             },
             {
               dataIndex: "april",
@@ -244,7 +155,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[3].status, form.year, 4),
+                returnStatusIcon(record.months[3].status, store.year, 4),
             },
             {
               dataIndex: "may",
@@ -252,7 +163,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[4].status, form.year, 5),
+                returnStatusIcon(record.months[4].status, store.year, 5),
             },
             {
               dataIndex: "june",
@@ -260,7 +171,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[5].status, form.year, 6),
+                returnStatusIcon(record.months[5].status, store.year, 6),
             },
             {
               dataIndex: "jul",
@@ -268,7 +179,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[6].status, form.year, 7),
+                returnStatusIcon(record.months[6].status, store.year, 7),
             },
             {
               dataIndex: "au",
@@ -276,7 +187,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[7].status, form.year, 8),
+                returnStatusIcon(record.months[7].status, store.year, 8),
             },
             {
               dataIndex: "sep",
@@ -284,7 +195,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[8].status, form.year, 9),
+                returnStatusIcon(record.months[8].status, store.year, 9),
             },
             {
               dataIndex: "oct",
@@ -292,7 +203,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[9].status, form.year, 10),
+                returnStatusIcon(record.months[9].status, store.year, 10),
             },
             {
               dataIndex: "nov",
@@ -300,7 +211,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[10].status, form.year, 11),
+                returnStatusIcon(record.months[10].status, store.year, 11),
             },
             {
               dataIndex: "dec",
@@ -308,7 +219,7 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[11].status, form.year, 12),
+                returnStatusIcon(record.months[11].status, store.year, 12),
             },
           ]}
           summary={(pageData) => {
@@ -375,7 +286,7 @@ const Form30Page = () => {
                 <Table.Summary.Row>
                   <Table.Summary.Cell index={0}>Нийт</Table.Summary.Cell>
                   <Table.Summary.Cell index={1}>
-                    {list?.data?.elderlies.length}
+                    {list?.data?.elderlies?.length}
                   </Table.Summary.Cell>
                   <Table.Summary.Cell
                     align="left"

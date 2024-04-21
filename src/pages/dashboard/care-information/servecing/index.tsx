@@ -80,11 +80,9 @@ const Servecing: FC = () => {
           />
         </div>
         <ITable<ElderlyList>
-          scroll={{ x: 1300 }}
           dataSource={list?.data?.items ?? []}
           total={list.data?.total}
           loading={list.loading}
-          actionWidth={100}
           form={form}
           setForm={setForm}
           refresh={(values) => list.run({ ...form, ...values, status: 6 })}

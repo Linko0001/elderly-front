@@ -1,43 +1,29 @@
-import { useDebounceFn, useRequest } from "ahooks";
-import { Card, Flex, Tag, notification } from "antd";
-import { ExportButton } from "components/index";
+import { LinkOutlined } from "@ant-design/icons";
+import { useRequest } from "ahooks";
+import { Flex, Tag, notification } from "antd";
+import { PageCard } from "components/card";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
 import moment from "moment";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import file from "service/file";
 import finance from "service/finance";
 import {
-  NormativeBudgesTypeList,
   NormativeDetailList,
   NormativeTypeArrayOptions,
 } from "service/finance/type";
-import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
-import { atomFinanceNormativeInfo } from "utils/store";
+import { storeNorExpense } from "../store";
 import { CreateService } from "./action/create";
 import { UpdateService } from "./action/update";
-import { LinkOutlined } from "@ant-design/icons";
-import { PageCard } from "components/card";
+import { storeNorExpenseDetail } from "./store";
+import { useEffect } from "react";
 
-// Норматив зарцуулалт хуудас
-const NormativeExpenseDetail = ({
-  normativeTypes,
-  refresh,
-  setRefresh,
-  parentRun,
-}: {
-  normativeTypes: NormativeBudgesTypeList[];
-  refresh: boolean;
-  parentRun: () => void;
-  setRefresh?: (record: any) => void;
-}) => {
-  const [search, setSearch] = useState<string>("");
-  const [create, setCreate] = useState<boolean>(false);
-  const [form, setForm] = useAtom(atomFinanceNormativeInfo);
+const NormativeExpenseDetail = () => {
+  const [parentStore, setParentStore] = useAtom(storeNorExpense);
+  const [store] = useAtom(storeNorExpenseDetail);
 
   const list = useRequest(finance.listNorDetail, {
     manual: true,
@@ -45,73 +31,44 @@ const NormativeExpenseDetail = ({
       notification.error({
         message: err.message,
       }),
+    onSuccess: () => {
+      normativeTypes.run({ ...parentStore, ...store });
+    },
   });
 
-  const run = () => {
-    list.run({
-      ...form,
-      query: search,
-    });
-  };
-
-  useEffect(() => {
-    run();
-  }, [form, refresh]);
-
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
+  const normativeTypes = useRequest(finance.listNorBudget, { manual: true });
 
   const findBudgePercent = (amount: number, normative_type: number) => {
     const budget =
-      normativeTypes.find((x) => x.normative_type === normative_type)?.budget ||
-      0;
+      normativeTypes.data?.find((x) => x.normative_type === normative_type)
+        ?.budget || 0;
     return ((amount * 100) / budget).toFixed(3);
   };
 
+  useEffect(() => {
+    list.run({ ...parentStore, ...store });
+  }, [store, parentStore]);
+
   return (
     <PageCard xR>
-      <div className="px-2 py-0">
-        <InitTableHeader
-          search={search}
-          setSearch={(e) => {
-            setSearch(e);
-            searchRun.run({ ...form, query: e });
-          }}
-          setCreate={setCreate}
-          addButtonName="Зардал нэмэх"
-          customHeaderTitle="Норматив зардалын дэлгэрэнгүй"
-          searchPlaceHolder="Хайх"
-          refresh={() => list.run({ ...form })}
-          toolbarItems={
-            <div className="flex">
-              <ExportButton
-                onClick={() => {
-                  exportFromTable(
-                    ["Норматив зардалын дэлгэрэнгүй"],
-                    window.document.getElementById("main-table") as HTMLElement,
-                    window
-                  );
-                }}
-              />
-            </div>
-          }
-        />
-      </div>
+      <InitTableHeader
+        store={storeNorExpenseDetail}
+        addButtonName="Зардал нэмэх"
+        customHeaderTitle="Норматив зардалын дэлгэрэнгүй"
+        searchPlaceHolder="Хайх"
+        refresh={list.refresh}
+        fileName="Норматив зардалын дэлгэрэнгүй"
+        CreateComponent={CreateService}
+      />
       <ITable<NormativeDetailList>
-        scroll={{ x: 1400 }}
         total={list.data?.total}
         loading={list.loading}
         dataSource={list?.data?.items ?? []}
         refresh={(values) => {
-          list.run({ ...form, ...values });
-          parentRun();
+          list.run({ ...parentStore, ...store, ...values });
+          setParentStore({ ...parentStore });
         }}
-        form={form}
-        setForm={setForm}
-        CreateComponent={CreateService}
-        create={create as boolean}
-        setCreate={setCreate}
         UpdateComponent={UpdateService}
-        actionWidth={80}
         columns={[
           {
             dataIndex: "normative_type",
