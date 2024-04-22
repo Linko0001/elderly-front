@@ -1,5 +1,5 @@
 import { useRequest } from "ahooks";
-import { Badge, Button, Carousel, Flex, Modal, Popover, Skeleton, Typography, notification } from "antd";
+import { Badge, Button, Carousel, Flex, Modal, Popover, Skeleton, Image, notification } from "antd";
 import CheckIcon from "assets/government/icons/check-square-broken.svg";
 import BellIcon from "assets/icons/Bell.svg";
 import { IfCondition } from "components/condition";
@@ -61,7 +61,7 @@ const INotification = () => {
         trigger="click"
         title={<INotificationTitle setOpen={setOpen} />}
         content={
-          <div className="max-w-[540px] min-w-[540px] ">
+          <div className="max-w-[540px] min-w-[540px]">
             {/* <div className="flex items-center justify-between">
             <div className="flex items-center  gap-2  "> */}
             <Button type="text" className="mb-2" loading={seenAll.loading} onClick={() => seenAll.run()}>
@@ -112,11 +112,11 @@ const INotification = () => {
         </Badge>
       </Popover>
 
-      <Modal open={notifications?.length > 0} footer={false} onCancel={() => setNotifications([])}>
-        <Carousel>
+      <Modal open={notifications?.length > 0} footer={false} onCancel={() => setNotifications([])} width="70%">
+        <Carousel autoplay dotPosition="left">
           {notifications.map(i => {
             return <div key={i.id} className="mt-5">
-              <img src={file.fileToUrl(i.thumbnail?.physical_path || '')} alt="i.id" />
+              <Image src={file.fileToUrl(i.thumbnail?.physical_path || '')} alt="i.id" width={"100%"} height={700} />
               <Flex align="center" justify="center" className="text-center mt-4">
                 {i?.title}
               </Flex>
