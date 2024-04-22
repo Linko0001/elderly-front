@@ -1,10 +1,7 @@
-import { Button, Flex } from "antd";
-import { PageCard } from "components/card";
 import { CardSelect } from "components/card-select";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import React from "react";
-import { IoAddCircleOutline } from "react-icons/io5";
 import HalfYear from "./component/halfyear";
 import Monthly from "./component/monthly";
 import { reportForm } from "./store";
@@ -22,7 +19,7 @@ const ReportDetail: React.FC = () => {
           value: dayjs().year() - i,
         }))}
       />
-      <PageCard>
+      {/* <PageCard>
         <Flex justify="space-between" align="center" wrap="wrap" gap={24}>
           <div className="space-y-2">
             <div className="text-base font-semibold text-scale-700">
@@ -60,7 +57,7 @@ const ReportDetail: React.FC = () => {
             </Flex>
           </Flex>
         </Flex>
-      </PageCard>
+      </PageCard> */}
 
       <Monthly />
       <div className="mt-5">

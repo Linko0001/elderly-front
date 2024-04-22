@@ -48,8 +48,7 @@ const Monthly: React.FC = () => {
     code: string
   ) => {
     navigate(
-      `/dashboard/report/${record.report_id}?isFirst=${
-        month === 1
+      `/dashboard/report/${record.report_id}?isFirst=${month === 1
       }&code=${code}`
     );
   };
@@ -61,8 +60,9 @@ const Monthly: React.FC = () => {
         refresh={list.refresh}
         toolbarItems={<SymbolInformation />}
         search={""}
-        fileName="Сар бүр"
         hideCreate
+        hideSearch
+        hideFilter
         hideFormFilter
       />
 
