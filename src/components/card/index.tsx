@@ -132,6 +132,7 @@ type PageCardProps = {
   title?: string;
   extra?: ReactNode;
   bodyClassName?: string;
+  titleClassName?: string;
 };
 export const PageCard = ({
   children,
@@ -141,6 +142,7 @@ export const PageCard = ({
   title,
   extra,
   bodyClassName,
+  titleClassName,
 }: PageCardProps) => {
   return (
     <Card
@@ -150,7 +152,7 @@ export const PageCard = ({
       bordered={false}
     >
       <div className={` ${bodyClassName} `}>
-        <div className={`flex items-center justify-between`}>
+        <div className={`flex items-center justify-between ${titleClassName}`}>
           <div className="font-bold text-base text-scale-700">{title}</div>
           {extra}
         </div>

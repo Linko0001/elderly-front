@@ -1,6 +1,7 @@
 import { SuccessResponse } from "types";
 import http from "..";
 import { ReportPlanOtherInterface, ReportUniteDetailInterface } from "./type";
+import { TransictiontypeList } from "service/transictions/types";
 
 namespace reportDetail {
   export const getUniteReportDetail = (body: any) =>
@@ -27,6 +28,13 @@ namespace reportDetail {
     http.put("/carecenter/report/update", { hasAuth: true, body });
   export const send = (body: any) =>
     http.post("/carecenter/report/send_request", { hasAuth: true, body });
+
+  // ** NOTE ** : For Report Detail Activity Report Movements
+  export const getACMovements = (body: any) =>
+    http.post<TransictiontypeList[]>("/carecenter/report/get/movement", {
+      hasAuth: true,
+      body,
+    });
 }
 
 export default reportDetail;

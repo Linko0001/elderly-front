@@ -32,7 +32,7 @@ export const Create = ({
       modalProps={{ onCancel }}
       okText="Үүсгэх"
       formRef={formRef}
-      title="Худалдан авах ажиллагааны төлөвлөгөө"
+      title={form.plan?.report_plan?.name}
       onSuccess={() => {
         onFinish?.();
         return;

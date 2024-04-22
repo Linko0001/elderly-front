@@ -30,7 +30,7 @@ const ReportDetailtPage = () => {
     onSuccess: (data) => {
       setForm({
         ...form,
-        code: code ?? "",
+        code: code ?? undefined,
         isFirst: isFirst ? isFirst === "true" : undefined,
         plan: data,
       });

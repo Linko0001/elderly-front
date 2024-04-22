@@ -46,7 +46,7 @@ export const Update = ({
       modalProps={{ onCancel }}
       okText="Хадгалах"
       formRef={formRef}
-      title="Худалдан авах ажиллагааны төлөвлөгөө"
+      title={form.plan?.report_plan?.name}
       onSuccess={() => {
         onFinish?.();
         return;
@@ -74,16 +74,16 @@ export const Update = ({
         });
       }}
     >
-      <Flex align="start" gap={24} wrap="nowrap" className=" my-[32px]">
+      <Flex align="start" gap={24} wrap={"wrap"} className=" my-[32px] ">
         <UploadButton
           name={"pdf_file"}
-          wrapperClassName="w-1/2"
+          wrapperClassName="w-full"
           label="Хавсралт файл(PDF файл заавал хавсаргана уу)"
           max={1}
         />
         <UploadButton
           name={"excel_file"}
-          wrapperClassName="w-1/2"
+          wrapperClassName="w-full"
           label="Хавсралт файл(Excel файл заавал хавсаргана уу)"
           max={1}
         />

@@ -5,7 +5,7 @@ import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileInterface } from "service/file/types";
 import reportDetail from "service/report-detail";
 import { ReportPlanOtherInterface } from "service/report-detail/type";
@@ -29,7 +29,7 @@ export const ReportOtherList = () => {
   return (
     <div>
       <PageCard bodyClassName="space-y-6" title={form.plan?.report_plan?.name}>
-        {form?.plan?.report_excel_id === 0 && (
+        {!form?.plan?.report_excel_id && (
           <ReportDetailEmpty
             refresh={() => setForm({ ...form })}
             create={Create}

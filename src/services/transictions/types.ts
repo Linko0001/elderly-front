@@ -1,3 +1,4 @@
+import { CareCenterListInterface } from "service/dashboard/types";
 import { FileInterface } from "service/file/types";
 
 export enum FilterTransictionsline {
@@ -22,6 +23,7 @@ export interface TransictiontypeList {
   elderly: Elderly;
   movement_type: number;
   to_care_center_id: null;
+  to_care_center?: CareCenterListInterface;
   unique_number: string;
   out_date: string;
   protocols: null;
@@ -31,8 +33,8 @@ export interface TransictiontypeList {
   received_person: ReceivedPerson;
   received_place: ReceivedPlace;
   death_date: string;
-  death_certificate: null;
-  forensic_definition: null;
+  death_certificate?: FileInterface[];
+  forensic_definition?: FileInterface[];
   charity_work: CharityWork;
   created_employee_id: number;
   created_employee: CreatedEmployee;
