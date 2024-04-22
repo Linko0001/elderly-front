@@ -1,6 +1,6 @@
-import { Logo, Payment } from "service/address/type";
-import { City, Citys } from "service/requested/types";
-import { PaginationResponse } from "types";
+import { Logo, Payment } from 'service/address/type';
+import { City, Citys } from 'service/requested/types';
+import { PaginationResponse } from 'types';
 
 export interface DashboardFilter {
   care_center_id?: number;
@@ -104,6 +104,8 @@ export interface DashboardCustomerInterface {
   care_center_name: string;
   current_year: DashboardCustomerYearInterface[];
   prev_year: DashboardCustomerYearInterface[];
+  used_bed: number;
+  capacity_bed: number;
 }
 
 export interface DashboardCustomerYearInterface {
