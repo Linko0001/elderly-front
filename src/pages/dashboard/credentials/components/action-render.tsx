@@ -45,21 +45,27 @@ export const ActionRender = ({ data }: Props) => {
     <>
       <Flex align="center" gap={24}>
         {/* Buttons */}
-        <Link to={`/dashboard/credentials/${data?.id}`}>
+        {data?.status === AccreditationStatus.Temprary ? <Link to={`/dashboard/credentials/${data?.id}`}>
           <Button
             type="default"
             size="large"
             className=" text-gray-700 font-semibold"
           >
-            {data?.status === AccreditationStatus.Temprary
-              ? "Засварлах"
-              : "Дэлгэрэнгүй"}
+            Засварлах
           </Button>
-        </Link>
+        </Link> :
+          <Link to={`/dashboard/credentials/view/${data?.id}`}>
+            <Button
+              type="default"
+              size="large"
+              className=" text-gray-700 font-semibold"
+            >
+              Дэлгэрэнгүй
+            </Button>
+          </Link>}
         <IfCondition
           condition={
-            data?.status !== AccreditationStatus.Temprary ||
-            data?.status !== AccreditationStatus.Rejected
+            data?.status !== AccreditationStatus.Approved
           }
           whenTrue={
             <Button

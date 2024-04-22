@@ -67,7 +67,8 @@ export const HeaderAction = () => {
           size="large"
           disabled={
             form.plan?.status !== REPORT_STATUS.SAVED &&
-            form.plan?.status !== REPORT_STATUS.RETURNED
+            form.plan?.status !== REPORT_STATUS.RETURNED &&
+            form.plan?.status !== REPORT_STATUS.AVAILABLE
           }
           loading={send.loading}
           onClick={() =>
