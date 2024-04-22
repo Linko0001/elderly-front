@@ -1,13 +1,30 @@
-import { Base } from "types";
+import { FileInterface } from 'service/file/types';
+import { Base } from 'types';
 
 export interface Notification extends Base {
-  //   attachment_id: number;
-  //   attachment?: FileInterface;
-  //   thumbnail_id: number;
-  //   thumbnail?: FileInterface;
-  //   title: string;
-  //   property_type: string;
+  un_seen_count: number;
+  items: NotificationItem[];
+}
+
+export interface NotificationItem {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  notification_id: number;
+  notification: MainNotification;
   care_center_id: number;
   is_seen: boolean;
-  notification_id: number;
+}
+
+export interface MainNotification {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  created_user_id: number;
+  title: string;
+  thumbnail_id: number;
+  thumbnail?: FileInterface;
+  attachment_id: number;
+  attachment?: FileInterface;
+  property_type: number;
 }

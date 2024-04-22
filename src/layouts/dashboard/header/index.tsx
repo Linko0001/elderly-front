@@ -13,6 +13,7 @@ const Header: FC = () => {
   const { email } = user.user || {};
   const avatar = email?.substring(0, 2) || "AA";
   const color = "#146135";
+
   return (
     <>
       <div className="p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden">
@@ -27,10 +28,10 @@ const Header: FC = () => {
           </Avatar>
           <div className="flex flex-col justify-start ">
             <p className="m-0 text-sm">
-              {user.user?.care_center?.contact?.first_name}
+              {user.user?.first_name}
             </p>
             <p className="m-0 text-[#A0B6BA] text-[10px]">
-              {user.user?.care_center?.contact?.position}
+              {user.user?.position}
             </p>
           </div>
         </div>

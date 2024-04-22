@@ -1,23 +1,24 @@
-import { CloseOutlined } from "@ant-design/icons";
-import { Button } from "antd";
+import { LinkOutlined } from "@ant-design/icons";
+import { Button, Divider } from "antd";
+import { IfCondition } from "components/condition";
 import dayjs from "dayjs";
-import { Notification } from "service/notification/type";
+import { Link } from "react-router-dom";
+import file from "service/file";
+import { NotificationItem } from "service/notification/type";
 
 type Props = {
-  data?: Notification[];
+  items?: NotificationItem[];
 };
 
-export const INotificationList = ({ data }: Props) => {
+export const INotificationList = ({ items }: Props) => {
   return (
     <div className="w-full">
-      {data?.map((el, key) => {
-        // const url = file.fileToUrl(el.attachment?.physical_path || "");
+      {items?.map((el, key) => {
         return (
           <div
             className="flex items-start gap-3  border-t  border-solid border-b-0 border-r-0 border-l-0 border-gray-200 hover:bg-primary-100 cursor-pointer p-4"
             key={key}
           >
-            <CloseOutlined rev={undefined} />
             <div className="space-y-2 w-full">
               <div className="flex items-center justify-between">
                 <div className="text-gray-700 font-semibold text-sm ">
@@ -34,18 +35,32 @@ export const INotificationList = ({ data }: Props) => {
               </div>
 
               <div className={`text-gray-700 font-light `}>
-                Хөдөлмөрийн аюулгүй байдал, эрүүл ахуйн сарын аян “Уур амьсгалын
-                өөрчлөлтийн нөхцөлд эрүүл, аюулгүй хөдөлмөр эрхэлцгээе” уриан
-                дор улс орон даяар өрнөж байна
+                {el?.notification?.title}
               </div>
 
-              <Button
-                className=" text-primary-500 font-semibold text-sm p-0"
-                type="link"
-                href={"#"}
-              >
-                <span className="underline">Дэлгэрэнгүй</span>
-              </Button>
+              <Divider />
+
+              <div className="mt-2 flex gap-5">
+                <IfCondition
+                  condition={el?.notification?.attachment_id !== 0}
+                  whenTrue={
+                    <Link className="underline" to={file.fileToUrl(el?.notification?.attachment?.physical_path || '')} target="_blank">
+                      <LinkOutlined rev={undefined} />
+                      <span className="ml-1">Хавсралт</span>
+                    </Link>
+                  }
+                />
+
+                <IfCondition
+                  condition={el?.notification?.thumbnail_id !== 0}
+                  whenTrue={
+                    <Link className="underline" to={file.fileToUrl(el?.notification?.thumbnail?.physical_path || '')} target="_blank">
+                      <LinkOutlined rev={undefined} />
+                      <span className="ml-1">Зураг</span>
+                    </Link>
+                  }
+                />
+              </div>
             </div>
           </div>
         );

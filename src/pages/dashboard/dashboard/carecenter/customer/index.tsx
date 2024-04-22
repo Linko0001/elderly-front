@@ -26,10 +26,10 @@ export const Customer = () => {
       rightTop={
         <div className="flex gap-2 items-end">
           <div className=" text-2xl leading-none text-gray-900 font-medium">
-            173
+            {fetch.data && fetch.data?.length > 0 ? fetch.data[0].used_bed : 0}
           </div>
           <div>/</div>
-          <div className="text-base  text-scale-600 leading-none">185</div>
+          <div className="text-base  text-scale-600 leading-none">{fetch.data && fetch.data?.length > 0 ? fetch.data[0].capacity_bed : 0}</div>
         </div>
       }
       className="bg-white flex flex-col justify-between relative w-full"
