@@ -63,6 +63,8 @@ const Monthly: React.FC = () => {
         toolbarItems={<SymbolInformation />}
         fileName="Сар бүр"
         hideCreate
+        hideSearch
+        hideFilter
         hideFormFilter
       />
 

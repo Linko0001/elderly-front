@@ -1,5 +1,5 @@
 import { useRequest } from "ahooks";
-import { Card, Tag } from "antd";
+import { Card, Flex, Tag } from "antd";
 import { ITable } from "components/index";
 import SymbolInformation from "components/symbol-information";
 import InitTableHeader from "components/table-header";
@@ -38,8 +38,7 @@ const HalfYear: React.FC = () => {
     code: string
   ) => {
     navigate(
-      `/dashboard/report/${record.report_id}?isFirst=${
-        month === 0
+      `/dashboard/report/${record.report_id}?isFirst=${month === 0
       }&code=${code}`
     );
   };
@@ -52,7 +51,9 @@ const HalfYear: React.FC = () => {
         hideCreate
         refresh={list.refresh}
         hideFormFilter
-        fileName="Хагас жил бүр"
+        // fileName="Хагас жил бүр"
+        hideFilter
+        hideSearch
         toolbarItems={<SymbolInformation />}
       />
 
@@ -102,23 +103,29 @@ const HalfYear: React.FC = () => {
           {
             title: "Хагас жил",
             dataIndex: ["half_year", 0, "status"],
+            align: "center",
             renderText: (value, record) => (
-              <StatusRender
-                status={value}
-                isHalfYear
-                navigate={() => navigation(record, 0, record?.code || "")}
-              />
+              <Flex justify="center">
+                <StatusRender
+                  status={value}
+                  isHalfYear
+                  navigate={() => navigation(record, 0, record?.code || "")}
+                />
+              </Flex>
             ),
           },
           {
             title: "Жилийн эцэс",
             dataIndex: ["half_year", 1, "status"],
+            align: "center",
             renderText: (value, record) => (
-              <StatusRender
-                status={value}
-                isHalfYear
-                navigate={() => navigation(record, 1, record?.code || "")}
-              />
+              <Flex justify="center">
+                <StatusRender
+                  status={value}
+                  isHalfYear
+                  navigate={() => navigation(record, 1, record?.code || "")}
+                />
+              </Flex>
             ),
           },
         ]}

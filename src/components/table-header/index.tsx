@@ -1,13 +1,13 @@
 import { FilterOutlined, ReloadOutlined } from "@ant-design/icons";
 import { ProFormInstance, ProFormText } from "@ant-design/pro-form";
+import { useDebounceFn } from "ahooks";
 import { Button } from "antd"; // Import your component library
+import { atom, useAtom } from "jotai";
 import React, { useRef, useState } from "react";
 import { BiSearch } from "react-icons/bi";
-import { CreateButton, ExportButton } from "..";
-import { exportFromTable } from "utils/export";
 import { ActionComponentProps } from "types";
-import { PrimitiveAtom, atom, useAtom } from "jotai";
-import { useDebounceFn } from "ahooks";
+import { exportFromTable } from "utils/export";
+import { CreateButton, ExportButton } from "..";
 
 interface TableHeaderProps {
   customHeaderTitle: string;

@@ -1,3 +1,4 @@
+import { Tooltip } from "antd";
 import Add from "assets/icons/report/add.svg";
 import Check from "assets/icons/report/check.svg";
 import None from "assets/icons/report/none.svg";
@@ -26,9 +27,8 @@ const StatusRender = ({ status, navigate, month, isHalfYear }: Props) => {
         <img
           src={Add}
           alt="Add"
-          className={`${!isDisabled && "cursor-pointer"} ${
-            isHalfYear && "cursor-pointer"
-          }`}
+          className={`${!isDisabled && "cursor-pointer"} ${isHalfYear && "cursor-pointer"
+            }`}
           onClick={() => (!isDisabled || isHalfYear) && navigate?.()}
         />
       );
@@ -48,6 +48,12 @@ const StatusRender = ({ status, navigate, month, isHalfYear }: Props) => {
       break;
     case REPORT_STATUS.RETURNED:
       retVal = <img src={Repeat} alt="Repeat" />;
+      break;
+    case REPORT_STATUS.SAVED:
+      retVal =
+        <Tooltip title="Хадгалсан. Илгээгээгүй байна">
+          <span className="cursor-pointer" onClick={() => (!isDisabled || isHalfYear) && navigate?.()}>Түр хадгалсан</span>
+        </Tooltip>
       break;
   }
 
