@@ -39,17 +39,12 @@ export const UnitedList = () => {
     },
   });
 
-  const update = useRequest(
-    async (value) => {
-      const res = await reportDetail.updateUniteReportDetail(value);
-      return new Promise((resolve) => setTimeout(() => resolve(res), 3000));
-    },
-    {
-      manual: true,
-      debounceWait: 500,
-      onError: (err) => notification.error({ message: err.message }),
-    }
-  );
+  const update = useRequest(reportDetail.updateUniteReportDetail, {
+    manual: true,
+    debounceWait: 500,
+    loadingDelay: 200,
+    onError: (err) => notification.error({ message: err.message }),
+  });
 
   useEffect(() => {
     getUniteReport.run({

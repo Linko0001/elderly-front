@@ -1,6 +1,10 @@
 import { SuccessResponse } from "types";
 import http from "..";
-import { ReportPlanOtherInterface, ReportUniteDetailInterface } from "./type";
+import {
+  ReportDetailOfficeInterface,
+  ReportPlanOtherInterface,
+  ReportUniteDetailInterface,
+} from "./type";
 import { TransictiontypeList } from "service/transictions/types";
 
 namespace reportDetail {
@@ -32,6 +36,18 @@ namespace reportDetail {
   // ** NOTE ** : For Report Detail Activity Report Movements
   export const getACMovements = (body: any) =>
     http.post<TransictiontypeList[]>("/carecenter/report/get/movement", {
+      hasAuth: true,
+      body,
+    });
+
+  export const getAc13 = (body: any) =>
+    http.post<ReportDetailOfficeInterface>(`/carecenter/report/get/ac13`, {
+      hasAuth: true,
+      body,
+    });
+
+  export const createAc13 = (body: any) =>
+    http.post<SuccessResponse>("carecenter/report/generate/ac13", {
       hasAuth: true,
       body,
     });

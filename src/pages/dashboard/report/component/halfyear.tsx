@@ -47,7 +47,7 @@ const HalfYear: React.FC = () => {
   return (
     <Card bodyStyle={{ padding: 0 }} className="py-4 " bordered={false}>
       <InitTableHeader
-        search=""
+        store={reportForm}
         customHeaderTitle="Хагас жил бүр"
         hideCreate
         refresh={list.refresh}

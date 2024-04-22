@@ -32,6 +32,8 @@ interface TableHeaderProps {
   store?: any;
 }
 
+const init = atom<any>({});
+
 const InitTableHeader: React.FC<TableHeaderProps> = ({
   customHeaderTitle,
   addButtonName,
@@ -50,7 +52,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
   CreateComponent,
   store,
 }) => {
-  const [stre, setStore] = useAtom<any>(store || atom<any>({}));
+  const [stre, setStore] = useAtom<any>(store || init);
   const [createShow, setCreateShow] = useState(false);
 
   const form = useRef<ProFormInstance>();

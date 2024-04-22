@@ -42,3 +42,27 @@ export interface ReportPlanOtherInterface extends Base {
   report_pdf_id?: number;
   approved_user_id?: number;
 }
+
+export interface ReportDetailOfficeInterface extends Base {
+  activity_report?: any;
+  document_Key: string;
+  is_generated: boolean;
+  file_jwt: string;
+  only_offce_struct: OnlyOfficeInterface;
+}
+
+export interface OnlyOfficeInterface {
+  document: {
+    fileType: string;
+    key: string;
+    permissions: {
+      edit: boolean;
+    };
+    title: string;
+    url: string;
+  };
+
+  editorConfig: {
+    callbackUrl: string;
+  };
+}

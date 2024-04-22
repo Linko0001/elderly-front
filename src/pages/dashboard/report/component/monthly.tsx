@@ -57,10 +57,10 @@ const Monthly: React.FC = () => {
   return (
     <PageCard xR>
       <InitTableHeader
+        store={reportForm}
         customHeaderTitle="Сар бүр"
         refresh={list.refresh}
         toolbarItems={<SymbolInformation />}
-        search={""}
         fileName="Сар бүр"
         hideCreate
         hideFormFilter
