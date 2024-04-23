@@ -62,7 +62,7 @@ export const CreateDetailNormative = ({
     <IModalForm
       {...rest}
       title="Зарцуулалт бүртгэх"
-      modalProps={{ onCancel: onCancel }}
+      modalProps={{ maskClosable: false, onCancel: onCancel }}
       okText="Нэмэх"
       cancelText="Буцах"
       width={800}

@@ -8,7 +8,9 @@ import { DonationExpenseInterface } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
 
-export const CreateService = ({ ...rest }: ActionComponentProps<DonationExpenseInterface>) => {
+export const CreateService = ({
+  ...rest
+}: ActionComponentProps<DonationExpenseInterface>) => {
   const formRef = useRef<ProFormInstance>();
 
   const CreateSpend30 = useRequest(finance.CreateDonationSpend, {
@@ -18,9 +20,7 @@ export const CreateService = ({ ...rest }: ActionComponentProps<DonationExpenseI
   return (
     <IModalForm
       open={rest.open}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       formRef={formRef}
       title="Хандивын зарцуулалт бүртгэх"
       width={800}

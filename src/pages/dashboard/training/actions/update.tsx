@@ -108,9 +108,7 @@ export const UpdateService = ({
       onOpenChange={() => {
         formRef.current?.resetFields();
       }}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       width={700}
       scrollToFirstError={true}
       cancelText={"Буцах"}

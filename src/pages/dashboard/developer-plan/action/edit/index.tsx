@@ -37,9 +37,7 @@ export const EditForm = ({
       formRef={formRef}
       cancelText={"Буцах"}
       okText={"Засах"}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       onRequest={async (values) => {
         return developerPlan.update(
           {

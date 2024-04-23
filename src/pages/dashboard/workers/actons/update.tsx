@@ -64,9 +64,7 @@ export const UpdateService = ({
       cancelText={"Буцах"}
       width={1000}
       okText={"Хадгалах"}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       onRequest={async (values) => {
         if (values?.profile_id[0]?.uid.includes("rc-upload")) {
           if (values.profile_id && values.profile_id.length > 0) {

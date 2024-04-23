@@ -38,9 +38,7 @@ export const ConfirmModal = <T,>({
     <ModalForm
       open={open}
       title={title ?? "Баталгаажуулах"}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       width={500}
       submitter={{
         render: ({ submit: submitForm }) => {

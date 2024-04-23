@@ -40,9 +40,7 @@ export const CreateService = ({
   return (
     <IModalForm
       open={rest.open}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       formRef={formRef}
       title="Шилжилт хөдөлгөөн бүртгэх"
       width={1000}

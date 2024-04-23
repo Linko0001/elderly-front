@@ -37,10 +37,7 @@ export const Detail: React.FC<dataType> = ({ data, onCancel }) => {
     <ModalForm
       title="Гэрчилгээ"
       open={!!data}
-      modalProps={{
-        onCancel,
-        className: "rounded",
-      }}
+      modalProps={{ maskClosable: false, onCancel, className: "rounded" }}
       submitter={{
         render: () => {
           return (

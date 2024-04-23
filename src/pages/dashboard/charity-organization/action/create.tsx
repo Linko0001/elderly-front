@@ -30,7 +30,7 @@ export const CreateForm: React.FC<
       title="Буяны байгууллага бүртгэх"
       okText="Бүртгэх"
       cancelText="Болих"
-      modalProps={{ onCancel: rest?.onCancel }}
+      modalProps={{ maskClosable: false, onCancel: rest?.onCancel }}
       onSuccess={rest?.onFinish}
       initialValues={{
         duration: 1,

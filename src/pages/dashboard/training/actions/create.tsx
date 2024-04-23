@@ -76,9 +76,7 @@ export const CreateService = ({
       }}
       width={700}
       scrollToFirstError={true}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       cancelText={"Буцах"}
       okText={"Нэмэх"}
       onRequest={async (values) => {

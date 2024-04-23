@@ -1,5 +1,11 @@
 import { UserOutlined } from "@ant-design/icons";
-import ProForm, { ProFormDatePicker, ProFormInstance, ProFormMoney, ProFormRadio, ProFormSelect } from "@ant-design/pro-form";
+import ProForm, {
+  ProFormDatePicker,
+  ProFormInstance,
+  ProFormMoney,
+  ProFormRadio,
+  ProFormSelect,
+} from "@ant-design/pro-form";
 import UploadButton from "@ant-design/pro-form/es/components/UploadButton";
 import { useRequest } from "ahooks";
 import { Avatar, notification } from "antd";
@@ -19,7 +25,6 @@ interface SelectOption {
   value: number;
   label: React.ReactNode;
 }
-
 
 export const CreateService = ({
   ...rest
@@ -54,7 +59,6 @@ export const CreateService = ({
       }),
   });
 
-
   const debouncedSearchElderlies = debounce((value) => {
     elderies.run({
       current: 1,
@@ -64,13 +68,10 @@ export const CreateService = ({
     });
   }, 500);
 
-
   return (
     <IModalForm
       open={rest.open}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       formRef={formRef}
       title="Төлбөрийн мэдээлэл бүртгэх"
       width={700}
@@ -103,7 +104,7 @@ export const CreateService = ({
       onSuccess={rest.onFinish}
       initialValues={{
         delivered_type: 1,
-        date: dayjs()
+        date: dayjs(),
       }}
     >
       <div className="bg-white rounded my-3">
@@ -130,8 +131,7 @@ export const CreateService = ({
                         shape="circle"
                         size={25}
                         src={file.fileToUrl(
-                          record?.elderly?.profile?.physical_path ||
-                          "AS"
+                          record?.elderly?.profile?.physical_path || "AS"
                         )}
                       />
                     ) : (
@@ -141,10 +141,9 @@ export const CreateService = ({
                         icon={<UserOutlined rev={undefined} />}
                       />
                     )}
-                    <span>{`${record?.elderly?.last_name?.substring(
-                      0,
-                      1
-                    )}. ${record?.elderly?.first_name}`}</span>
+                    <span>{`${record?.elderly?.last_name?.substring(0, 1)}. ${
+                      record?.elderly?.first_name
+                    }`}</span>
                   </div>
                 ),
                 value: record?.id,
@@ -169,24 +168,29 @@ export const CreateService = ({
           label="Хүлээлгэж өгсөн"
           options={[
             {
-              label: 'Өөрөө',
+              label: "Өөрөө",
               value: 1,
             },
             {
-              label: 'Итгэмжлэгч',
+              label: "Итгэмжлэгч",
               value: 2,
             },
           ]}
         />
 
-        <ProForm.Item noStyle shouldUpdate={(a, b) => a.delivered_type != b.delivered_type}>
+        <ProForm.Item
+          noStyle
+          shouldUpdate={(a, b) => a.delivered_type != b.delivered_type}
+        >
           {(form) => {
-            return form.getFieldValue("delivered_type") === 2 && (
-              <UploadButton
-                required={false}
-                name={"credentials"}
-                label="Файл хавсаргах"
-              />
+            return (
+              form.getFieldValue("delivered_type") === 2 && (
+                <UploadButton
+                  required={false}
+                  name={"credentials"}
+                  label="Файл хавсаргах"
+                />
+              )
             );
           }}
         </ProForm.Item>

@@ -86,9 +86,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
       colProps={{
         span: 12,
       }}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       submitter={{
         render: ({ submit }) => {
           return (

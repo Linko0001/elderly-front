@@ -18,7 +18,7 @@ export const CreateForm: React.FC<ActionComponentProps<PlanList>> = ({
       title="Хөгжлийн төлөвлөгөө нэмэх"
       okText="Нэмэх"
       cancelText="Буцах"
-      modalProps={{ onCancel: rest?.onCancel }}
+      modalProps={{ maskClosable: false, onCancel: rest?.onCancel }}
       onSuccess={rest?.onFinish}
       initialValues={{
         duration: 1,

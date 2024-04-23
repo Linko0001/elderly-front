@@ -42,9 +42,7 @@ export const CreateService = ({
       }}
       width={1000}
       scrollToFirstError={true}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       cancelText={"Буцах"}
       okText={"Хадгалах"}
       className="px-3"
