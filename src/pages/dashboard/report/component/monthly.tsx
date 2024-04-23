@@ -50,7 +50,7 @@ const Monthly: React.FC = () => {
     navigate(
       `/dashboard/report/${record.report_id}?isFirst=${
         month === 1
-      }&code=${code}`
+      }&code=${code}&month=${month}`
     );
   };
 
