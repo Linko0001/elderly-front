@@ -48,7 +48,7 @@ export interface ReportDetailOfficeInterface extends Base {
   document_Key: string;
   is_generated: boolean;
   file_jwt: string;
-  only_offce_struct: OnlyOfficeInterface;
+  only_office_struct: OnlyOfficeInterface;
 }
 
 export interface OnlyOfficeInterface {

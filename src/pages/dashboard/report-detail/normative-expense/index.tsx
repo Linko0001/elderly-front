@@ -25,7 +25,7 @@ export const NormativeExpenseList = () => {
 
   useEffect(() => {
     list.run({ ...form });
-  }, [form.plan]);
+  }, [form]);
 
   return (
     <Card className="custom-ant-card-padding-remove mt-6">

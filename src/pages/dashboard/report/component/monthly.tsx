@@ -31,7 +31,7 @@ export interface DataInterface {
 }
 
 const Monthly: React.FC = () => {
-  const [form] = useAtom(reportForm);
+  const [store] = useAtom(reportForm);
   const navigate = useNavigate();
 
   const list = useRequest(report.listMonthly, {
@@ -39,8 +39,8 @@ const Monthly: React.FC = () => {
   });
 
   useEffect(() => {
-    list.run({ ...form });
-  }, []);
+    list.run({ ...store });
+  }, [store]);
 
   const navigation = (
     record: ReportMonthlyInterface,
