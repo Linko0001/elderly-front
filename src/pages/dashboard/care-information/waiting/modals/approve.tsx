@@ -67,6 +67,7 @@ export const ApproveModal = ({
       }),
         onFinish && onFinish();
     },
+
     onError: (err) => {
       notification.error({
         message: err.message,

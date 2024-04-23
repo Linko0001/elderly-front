@@ -22,7 +22,7 @@ type PropsDragger = ProFormUploadDraggerProps & {
 };
 export const UploadDraggerButton = ({
   validator,
-  required = true,
+  required,
   ...rest
 }: PropsDragger) => {
   return (

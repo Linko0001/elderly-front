@@ -1,5 +1,5 @@
 import { useDebounceFn, useRequest } from "ahooks";
-import { Card, notification } from "antd";
+import { Avatar, Card, Tag, notification } from "antd";
 import { ExportButton, FilterForm, ITable } from "components/index";
 import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
@@ -13,6 +13,10 @@ import dayjs from "dayjs";
 import { PageCard } from "components/card";
 import { TrainingList } from "service/training/type";
 import moment from "moment";
+import file from "service/file";
+import { UserOutlined } from "@ant-design/icons";
+import { Link } from "react-router-dom";
+import files from "assets/icons/certicate_file.svg";
 
 const TrainingPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -88,10 +92,31 @@ const TrainingPage: FC = () => {
           columns={[
             {
               dataIndex: "employee",
+              title: "",
+              align: "center",
+              width: 40,
+              renderText(value, record) {
+                return value?.profile ? (
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    src={file.fileToUrl(value?.profile?.physical_path)}
+                  />
+                ) : (
+                  <Avatar
+                    shape="circle"
+                    size={25}
+                    icon={<UserOutlined rev={undefined} />}
+                  />
+                );
+              },
+            },
+            {
+              dataIndex: "employee",
               title: "Овог",
               align: "left",
               render: (value: any) => (
-                <div className="text-xs text-[#475467] font-normal">
+                <div className="text-sm text-[#475467] font-normal">
                   <span className="">{value?.family_name}</span>
                 </div>
               ),
@@ -156,9 +181,39 @@ const TrainingPage: FC = () => {
             {
               dataIndex: "is_certificate",
               title: "Сертификаттай эсэх",
-              render: (val) => (
+              render: (value) => (
+                <span className="text-sm text-[#475467] font-normal flex text-center">
+                  <Tag
+                    color={value ? "green" : "red"}
+                    bordered={false}
+                    className="font-normal text-xs"
+                  >
+                    {value ? "Тийм" : "Үгүй"}
+                  </Tag>
+                </span>
+              ),
+            },
+            {
+              dataIndex: "certificate",
+              title: "Хавсралт файл",
+              align: "start",
+              render: (_, record) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {val ? "Байгаа" : "Байхгүй"}
+                  <Link
+                    to={file.fileToUrl(
+                      record?.certificate?.physical_path ?? ""
+                    )}
+                    className="cursor-pointer  text-gray-700"
+                    target="blank"
+                    download
+                  >
+                    <div className="flex gap-2 items-center">
+                      <img src={files} alt="file" />
+                      <span className="text-sm text-[#475467] font-normal">
+                        {record?.certificate?.original_name || "-"}
+                      </span>
+                    </div>
+                  </Link>
                 </span>
               ),
             },
@@ -170,7 +225,7 @@ const TrainingPage: FC = () => {
             action: training.deleteTraining,
             config: (record) => ({
               uniqueKey: record?.id,
-              display: record?.employee.first_name,
+              display: record?.employee?.first_name,
               title: "Remove",
             }),
           }}

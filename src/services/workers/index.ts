@@ -8,11 +8,13 @@ namespace workers {
       hasAuth: true,
       body,
     });
+
   export const getWorkers = (body: any) =>
     http.post<PaginationResponse<WorkerList>>("/carecenter/employee/list", {
       hasAuth: true,
       body,
     });
+
   export const getUser = (id: any) =>
     http.get(`/user/${id}`, {
       hasAuth: true,
