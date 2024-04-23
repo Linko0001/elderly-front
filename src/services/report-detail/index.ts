@@ -40,14 +40,20 @@ namespace reportDetail {
       body,
     });
 
-  export const getAc13 = (body: any) =>
-    http.post<ReportDetailOfficeInterface>(`/carecenter/report/get/ac13`, {
+  export const getActivity = (body: any) =>
+    http.post<ReportDetailOfficeInterface>(`/carecenter/report/get/activity`, {
       hasAuth: true,
       body,
     });
 
-  export const createAc13 = (body: any) =>
+  export const generateAc13 = (body: any) =>
     http.post<SuccessResponse>("carecenter/report/generate/ac13", {
+      hasAuth: true,
+      body,
+    });
+
+  export const generateAc14 = (body: any) =>
+    http.post<SuccessResponse>("carecenter/report/generate/ac14", {
       hasAuth: true,
       body,
     });

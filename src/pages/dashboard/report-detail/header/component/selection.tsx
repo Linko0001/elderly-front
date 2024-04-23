@@ -3,6 +3,8 @@ import { CardSelect } from "components/card-select";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import { reportDetailForm } from "../../store";
+import { IfCondition } from "components/condition";
+import { REPORT_PLAN_FREQUENCY } from "service/report/types";
 export const HeaderSelection = () => {
   const [form, setForm] = useAtom(reportDetailForm);
   return (
@@ -16,14 +18,35 @@ export const HeaderSelection = () => {
         value={form.year}
         onChange={(value) => setForm({ ...form, year: value })}
       />
-      <CardSelect
-        label={"Тайлант хугацаа"}
-        options={[
-          { label: "Хагас жил", value: 1 },
-          { label: "Бүтэн жил", value: 2 },
-        ]}
-        onChange={(value) => setForm({ ...form, period: value })}
-        value={form.period}
+
+      <IfCondition
+        condition={
+          form.plan?.report_plan?.frequency === REPORT_PLAN_FREQUENCY.HALF_YEAR
+        }
+        whenTrue={
+          <CardSelect
+            label={"Тайлант хугацаа"}
+            options={[
+              { label: "Хагас жил", value: "true" },
+              { label: "Бүтэн жил", value: "false" },
+            ]}
+            onChange={(value) =>
+              setForm({ ...form, isFirst: value === "true" ? true : false })
+            }
+            value={form.isFirst ? "true" : "false"}
+          />
+        }
+        whenFalse={
+          <CardSelect
+            label={"Тайлант хугацаа"}
+            options={Array.from({ length: 12 }, (_, i) => ({
+              label: `${i + 1} сар`,
+              value: i + 1,
+            }))}
+            onChange={(value) => setForm({ ...form, month: value })}
+            value={form.month}
+          />
+        }
       />
     </Flex>
   );

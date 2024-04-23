@@ -5,6 +5,8 @@ import { ActionComponentProps, RemoveModelConfig } from "types";
 import { DeleteButton, EditButton } from "..";
 import { ITableSource } from "./source";
 import { EditOutlined } from "@ant-design/icons";
+import { IEmpty } from "components/empty";
+import { PageCard } from "components/card";
 
 type Props<T> = {
   total?: number;
@@ -61,9 +63,9 @@ export const ITableList = <T,>({
           )}
 
           {dataSource?.length === 0 && (
-            <Card bordered={false}>
-              <Empty />
-            </Card>
+            <PageCard className="py-10">
+              <IEmpty />
+            </PageCard>
           )}
           {dataSource?.map((el, key) => {
             return (

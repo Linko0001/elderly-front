@@ -13,6 +13,7 @@ import reportDetail from "service/report-detail";
 import { ReportUniteNumberInterface } from "service/report-detail/type";
 import { reportDetailForm } from "../store";
 import { moneyFormat } from "utils/index";
+import { IAlert } from "components/alert";
 
 const moneyField = () => {
   return () => ({
@@ -39,12 +40,17 @@ export const UnitedList = () => {
     },
   });
 
-  const update = useRequest(reportDetail.updateUniteReportDetail, {
-    manual: true,
-    debounceWait: 500,
-    loadingDelay: 200,
-    onError: (err) => notification.error({ message: err.message }),
-  });
+  const update = useRequest(
+    async (values) => {
+      const res = await reportDetail.updateUniteReportDetail(values);
+      return new Promise((resolve) => setTimeout(() => resolve(res), 3000));
+    },
+    {
+      manual: true,
+      debounceWait: 500,
+      onError: (err) => notification.error({ message: err.message }),
+    }
+  );
 
   useEffect(() => {
     getUniteReport.run({
@@ -56,6 +62,7 @@ export const UnitedList = () => {
 
   return (
     <PageCard
+      yR
       className="mt-6"
       title={form.plan?.report_plan?.name}
       extra={
@@ -78,21 +85,10 @@ export const UnitedList = () => {
         </Flex>
       }
     >
-      <Alert
-        message={
-          <div className=" text-success-700 text-sm  flex items-center gap-2">
-            <CheckCircleOutlined rev={undefined} className="text-[20px]" />
-            <span className=" font-semibold">Балансын шалгалт</span>
-          </div>
-        }
-        description={
-          <span className="text-success-700 ml-[28px]">
-            багана(1)=багана(5+9), багана(2)=багана(6+10),
-            багана(3)=багана(7+11), багана(4)=багана(8+12)
-          </span>
-        }
+      <IAlert
         type="success"
-        className="bg-success-25 border-success-300  rounded-xl p-4"
+        title="Балансын шалгалт"
+        message="багана(1)=багана(5+9), багана(2)=багана(6+10), багана(3)=багана(7+11), багана(4)=багана(8+12)"
       />
       <ITable<ReportUniteNumberInterface>
         hideAction
@@ -114,15 +110,13 @@ export const UnitedList = () => {
               setData([...data]);
               update.run({
                 report_plan_id: form.plan?.report_plan_id,
-                numbers: data,
+                numbers: [...data],
                 year: form.year,
+                is_first: form.isFirst,
               });
             }
           },
           editableKeys: editableKeys ? [editableKeys] : [],
-          actionRender: (row, config, defaultDom) => {
-            return [defaultDom.save, defaultDom.cancel];
-          },
         }}
         hidePagination
         rowClassName={() => "editable-row"}

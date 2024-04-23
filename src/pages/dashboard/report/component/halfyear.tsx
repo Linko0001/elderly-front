@@ -21,7 +21,7 @@ export interface DataInterface {
 }
 
 const HalfYear: React.FC = () => {
-  const [form] = useAtom(reportForm);
+  const [store] = useAtom(reportForm);
   const navigate = useNavigate();
 
   const list = useRequest(report.listHalfYear, {
@@ -29,8 +29,8 @@ const HalfYear: React.FC = () => {
   });
 
   useEffect(() => {
-    list.run({ ...form });
-  }, []);
+    list.run({ ...store });
+  }, [store]);
 
   const navigation = (
     record: ReportHalfYearInterface,
@@ -38,7 +38,8 @@ const HalfYear: React.FC = () => {
     code: string
   ) => {
     navigate(
-      `/dashboard/report/${record.report_id}?isFirst=${month === 0
+      `/dashboard/report/${record.report_id}?isFirst=${
+        month === 0
       }&code=${code}`
     );
   };
