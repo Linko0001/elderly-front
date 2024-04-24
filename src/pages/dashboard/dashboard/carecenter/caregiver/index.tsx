@@ -4,6 +4,7 @@ import { Flex } from "antd";
 import { CustomDashboardCard } from "components/card";
 import { HorizontalChart } from "components/horizontal-chart";
 import { CareCenterDetail } from "service/dashboard/types";
+import { formatNumber, moneyFormat } from "utils/index";
 
 const colors = [
   { type: "81-100", color: "#69C0FF" },
@@ -29,6 +30,11 @@ export const CareGiver = ({ loading, data }: Props) => {
         fontWeight: "bold",
       },
     },
+    tooltip: (d) => ({
+      value: `${moneyFormat(d?.count)}`,
+      name: `${d?.age_range}`,
+      color: colors?.find((el) => el.type === d?.age_range)?.color,
+    }),
     legend: false,
     style: {
       fill: ({ age_range }: { age_range: any }) => {

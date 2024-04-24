@@ -9,7 +9,7 @@ import Dashboard from "service/dashboard";
 import { moneyFormat } from "utils/index";
 import { expenseStore } from "./store";
 
-export const ExpenseGraphic = ({ }) => {
+export const ExpenseGraphic = ({}) => {
   const [store, setStore] = useAtom(expenseStore);
 
   const fetch = useRequest(Dashboard.getNormativeExpense, { manual: true });
@@ -37,7 +37,11 @@ export const ExpenseGraphic = ({ }) => {
     },
     loading: fetch.loading,
     legend: false,
-    tooltip: { channel: 'y', valueFormatter: (d: number) => moneyFormat(d) },
+    tooltip: (d: any) => ({
+      value: moneyFormat(d?.amount),
+      name: `${d?.name}`,
+      color: d?.color,
+    }),
   };
 
   return (

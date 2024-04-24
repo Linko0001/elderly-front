@@ -67,6 +67,7 @@ export const HeaderInfo = () => {
               </>
             }
           />
+
           {/* When FREQUENCY monthly */}
           <IfCondition
             condition={

@@ -37,7 +37,11 @@ export const ThirtyPercentExpenseGraphic = ({}) => {
     },
     loading: fetch.loading,
     legend: false,
-    tooltip: { channel: 'y', valueFormatter: (d: number) => moneyFormat(d) },
+    tooltip: (d: any) => ({
+      value: moneyFormat(d?.amount),
+      name: `${d?.name}`,
+      color: d?.color,
+    }),
   };
 
   return (

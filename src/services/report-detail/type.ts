@@ -11,6 +11,7 @@ export interface ReportUniteDetailInterface extends Base {
 
 export interface ReportUniteNumberInterface extends Base {
   category_name: string;
+  md?: string;
   service: {
     count: number;
     count_female: number;
