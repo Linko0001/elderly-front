@@ -510,7 +510,7 @@ const BuildingsFacilities = () => {
                           return current && current > moment().endOf("day");
                         },
                       }}
-                      label={"Их засвар хийсэн огнооо"}
+                      label={"Их засвар хийсэн огноо"}
                       name={["maintenance", "date_of_major_renovation"]}
                       // rules={FORM_ITEM_RULE()}
                       placeholder={"Огноо сонгох"}
