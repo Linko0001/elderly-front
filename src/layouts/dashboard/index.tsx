@@ -1,7 +1,7 @@
 import ProLayout from "@ant-design/pro-layout";
 import { PageHeader } from "components/page_header";
 import { useAuthContext } from "context/auth";
-import { FC } from "react";
+import { FC, useState } from "react";
 import {
   Link,
   Navigate,
@@ -19,6 +19,8 @@ type Props = {
 };
 const DashboardLayout: FC<Props> = ({}) => {
   const [{ authorized, user }] = useAuthContext();
+  const [collapsed, setCollapsed] = useState(false);
+
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -37,11 +39,13 @@ const DashboardLayout: FC<Props> = ({}) => {
             className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
             onClick={() => navigate("/dashboard/dashboard")}
           />
-          <div
-            className={`hidden lg:block text-sm text-[#FFF] font-medium ml-2 `}
-          >
-            {user?.care_center?.organization_name || ""}
-          </div>
+          {!collapsed && (
+            <div
+              className={`hidden lg:block text-sm text-[#FFF] font-medium ml-2 `}
+            >
+              {user?.care_center?.organization_name || ""}
+            </div>
+          )}
         </div>
       </div>
     );
@@ -76,6 +80,7 @@ const DashboardLayout: FC<Props> = ({}) => {
           autoClose: false,
           type: "group",
         }}
+        onCollapse={(collapsed) => setCollapsed(collapsed)}
         rightContentRender={() => <Header />}
         contentStyle={{
           margin: 0,
