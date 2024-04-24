@@ -214,12 +214,16 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
             initialValues={{
               ...getAC12,
               income: {
-                sales_revenue: getAC12?.data?.income?.sales_revenue,
+                sales_revenue: getAC12?.data?.income?.sales_revenue ?? 0,
                 subsidy_from_government:
-                  getAC12?.data?.income?.subsidy_from_government,
-                non_core: getAC12?.data?.income?.non_core,
-                other: getAC12?.data?.income?.other,
-                total: getAC12?.data?.income?.total,
+                  getAC12?.data?.income?.subsidy_from_government ?? 0,
+                non_core: getAC12?.data?.income?.non_core ?? 0,
+                other: getAC12?.data?.income?.other ?? 0,
+                total:
+                  (getAC12?.data?.income?.sales_revenue ?? 0) +
+                  (getAC12?.data?.income?.subsidy_from_government ?? 0) +
+                  (getAC12?.data?.income?.non_core ?? 0) +
+                  (getAC12?.data?.income?.other ?? 0),
               },
             }}
             name="income"

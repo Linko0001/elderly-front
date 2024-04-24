@@ -16,7 +16,6 @@ const MovingProperty = () => {
             name={["movable_assets", "vehicles_equipment"]}
             placeholder={"Үнийн дүн"}
             convertValue={(value) => moneyFormat(value)}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
         <Col span={12}>
@@ -25,7 +24,6 @@ const MovingProperty = () => {
             convertValue={(value) => moneyFormat(value)}
             name={["movable_assets", "supply_materials"]}
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>
@@ -37,7 +35,6 @@ const MovingProperty = () => {
             name={["movable_assets", "bed"]}
             label="Ор"
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
         <Col span={12}>
@@ -46,7 +43,6 @@ const MovingProperty = () => {
             label="Ширээ"
             name={["movable_assets", "table"]}
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>
@@ -57,7 +53,6 @@ const MovingProperty = () => {
             label="Сандал"
             name={["movable_assets", "chair"]}
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
         <Col span={12}>
@@ -66,7 +61,6 @@ const MovingProperty = () => {
             label="Мал, амьтад"
             name={["movable_assets", "animal"]}
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
       </Row>

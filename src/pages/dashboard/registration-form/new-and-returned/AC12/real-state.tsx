@@ -15,7 +15,6 @@ const RealState = () => {
             name={["real_estate", "residential"]}
             placeholder={"Үнийн дүн"}
             label="Орон сууцны барилга"
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
@@ -24,7 +23,6 @@ const RealState = () => {
             name={["real_estate", "non_residential"]}
             placeholder={"Үнийн дүн"}
             label="Орон сууцны бус барилга"
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
@@ -35,7 +33,6 @@ const RealState = () => {
             name={["real_estate", "land"]}
             placeholder={"Үнийн дүн"}
             label="Газар"
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
@@ -45,7 +42,6 @@ const RealState = () => {
             placeholder={"Үнийн дүн"}
             convertValue={(value) => moneyFormat(value)}
             label="Тоног төхөөрөмж"
-            rules={FORM_ITEM_RULE()}
             shouldUpdate
           />
         </Col>
@@ -56,7 +52,6 @@ const RealState = () => {
             name={["real_estate", "furniture"]}
             placeholder={"Үнийн дүн"}
             label="Тавилга, эд хогшил"
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>

@@ -1,4 +1,4 @@
-import { ProFormDigit } from "@ant-design/pro-form";
+import ProForm, { ProFormDigit } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE } from "config";
 import { moneyFormat } from "utils/index";
@@ -13,7 +13,6 @@ const Income = () => {
             label="Борлуулалтын орлого"
             placeholder={"Үнийн дүн"}
             convertValue={(value) => moneyFormat(value)}
-            rules={FORM_ITEM_RULE()}
           />
         </Col>
         <Col span={12}>
@@ -21,7 +20,6 @@ const Income = () => {
             label="Улсын төсвөөс авсан татаас"
             name={["income", "subsidy_from_government"]}
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
@@ -33,7 +31,6 @@ const Income = () => {
             name={["income", "non_core"]}
             label="Үндсэн бус үйл ажиллагааны орлого"
             placeholder={"Үнийн дүн"}
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
@@ -42,22 +39,34 @@ const Income = () => {
             name={["income", "other"]}
             placeholder={"Үнийн дүн"}
             label="Бусад орлого (Тодорхойлж бичих)"
-            rules={FORM_ITEM_RULE()}
             convertValue={(value) => moneyFormat(value)}
           />
         </Col>
       </Row>
 
       <Row gutter={[24, 24]}>
-        <Col span={12}>
-          <ProFormDigit
-            name={["income", "total"]}
-            label="Нийт орлого"
-            rules={FORM_ITEM_RULE()}
-            placeholder={"Үнийн дүн"}
-            convertValue={(value) => moneyFormat(value)}
-          />
-        </Col>
+        <ProForm.Item noStyle shouldUpdate>
+          {(form) => {
+            return (
+              <Col span={12}>
+                <ProFormDigit
+                  placeholder={"Үнийн дүн"}
+                  name={["income", "total"]}
+                  label="Нийт орлого"
+                  fieldProps={{
+                    value:
+                      form.getFieldsValue()?.income?.other +
+                      form.getFieldsValue()?.income?.non_core +
+                      form.getFieldsValue()?.income?.subsidy_from_government +
+                      form.getFieldsValue()?.income?.sales_revenue,
+                  }}
+                  disabled
+                  initialValue={0}
+                />
+              </Col>
+            );
+          }}
+        </ProForm.Item>
       </Row>
     </Card>
   );
