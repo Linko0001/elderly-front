@@ -1,27 +1,42 @@
-import { FormListActionType, ProFormInstance } from "@ant-design/pro-form";
-import { PageLoading } from "@ant-design/pro-layout";
+import {
+  FormListActionType,
+  ModalFormProps,
+  ProFormInstance,
+} from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { notification } from "antd";
 import { IModalForm } from "components/modal";
 import dayjs from "dayjs";
 import { useEffect, useRef } from "react";
 import finance from "service/finance";
-import { NormativeBudgesTypeList } from "service/finance/type";
-import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import { PageLoading } from "@ant-design/pro-layout";
+import { notification } from "antd";
+import { UpdateInfo } from "./parts/update_info";
+
+type PropsCancel = ModalFormProps & {
+  onCancel: () => void;
+  id?: any;
+  data?: number;
+  onFinish?: () => void;
+};
 
 export const UpdateBudget = ({
   onCancel,
-  detail,
+  data,
   onFinish,
-  open,
-}: ActionComponentProps<NormativeBudgesTypeList>) => {
+  id,
+  ...rest
+}: PropsCancel) => {
   const formRef = useRef<ProFormInstance>();
   const actionRef = useRef<FormListActionType<any>>();
 
   const updateAddBudge = useRequest(finance.updateNorBudget, {
     manual: true,
     onSuccess: () => {
+      onFinish && onFinish();
+    },
+
+    onError: (err) => {
       onFinish && onFinish();
     },
   });
@@ -31,30 +46,35 @@ export const UpdateBudget = ({
     onError: (err) => {
       notification.error({
         message: err.message,
-      });
-    },
-    onSuccess: (data) => {
-      formRef.current?.setFieldsValue({
-        ...data,
-        amount: data?.budget ?? undefined,
-      });
+      }),
+        onFinish && onFinish();
     },
   });
 
   useEffect(() => {
-    if (detail) getNorBudge?.run(detail);
-  }, [detail]);
+    getNorBudge?.run(data);
+  }, [data]);
+
+  useEffect(() => {
+    if (!!getNorBudge.data) {
+      formRef.current?.setFieldsValue({
+        ...getNorBudge.data,
+        amount: getNorBudge.data?.budget ?? undefined,
+      });
+    }
+  }, [getNorBudge.data]);
 
   return (
     <IModalForm
+      {...rest}
       title="Норматив зардлын төсөв засварлах"
-      modalProps={{ maskClosable: false, onCancel: onCancel }}
+      modalProps={{ onCancel: onCancel }}
       okText="Нэмэх"
       cancelText="Буцах"
       width={550}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
-      open={open}
+      open={!!data}
       onRequest={async (values) => {
         if (
           !!values &&
@@ -63,7 +83,7 @@ export const UpdateBudget = ({
               ...values,
               year: dayjs().year(),
             },
-            detail?.id
+            data
           ))
         ) {
           return true;
@@ -74,7 +94,11 @@ export const UpdateBudget = ({
       {getNorBudge.loading ? (
         <PageLoading />
       ) : (
-        <Info actionRef={actionRef} formRef={formRef} disabledOne={true} />
+        <UpdateInfo
+          actionRef={actionRef}
+          formRef={formRef}
+          disabledOne={true}
+        />
       )}
     </IModalForm>
   );

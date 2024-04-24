@@ -147,12 +147,20 @@ export const UpdateService = ({
       initialValues={{}}
       onRequest={async (values) => {
         if (!!values) {
-          values.order_files = await newFileUploads(values.order_files);
-          values.contract_files = await newFileUploads(values.contract_files);
-          values.meeting_note_files = await newFileUploads(
-            values.meeting_note_files
-          );
-          values.advice_files = await newFileUploads(values.advice_files);
+          if (values.order_files) {
+            values.order_files = await newFileUploads(values.order_files);
+          }
+          if (values.contract_files) {
+            values.contract_files = await newFileUploads(values.contract_files);
+          }
+          if (values.meeting_note_files) {
+            values.meeting_note_files = await newFileUploads(
+              values.meeting_note_files
+            );
+          }
+          if (values.advice_files) {
+            values.advice_files = await newFileUploads(values.advice_files);
+          }
           if (
             await UpdateDetailNor.runAsync(
               {

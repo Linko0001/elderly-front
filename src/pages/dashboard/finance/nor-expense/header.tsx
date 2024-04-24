@@ -1,13 +1,15 @@
+import { HistoryOutlined, SettingOutlined } from "@ant-design/icons";
 import { Button, Flex } from "antd";
 import { PageCard } from "components/card";
 import { CardSelect } from "components/card-select";
 import { useAtom } from "jotai";
+import { useState } from "react";
 import { InfoType } from "service/finance/type";
 import { dateFormat, moneyFormat } from "utils/index";
-import { storeNorExpense } from "./store";
 import { AddBudget } from "./action/add_budge";
-import { useState } from "react";
-import { HistoryOutlined, SettingOutlined } from "@ant-design/icons";
+import { UpdateBudget } from "./action/update_budge";
+import { storeNorExpense } from "./store";
+import { HistoryBudget } from "./action/history_budge";
 
 type Props = {
   data?: InfoType;
@@ -15,6 +17,8 @@ type Props = {
 export const Header = ({ data }: Props) => {
   const [store, setStore] = useAtom(storeNorExpense);
   const [addBudget, setAddBudget] = useState<boolean>();
+  const [historyBudge, setHistoryBudge] = useState<any>();
+  const [updateBudget, setUpdateBudget] = useState<any>();
 
   return (
     <>
@@ -49,15 +53,32 @@ export const Header = ({ data }: Props) => {
           <Item label="Сүүлд шинэчилсэн" value={data?.update_at} />
 
           <Flex align="center" className=" xl:flex-1" justify="end" gap={16}>
-            <Button icon={<HistoryOutlined rev />} size="large" />
             <Button
-              type="primary"
+              icon={<HistoryOutlined rev />}
               size="large"
-              onClick={() => setAddBudget(true)}
-              icon={<SettingOutlined rev />}
-            >
-              Төсөв засах
-            </Button>
+              onClick={() => setHistoryBudge(data && data?.id)}
+            />
+            {data?.year_budget ? (
+              <Button
+                className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
+                icon={<SettingOutlined rev />}
+                type="primary"
+                size="large"
+                onClick={() => setUpdateBudget(data && data?.id)}
+              >
+                Төсөв засах
+              </Button>
+            ) : (
+              <Button
+                className="md:flex items-center font-medium gap-1 mr-4 col-span-1"
+                icon={<SettingOutlined rev />}
+                type="primary"
+                size="large"
+                onClick={() => setAddBudget(true)}
+              >
+                Төсөв нэмэх
+              </Button>
+            )}
           </Flex>
         </Flex>
       </PageCard>
@@ -71,6 +92,25 @@ export const Header = ({ data }: Props) => {
           setAddBudget(false);
         }}
       />
+      {updateBudget && (
+        <UpdateBudget
+          data={updateBudget}
+          onCancel={() => setUpdateBudget(undefined)}
+          onFinish={async () => {
+            setStore({ ...store });
+            setUpdateBudget(false);
+          }}
+        />
+      )}
+      {historyBudge && (
+        <HistoryBudget
+          data={historyBudge}
+          onCancel={() => setHistoryBudge(undefined)}
+          onFinish={async () => {
+            setHistoryBudge(false);
+          }}
+        />
+      )}
     </>
   );
 };

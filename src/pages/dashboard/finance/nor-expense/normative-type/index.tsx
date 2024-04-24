@@ -12,7 +12,7 @@ import { CreateDetailNormative } from "../action/create_detail";
 import { CustomRenderer } from "../component/custom_column";
 import { storeNorExpense } from "../store";
 import { storeNorExpenseType } from "./store";
-import { UpdateBudget } from "../action/update_budge";
+// import { UpdateBudget } from "../action/update_budge";
 
 export const NormativeTypeList = () => {
   const [parentStore, setParentStore] = useAtom(storeNorExpense);
@@ -241,7 +241,7 @@ export const NormativeTypeList = () => {
               ),
             },
           ]}
-          UpdateComponent={UpdateBudget}
+          // UpdateComponent={UpdateBudget}
         />
       </PageCard>
       <CreateDetailNormative

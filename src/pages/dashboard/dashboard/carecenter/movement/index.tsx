@@ -21,7 +21,7 @@ const calculateWidth = (value: number, total: number) => {
 
 const mockData = [
   {
-    title: "Шилжилжсэн",
+    title: "Шилжсэн",
     value: 2,
     change: 2,
     color: "#B37FEB",
@@ -68,7 +68,7 @@ const getColor = (status: number) => {
 const getTitle = (status: number) => {
   switch (status) {
     case 11:
-      return "Шилжилжсэн";
+      return "Шилжсэн";
     case 12:
       return "Сайн дур";
     case 13:
