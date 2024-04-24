@@ -121,7 +121,7 @@ const AddressOfEnterprise = ({
               <Col span={24} className="w-full">
                 <ProFormSelect
                   name={"khoroo_id"}
-                  rules={FORM_ITEM_RULE()}
+                  // rules={FORM_ITEM_RULE()}
                   label="Баг / Хороо"
                   placeholder="Баг / Хороо"
                   options={khoroo?.data?.map((item: any) => {
@@ -160,7 +160,7 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"street"}
-              rules={FORM_ITEM_RULE()}
+              // rules={FORM_ITEM_RULE()}
               label="Гудамж / Хороолол"
               placeholder="Гудамж / Хороолол"
             />
@@ -168,7 +168,7 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"building"}
-              rules={FORM_ITEM_RULE()}
+              // rules={FORM_ITEM_RULE()}
               label="Байшин / Байр"
               placeholder="Байшин / Байр"
             />
@@ -178,7 +178,7 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"door_number"}
-              rules={FORM_ITEM_RULE()}
+              // rules={FORM_ITEM_RULE()}
               label="Хашаа / Хаалганы  дугаар"
               placeholder="Хашаа / Хаалганы  дугаар"
             />
@@ -219,7 +219,7 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"website"}
-              rules={FORM_ITEM_RULE()}
+              // rules={FORM_ITEM_RULE()}
               label="Цахим хуудас"
               placeholder="www.example.com"
               fieldProps={{

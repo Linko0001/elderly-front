@@ -38,6 +38,7 @@ export const AddDPModal = ({
     manual: true,
     onSuccess: () => {
       onFinish && onFinish();
+      formRef.current?.resetFields();
     },
     onError: (err) => {
       notification.error({
@@ -70,7 +71,7 @@ export const AddDPModal = ({
       okText="Нэмэх"
       cancelText="Буцах"
       width={850}
-      modalProps={{ maskClosable: false, onCancel: onCancel }}
+      modalProps={{ onCancel: onCancel }}
       onSuccess={onFinish}
       formRef={formRef}
       open={!!data}

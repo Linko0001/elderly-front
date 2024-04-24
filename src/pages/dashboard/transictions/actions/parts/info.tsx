@@ -44,6 +44,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
   const khoroo = useRequest(Address.khoroo, {
     manual: true,
   });
+
   const [choisenCareCenter, setChoisenCareCenter] = useState<number>(0);
   const [elderlyId, setElderlyId] = useState<number>(0);
   const allCareCenters = useRequest(Address.AllCareCenters, {
@@ -85,6 +86,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
         message: err.message,
       }),
   });
+
   const charityOrgList = useRequest(charityOrganization.list, {
     manual: true,
     onError: (err) =>
@@ -126,7 +128,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
   const debouncedChoisenWorkers = debounce((value) => {
     choisonCentersEmployes.run({
       query: value,
-      car_center_id: choisenCareCenter,
+      care_center_id: choisenCareCenter,
     });
   }, 1000);
 
@@ -136,6 +138,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
       elderly_id: elderlyId,
     });
   }, 1000);
+
   const filteredCareCenter = allCareCenters?.data?.filter(
     (val) => val?.id !== user.user.care_center.id
   );
@@ -219,7 +222,10 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                         filterOption: false,
                         onSearch: debouncedSearchAllCareCenter,
                         onChange: (value: number, optionLabelProp) => {
-                          choisonCentersEmployes.run({ car_center_id: value });
+                          choisonCentersEmployes.run({
+                            care_center_id: value,
+                            query: "",
+                          });
                           setChoisenCareCenter(value);
                         },
                       }}
@@ -347,7 +353,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                       // rules={FORM_ITEM_RULE()}
                       fieldProps={{
                         showSearch: true,
-                        loading: choisonCentersEmployes.loading,
+                        loading: choisonCentersEmployes.loading ? true : false,
                         filterOption: false,
                         onSearch: debouncedChoisenWorkers,
                       }}

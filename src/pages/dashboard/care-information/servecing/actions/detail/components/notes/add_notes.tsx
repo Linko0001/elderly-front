@@ -120,7 +120,7 @@ export const AddNotes = ({
         }
       }}
     >
-      <SectionContainer label="Эрүүл мэндийн түүх нэмэх">
+      <SectionContainer label="Тэмдэглэл нэмэх">
         <ProFormText
           name={"name"}
           label="Нэр"

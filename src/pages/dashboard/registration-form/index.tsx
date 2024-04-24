@@ -15,6 +15,7 @@ import SentAC11B from "./sent-and-approved/AC11B";
 import SentAC12 from "./sent-and-approved/AC12";
 import updateIcon from "assets/icons/updateIcon.svg";
 import { getRegisterColor } from "utils/utils_func";
+import { dateFormat } from "utils/index";
 
 const RegistrationForm: React.FC = () => {
   const [current, setCurrent] = React.useState("1");
@@ -170,9 +171,7 @@ const RegistrationForm: React.FC = () => {
                 ""
               ) : (
                 <span className="font-semibold text-sm mr-2">
-                  {dayjs(status?.data?.updated_at).format(
-                    "YYYY-MM-DD HH:mm:ss"
-                  )}
+                  {dateFormat(status?.data?.updated_at)}
                 </span>
               )}
             </p>

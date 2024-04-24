@@ -1,14 +1,14 @@
 import { ProFormRadio } from "@ant-design/pro-form";
-import { CreateButton, ExportButton } from "components/index";
+import { CreateButton } from "components/index";
 import { useState } from "react";
 import {
   FilterDevelopmentButton,
   FilterDevelopmentline,
 } from "service/care-information/types";
 import { Elderlys } from "service/requested/types";
-import { exportFromTable } from "utils/export";
 import { AddDPModal } from "./action/add_dp_modal";
 import ActiveDevPlan from "./active";
+import HistoryDevPlan from "./history";
 
 type DocumentsType = {
   data?: Elderlys;
@@ -83,7 +83,7 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
       {tab === FilterDevelopmentline.active ? (
         <ActiveDevPlan data={data} reRender={reRender} />
       ) : (
-        <></>
+        <HistoryDevPlan data={data} reRender={reRender} />
       )}
     </div>
   );

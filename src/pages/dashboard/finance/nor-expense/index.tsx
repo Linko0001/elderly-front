@@ -28,7 +28,6 @@ const NormativeExpense = () => {
       <>
         <Header data={info.data} />
         <NormativeTypeList />
-
         <NormativeExpenseDetail />
       </>
     </div>

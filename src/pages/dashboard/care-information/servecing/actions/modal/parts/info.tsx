@@ -95,7 +95,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
   const debouncedChoisenWorkers = debounce((value) => {
     choisonCentersEmployes.run({
       query: value,
-      car_center_id: choisenCareCenter,
+      care_center_id: choisenCareCenter,
     });
   }, 1000);
 
@@ -135,7 +135,10 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                         filterOption: false,
                         onSearch: debouncedSearchAllCareCenter,
                         onChange: (value: number, optionLabelProp) => {
-                          choisonCentersEmployes.run({ car_center_id: value });
+                          choisonCentersEmployes.run({
+                            care_center_id: value,
+                            query: "",
+                          });
                           setChoisenCareCenter(value);
                         },
                       }}

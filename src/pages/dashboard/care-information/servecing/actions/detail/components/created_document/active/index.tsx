@@ -69,7 +69,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                             size={30}
                             src={file.fileToUrl(
                               item?.created_employee?.profile?.physical_path ||
-                              "AS"
+                                "AS"
                             )}
                             className="flex items-center"
                           />
@@ -88,7 +88,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                           className="flex justify-center items-center gap-2 py-4"
                           onClick={() => setViewModal(item?.id)}
                         >
-                          <img src={PlusMessage} alt="plus" /> {item.count}
+                          <img src={PlusMessage} alt="plus" />
                         </Button>
                       </div>
                     </div>
