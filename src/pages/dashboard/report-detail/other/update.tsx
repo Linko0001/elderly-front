@@ -43,7 +43,7 @@ export const Update = ({
   return (
     <IModalForm
       open={open}
-      modalProps={{ onCancel }}
+      modalProps={{ maskClosable: false, onCancel }}
       okText="Хадгалах"
       formRef={formRef}
       title={form.plan?.report_plan?.name}

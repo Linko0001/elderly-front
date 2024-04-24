@@ -22,6 +22,7 @@ const ReportDetailtPage = () => {
   const query = useQueryParam();
   const code = query.get("code");
   const isFirst = query.get("isFirst");
+  const month = query.get("month");
 
   if (!isFirst || !param.id) return <Navigate to="/dashboard/report" />;
 
@@ -33,6 +34,7 @@ const ReportDetailtPage = () => {
         code: code ?? undefined,
         isFirst: isFirst ? isFirst === "true" : undefined,
         plan: data,
+        month: Number(month) || form.month,
       });
     },
   });
@@ -42,9 +44,9 @@ const ReportDetailtPage = () => {
       report_plan_id: parseInt((param?.id || "0") as string),
       is_first: isFirst === "true",
       year: form.year,
-      month: form.month,
+      month: Number(month) ?? form.month,
     });
-  }, [query]);
+  }, []);
 
   return (
     <div className="space-y-6 mt-6">

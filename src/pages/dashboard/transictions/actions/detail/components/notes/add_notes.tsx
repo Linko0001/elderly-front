@@ -59,10 +59,7 @@ export const AddNotes = ({
   return (
     <ModalForm
       {...rest}
-      modalProps={{
-        onCancel,
-        className: "rounded ",
-      }}
+      modalProps={{ maskClosable: false, onCancel, className: "rounded " }}
       labelAlign="left"
       layout="vertical"
       width={550}

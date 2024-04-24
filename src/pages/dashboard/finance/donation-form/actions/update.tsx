@@ -31,9 +31,7 @@ export const UpdateService = ({
       cancelText={"Буцах"}
       width={1000}
       okText={"Засах"}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       initialValues={{
         donation_type: detail?.donation_type,
       }}

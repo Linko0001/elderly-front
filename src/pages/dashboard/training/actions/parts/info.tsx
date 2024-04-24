@@ -1,40 +1,35 @@
 import {
   ProFormDatePicker,
-  ProFormInstance,
+  ProFormItem,
   ProFormSelect,
   ProFormSwitch,
-  ProFormText,
   ProFormTextArea,
 } from "@ant-design/pro-form";
-import { Col, Row } from "antd";
+import { Avatar, Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
 import moment from "moment";
-import { useState } from "react";
+import file from "service/file";
+import { WorkerList } from "service/workers/type";
 interface InfoProps {
-  data: DataProps[];
-  formRef?: ProFormInstance;
-  readonly?: boolean;
-  changeReadonly?: (value: boolean) => void;
+  data: any[];
+  formRef?: any;
+  loading: boolean;
+  debouncedSearch: any;
 }
 
-interface DataProps {
-  value: any;
-  label: string;
-}
-
-export const Info = ({ data, formRef,readonly,changeReadonly }: InfoProps) => {
-  // useEffect(() => {
-  //   if (data.is_certificate) {
-  //     setReadonly(true);
-  //   }
-  // }, [data]);
-
+export const Info = ({ loading, debouncedSearch, data }: InfoProps) => {
   return (
     <>
       <ProFormSelect
         label="Ажилтан"
         name={"employee_id"}
+        fieldProps={{
+          // showSearch: true,
+          loading: loading,
+          // filterOption: false,
+          onSearch: debouncedSearch,
+        }}
         options={data?.map((el: any) => ({ ...el }))}
         rules={FORM_ITEM_RULE()}
         placeholder={"Сонгоно уу."}
@@ -46,8 +41,6 @@ export const Info = ({ data, formRef,readonly,changeReadonly }: InfoProps) => {
           label={"Сургалтын нэр"}
           name="name"
           placeholder="Сургалтын нэр"
-          rules={FORM_ITEM_RULE()}
-          //   fieldProps={inputTextAreaProps}
         />
       </>
       <Row gutter={[24, 24]}>
@@ -72,7 +65,6 @@ export const Info = ({ data, formRef,readonly,changeReadonly }: InfoProps) => {
             rules={FORM_ITEM_RULE()}
             placeholder={"Огноо сонгох"}
             width={300}
-            //   width={250}
           />
         </Col>
       </Row>
@@ -82,21 +74,28 @@ export const Info = ({ data, formRef,readonly,changeReadonly }: InfoProps) => {
         style={{
           display: "flex",
         }}
-        fieldProps={{
-          onChange: changeReadonly
-        }}
       />
-      {readonly && (
-        <SectionContainer
-          children={
-            <UploadDraggerButton
-            max={1}
-              label={"Сертификат хавсаргах"}
-              name={"certifcateImages"}
-            />
-          }
-        />
-      )}
+      <ProFormItem
+        shouldUpdate={(a, b) => a.is_certificate !== b.is_certificate}
+      >
+        {(form) => {
+          const value = form.getFieldValue("is_certificate");
+          return (
+            value && (
+              <SectionContainer
+                children={
+                  <UploadDraggerButton
+                    max={1}
+                    label={"Сертификат хавсаргах"}
+                    name={"certificate_id"}
+                    required={false}
+                  />
+                }
+              />
+            )
+          );
+        }}
+      </ProFormItem>
     </>
   );
 };

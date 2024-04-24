@@ -29,9 +29,7 @@ export const CreateService = ({ ...rest }: ActionComponentProps<Spent30>) => {
   return (
     <IModalForm
       open={rest.open}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
       formRef={formRef}
       title="Зарцуулалт бүртгэх"
       width={800}

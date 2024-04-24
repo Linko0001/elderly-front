@@ -69,9 +69,7 @@ export const UpdateService = ({
       formRef={formRef}
       cancelText={"Буцах"}
       okText={"Засах"}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       width={550}
       title="Эрүүл мэндийн түүх засах"
       onRequest={async (values) => {

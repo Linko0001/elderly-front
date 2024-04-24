@@ -54,7 +54,7 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
           />
         </div>
         <div className="flex gap-2 m-0 p-0">
-          <ExportButton
+          {/* <ExportButton
             onClick={() => {
               exportFromTable(
                 ["Үйлчлүүлэгчдийн дэлгэрэнгүй мэдээлэл"],
@@ -62,7 +62,7 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
                 window
               );
             }}
-          />
+          /> */}
           <CreateButton
             size="large"
             onClick={() => setVisibleModal?.(data?.id as number)}

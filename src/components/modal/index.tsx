@@ -85,6 +85,7 @@ export const IModalForm = ({
       layout="vertical"
       labelAlign="left"
       modalProps={{
+        maskClosable: false,
         ...rest.modalProps,
         closable: false,
         className: `${rest.className} rounded`,
@@ -189,6 +190,7 @@ export const RemoveModal = ({
     <ModalForm
       {...rest}
       modalProps={{
+        maskClosable: false,
         onCancel,
         className: "max-w-lg custom-ant-modal-footer-remove rounded",
       }}

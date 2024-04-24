@@ -41,10 +41,7 @@ export const WaitModal = ({ onCancel, data, onFinish, ...rest }: PropsWait) => {
   return (
     <ModalForm
       {...rest}
-      modalProps={{
-        onCancel,
-        className: "rounded",
-      }}
+      modalProps={{ maskClosable: false, onCancel, className: "rounded" }}
       width={450}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}

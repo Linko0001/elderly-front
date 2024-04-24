@@ -22,7 +22,7 @@ export const Create = ({
   return (
     <IModalForm
       open={open}
-      modalProps={{ onCancel }}
+      modalProps={{ maskClosable: false, onCancel }}
       okText="Үүсгэх"
       formRef={formRef}
       title="Нэгдсэн мэдээ"

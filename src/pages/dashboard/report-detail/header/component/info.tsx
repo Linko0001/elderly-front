@@ -2,8 +2,8 @@ import { Flex, Tag } from "antd";
 import { IfCondition } from "components/condition";
 import { useAtom } from "jotai";
 import { PlanTypeRender } from "pages/dashboard/report/component/plan-type-render";
+import { REPORT_PLAN_FREQUENCY } from "service/report/types";
 import { reportDetailForm } from "../../store";
-import { REPORT_CODE, REPORT_PLAN_FREQUENCY } from "service/report/types";
 
 export const HeaderInfo = () => {
   const [form] = useAtom(reportDetailForm);

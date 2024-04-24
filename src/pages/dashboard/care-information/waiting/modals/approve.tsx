@@ -67,6 +67,7 @@ export const ApproveModal = ({
       }),
         onFinish && onFinish();
     },
+
     onError: (err) => {
       notification.error({
         message: err.message,
@@ -98,10 +99,7 @@ export const ApproveModal = ({
   return (
     <ModalForm
       {...rest}
-      modalProps={{
-        onCancel,
-        className: "rounded",
-      }}
+      modalProps={{ maskClosable: false, onCancel, className: "rounded" }}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
       open={!!data}

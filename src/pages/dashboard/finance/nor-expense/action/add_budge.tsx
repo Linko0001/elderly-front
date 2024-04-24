@@ -40,7 +40,7 @@ export const AddBudget = ({
     <IModalForm
       {...rest}
       title="Норматив зардлын төсөв бүртгэх"
-      modalProps={{ onCancel: onCancel }}
+      modalProps={{ maskClosable: false, onCancel: onCancel }}
       okText="Нэмэх"
       cancelText="Буцах"
       width={550}

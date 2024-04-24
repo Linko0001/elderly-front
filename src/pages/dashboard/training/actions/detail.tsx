@@ -11,7 +11,7 @@ export const DetailService = ({
       title="Details"
       submitter={false}
       open={open}
-      modalProps={{ onCancel }}
+      modalProps={{ maskClosable: false, onCancel }}
     >
       <div>test page</div>
     </IModalForm>

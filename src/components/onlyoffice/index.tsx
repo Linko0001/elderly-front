@@ -3,9 +3,10 @@ import { OnlyOfficeInterface } from "service/report-detail/type";
 
 type Props = {
   config?: OnlyOfficeInterface;
+  token?: string;
 };
 
-export const DocumentOnlyOffice = ({ config }: Props) => {
+export const DocumentOnlyOffice = ({ config, token }: Props) => {
   const onDocumentReady = function () {
     console.log("Document is loaded");
   };
@@ -42,7 +43,10 @@ export const DocumentOnlyOffice = ({ config }: Props) => {
         events_onInfo={(data: any) => {
           console.log(data, "INFO");
         }}
-        config={config as any}
+        config={{
+          ...config,
+          token,
+        }}
         events_onDocumentReady={onDocumentReady}
         onLoadComponentError={onLoadComponentError}
         events_onError={(err: any) => console.log(err)}

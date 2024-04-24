@@ -138,9 +138,7 @@ export const DetailService = ({
       okText={""}
       width={1330}
       scrollToFirstError={true}
-      modalProps={{
-        onCancel: rest.onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel: rest.onCancel }}
     >
       <div className="w-full flex gap-4">
         <div className="w-[35%]">

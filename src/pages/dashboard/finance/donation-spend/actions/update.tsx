@@ -44,9 +44,7 @@ export const UpdateService = ({
       cancelText={"Буцах"}
       width={1000}
       okText={"Засах"}
-      modalProps={{
-        onCancel,
-      }}
+      modalProps={{ maskClosable: false, onCancel }}
       onRequest={async (values) => {
         if (!!values) {
           if (

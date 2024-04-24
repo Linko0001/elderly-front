@@ -11,10 +11,10 @@ const CustomCard: React.FC<CustomCardProps> = ({ title, children }) => {
   // Implement your component logic here
   return (
     <Row gutter={[24, 24]}>
-      <Col span={12}>
+      <Col xs={24} sm={12}>
         <div className="text-base font-normal text-gray-600">{title}</div>
       </Col>
-      <Col span={12}>
+      <Col xs={24} sm={12}>
         <div className="text-base font-bold text-gray-900">{children}</div>
       </Col>
     </Row>

@@ -34,6 +34,11 @@ module.exports = {
         scale: {
           600: "#475467",
         },
+        warning: {
+          25: "#FFFCF5",
+          300: "#FEC84B",
+          700: "#B54708",
+        },
         primary: {
           3: "#A0B6BA",
           6: "#F5F8F8",
