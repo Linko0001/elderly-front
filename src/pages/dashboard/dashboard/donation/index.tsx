@@ -38,6 +38,7 @@ export const Donation = () => {
     },
     loading: fetch.loading,
     legend: false,
+    tooltip: { channel: 'y', valueFormatter: (d: number) => moneyFormat(d) },
   };
 
   return (
