@@ -81,7 +81,7 @@ const DashboardLayout: FC<Props> = ({}) => {
           type: "group",
         }}
         onCollapse={(collapsed) => setCollapsed(collapsed)}
-        rightContentRender={() => <Header />}
+        rightContentRender={() => <Header collapsed={collapsed} />}
         contentStyle={{
           margin: 0,
           overflowY: "auto",

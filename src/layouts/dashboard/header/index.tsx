@@ -6,8 +6,10 @@ import { FC } from "react";
 import { RxExit } from "react-icons/rx";
 import { useNavigate } from "react-router-dom";
 import auth from "service/auth";
-
-const Header: FC = () => {
+type Props = {
+  collapsed: boolean;
+};
+const Header: FC<Props> = ({ collapsed }) => {
   const [user, setAuth] = useAuthContext();
   const navigate = useNavigate();
   const { email } = user.user || {};
@@ -16,7 +18,11 @@ const Header: FC = () => {
 
   return (
     <>
-      <div className="p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden">
+      <div
+        className={`p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden ${
+          collapsed && "hidden"
+        }`}
+      >
         <div className="flex flex-row justify-center items-center gap-3">
           <Avatar
             shape="circle"
@@ -27,9 +33,7 @@ const Header: FC = () => {
             {avatar.toUpperCase()}
           </Avatar>
           <div className="flex flex-col justify-start ">
-            <p className="m-0 text-sm">
-              {user.user?.first_name}
-            </p>
+            <p className="m-0 text-sm">{user.user?.first_name}</p>
             <p className="m-0 text-[#A0B6BA] text-[10px]">
               {user.user?.position}
             </p>
@@ -54,7 +58,7 @@ const Header: FC = () => {
         </Tooltip>
       </div>
       <Popover
-        className="lg:hidden block"
+        className={`${!collapsed && "hidden"}`}
         trigger={["click"]}
         content={
           <div
