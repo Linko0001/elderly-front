@@ -1,14 +1,17 @@
 import { Pie, PieConfig } from "@ant-design/charts";
-import { Flex } from "antd";
 import { CareCenterDetail } from "service/dashboard/types";
 
 const colors = [
-  { type: "Харааны", value: 27, color: "#69C0FF" },
-  { type: "Сэтгэцийн", value: 25, color: "#B37FEB" },
-  { type: "Хөдөлгөөний", value: 18, color: "#FF9C6E" },
-  { type: "Хэл ярианы", value: 15, color: "#FF85C0" },
-  { type: "Сонсголын", value: 10, color: "#95DE64" },
-  { type: "Хавсарсан", value: 5, color: "#FF7875" },
+  { type: "Гэмтэл, согогийн өвчин", value: 10, color: "#69C0FF" },
+  { type: "Арьсны өвчин", value: 9, color: "#B37FEB" },
+  { type: "Эх барих, эмэгтэйчүүдийн өвчин", value: 8, color: "#FF9C6E" },
+  { type: "Мэс заслын өвчин", value: 7, color: "#FF85C0" },
+  { type: "Чих, хамар хоолойн өвчин", value: 6, color: "#95DE64" },
+  { type: "Нүдний өвчин", value: 5, color: "#FF7875" },
+  { type: "Мэдрэлийн өвчин", value: 4, color: "#FF7875" },
+  { type: "Дотрын өвчнүүд", value: 3, color: "#FFA600" },
+  { type: "Сэтгэц, зан үйлийн эмгэг", value: 2, color: "#FE7A35" },
+  { type: "Халдварт өвчин", value: 1, color: "#00748E" }
 ];
 
 type Props = {

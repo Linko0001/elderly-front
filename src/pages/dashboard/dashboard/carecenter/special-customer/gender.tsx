@@ -5,18 +5,18 @@ type Props = {
   data?: AgeAndGender[];
 };
 
-const mockData = [
-  {
-    age_range: "18-30 нас",
-    male: 10,
-    femala: 20,
-  },
-  {
-    age_range: "30-40 нас",
-    male: 20,
-    femala: 10,
-  },
-];
+// const mockData = [
+//   {
+//     age_range: "18-30 нас",
+//     male: 10,
+//     femala: 20,
+//   },
+//   {
+//     age_range: "30-40 нас",
+//     male: 20,
+//     femala: 10,
+//   },
+// ];
 
 export const SpecialGender = ({ data }: Props) => {
   return (
@@ -25,7 +25,7 @@ export const SpecialGender = ({ data }: Props) => {
         <div className="font-semibold text-base text-gray-900 text-center">
           Нас
         </div>
-        {(data || mockData)?.map((el, key) => {
+        {(data || [])?.map((el, key) => {
           return (
             <div key={key} className=" text-scale-600 font-medium">
               {el.age_range}
@@ -38,7 +38,7 @@ export const SpecialGender = ({ data }: Props) => {
           ХЧА Нас болон хүйсээр
         </div>
         <HorizontalChart
-          data={(data || mockData)?.map((el) => ({
+          data={(data || [])?.map((el) => ({
             currentFirst: el.male || 0,
             currentSecond: el.femala || 0,
           }))}
