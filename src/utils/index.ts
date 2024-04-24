@@ -152,7 +152,7 @@ export const formatMB = (value = 0, decimals = 2) => {
 };
 
 export const dateFormat = (
-  date?: Date,
+  date?: any,
   format: string = "YYYY-MM-DD",
   showEmpty: boolean = true
 ): string => {

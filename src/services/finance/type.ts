@@ -274,3 +274,14 @@ export interface DonationExpenseInterface extends Base {
   date: Date;
   description: string;
 }
+
+export interface NormativeHistory {
+  id: number;
+  created_at: Date;
+  updated_at: Date;
+  normative_expense_budget_id: number;
+  normative_expense_budget: null;
+  budget: number;
+  description: string;
+  created_employee_id: number;
+}

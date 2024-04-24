@@ -8,6 +8,7 @@ import {
   InfoType,
   NormativeBudgesTypeList,
   NormativeDetailList,
+  NormativeHistory,
 } from "./type";
 // import { TransictiontypeList } from "./types";
 
@@ -103,13 +104,16 @@ namespace finance {
       body,
     });
   export const getNorBudget = (id: any) =>
-    http.get<GetNormativeType>(`/carecenter/normative_expense_budget${id}`, {
+    http.get<GetNormativeType>(`/carecenter/normative_expense_budget/${id}`, {
       hasAuth: true,
     });
   export const getBudgetHistory = (id: any) =>
-    http.get<any>(`/carecenter/normative_expense_budget/history/${id}`, {
-      hasAuth: true,
-    });
+    http.get<NormativeHistory[]>(
+      `/carecenter/normative_expense_budget/history/${id}`,
+      {
+        hasAuth: true,
+      }
+    );
   export const normative_info = (body: any) =>
     http.post<InfoType>(`/carecenter/normative_expense_budget/info`, {
       hasAuth: true,

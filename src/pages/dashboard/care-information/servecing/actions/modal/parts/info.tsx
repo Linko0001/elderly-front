@@ -135,7 +135,10 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                         filterOption: false,
                         onSearch: debouncedSearchAllCareCenter,
                         onChange: (value: number, optionLabelProp) => {
-                          choisonCentersEmployes.run({ car_center_id: value });
+                          choisonCentersEmployes.run({
+                            car_center_id: value,
+                            query: "",
+                          });
                           setChoisenCareCenter(value);
                         },
                       }}
