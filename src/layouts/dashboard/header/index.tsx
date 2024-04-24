@@ -19,7 +19,7 @@ const Header: FC<Props> = ({ collapsed }) => {
   return (
     <>
       <div
-        className={`p-4 justify-between items-start w-full text-black lg:text-white lg:flex hidden ${
+        className={`p-4 justify-between items-start w-full text-black lg:text-white flex ${
           collapsed && "hidden"
         }`}
       >
