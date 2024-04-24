@@ -5,19 +5,6 @@ type Props = {
   data?: AgeAndGender[];
 };
 
-// const mockData = [
-//   {
-//     age_range: "18-30 нас",
-//     male: 10,
-//     femala: 20,
-//   },
-//   {
-//     age_range: "30-40 нас",
-//     male: 20,
-//     femala: 10,
-//   },
-// ];
-
 export const SpecialGender = ({ data }: Props) => {
   return (
     <Flex gap={12} className=" justify-center xl:justify-normal">

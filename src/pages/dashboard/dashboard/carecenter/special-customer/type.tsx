@@ -11,7 +11,7 @@ const colors = [
   { type: "Мэдрэлийн өвчин", value: 4, color: "#FF7875" },
   { type: "Дотрын өвчнүүд", value: 3, color: "#FFA600" },
   { type: "Сэтгэц, зан үйлийн эмгэг", value: 2, color: "#FE7A35" },
-  { type: "Халдварт өвчин", value: 1, color: "#00748E" }
+  { type: "Халдварт өвчин", value: 1, color: "#00748E" },
 ];
 
 type Props = {
@@ -30,6 +30,11 @@ export const SpecialNeedType = ({ data }: Props) => {
       },
     },
     legend: false,
+    tooltip: (d) => ({
+      value: `${d?.total}`,
+      name: `${d?.name}`,
+      color: colors?.find((el) => el.type === d?.name)?.color,
+    }),
     style: {
       fill: ({ name }: { name: any }) => {
         return colors?.find((el) => el.type === name)?.color;

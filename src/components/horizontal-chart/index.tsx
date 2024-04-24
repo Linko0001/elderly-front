@@ -25,7 +25,7 @@ export const HorizontalChart = ({ data }: Props) => {
               className="h-6 relative"
             >
               <div className="flex items-center gap-2 justify-end">
-                <div className="">{el?.currentFirst}</div>
+                <div className="">{el?.currentFirst || ""}</div>
                 <div
                   className="h-6   right-0  gap-2"
                   style={{
@@ -49,7 +49,7 @@ export const HorizontalChart = ({ data }: Props) => {
                     width: `${percentTwo}%`,
                   }}
                 />
-                <div>{el?.currentSecond}</div>
+                <div>{el?.currentSecond || ""}</div>
               </div>
             </div>
           </Flex>
