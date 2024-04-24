@@ -283,5 +283,5 @@ export interface NormativeHistory {
   normative_expense_budget: null;
   budget: number;
   description: string;
-  created_employee_id: number;
+  created_employee: CreatedEmployee;
 }

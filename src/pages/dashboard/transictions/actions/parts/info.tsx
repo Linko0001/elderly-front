@@ -128,7 +128,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
   const debouncedChoisenWorkers = debounce((value) => {
     choisonCentersEmployes.run({
       query: value,
-      car_center_id: choisenCareCenter,
+      care_center_id: choisenCareCenter,
     });
   }, 1000);
 
@@ -223,7 +223,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                         onSearch: debouncedSearchAllCareCenter,
                         onChange: (value: number, optionLabelProp) => {
                           choisonCentersEmployes.run({
-                            car_center_id: value,
+                            care_center_id: value,
                             query: "",
                           });
                           setChoisenCareCenter(value);
