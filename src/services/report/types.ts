@@ -94,6 +94,7 @@ export interface ReportHalfYearBaseInterface extends Base {
 export interface ReportMonthInterface {
   name: string;
   status: number;
+  return_description?: string;
 }
 
 export enum REPORT_PLAN_FREQUENCY {

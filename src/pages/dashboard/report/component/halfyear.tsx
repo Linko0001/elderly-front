@@ -52,7 +52,6 @@ const HalfYear: React.FC = () => {
         hideCreate
         refresh={list.refresh}
         hideFormFilter
-        // fileName="Хагас жил бүр"
         hideFilter
         hideSearch
         toolbarItems={<SymbolInformation />}
@@ -108,6 +107,7 @@ const HalfYear: React.FC = () => {
             renderText: (value, record) => (
               <Flex justify="center">
                 <StatusRender
+                  tooltip={record.half_year[0]?.return_description}
                   status={value}
                   isHalfYear
                   navigate={() => navigation(record, 0, record?.code || "")}
@@ -122,6 +122,7 @@ const HalfYear: React.FC = () => {
             renderText: (value, record) => (
               <Flex justify="center">
                 <StatusRender
+                  tooltip={record.half_year[1]?.return_description}
                   status={value}
                   isHalfYear
                   navigate={() => navigation(record, 1, record?.code || "")}

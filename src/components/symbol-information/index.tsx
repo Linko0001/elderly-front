@@ -1,10 +1,11 @@
-import { Button, Dropdown, Flex, MenuProps } from "antd";
+import { Button, Dropdown, MenuProps } from "antd";
+import Add from "assets/icons/report/add.svg";
 import Correct from "assets/icons/report/correct.svg";
 import Info from "assets/icons/report/info.svg";
-import Add from "assets/icons/report/add.svg";
 import None from "assets/icons/report/none.svg";
 import Repeat from "assets/icons/report/repeat.svg";
 import Warning from "assets/icons/report/warning.svg";
+import Check from "assets/icons/report/check.svg";
 
 const items: MenuProps["items"] = [
   {
@@ -35,20 +36,30 @@ const items: MenuProps["items"] = [
     ),
   },
   {
+    key: "6",
+    label: (
+      <div className="flex gap-4">
+        <img src={Check} alt="none" />
+        <span>Асрамжийн газраас илгээсэн</span>
+      </div>
+    ),
+  },
+  {
     key: "4",
     label: (
       <div className="flex gap-4">
         <img src={Correct} alt="none" />
-        <span>Хугацаандаа оуулсан</span>
+        <span>Батлагдсан</span>
       </div>
     ),
   },
+
   {
     key: "5",
     label: (
       <div className="flex gap-4">
         <img src={Repeat} alt="none" />
-        <span>Буцаасан тайлан</span>
+        <span>Буцаагдсан</span>
       </div>
     ),
   },
