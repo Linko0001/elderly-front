@@ -1,11 +1,11 @@
 import { Button, Dropdown, MenuProps } from "antd";
 import Add from "assets/icons/report/add.svg";
+import Check from "assets/icons/report/check.svg";
 import Correct from "assets/icons/report/correct.svg";
 import Info from "assets/icons/report/info.svg";
 import None from "assets/icons/report/none.svg";
 import Repeat from "assets/icons/report/repeat.svg";
 import Warning from "assets/icons/report/warning.svg";
-import Check from "assets/icons/report/check.svg";
 
 const items: MenuProps["items"] = [
   {
@@ -40,7 +40,7 @@ const items: MenuProps["items"] = [
     label: (
       <div className="flex gap-4">
         <img src={Check} alt="none" />
-        <span>Асрамжийн газраас илгээсэн</span>
+        <span>Мэдээлэл оруулсан</span>
       </div>
     ),
   },
@@ -65,9 +65,20 @@ const items: MenuProps["items"] = [
   },
 ];
 
-const SymbolInformation = () => {
+type Props = {
+  hideItems?: string[];
+};
+const SymbolInformation = ({ hideItems }: Props) => {
   return (
-    <Dropdown menu={{ items }} placement="bottom" arrow>
+    <Dropdown
+      menu={{
+        items: items.filter(
+          (el) => !hideItems?.includes(el?.key?.toString() || "")
+        ),
+      }}
+      placement="bottom"
+      arrow
+    >
       <Button
         size="large"
         className="flex items-center bg-primary-100 border-none text-primary-500"

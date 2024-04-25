@@ -1,5 +1,5 @@
 import { useRequest } from "ahooks";
-import { Avatar, Flex, Table, notification } from "antd";
+import { Avatar, Flex, Table, Tooltip, notification } from "antd";
 import Add from "assets/icons/report/add.svg";
 import Check from "assets/icons/report/check.svg";
 import None from "assets/icons/report/none.svg";
@@ -16,6 +16,7 @@ import { firstLastNames, moneyFormat } from "utils/index";
 import { CreateService } from "../actions/create";
 import { financeStore } from "./store";
 import { Header } from "./header";
+import SymbolInformation from "components/symbol-information";
 
 const Form30Page = () => {
   const [store] = useAtom(financeStore);
@@ -34,7 +35,12 @@ const Form30Page = () => {
     });
   }, [store]);
 
-  const returnStatusIcon = (status: number, year: number, month: number) => {
+  const returnStatusIcon = (
+    status: number,
+    year: number,
+    month: number,
+    amount: number
+  ) => {
     let retVal = null;
     switch (status) {
       case 0:
@@ -44,7 +50,12 @@ const Form30Page = () => {
         }
         break;
       case 1:
-        retVal = <img src={Check} alt="none" />;
+        retVal = (
+          <Tooltip title={moneyFormat(amount, "mnt")}>
+            {" "}
+            <img src={Check} alt="none" />
+          </Tooltip>
+        );
         break;
     }
     return (
@@ -67,6 +78,7 @@ const Form30Page = () => {
             addButtonName={"Нэмэх"}
             fileName="Үйлчлүүлэгчдийн тэтгэвэр,тэтгэмжийн 30 хувийн бүрдүүлэлт"
             CreateComponent={CreateService}
+            toolbarItems={<SymbolInformation hideItems={["5", "4", "3"]} />}
           />
         </div>
         <ITable<PaymentElderly>
@@ -131,7 +143,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[0].status, store.year, 1),
+                returnStatusIcon(
+                  record.months[0].status,
+                  store.year,
+                  1,
+                  record.months[0].amount
+                ),
             },
             {
               dataIndex: "feb",
@@ -139,7 +156,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[1].status, store.year, 2),
+                returnStatusIcon(
+                  record.months[1].status,
+                  store.year,
+                  2,
+                  record.months[1].amount
+                ),
             },
             {
               dataIndex: "march",
@@ -147,7 +169,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[2].status, store.year, 3),
+                returnStatusIcon(
+                  record.months[2].status,
+                  store.year,
+                  3,
+                  record.months[2].amount
+                ),
             },
             {
               dataIndex: "april",
@@ -155,7 +182,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[3].status, store.year, 4),
+                returnStatusIcon(
+                  record.months[3].status,
+                  store.year,
+                  4,
+                  record.months[3].amount
+                ),
             },
             {
               dataIndex: "may",
@@ -163,7 +195,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[4].status, store.year, 5),
+                returnStatusIcon(
+                  record.months[4].status,
+                  store.year,
+                  5,
+                  record.months[4].amount
+                ),
             },
             {
               dataIndex: "june",
@@ -171,7 +208,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[5].status, store.year, 6),
+                returnStatusIcon(
+                  record.months[5].status,
+                  store.year,
+                  6,
+                  record.months[5].amount
+                ),
             },
             {
               dataIndex: "jul",
@@ -179,7 +221,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[6].status, store.year, 7),
+                returnStatusIcon(
+                  record.months[6].status,
+                  store.year,
+                  7,
+                  record.months[6].amount
+                ),
             },
             {
               dataIndex: "au",
@@ -187,7 +234,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[7].status, store.year, 8),
+                returnStatusIcon(
+                  record.months[7].status,
+                  store.year,
+                  8,
+                  record.months[7].amount
+                ),
             },
             {
               dataIndex: "sep",
@@ -195,7 +247,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[8].status, store.year, 9),
+                returnStatusIcon(
+                  record.months[8].status,
+                  store.year,
+                  9,
+                  record.months[8].amount
+                ),
             },
             {
               dataIndex: "oct",
@@ -203,7 +260,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[9].status, store.year, 10),
+                returnStatusIcon(
+                  record.months[9].status,
+                  store.year,
+                  10,
+                  record.months[9].amount
+                ),
             },
             {
               dataIndex: "nov",
@@ -211,7 +273,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[10].status, store.year, 11),
+                returnStatusIcon(
+                  record.months[10].status,
+                  store.year,
+                  11,
+                  record.months[10].amount
+                ),
             },
             {
               dataIndex: "dec",
@@ -219,7 +286,12 @@ const Form30Page = () => {
               align: "center",
               width: 90,
               render: (value, record) =>
-                returnStatusIcon(record.months[11].status, store.year, 12),
+                returnStatusIcon(
+                  record.months[11].status,
+                  store.year,
+                  12,
+                  record.months[11].amount
+                ),
             },
           ]}
           summary={(pageData) => {
