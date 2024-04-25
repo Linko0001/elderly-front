@@ -5,7 +5,7 @@ import { useAtom } from "jotai";
 import { useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import reportDetail from "service/report-detail";
-import { REPORT_CODE } from "service/report/types";
+import { REPORT_CODE, REPORT_STATUS } from "service/report/types";
 import { reportDetailForm } from "./store";
 import { DonationList } from "./donation";
 import { ExpenseList } from "./expense";
@@ -14,6 +14,7 @@ import { NormativeExpenseList } from "./normative-expense";
 import { ReportOtherList } from "./other/list";
 import { UnitedList } from "./united";
 import { ActivityList } from "./activity";
+import { IAlert } from "components/alert";
 
 const ReportDetailtPage = () => {
   const [form, setForm] = useAtom(reportDetailForm);
@@ -51,6 +52,17 @@ const ReportDetailtPage = () => {
   return (
     <div className="space-y-6 mt-6">
       <ReportDetailHeader />
+
+      <IfCondition
+        condition={form.plan?.status === REPORT_STATUS.RETURNED}
+        whenTrue={
+          <IAlert
+            type="error"
+            title="Шалтаан"
+            message={form.plan?.return_description}
+          />
+        }
+      />
 
       <IfCondition
         condition={code === REPORT_CODE.NORMATIVE_EXPENSE}

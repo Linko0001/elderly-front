@@ -1,4 +1,8 @@
-import { CheckCircleOutlined, CloseOutlined } from "@ant-design/icons";
+import {
+  CheckCircleOutlined,
+  CloseOutlined,
+  ExclamationCircleOutlined,
+} from "@ant-design/icons";
 import { Alert } from "antd";
 import { useState } from "react";
 
@@ -9,7 +13,6 @@ type Props = {
   showIcon?: boolean;
   closable?: boolean;
 };
-
 const TYPE_COLOR = {
   success: {
     container: "bg-success-25 border-success-300",
@@ -31,7 +34,7 @@ const TYPE_COLOR = {
   },
   error: {
     container: "bg-error-25 border-error-300",
-    icon: <CheckCircleOutlined rev={undefined} className="text-[20px]" />,
+    icon: <ExclamationCircleOutlined rev={undefined} className="text-[20px]" />,
     title: "text-error-700",
     message: "text-gray-600",
   },
@@ -68,7 +71,7 @@ export const IAlert = ({
         <span className={`ml-[28px] ${classNames.message}`}>{message}</span>
       }
       type="success"
-      className="bg-success-25 border-success-300  rounded-xl p-4"
+      className={classNames.container}
     />
   );
 };
