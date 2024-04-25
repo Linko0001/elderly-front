@@ -4,16 +4,16 @@ import {
   RESPONSIBILITY_TYPE_ENUM,
 } from "service/registration-form/types";
 import { GenderType } from "service/workers/type";
-import KhanBank from "public/banks/khan.png";
-import Khas from "public/banks/khas.png";
-import GovBank from "public/banks/govBank.png";
-import TDB from "public/banks/trade.png";
-import Golomt from "public/banks/golomt.png";
-import Bank1 from "public/banks/bank1.png";
-import Bank3 from "public/banks/bank3.png";
-import Bank2 from "public/banks/bank2.png";
-import Bank4 from "public/banks/bank4.png";
-import Wallet from "public/banks/wallet.png";
+import KhanBank from "/banks/khan.png";
+import Khas from "/banks/khas.png";
+import GovBank from "/banks/govBank.png";
+import TDB from "/banks/trade.png";
+import Golomt from "/banks/golomt.png";
+import Bank1 from "/banks/bank1.png";
+import Bank3 from "/banks/bank3.png";
+import Bank2 from "/banks/bank2.png";
+import Bank4 from "/banks/bank4.png";
+import Wallet from "/banks/wallet.png";
 export const deleteConfirm = "delete me";
 export const deleteConfirmReg = /^delete me$/g;
 export const FieldRequireMessage = "Заавал бөглөх шаардлагатай";

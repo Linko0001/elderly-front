@@ -60,7 +60,7 @@ const RegistrationForm: React.FC = () => {
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
           Б-АС-1.2 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
-          байгууллагын орлого, зарлага, хөрөнгийн мэдээ,
+          байгууллагын орлого, зарлага, хөрөнгийн мэдээ
         </div>
       ),
       children: <AC12 setOnSendRequest={setOnSendRequest} />,
@@ -93,7 +93,7 @@ const RegistrationForm: React.FC = () => {
       label: (
         <div className="text-lg font-semibold text-gray-7000 ml-4">
           Б-АС-1.2 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
-          байгууллагын орлого, зарлага, хөрөнгийн мэдээ,
+          байгууллагын орлого, зарлага, хөрөнгийн мэдээ
         </div>
       ),
       children: <SentAC12 />,

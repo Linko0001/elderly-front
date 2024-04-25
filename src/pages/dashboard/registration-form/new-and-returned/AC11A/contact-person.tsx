@@ -106,7 +106,7 @@ const ContactPerson = () => {
           <Col span={12} className="w-full">
             <ProFormText
               label="Хүлээн авагчийн нэр"
-              name={["payment", "reciever_name"]}
+              name={["payment", "receiver_name"]}
               placeholder={"“Залуучуудын газар” ХХК"}
               rules={FORM_ITEM_RULE()}
             />

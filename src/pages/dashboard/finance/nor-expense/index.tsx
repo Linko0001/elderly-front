@@ -6,12 +6,18 @@ import { Header } from "./header";
 import { NormativeTypeList } from "./normative-type";
 import NormativeExpenseDetail from "./normative_detail";
 import { storeNorExpense } from "./store";
+import { notification } from "antd";
 
 // Норматив зарцуулалт хуудас
 const NormativeExpense = () => {
   const [store] = useAtom(storeNorExpense);
 
   const info = useRequest(finance.normative_info, {
+    onError(err) {
+      notification.error({
+        message: err.message,
+      });
+    },
     manual: true,
   });
 

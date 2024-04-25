@@ -26,7 +26,7 @@ const Accreditations: React.FC = () => {
             key="3"
             size="large"
             type="primary"
-            disabled={(data?.[0].end_year || 0) > new Date().getFullYear()}
+            disabled={(data?.[0]?.end_year || 0) > new Date().getFullYear()}
             icon={<PlusCircleOutlined rev={undefined} />}
           >
             Итгэмжлэл үүсгэх
@@ -45,7 +45,7 @@ const Accreditations: React.FC = () => {
             render: (value, record) => {
               return (
                 <span className="font-semibold text-base">
-                  {value} - {record.end_year} он
+                  {value} - {record?.end_year} он
                 </span>
               );
             },
@@ -53,7 +53,7 @@ const Accreditations: React.FC = () => {
           {
             dataIndex: "status",
             render: (_value, record) => {
-              return AccreditationStatusTag(record.status);
+              return AccreditationStatusTag(record?.status);
             },
           },
           {

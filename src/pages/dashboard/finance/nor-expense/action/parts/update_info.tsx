@@ -50,7 +50,7 @@ export const UpdateInfo = ({ actionRef, formRef }: any) => {
           {
             validator: (rule, value) => {
               if (
-                formRef.current?.getFieldValue("budget") <
+                formRef.current?.getFieldValue("budget") !==
                 value?.reduce(
                   (acc: number, record: any) => acc + record.budget,
                   0
@@ -61,7 +61,7 @@ export const UpdateInfo = ({ actionRef, formRef }: any) => {
               return Promise.resolve();
             },
             message:
-              "Зардлын төрлүүдийн нийлбэр дүн нь жилийн батлагдсан төсвөөс ихгүй байх ёстой",
+              "Зардлын төрлүүдийн нийлбэр дүн нь жилийн батлагдсан төсөвтэй адил байна",
           },
         ]}
       >
@@ -88,7 +88,7 @@ export const UpdateInfo = ({ actionRef, formRef }: any) => {
         <div className="flex gap-2">
           <TbExclamationMark size={22} color="gray" />
           <div className="text-gray-500 font-semibold text-sm">
-            Зардлын төрлүүдийн нийлбэр дүн нь жилийн батлагдсан төсвөөс ихгүй
+            Зардлын төрлүүдийн нийлбэр дүн нь жилийн батлагдсан төсөвтэй адил
             байна
           </div>
         </div>
