@@ -42,9 +42,11 @@ const Accreditations: React.FC = () => {
         columns={[
           {
             dataIndex: "start_year",
-            render: (value) => {
+            render: (value, record) => {
               return (
-                <span className="font-semibold text-base">{value} он</span>
+                <span className="font-semibold text-base">
+                  {value} - {record.end_year} он
+                </span>
               );
             },
           },
