@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import file from "service/file";
 import { Elderlys } from "service/requested/types";
 import { formatKB } from "utils/index";
+import FileViewer from "react-file-viewer-extended";
 
 type DocumentsType = {
   data?: Elderlys;
@@ -56,8 +57,9 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
               render: (value, record) => (
                 <div className="flex flex-col justify-center">
                   <span
-                    className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                      }`}
+                    className={`text-base font-bold flex text-center ${
+                      record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                    }`}
                   >
                     {value || "-"}
                   </span>
@@ -111,7 +113,7 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
                   />
                 </Link>
               </div>
-            ) : null
+            ) : null;
           }}
         />
         {isFileOpen && (
@@ -141,28 +143,32 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
                   title="Буцах"
                   onClick={() => setFileOpen(undefined)}
                 />
-                <Button
-                  icon={
-                    <CloudDownloadOutlined
-                      style={{
-                        fontSize: 20,
-                      }}
-                      rev={undefined}
-                    />
-                  }
-                  title="Татах"
-                />
+                <Link
+                  to={file.fileToUrl(isFileOpen?.path as string)}
+                  className="p-4 cursor-pointer  text-gray-700"
+                  target="blank"
+                  download
+                >
+                  <Button
+                    title="Татах"
+                    icon={
+                      <CloudDownloadOutlined
+                        style={{
+                          fontSize: 20,
+                        }}
+                        rev={undefined}
+                      />
+                    }
+                  />
+                </Link>
               </div>
             }
           >
             <div className="bg-[#F0F2F5] pt-5">
-              <iframe
-                style={{ border: "none" }}
-                src={file.fileToUrl(isFileOpen?.path)}
-                width={1050}
-                height={850}
-                className="mx-12"
-              ></iframe>
+              <FileViewer
+                filePath={file?.fileToUrl(isFileOpen?.path)}
+                fileType={isFileOpen?.name.split(".").pop()}
+              />
             </div>
           </Modal>
         )}
