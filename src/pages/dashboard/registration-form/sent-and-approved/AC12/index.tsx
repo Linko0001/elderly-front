@@ -51,7 +51,12 @@ const SentAC12: React.FC = () => {
                     />
                     <CustomCard
                       title="Нийт орлого"
-                      children={getAC12.data?.income?.total}
+                      children={
+                        (getAC12.data?.income?.sales_revenue || 0) +
+                        (getAC12.data?.income?.subsidy_from_government || 0) +
+                        (getAC12.data?.income?.non_core || 0) +
+                        (getAC12.data?.income?.other || 0)
+                      }
                     />
                   </div>
                 </div>
@@ -92,7 +97,15 @@ const SentAC12: React.FC = () => {
                     />
                     <CustomCard
                       title="Нийт зардал"
-                      children={getAC12.data?.expenses?.total}
+                      children={
+                        (getAC12.data?.expenses?.raw_materials || 0) +
+                        (getAC12.data?.expenses?.goods_purchased_for_sale ||
+                          0) +
+                        (getAC12.data?.expenses?.service || 0) +
+                        (getAC12.data?.expenses?.salary || 0) +
+                        (getAC12.data?.expenses?.other || 0) +
+                        (getAC12.data?.expenses?.taxes_and_fees || 0)
+                      }
                     />
                     <CustomCard
                       title="Ашиг/ алдагдал"

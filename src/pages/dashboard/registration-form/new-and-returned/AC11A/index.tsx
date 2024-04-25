@@ -238,10 +238,9 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
               contact_phone_number: getAC11A?.data?.contact_phone_number,
               contact_email: getAC11A?.data?.contact_email,
               payment: {
-                account_number:
-                  user?.user?.care_center?.payment?.account_number,
-                bank_name: user?.user?.care_center?.payment?.bank_name,
-                reciever_name: user?.user?.care_center?.payment?.receiver_name,
+                account_number: getAC11A?.data?.payment?.account_number,
+                bank_name: getAC11A?.data?.payment?.bank_name,
+                receiver_name: getAC11A?.data?.payment?.receiver_name,
               },
             }}
             stepProps={{

@@ -164,6 +164,7 @@ const BuildingsFacilities = () => {
                     <ProFormSelect
                       label="Халуун усны хангамж"
                       name={"hot_water_supply"}
+                      placeholder={"Сонгох"}
                       options={HOT_WATERSUPPLY_TYPE.map((el) => ({ ...el }))}
                       rules={FORM_ITEM_RULE()}
                     />

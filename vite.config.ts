@@ -38,7 +38,7 @@ export default defineConfig({
       usePolling: true,
     },
   },
-  base: "/asramj/",
+  base: "/asramj",
   plugins: [
     react({
       include: ["**/*.tsx", "**/*.ts", "**/*.less"],

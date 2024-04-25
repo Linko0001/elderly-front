@@ -2,7 +2,7 @@ import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
 import { Col, Row, notification } from "antd";
 import CustomCard from "components/custom-card";
-import { PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
+import { BankList, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
 import { useAuthContext } from "context/auth";
 import dayjs from "dayjs";
 import React, { useEffect } from "react";
@@ -181,21 +181,20 @@ const SentAC11A: React.FC = () => {
                 <div className="w-full col-span-1 flex flex-col gap-4 mt-5">
                   <CustomCard
                     title="Банкны нэр"
-                    children={
-                      user?.user?.care_center?.payment?.bank_name || "-"
-                    }
+                    children={BankList.map((el) => {
+                      return (
+                        el.value === getAC11A?.data?.payment?.bank_name &&
+                        el.label
+                      );
+                    })}
                   />
                   <CustomCard
                     title="Дансны дугаар"
-                    children={
-                      user?.user?.care_center?.payment?.account_number || "-"
-                    }
+                    children={getAC11A?.data?.payment?.account_number || "-"}
                   />
                   <CustomCard
                     title="Хүлээн авагчийн нэр"
-                    children={
-                      user?.user?.care_center?.payment?.receiver_name || "-"
-                    }
+                    children={getAC11A?.data?.payment?.receiver_name || "-"}
                   />
                 </div>
               </div>
