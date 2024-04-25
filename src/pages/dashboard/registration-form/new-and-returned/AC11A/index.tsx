@@ -13,6 +13,7 @@ import { AC11ATYPE } from "service/registration-form/types";
 import AddressOfEnterprise from "./address-enterprise";
 import ContactPerson from "./contact-person";
 import ResponsibilityType from "./responsibility-type";
+import { useAuthContext } from "context/auth";
 
 const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
   const formRef = useRef<ProFormInstance>();
@@ -46,6 +47,7 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
     getAC11A.runAsync();
   }, [current]);
 
+  const [user] = useAuthContext();
   return (
     <div className="custom-antd-step-form w-full">
       {getAC11A.loading ? (
@@ -236,9 +238,10 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
               contact_phone_number: getAC11A?.data?.contact_phone_number,
               contact_email: getAC11A?.data?.contact_email,
               payment: {
-                account_number: getAC11A?.data?.payment?.account_number,
-                bank_name: getAC11A?.data?.payment?.bank_name,
-                reciever_name: getAC11A?.data?.payment?.reciever_name,
+                account_number:
+                  user?.user?.care_center?.payment?.account_number,
+                bank_name: user?.user?.care_center?.payment?.bank_name,
+                reciever_name: user?.user?.care_center?.payment?.receiver_name,
               },
             }}
             stepProps={{

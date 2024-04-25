@@ -4,6 +4,16 @@ import {
   RESPONSIBILITY_TYPE_ENUM,
 } from "service/registration-form/types";
 import { GenderType } from "service/workers/type";
+import KhanBank from "public/banks/khan.png";
+import Khas from "public/banks/khas.png";
+import GovBank from "public/banks/govBank.png";
+import TDB from "public/banks/trade.png";
+import Golomt from "public/banks/golomt.png";
+import Bank1 from "public/banks/bank1.png";
+import Bank3 from "public/banks/bank3.png";
+import Bank2 from "public/banks/bank2.png";
+import Bank4 from "public/banks/bank4.png";
+import Wallet from "public/banks/wallet.png";
 export const deleteConfirm = "delete me";
 export const deleteConfirmReg = /^delete me$/g;
 export const FieldRequireMessage = "Заавал бөглөх шаардлагатай";
@@ -14,87 +24,87 @@ export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [
 
 export const BankList = Object.freeze([
   {
-    image: "/banks/khan.png",
+    image: KhanBank,
     label: "Хаан банк",
     value: "khan_bank",
   },
   {
-    image: "/banks/khas.png",
+    image: Khas,
     label: "Хас банк",
     value: "khas_bank",
   },
   {
-    image: "/banks/govBank.png",
+    image: GovBank,
     label: "Төрийн банк",
     value: "state_bank",
   },
   {
-    image: "/banks/trade.png",
+    image: TDB,
     label: "Худалдаа хөгжлийн банк",
     value: "trade_development_bank",
   },
   {
-    image: "/banks/golomt.png",
+    image: Golomt,
     label: "Голомт банк",
     value: "golomt_bank",
   },
   {
-    image: "/banks/bank1.png",
+    image: Bank1,
     label: "Үндэсний ХОБанк",
     value: "national_bank",
   },
   {
-    image: "/banks/bank3.png",
+    image: Bank3,
     label: "Капитрон банк",
     value: "capitron_bank",
   },
   {
-    image: "/banks/bank2.png",
+    image: Bank2,
     label: "Чингис хаан банк",
     value: "chingis_bank",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "Монгол банк",
     value: "mongol_bank",
   },
   {
-    image: "/banks/bank4.png",
+    image: Bank4,
     label: "Тээвэр хөгжлийн банк",
     value: "trans_bank",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "Ариг банк",
     value: "arig_bank",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "М банк",
     value: "m_bank",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "Төрийн сан",
     value: "state_fund",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "МҮЦК төв",
     value: "msc_center",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "Ард кредит",
     value: "ard_credit",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "Hi Pay",
     value: "hi_pay",
   },
   {
-    image: "/banks/wallet.png",
+    image: Wallet,
     label: "Мобифинанс",
     value: "mobifinance",
   },

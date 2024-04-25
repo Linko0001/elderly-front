@@ -28,7 +28,7 @@ const Maintenance = () => {
         label="Машин, тээврийн хэрэгсэл"
         children={
           <ProFormRadio.Group
-            name={["equipment", "car"]}
+            name={["equipment", "is_have_vehicles"]}
             radioType="button"
             fieldProps={{
               size: "large",

@@ -53,6 +53,14 @@ const Income = () => {
                   placeholder={"Үнийн дүн"}
                   name={["income", "total"]}
                   label="Нийт орлого"
+                  convertValue={(value) =>
+                    moneyFormat(
+                      form.getFieldValue("income")?.sales_revenue +
+                        form.getFieldValue("income")?.subsidy_from_government +
+                        form.getFieldValue("income")?.non_core +
+                        form.getFieldValue("income")?.other
+                    )
+                  }
                   fieldProps={{
                     value:
                       form.getFieldsValue()?.income?.other +

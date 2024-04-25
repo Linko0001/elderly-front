@@ -82,7 +82,7 @@ const ContactPerson = () => {
               options={BankList.map(({ label, value, image }) => ({
                 label: (
                   <div className="flex gap-2 items-center">
-                    <img src={image} /> <div>{label}</div>
+                    <img src={image} width={18} /> <div>{label}</div>
                   </div>
                 ),
                 value,

@@ -68,8 +68,19 @@ const Expense = () => {
                 <ProFormDigit
                   name={["expenses", "total"]}
                   placeholder={"Үнийн дүн"}
-                  convertValue={(value) => moneyFormat(value)}
                   label="Нийт зардал"
+                  convertValue={(value) =>
+                    moneyFormat(
+                      form.getFieldValue("expenses")?.raw_materials +
+                        form.getFieldValue("expenses")
+                          ?.goods_purchased_for_sale +
+                        form.getFieldValue("expenses")?.service +
+                        form.getFieldValue("expenses")?.salary +
+                        form.getFieldValue("expenses")?.other +
+                        form.getFieldValue("expenses")?.profit_and_loss +
+                        form.getFieldValue("expenses")?.taxes_and_fees
+                    )
+                  }
                   fieldProps={{
                     value:
                       form.getFieldsValue()?.expenses?.raw_materials +
