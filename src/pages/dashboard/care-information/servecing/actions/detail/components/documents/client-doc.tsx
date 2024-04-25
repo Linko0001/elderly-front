@@ -1,5 +1,5 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
-import { Button, Modal } from "antd";
+import { Button, Flex, Modal } from "antd";
 import { ITable } from "components/table";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
