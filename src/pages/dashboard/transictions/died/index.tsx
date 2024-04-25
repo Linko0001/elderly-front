@@ -187,16 +187,16 @@ const Died = () => {
                 </span>
               ),
             },
-            {
-              dataIndex: ["elderly", "education"],
-              title: "Боловсрол",
-              align: "left",
-              render: (value) => (
-                <span className="text-sm text-[#475467] font-normal">
-                  {value || "-"}
-                </span>
-              ),
-            },
+            // {
+            //   dataIndex: ["elderly", "education"],
+            //   title: "Боловсрол",
+            //   align: "left",
+            //   render: (value) => (
+            //     <span className="text-sm text-[#475467] font-normal">
+            //       {value || "-"}
+            //     </span>
+            //   ),
+            // },
             {
               dataIndex: "movement_type",
               title: "Төрөл",
@@ -222,7 +222,7 @@ const Died = () => {
             },
             {
               title: "Буяны байгуулга",
-              dataIndex: ["charity_work", "name"],
+              dataIndex: ["charity_work", "company_name"],
             },
             {
               title: "Оршуулсан байршил",
