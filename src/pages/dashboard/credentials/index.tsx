@@ -26,7 +26,7 @@ const Accreditations: React.FC = () => {
             key="3"
             size="large"
             type="primary"
-            disabled={data?.length !== 0}
+            disabled={(data?.[0].end_year || 0) > new Date().getFullYear()}
             icon={<PlusCircleOutlined rev={undefined} />}
           >
             Итгэмжлэл үүсгэх

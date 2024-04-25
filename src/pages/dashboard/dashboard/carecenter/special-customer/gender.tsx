@@ -14,7 +14,10 @@ export const SpecialGender = ({ data }: Props) => {
         </div>
         {(data || [])?.map((el, key) => {
           return (
-            <div key={key} className=" text-scale-600 font-medium">
+            <div
+              key={key}
+              className=" text-scale-600 font-medium h-6  content-center "
+            >
               {el.age_range}
             </div>
           );
