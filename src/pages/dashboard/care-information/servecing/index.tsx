@@ -193,20 +193,20 @@ const Servecing: FC = () => {
           setTransictionModal={(record) => {
             setTransictionAction(record);
           }}
-          customActions={(record) => {
-            return (
-              <div className="flex items-center gap-4">
-                <Tooltip title="Шилжүүлэх">
-                  <TbSwitchHorizontal
-                    size={21}
-                    onClick={() => {
-                      setTransictionAction(record);
-                    }}
-                  />
-                </Tooltip>
-              </div>
-            );
-          }}
+          // customActions={(record) => {
+          //   return (
+          //     <div className="flex items-center gap-4">
+          //       <Tooltip title="Шилжүүлэх">
+          //         <TbSwitchHorizontal
+          //           size={21}
+          //           onClick={() => {
+          //             setTransictionAction(record);
+          //           }}
+          //         />
+          //       </Tooltip>
+          //     </div>
+          //   );
+          // }}
           DetailComponent={DetailService}
         />
         <TransictionAction
