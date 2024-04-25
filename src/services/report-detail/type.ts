@@ -42,6 +42,7 @@ export interface ReportPlanOtherInterface extends Base {
   report_excel_id?: number;
   report_pdf_id?: number;
   approved_user_id?: number;
+  return_description?: string;
 }
 
 export interface ReportDetailOfficeInterface extends Base {

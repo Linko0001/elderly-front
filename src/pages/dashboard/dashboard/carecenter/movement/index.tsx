@@ -19,37 +19,6 @@ const calculateWidth = (value: number, total: number) => {
   return (value / total) * 100;
 };
 
-const mockData = [
-  {
-    title: "Шилжсэн",
-    value: 2,
-    change: 2,
-    color: "#B37FEB",
-    key: "1",
-  },
-  {
-    title: "Сайн дур",
-    value: 4,
-    change: -0.6,
-    color: "#69C0FF",
-    key: "2",
-  },
-  {
-    title: "Албадан гаргасан",
-    value: 1,
-    change: 60,
-    color: "#95DE64",
-    key: "3",
-  },
-  {
-    title: "Нас барсан",
-    value: 19,
-    change: -12,
-    color: "#FF7875",
-    key: "4",
-  },
-];
-
 const getColor = (status: number) => {
   switch (status) {
     case 11:

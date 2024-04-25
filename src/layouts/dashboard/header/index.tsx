@@ -1,4 +1,4 @@
-import { EllipsisOutlined, LogoutOutlined } from "@ant-design/icons";
+import { LogoutOutlined } from "@ant-design/icons";
 import { Avatar, Button, Popover, Tooltip } from "antd";
 import { useAuthContext } from "context/auth";
 import { Action } from "context/type";
@@ -6,6 +6,7 @@ import { FC } from "react";
 import { RxExit } from "react-icons/rx";
 import { useNavigate } from "react-router-dom";
 import auth from "service/auth";
+import file from "service/file";
 type Props = {
   collapsed: boolean;
 };
@@ -29,6 +30,7 @@ const Header: FC<Props> = ({ collapsed }) => {
             style={{ backgroundColor: color }}
             className="text-xs"
             size={32}
+            src={file.fileToUrl(user?.user?.profile?.physical_path || "")}
           >
             {avatar.toUpperCase()}
           </Avatar>
@@ -78,6 +80,7 @@ const Header: FC<Props> = ({ collapsed }) => {
           style={{ backgroundColor: color }}
           size={32}
           className="text-xs"
+          src={file.fileToUrl(user?.user?.profile?.physical_path || "")}
         >
           {avatar.toUpperCase()}
         </Avatar>

@@ -29,7 +29,7 @@ export const RenderReportStatus = ({ status }: Props) => {
       break;
     case REPORT_STATUS.RETURNED:
       color = "red";
-      text = "Буцаасан тайлан";
+      text = "Буцаагдсан";
       break;
     case REPORT_STATUS.NOT_SENT:
       color = "red";

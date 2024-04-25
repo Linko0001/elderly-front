@@ -61,7 +61,6 @@ const Monthly: React.FC = () => {
         customHeaderTitle="Сар бүр"
         refresh={list.refresh}
         toolbarItems={<SymbolInformation />}
-        fileName="Сар бүр"
         hideCreate
         hideSearch
         hideFilter
@@ -97,6 +96,7 @@ const Monthly: React.FC = () => {
                 status={value}
                 navigate={() => navigation(record, i + 1, record?.code || "")}
                 month={i + 1}
+                tooltip={record?.months[i]?.return_description}
               />
             ),
           })) as any),

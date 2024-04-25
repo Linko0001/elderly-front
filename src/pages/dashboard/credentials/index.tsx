@@ -26,7 +26,7 @@ const Accreditations: React.FC = () => {
             key="3"
             size="large"
             type="primary"
-            disabled={data?.length !== 0}
+            disabled={(data?.[0].end_year || 0) > new Date().getFullYear()}
             icon={<PlusCircleOutlined rev={undefined} />}
           >
             Итгэмжлэл үүсгэх
@@ -42,9 +42,11 @@ const Accreditations: React.FC = () => {
         columns={[
           {
             dataIndex: "start_year",
-            render: (value) => {
+            render: (value, record) => {
               return (
-                <span className="font-semibold text-base">{value} он</span>
+                <span className="font-semibold text-base">
+                  {value} - {record.end_year} он
+                </span>
               );
             },
           },
