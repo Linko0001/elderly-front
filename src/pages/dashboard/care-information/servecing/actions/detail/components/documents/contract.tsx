@@ -1,5 +1,5 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
-import { Button, Modal } from "antd";
+import { Button, Flex, Modal } from "antd";
 import { ITable } from "components/table";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
@@ -57,9 +57,8 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
               render: (value, record) => (
                 <div className="flex flex-col justify-center">
                   <span
-                    className={`text-base font-bold flex text-center ${
-                      record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                    }`}
+                    className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                      }`}
                   >
                     {value || "-"}
                   </span>
