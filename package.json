@@ -66,6 +66,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@types/react-file-viewer-extended": "^2.1.0",
     "@types/draft-js": "0.11.17",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/nprogress": "0.2.3",
