@@ -510,9 +510,9 @@ const BuildingsFacilities = () => {
                           return current && current > moment().endOf("day");
                         },
                       }}
-                      label={"Их засвар хийсэн огнооо"}
+                      label={"Их засвар хийсэн огноо"}
                       name={["maintenance", "date_of_major_renovation"]}
-                      rules={FORM_ITEM_RULE()}
+                      // rules={FORM_ITEM_RULE()}
                       placeholder={"Огноо сонгох"}
                       width={"md"}
                     />
@@ -526,7 +526,7 @@ const BuildingsFacilities = () => {
                         addonAfter: "₮",
                       }}
                       convertValue={(value) => moneyFormat(value)}
-                      rules={FORM_ITEM_RULE()}
+                      // rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                   <Col span={6}>
@@ -538,7 +538,7 @@ const BuildingsFacilities = () => {
                       }}
                       label={"Урсгал засвар хийсэн огноо"}
                       name={["maintenance", "date_of_maintenance"]}
-                      rules={FORM_ITEM_RULE()}
+                      // rules={FORM_ITEM_RULE()}
                       placeholder={"Огноо сонгох"}
                       width={"md"}
                     />
@@ -552,7 +552,7 @@ const BuildingsFacilities = () => {
                       fieldProps={{
                         addonAfter: "₮",
                       }}
-                      rules={FORM_ITEM_RULE()}
+                      // rules={FORM_ITEM_RULE()}
                     />
                   </Col>
                 </Row>
