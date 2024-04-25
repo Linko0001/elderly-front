@@ -98,6 +98,7 @@ const ContactPerson = () => {
               name={["payment", "account_number"]}
               placeholder={"Дансны дугаар"}
               label={"Дансны дугаар"}
+              rules={FORM_ITEM_RULE()}
             />
           </Col>
         </Row>
