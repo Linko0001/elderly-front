@@ -39,6 +39,8 @@ export const NormativeTypeList = () => {
             store={storeNorExpenseType}
             customHeaderTitle="Норматив зардал"
             searchPlaceHolder="Хайх"
+            hideSearch
+            hideFormFilter
             hideCreate
             refresh={list.refresh}
             fileName="Норматив зардал"
