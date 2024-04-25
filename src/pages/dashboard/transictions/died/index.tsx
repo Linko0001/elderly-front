@@ -19,6 +19,7 @@ import { TransictionsStatus } from "config";
 import { DetailService } from "../actions/detail";
 import { UserOutlined } from "@ant-design/icons";
 import { PageCard } from "components/card";
+import { dateFormat } from "utils/index";
 
 const Died = () => {
   const [filter, setFilter] = useState<any>({
@@ -213,6 +214,19 @@ const Died = () => {
                   </Tag>
                 </span>
               ),
+            },
+            {
+              title: "Нас барсан огноо",
+              dataIndex: "out_date",
+              renderText: (value) => dateFormat(value),
+            },
+            {
+              title: "Буяны байгуулга",
+              dataIndex: ["charity_work", "name"],
+            },
+            {
+              title: "Оршуулсан байршил",
+              dataIndex: "burial_address",
             },
             {
               dataIndex: "unique_number",
