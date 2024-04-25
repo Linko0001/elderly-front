@@ -44,10 +44,7 @@ const MoneyPage: FC<Props> = ({ data, refresh, loading }) => {
         total={data?.total}
         loading={loading}
         dataSource={data?.items ?? []}
-        refresh={(values) =>
-          // list.run({ ...form, ...values, donation_type: FilterMoneyline.Money })
-          {}
-        }
+        refresh={refresh}
         UpdateComponent={UpdateService}
         customActions={(record) => {
           return (
