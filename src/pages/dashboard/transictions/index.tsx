@@ -1,6 +1,9 @@
 import { ProFormRadio } from "@ant-design/pro-form";
-import { IBadge, IfCondition } from "components/index";
+import { useRequest } from "ahooks";
+import { notification } from "antd";
+import { IfCondition } from "components/index";
 import { useState } from "react";
+import transictions from "service/transictions";
 import {
   FilterTransictionsButton,
   FilterTransictionsline,
@@ -10,9 +13,6 @@ import Died from "./died";
 import Force from "./force";
 import Moving from "./moving";
 import OwnRequest from "./own-request";
-import { Radio, notification } from "antd";
-import { useRequest } from "ahooks";
-import transictions from "service/transictions";
 
 const TransictionsPage = () => {
   const [tab, setTab] = useState<any>(FilterTransictionsline.All);
@@ -24,13 +24,6 @@ const TransictionsPage = () => {
         message: err.message,
       }),
   });
-
-  // const run = () => {
-  //   list.run({
-  //     ...form,
-  //     query: search,
-  //   });
-  // };
 
   const Incomebuttons: FilterTransictionsButton[] = [
     {
@@ -57,30 +50,6 @@ const TransictionsPage = () => {
 
   return (
     <div className="space-y-3 mt-4">
-      {/* <Radio.Group
-        defaultValue={FilterTransictionsline.All}
-        onChange={(e) => setTab(e.target.value)}
-      >
-        <Radio.Button value={FilterTransictionsline.All} className="h-10">
-          <div className="flex items-center gap-2 h-full">
-            <div>Бүгд</div> <IBadge title={list?.data?.total} color="gray" />
-          </div>
-        </Radio.Button>
-        <Radio.Button value={FilterTransictionsline.Moving} className="h-10">
-          <div className="flex items-center gap-2 h-full">
-            <div>Шилжсэн</div>
-            <IBadge
-              title={
-                list?.data?.items?.filter(
-                  (val) => val?.status === ElderlyStatus?.ElderlySave
-                ).length
-              }
-              color="gray"
-            />
-          </div>
-        </Radio.Button>
-      </Radio.Group> */}
-
       <ProFormRadio.Group
         name={"incomeline"}
         radioType="button"
