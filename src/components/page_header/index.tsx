@@ -100,17 +100,9 @@ export const PageHeader = ({ title, subTitle }: Props) => {
         </div>
       </div>
       <Flex align="center" gap={24}>
-        <Tooltip title="Гарын авлага татах">
-          <Button
-            type="text"
-            ghost
-            size="large"
-            className=" "
-            href={Handbook}
-            target="_blank"
-            icon={<FilePdfOutlined rev={undefined} className="text-2xl" />}
-          />
-        </Tooltip>
+        <Button type="primary" href={Handbook} target="_blank">
+          Гарын авлага татах
+        </Button>
         <INotification />
       </Flex>
     </div>
