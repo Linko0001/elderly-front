@@ -48,7 +48,7 @@ const AccreditationCreate: React.FC<any> = () => {
         message: "Амжилттай хадгалллаа",
       });
       setTimeout(() => {
-        window.location.href = "/dashboard/credentials";
+        window.location.href = "/asramj/dashboard/credentials";
       }, 3000);
     },
     onError: (err) =>
