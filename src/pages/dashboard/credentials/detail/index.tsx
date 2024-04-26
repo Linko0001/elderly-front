@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { Accreditation } from "service/accreditation/types";
 import file from "service/file";
 import { formatMB } from "utils/index";
+import FileViewer from "react-file-viewer-extended";
 
 type dataType = {
   data?: Accreditation;
@@ -25,6 +26,7 @@ interface certifactesListType {
 export const Detail: React.FC<dataType> = ({ data, onCancel }) => {
   const [isFileOpen, setFileOpen] = useState<any | undefined>(undefined);
 
+  console.log(isFileOpen?.name.split(".").pop(), "fileee");
   const certifactesList = data?.certificates?.map((value) => {
     return {
       name: value?.original_name,
@@ -157,28 +159,32 @@ export const Detail: React.FC<dataType> = ({ data, onCancel }) => {
                   title="Буцах"
                   onClick={() => setFileOpen(undefined)}
                 />
-                <Button
-                  icon={
-                    <CloudDownloadOutlined
-                      style={{
-                        fontSize: 20,
-                      }}
-                      rev={undefined}
-                    />
-                  }
-                  title="Татах"
-                />
+                <Link
+                  to={file.fileToUrl(isFileOpen?.path as string)}
+                  className="p-4 cursor-pointer  text-gray-700"
+                  target="blank"
+                  download
+                >
+                  <Button
+                    title="Татах"
+                    icon={
+                      <CloudDownloadOutlined
+                        style={{
+                          fontSize: 20,
+                        }}
+                        rev={undefined}
+                      />
+                    }
+                  />
+                </Link>
               </div>
             }
           >
             <div className="bg-[#F0F2F5] pt-5">
-              <iframe
-                style={{ border: "none" }}
-                src={file.fileToUrl(isFileOpen?.path)}
-                width={1050}
-                height={850}
-                className="mx-12"
-              ></iframe>
+              <FileViewer
+                filePath={file?.fileToUrl(isFileOpen?.path)}
+                fileType={isFileOpen?.name.split(".").pop()}
+              />
             </div>
           </Modal>
         )}

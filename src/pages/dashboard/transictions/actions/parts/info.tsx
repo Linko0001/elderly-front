@@ -177,7 +177,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 size={25}
                                 src={file.fileToUrl(
                                   record?.elderly?.profile?.physical_path ||
-                                    "AS"
+                                  "AS"
                                 )}
                               />
                             ) : (
@@ -323,11 +323,10 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name} (${
-                                  record?.position === "-"
+                                )}. ${record?.first_name} (${record?.position === "-"
                                     ? "Ажилчин"
                                     : record?.position
-                                })`}</span>
+                                  })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -379,13 +378,11 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                   icon={<UserOutlined rev={undefined} />}
                                 />
                               )}
-                              <span>{`${record?.last_name?.substring(0, 1)}. ${
-                                record?.first_name
-                              } (${
-                                record?.position === "-"
+                              <span>{`${record?.last_name?.substring(0, 1)}. ${record?.first_name
+                                } (${record?.position === "-"
                                   ? "Ажилчин"
                                   : record?.position
-                              })`}</span>
+                                })`}</span>
                             </div>
                           ),
                           value: record.id,
@@ -489,11 +486,10 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name} (${
-                                  record?.position === "-"
+                                )}. ${record?.first_name} (${record?.position === "-"
                                     ? "Ажилчин"
                                     : record?.position
-                                })`}</span>
+                                  })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -607,7 +603,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                         <Col span={8} className="w-full">
                           <ProFormSelect
                             name={["received_place", "khoroo_id"]}
-                            rules={FORM_ITEM_RULE()}
+                            // rules={FORM_ITEM_RULE()}
                             label="Баг / Хороо"
                             placeholder="Баг / Хороо"
                             options={khoroo?.data?.map((item: any) => {
@@ -681,11 +677,10 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name} (${
-                                  record?.position === "-"
+                                )}. ${record?.first_name} (${record?.position === "-"
                                     ? "Ажилчин"
                                     : record?.position
-                                })`}</span>
+                                  })`}</span>
                               </div>
                             ),
                             value: record?.id,

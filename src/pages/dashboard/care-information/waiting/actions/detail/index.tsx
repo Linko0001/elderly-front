@@ -2,17 +2,14 @@ import { ModalForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import Badge from "components/badge";
-import LeftDetail from "components/detail-modal/left-detail";
 import RightDetail from "components/detail-modal/right-detail";
+import { LeftItemsDetail } from "components/left-modal";
+import { FaArrowLeft } from "react-icons/fa";
 import { IoMdCheckmark } from "react-icons/io";
 import requested from "service/requested";
 import { ActionComponentProps } from "types";
-import { CreatedDocument } from "./components/created-document";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
-import { Notes } from "./components/notes";
-import { FaArrowLeft } from "react-icons/fa";
-import { LeftItemsDetail } from "components/left-modal";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(

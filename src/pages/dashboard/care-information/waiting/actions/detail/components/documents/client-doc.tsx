@@ -1,14 +1,16 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
-import { Button, Modal } from "antd";
+import { Button, Flex, Modal } from "antd";
 import { ITable } from "components/table";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaArrowLeft, FaCheck } from "react-icons/fa";
-import { IoAddCircleOutline } from "react-icons/io5";
+import None from "assets/icons/report/none.svg";
 import { Link } from "react-router-dom";
 import file from "service/file";
 import { Documents } from "service/requested/types";
 import { formatMB } from "utils/index";
+import FileViewer from "react-file-viewer-extended";
+
 type DocumentsType = {
   data?: Documents;
 };
@@ -126,9 +128,8 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
             render: (value, record) => (
               <div className="flex flex-col justify-center">
                 <span
-                  className={`text-base font-bold flex text-center ${
-                    record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                  }`}
+                  className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                    }`}
                 >
                   {value || "-"}
                 </span>
@@ -142,22 +143,20 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
           {
             dataIndex: ["isHave"],
             title: "Байгаа эсэх",
-            align: "start",
+            align: "center",
             render: (value) => (
-              <div className="flex flex-col justify-center">
-                <span className="text-base text-[#344054] font-bold flex text-center">
-                  {value ? (
-                    <FaCheck size={14} color="green" className="ml-1" />
-                  ) : (
-                    <IoAddCircleOutline size={20} color="gray" />
-                  )}
-                </span>
-              </div>
+              <Flex justify="center" align="center">
+                {value ? (
+                  <FaCheck size={14} color="green" className="ml-1" />
+                ) : (
+                  <img src={None} />
+                )}
+              </Flex>
             ),
           },
         ]}
         customActions={(record) => {
-          return (
+          return record.isHave ? (
             <div className="flex gap-2 items-center">
               <div className="p-4 cursor-pointer">
                 <AiOutlineEye
@@ -180,7 +179,7 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
                 />
               </Link>
             </div>
-          );
+          ) : null;
         }}
       />
       {isFileOpen && (
@@ -225,13 +224,12 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
           }
         >
           <div className="bg-[#F0F2F5] pt-5">
-            <iframe
-              style={{ border: "none" }}
-              src={file.fileToUrl(isFileOpen?.path)}
-              width={1050}
-              height={850}
-              className="mx-12"
-            ></iframe>
+            <div className="bg-[#F0F2F5] pt-5">
+              <FileViewer
+                filePath={file?.fileToUrl(isFileOpen?.path)}
+                fileType={isFileOpen?.name.split(".").pop()}
+              />
+            </div>
           </div>
         </Modal>
       )}
