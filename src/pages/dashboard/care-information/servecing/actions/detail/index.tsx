@@ -12,18 +12,25 @@ import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
 import { CreatedDocument } from "./components/created_document";
+import { useEffect } from "react";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(
     () => requested.getUserDetail(rest.detail?.elderly?.id),
     {
-      ready: rest.open,
+      manual: true,
       onError: (err) =>
         notification.error({
           message: err.message,
         }),
     }
   );
+
+  useEffect(() => {
+    if (rest.open && rest.detail) {
+      list.run();
+    }
+  }, [rest.open, rest.detail]);
 
   const rightItems = [
     {

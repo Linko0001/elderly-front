@@ -31,7 +31,7 @@ export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
 
   useEffect(() => {
     run();
-  }, [visibleModal]);
+  }, [visibleModal, data]);
 
   return (
     <div className="mt-5">
