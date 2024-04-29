@@ -9,6 +9,8 @@ import { Link } from "react-router-dom";
 import file from "service/file";
 import { Documents } from "service/requested/types";
 import { formatMB } from "utils/index";
+import FileViewer from "react-file-viewer-extended";
+
 type DocumentsType = {
   data?: Documents;
 };
@@ -210,28 +212,32 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
                 title="Буцах"
                 onClick={() => setFileOpen(undefined)}
               />
-              <Button
-                icon={
-                  <CloudDownloadOutlined
-                    style={{
-                      fontSize: 20,
-                    }}
-                    rev={undefined}
-                  />
-                }
-                title="Татах"
-              />
+              <Link
+                to={file.fileToUrl(isFileOpen?.path as string)}
+                className="p-4 cursor-pointer  text-gray-700"
+                target="blank"
+                download
+              >
+                <Button
+                  title="Татах"
+                  icon={
+                    <CloudDownloadOutlined
+                      style={{
+                        fontSize: 20,
+                      }}
+                      rev={undefined}
+                    />
+                  }
+                />
+              </Link>
             </div>
           }
         >
           <div className="bg-[#F0F2F5] pt-5">
-            <iframe
-              style={{ border: "none" }}
-              src={file.fileToUrl(isFileOpen?.path)}
-              width={1050}
-              height={850}
-              className="mx-12"
-            ></iframe>
+            <FileViewer
+              filePath={file?.fileToUrl(isFileOpen?.path)}
+              fileType={isFileOpen?.name.split(".").pop()}
+            />
           </div>
         </Modal>
       )}
