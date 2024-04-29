@@ -1,6 +1,9 @@
 import { RiHome6Line } from "react-icons/ri";
 import { useLocation, useNavigate } from "react-router-dom";
 import INotification from "./notification";
+import { Button, Flex, Tooltip } from "antd";
+import { FilePdfOutlined } from "@ant-design/icons";
+import Handbook from "assets/doc/handbook.pdf";
 
 export type Props = {
   title?: String;
@@ -96,9 +99,12 @@ export const PageHeader = ({ title, subTitle }: Props) => {
           })}
         </div>
       </div>
-      <div>
+      <Flex align="center" gap={24}>
+        <Button type="primary" href={Handbook} target="_blank">
+          Гарын авлага татах
+        </Button>
         <INotification />
-      </div>
+      </Flex>
     </div>
   );
 };

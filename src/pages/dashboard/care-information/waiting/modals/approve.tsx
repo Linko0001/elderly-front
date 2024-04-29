@@ -340,7 +340,7 @@ export const ApproveModal = ({
               <ProFormSelect
                 placeholder="Сонгох"
                 name={["delivered_person", "khoroo_id"]}
-                rules={FORM_ITEM_RULE()}
+                // rules={FORM_ITEM_RULE()}
                 label="Баг / Хороо"
                 options={khoroo?.data?.map((item: any) => {
                   return {

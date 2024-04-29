@@ -121,7 +121,7 @@ export const CreateService = ({
           }}
           required
           placeholder="Сонгох"
-          options={elderies?.data?.items.reduce<SelectOption[]>(
+          options={elderies?.data?.items?.reduce<SelectOption[]>(
             (acc, record) => {
               acc.push({
                 label: (

@@ -1,5 +1,5 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
-import { Button, Modal } from "antd";
+import { Button, Flex, Modal } from "antd";
 import { ITable } from "components/table";
 import { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
@@ -144,17 +144,15 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
           {
             dataIndex: ["isHave"],
             title: "Байгаа эсэх",
-            align: "start",
+            align: "center",
             render: (value) => (
-              <div className="flex flex-col justify-center">
-                <span className="text-base text-[#344054] font-bold flex text-center">
-                  {value ? (
-                    <FaCheck size={14} color="green" className="ml-1" />
-                  ) : (
-                    <img src={None} />
-                  )}
-                </span>
-              </div>
+              <Flex justify="center" align="center">
+                {value ? (
+                  <FaCheck size={14} color="green" className="ml-1" />
+                ) : (
+                  <img src={None} />
+                )}
+              </Flex>
             ),
           },
         ]}
