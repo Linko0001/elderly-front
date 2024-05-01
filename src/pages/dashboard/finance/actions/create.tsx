@@ -93,7 +93,7 @@ export const CreateService = ({
           if (
             await create.runAsync({
               ...values,
-              date: moment(values.date).toDate(),
+              date: dayjs(values.date).toDate(),
               credentials: values.credentials,
             })
           ) {

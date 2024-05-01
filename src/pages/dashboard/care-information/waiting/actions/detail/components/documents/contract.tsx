@@ -9,7 +9,6 @@ import { Link } from "react-router-dom";
 import file from "service/file";
 import { Elderlys } from "service/requested/types";
 import { formatKB } from "utils/index";
-import FileViewer from "react-file-viewer-extended";
 
 type DocumentsType = {
   data?: Elderlys;
@@ -57,8 +56,9 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
               render: (value, record) => (
                 <div className="flex flex-col justify-center">
                   <span
-                    className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                      }`}
+                    className={`text-base font-bold flex text-center ${
+                      record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                    }`}
                   >
                     {value || "-"}
                   </span>
@@ -161,12 +161,7 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
               </div>
             }
           >
-            <div className="bg-[#F0F2F5] pt-5">
-              <FileViewer
-                filePath={file?.fileToUrl(isFileOpen?.path)}
-                fileType={isFileOpen?.name.split(".").pop()}
-              />
-            </div>
+            <div className="bg-[#F0F2F5] pt-5"></div>
           </Modal>
         )}
       </div>

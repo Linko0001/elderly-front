@@ -4,7 +4,7 @@ import { Button, Spin, notification } from "antd";
 import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
 import waitCircle from "assets/icons/wait-circle.svg";
-import moment from "moment";
+import dayjs from "dayjs";
 import { useEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
@@ -62,13 +62,13 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
               ...value,
               buildings: value?.buildings.map((el) => ({
                 ...el,
-                date_of_construction: moment(el.date_of_construction).toDate(),
+                date_of_construction: dayjs(el.date_of_construction).toDate(),
                 maintenance: {
                   ...el.maintenance,
-                  date_of_major_renovation: moment(
+                  date_of_major_renovation: dayjs(
                     el.maintenance.date_of_major_renovation
                   ).toDate(),
-                  date_of_maintenance: moment(
+                  date_of_maintenance: dayjs(
                     el.maintenance.date_of_maintenance
                   ).toDate(),
                 },

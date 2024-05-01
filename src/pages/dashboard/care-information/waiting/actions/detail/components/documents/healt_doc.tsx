@@ -9,7 +9,6 @@ import { Link } from "react-router-dom";
 import file from "service/file";
 import { LaboratoryTest } from "service/requested/types";
 import { formatMB } from "utils/index";
-import FileViewer from "react-file-viewer-extended";
 
 type DocumentsType = {
   data?: LaboratoryTest[];
@@ -49,8 +48,9 @@ export const HealthDoc: React.FC<DocumentsType> = ({ data }) => {
             render: (value, record) => (
               <div className="flex flex-col justify-center">
                 <span
-                  className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                    }`}
+                  className={`text-base font-bold flex text-center ${
+                    record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                  }`}
                 >
                   {value || "-"}
                 </span>
@@ -81,11 +81,14 @@ export const HealthDoc: React.FC<DocumentsType> = ({ data }) => {
           return record.isHave ? (
             <div className="flex gap-2 items-center">
               <div className="p-4 cursor-pointer">
-                <AiOutlineEye
-                  size={20}
-                  className={" text-gray-700"}
-                  onClick={() => setFileOpen(record)}
-                />
+                <Link
+                  to={file.fileToUrl(record?.path as string)}
+                  className="p-4 cursor-pointer  text-gray-700"
+                  target="blank"
+                  download
+                >
+                  <AiOutlineEye size={20} className={" text-gray-700"} />
+                </Link>
               </div>
               <Link
                 to={file.fileToUrl(record?.path as string)}
@@ -152,12 +155,7 @@ export const HealthDoc: React.FC<DocumentsType> = ({ data }) => {
             </div>
           }
         >
-          <div className="bg-[#F0F2F5] pt-5">
-            <FileViewer
-              filePath={file?.fileToUrl(isFileOpen?.path)}
-              fileType={isFileOpen?.name.split(".").pop()}
-            />
-          </div>
+          <div className="bg-[#F0F2F5] pt-5"></div>
         </Modal>
       )}
     </div>

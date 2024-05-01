@@ -165,7 +165,6 @@ export const UpdateService = ({
             await UpdateDetailNor.runAsync(
               {
                 ...values,
-                // date: moment(values.date).toDate(),
               },
               detail?.id
             )

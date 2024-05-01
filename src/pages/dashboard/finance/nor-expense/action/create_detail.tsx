@@ -111,7 +111,6 @@ export const CreateDetailNormative = ({
           if (
             await CreateDetailNor.runAsync({
               ...values,
-              // date: moment(values.date).toDate(),
               order_files: values.order_files,
               contract_files: values.contract_files,
               meeting_note_files: values.meeting_note_files,

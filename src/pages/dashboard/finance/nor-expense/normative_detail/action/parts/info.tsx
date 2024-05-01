@@ -78,51 +78,65 @@ export const Info = ({ amountProps, disabledOne }: any) => {
       />
       <ProForm.Item noStyle shouldUpdate>
         {(form) => {
-          return form.getFieldValue("amount") > 20_000_000 && (
-            <>
-              <Timeline
-                className="timeline"
-                items={[
-                  {
-                    children: <UploadButton
-                      required
-                      name={"order_files"}
-                      label="Тушаал"
-                      extra="PNG, JPG, PDF (хэмжээ: 800x400px)" />
-                  },
-                  {
-                    children: <UploadButton
-                      required
-                      name={"meeting_note_files"}
-                      label="Хурлын тэмдэглэл"
-                      extra="PNG, JPG, PDF (хэмжээ: 800x400px)" />
-                  },
-                  {
-                    children: <UploadButton
-                      required
-                      name={"advice_files"}
-                      label="Зөвлөмж"
-                      extra="PNG, JPG, PDF (хэмжээ: 800x400px)" />
-                  },
-                  {
-                    children: <UploadButton
-                      required
-                      name={"contract_files"}
-                      label="Гэрээ"
-                      extra="PNG, JPG, PDF (хэмжээ: 800x400px)" />
-                  },
-                ]}
-              />
+          return (
+            form.getFieldValue("amount") > 20_000_000 && (
+              <>
+                <Timeline
+                  className="timeline"
+                  items={[
+                    {
+                      children: (
+                        <UploadButton
+                          required
+                          name={"order_files"}
+                          label="Тушаал"
+                          extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                        />
+                      ),
+                    },
+                    {
+                      children: (
+                        <UploadButton
+                          required
+                          name={"meeting_note_files"}
+                          label="Хурлын тэмдэглэл"
+                          extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                        />
+                      ),
+                    },
+                    {
+                      children: (
+                        <UploadButton
+                          required
+                          name={"advice_files"}
+                          label="Зөвлөмж"
+                          extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                        />
+                      ),
+                    },
+                    {
+                      children: (
+                        <UploadButton
+                          required
+                          name={"contract_files"}
+                          label="Гэрээ"
+                          extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                        />
+                      ),
+                    },
+                  ]}
+                />
 
-              <ProFormText
-                name={"tender_gov_mn"}
-                placeholder={"Tender.gov.mn URL"}
-                label={"Tender.gov.mn URL"}
-                required
-              // rules={FORM_ITEM_RULE()}
-              />
-            </>
-          )
+                <ProFormText
+                  name={"tender_gov_mn"}
+                  placeholder={"Tender.gov.mn URL"}
+                  label={"Tender.gov.mn URL"}
+                  required
+                  // rules={FORM_ITEM_RULE()}
+                />
+              </>
+            )
+          );
         }}
       </ProForm.Item>
     </>

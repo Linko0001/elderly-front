@@ -47,7 +47,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
               </div>
               <div className="overflow-x-auto">
                 <div className="flex gap-2 w-full">
-                  {item?.elderly_dps?.map((item, index) => (
+                  {item?.elderly_dps?.reverse()?.map((item, index) => (
                     <div
                       className="bg-[#ffffff] px-6 py-1 pb-5 rounded-2xl min-w-[250px]"
                       key={`dp-${index}`}

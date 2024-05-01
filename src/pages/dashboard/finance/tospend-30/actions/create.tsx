@@ -8,6 +8,7 @@ import finance from "service/finance";
 import { Spent30 } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import dayjs from "dayjs";
 
 export const CreateService = ({ ...rest }: ActionComponentProps<Spent30>) => {
   const formRef = useRef<ProFormInstance>();
@@ -43,7 +44,7 @@ export const CreateService = ({ ...rest }: ActionComponentProps<Spent30>) => {
           if (
             await CreateSpend30.runAsync({
               ...values,
-              date: moment(values.date).toDate(),
+              date: dayjs(values.date).toDate(),
             })
           ) {
             return true;

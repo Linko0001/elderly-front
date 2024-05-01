@@ -93,7 +93,7 @@ export const UpdateService = ({
                 ...values,
                 care_center_elderly_note_files:
                   values.care_center_elderly_note_files,
-                date: moment(values.date).toDate(),
+                date: dayjs(values.date).toDate(),
                 elderly_id: detail?.elderly_id,
               },
               detail?.id as number

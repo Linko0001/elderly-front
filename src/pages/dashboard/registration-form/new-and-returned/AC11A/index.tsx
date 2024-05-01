@@ -14,6 +14,8 @@ import AddressOfEnterprise from "./address-enterprise";
 import ContactPerson from "./contact-person";
 import ResponsibilityType from "./responsibility-type";
 import { useAuthContext } from "context/auth";
+import { PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
+import moment from "moment";
 
 const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
   const formRef = useRef<ProFormInstance>();
@@ -63,7 +65,7 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
           onFinish={async (value: AC11ATYPE) => {
             createAC11A.runAsync({
               ...value,
-              start_date: dayjs(value?.start_date).toDate(),
+              start_date: dayjs(value.start_date).toDate(),
               latitude: value?.location[0].toString(),
               longitude: value?.location[1].toString(),
             });
@@ -212,8 +214,14 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
             initialValues={{
               ...getAC11A,
               start_date: getAC11A?.data?.start_date,
-              responsibility_type: getAC11A?.data?.responsibility_type,
-              property_type: getAC11A?.data?.property_type,
+              responsibility_type:
+                getAC11A?.data?.responsibility_type === 0
+                  ? RESPONSIBILITY_TYPE[0].value
+                  : getAC11A?.data?.responsibility_type,
+              property_type:
+                getAC11A?.data?.property_type === 0
+                  ? PROPERTY_TYPE[0].value
+                  : getAC11A?.data?.property_type,
               possible_people_number: getAC11A?.data?.possible_people_number,
               bed_count: getAC11A?.data?.bed_count,
               table_count: getAC11A?.data?.table_count,

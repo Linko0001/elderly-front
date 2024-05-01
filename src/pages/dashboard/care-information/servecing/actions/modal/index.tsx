@@ -14,6 +14,7 @@ import { Info } from "./parts/info";
 import moment from "moment";
 import { UploadFile } from "antd/lib";
 import file from "service/file";
+import dayjs from "dayjs";
 
 type PropsCancel = ModalFormProps & {
   onCancel: () => void;
@@ -131,8 +132,8 @@ export const TransictionAction = ({
               protocols: values.protocols,
               forensic_definition: values.forensic_definition,
               death_certificate: values.death_certificate,
-              out_date: moment(values.out_date).toDate(),
-              death_date: moment(values.death_date).toDate(),
+              out_date: dayjs(values.out_date).toDate(),
+              death_date: dayjs(values.death_date).toDate(),
               elderly_id: data?.elderly?.id,
             })
           ) {

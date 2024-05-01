@@ -10,6 +10,7 @@ import transictions from "service/transictions";
 import { TransictiontypeList } from "service/transictions/types";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import dayjs from "dayjs";
 
 export const CreateService = ({
   ...rest
@@ -88,8 +89,8 @@ export const CreateService = ({
               protocols: values.protocols,
               forensic_definition: values.forensic_definition,
               death_certificate: values.death_certificate,
-              out_date: moment(values.out_date).toDate(),
-              death_date: moment(values.death_date).toDate(),
+              out_date: dayjs(values.out_date).toDate(),
+              death_date: dayjs(values.death_date).toDate(),
               // death_date: dayjs(values.out_date).format("YYYY-MM-DD"),
             })
           ) {

@@ -10,6 +10,7 @@ import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import { UploadFile } from "antd/lib";
 import { SectionContainer, UploadButton } from "components/index";
+import dayjs from "dayjs";
 import moment from "moment";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
@@ -63,6 +64,7 @@ export const AddNotes = ({
       labelAlign="left"
       layout="vertical"
       width={550}
+      loading={uploadMulti.loading || noteCreateRequest.loading}
       onOpenChange={() => formRef.current?.resetFields()}
       formRef={formRef}
       open={!!data}
@@ -92,7 +94,7 @@ export const AddNotes = ({
         },
       }}
       onFinish={async (values) => {
-        if (!!data) {
+        if (!!values) {
           if (
             values.care_center_elderly_note_files &&
             values.care_center_elderly_note_files.length > 0
@@ -111,7 +113,7 @@ export const AddNotes = ({
               ...values,
               care_center_elderly_note_files:
                 values.care_center_elderly_note_files,
-              date: moment(values.date).toDate(),
+              date: dayjs(values.date).toDate(),
               elderly_id: data,
             })
           ) {

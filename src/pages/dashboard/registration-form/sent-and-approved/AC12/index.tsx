@@ -4,6 +4,7 @@ import { Col, Row, notification } from "antd";
 import CustomCard from "components/custom-card";
 import React, { useEffect } from "react";
 import register_form from "service/registration-form";
+import { moneyFormat } from "utils/index";
 
 const SentAC12: React.FC = () => {
   const getAC12 = useRequest(register_form.getdocumentAC12, {
@@ -19,6 +20,34 @@ const SentAC12: React.FC = () => {
     getAC12.runAsync();
   }, []);
 
+  const totalIncome =
+    (getAC12.data?.income?.sales_revenue || 0) +
+    (getAC12.data?.income?.subsidy_from_government || 0) +
+    (getAC12.data?.income?.non_core || 0) +
+    (getAC12.data?.income?.other || 0);
+
+  const totalExpense =
+    (getAC12.data?.expenses?.raw_materials || 0) +
+    (getAC12.data?.expenses?.goods_purchased_for_sale || 0) +
+    (getAC12.data?.expenses?.service || 0) +
+    (getAC12.data?.expenses?.salary || 0) +
+    (getAC12.data?.expenses?.other || 0) +
+    (getAC12.data?.expenses?.taxes_and_fees || 0);
+
+  const totalNotMivng =
+    (getAC12.data?.real_estate?.residential ?? 0) +
+    (getAC12.data?.real_estate?.non_residential ?? 0) +
+    (getAC12.data?.real_estate?.land ?? 0) +
+    (getAC12.data?.real_estate?.equipment ?? 0) +
+    (getAC12.data?.real_estate?.furniture ?? 0);
+
+  const totalMoving =
+    (getAC12.data?.movable_assets?.vehicles_equipment ?? 0) +
+    (getAC12.data?.movable_assets?.supply_materials ?? 0) +
+    (getAC12.data?.movable_assets?.bed ?? 0) +
+    (getAC12.data?.movable_assets?.table ?? 0) +
+    (getAC12.data?.movable_assets?.chair ?? 0) +
+    (getAC12.data?.movable_assets?.animal ?? 0);
   return (
     <div className="w-full">
       {getAC12.loading ? (
@@ -35,28 +64,31 @@ const SentAC12: React.FC = () => {
                   <div className="w-full col-span-1 flex flex-col gap-5 mt-5">
                     <CustomCard
                       title="Борлуулалтын орлого"
-                      children={getAC12.data?.income?.sales_revenue}
+                      children={
+                        moneyFormat(getAC12.data?.income?.sales_revenue) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Улсын төсвөөс авсан татаас"
-                      children={getAC12.data?.income?.subsidy_from_government}
+                      children={
+                        moneyFormat(
+                          getAC12.data?.income?.subsidy_from_government
+                        ) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Үндсэн бус үйл ажиллагааны орлого"
-                      children={getAC12.data?.income?.non_core}
+                      children={
+                        moneyFormat(getAC12.data?.income?.non_core) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Бусад орлого (Тодорхойлж бичих)"
-                      children={getAC12.data?.income?.other}
+                      children={moneyFormat(getAC12.data?.income?.other) + " ₮"}
                     />
                     <CustomCard
                       title="Нийт орлого"
-                      children={
-                        (getAC12.data?.income?.sales_revenue || 0) +
-                        (getAC12.data?.income?.subsidy_from_government || 0) +
-                        (getAC12.data?.income?.non_core || 0) +
-                        (getAC12.data?.income?.other || 0)
-                      }
+                      children={moneyFormat(totalIncome) + " ₮"}
                     />
                   </div>
                 </div>
@@ -71,45 +103,54 @@ const SentAC12: React.FC = () => {
                   <div className="w-full col-span-1 flex flex-col gap-5 mt-5">
                     <CustomCard
                       title="Түүхий эд, материалын зардал"
-                      children={getAC12.data?.expenses?.raw_materials}
+                      children={
+                        moneyFormat(getAC12.data?.expenses?.raw_materials) +
+                        " ₮"
+                      }
                     />
                     <CustomCard
                       title="Дахин борлуулахаар худалдан авсан барааны өртөг"
                       children={
-                        getAC12.data?.expenses?.goods_purchased_for_sale
+                        moneyFormat(
+                          getAC12.data?.expenses?.goods_purchased_for_sale
+                        ) + " ₮"
                       }
                     />
                     <CustomCard
                       title="Үйлчилгээний зардал"
-                      children={getAC12.data?.expenses?.service}
-                    />
-                    <CustomCard
-                      title="Нийт цалин хөлс"
-                      children={getAC12.data?.expenses?.salary}
-                    />
-                    <CustomCard
-                      title="Бусад зардал"
-                      children={getAC12.data?.expenses?.other}
-                    />
-                    <CustomCard
-                      title="Татвар, хураамж"
-                      children={getAC12.data?.expenses?.taxes_and_fees}
-                    />
-                    <CustomCard
-                      title="Нийт зардал"
                       children={
-                        (getAC12.data?.expenses?.raw_materials || 0) +
-                        (getAC12.data?.expenses?.goods_purchased_for_sale ||
-                          0) +
-                        (getAC12.data?.expenses?.service || 0) +
-                        (getAC12.data?.expenses?.salary || 0) +
-                        (getAC12.data?.expenses?.other || 0) +
-                        (getAC12.data?.expenses?.taxes_and_fees || 0)
+                        moneyFormat(getAC12.data?.expenses?.service) + " ₮"
                       }
                     />
                     <CustomCard
+                      title="Нийт цалин хөлс"
+                      children={
+                        moneyFormat(getAC12.data?.expenses?.salary) + " ₮"
+                      }
+                    />
+                    <CustomCard
+                      title="Бусад зардал"
+                      children={
+                        moneyFormat(getAC12.data?.expenses?.other) + " ₮"
+                      }
+                    />
+                    <CustomCard
+                      title="Татвар, хураамж"
+                      children={
+                        moneyFormat(getAC12.data?.expenses?.taxes_and_fees) +
+                        " ₮"
+                      }
+                    />
+                    <CustomCard
+                      title="Нийт зардал"
+                      children={moneyFormat(totalExpense) + " ₮"}
+                    />
+                    <CustomCard
                       title="Ашиг/ алдагдал"
-                      children={getAC12.data?.expenses?.profit_and_loss}
+                      children={
+                        moneyFormat(getAC12.data?.expenses?.profit_and_loss) +
+                        " ₮"
+                      }
                     />
                   </div>
                 </div>
@@ -126,33 +167,40 @@ const SentAC12: React.FC = () => {
                   <div className="w-full col-span-1 flex flex-col gap-5 mt-5">
                     <CustomCard
                       title="Орон сууцны барилга"
-                      children={getAC12.data?.real_estate?.residential}
+                      children={
+                        moneyFormat(getAC12.data?.real_estate?.residential) +
+                        " ₮"
+                      }
                     />
                     <CustomCard
                       title="Орон сууцны бус барилга"
-                      children={getAC12.data?.real_estate?.non_residential}
+                      children={
+                        moneyFormat(
+                          getAC12.data?.real_estate?.non_residential
+                        ) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Газар"
-                      children={getAC12.data?.real_estate?.land}
+                      children={
+                        moneyFormat(getAC12.data?.real_estate?.land) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Тоног төхөөрөмж"
-                      children={getAC12.data?.real_estate?.equipment}
+                      children={
+                        moneyFormat(getAC12.data?.real_estate?.equipment) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Тавилга, эд хогшил"
-                      children={getAC12.data?.real_estate?.furniture}
+                      children={
+                        moneyFormat(getAC12.data?.real_estate?.furniture) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Нийт"
-                      children={
-                        (getAC12.data?.real_estate?.residential ?? 0) +
-                        (getAC12.data?.real_estate?.non_residential ?? 0) +
-                        (getAC12.data?.real_estate?.land ?? 0) +
-                        (getAC12.data?.real_estate?.equipment ?? 0) +
-                        (getAC12.data?.real_estate?.furniture ?? 0)
-                      }
+                      children={moneyFormat(totalNotMivng) + " ₮"}
                     />
                   </div>
                 </div>
@@ -168,40 +216,46 @@ const SentAC12: React.FC = () => {
                     <CustomCard
                       title="Машин, тээврийн хэрэгсэл, тоног төхөөрөмж"
                       children={
-                        getAC12.data?.movable_assets?.vehicles_equipment
+                        moneyFormat(
+                          getAC12.data?.movable_assets?.vehicles_equipment
+                        ) + " ₮"
                       }
                     />
                     <CustomCard
                       title="Хангамжийн материал"
-                      children={getAC12.data?.movable_assets?.supply_materials}
+                      children={
+                        moneyFormat(
+                          getAC12.data?.movable_assets?.supply_materials
+                        ) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Ор"
-                      children={getAC12.data?.movable_assets?.bed}
+                      children={
+                        moneyFormat(getAC12.data?.movable_assets?.bed) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Ширээ"
-                      children={getAC12.data?.movable_assets?.table}
+                      children={
+                        moneyFormat(getAC12.data?.movable_assets?.table) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Сандал"
-                      children={getAC12.data?.movable_assets?.chair}
+                      children={
+                        moneyFormat(getAC12.data?.movable_assets?.chair) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Мал, амьтад"
-                      children={getAC12.data?.movable_assets?.animal}
+                      children={
+                        moneyFormat(getAC12.data?.movable_assets?.animal) + " ₮"
+                      }
                     />
                     <CustomCard
                       title="Нийт"
-                      children={
-                        (getAC12.data?.movable_assets?.vehicles_equipment ??
-                          0) +
-                        (getAC12.data?.movable_assets?.supply_materials ?? 0) +
-                        (getAC12.data?.movable_assets?.bed ?? 0) +
-                        (getAC12.data?.movable_assets?.table ?? 0) +
-                        (getAC12.data?.movable_assets?.chair ?? 0) +
-                        (getAC12.data?.movable_assets?.animal ?? 0)
-                      }
+                      children={moneyFormat(totalMoving) + " ₮"}
                     />
                   </div>
                 </div>

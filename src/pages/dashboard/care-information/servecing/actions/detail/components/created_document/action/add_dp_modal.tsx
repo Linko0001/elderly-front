@@ -10,6 +10,7 @@ import { useRequest } from "ahooks";
 import { Col, Row, notification } from "antd";
 import { IModalForm } from "components/modal";
 import { DevelopmentPlanOption } from "config";
+import dayjs from "dayjs";
 import { debounce } from "lodash";
 import moment from "moment";
 import { useEffect, useRef } from "react";
@@ -81,7 +82,7 @@ export const AddDPModal = ({
           (await addDevRequest.runAsync({
             ...values,
             elderly_id: data,
-            deadline: moment(values.deadline).toDate(),
+            deadline: dayjs(values.deadline).toDate(),
           }))
         ) {
           return true;
@@ -124,11 +125,11 @@ export const AddDPModal = ({
             <ProFormDatePicker
               fieldProps={{
                 disabledDate: (current) => {
-                  return current && current > moment().endOf("day");
+                  return current && current < moment().endOf("day");
                 },
               }}
               name={"deadline"}
-              label="Огноо"
+              label="Дуусах хугацаа"
               placeholder={"Огноо сонгох"}
             />
           </Col>

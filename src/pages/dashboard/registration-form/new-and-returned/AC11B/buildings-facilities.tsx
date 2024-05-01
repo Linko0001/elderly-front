@@ -580,15 +580,15 @@ export default BuildingsFacilities;
 export const propertyFormButtons: FilterPropertyFormButton[] = [
   {
     value: FilterPropertyFormLine.state,
-    label: "Төрийн",
+    label: "Төрийн өмч",
   },
   {
     value: FilterPropertyFormLine.locally,
-    label: "Орон нутгийн",
+    label: "Орон нутгийн өмч",
   },
   {
     value: FilterPropertyFormLine.personal,
-    label: "Хувийн",
+    label: "Хувийн өмч",
   },
 ];
 

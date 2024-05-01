@@ -9,7 +9,6 @@ import { Link } from "react-router-dom";
 import file from "service/file";
 import { Documents } from "service/requested/types";
 import { formatMB } from "utils/index";
-import FileViewer from "react-file-viewer-extended";
 
 type DocumentsType = {
   data?: Documents;
@@ -160,11 +159,14 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
           return record.isHave ? (
             <div className="flex gap-2 items-center">
               <div className="p-4 cursor-pointer">
-                <AiOutlineEye
-                  size={20}
-                  className={" text-gray-700"}
-                  onClick={() => setFileOpen(record)}
-                />
+                <Link
+                  to={file.fileToUrl(record?.path as string)}
+                  className="p-4 cursor-pointer  text-gray-700"
+                  target="blank"
+                  download
+                >
+                  <AiOutlineEye size={20} className={" text-gray-700"} />
+                </Link>
               </div>
               <Link
                 to={file.fileToUrl(record?.path as string)}
@@ -231,12 +233,7 @@ export const ClientDoc: React.FC<DocumentsType> = ({ data }) => {
             </div>
           }
         >
-          <div className="bg-[#F0F2F5] pt-5">
-            <FileViewer
-              filePath={file?.fileToUrl(isFileOpen?.path)}
-              fileType={isFileOpen?.name.split(".").pop()}
-            />
-          </div>
+          <div className="bg-[#F0F2F5] pt-5"></div>
         </Modal>
       )}
     </div>

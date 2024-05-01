@@ -64,9 +64,12 @@ const AddressOfEnterprise = ({
                   }}
                   rules={[
                     {
+                      required: true,
+                      message: "Заавал бөглөх шаардлагатай",
+                    },
+                    {
                       pattern: /^\d{7,}$/,
                       message: "Байгууллагын регистрийн дугаараа оруулна уу.",
-                      required: true,
                     },
                   ]}
                 />
@@ -194,6 +197,9 @@ const AddressOfEnterprise = ({
               rules={[
                 {
                   required: true,
+                  message: "Заавал бөглөх шаардлагатай",
+                },
+                {
                   pattern: /^[1-9]{1}[0-9]{7}$/g,
                   message: "Энэ талбар утасны дугаар байх ёстой",
                 },
@@ -210,6 +216,9 @@ const AddressOfEnterprise = ({
               rules={[
                 {
                   required: true,
+                  message: "Заавал бөглөх шаардлагатай",
+                },
+                {
                   pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
                   message: "Энэ талбар и-мэйл хаяг байх ёстой",
                 },

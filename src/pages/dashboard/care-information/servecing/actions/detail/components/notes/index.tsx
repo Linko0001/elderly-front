@@ -39,7 +39,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
 
   useEffect(() => {
     run();
-  }, [visibleModal, form]);
+  }, [data, form, visibleModal]);
 
   return (
     <div className="mt-5">
@@ -66,22 +66,22 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
         UpdateComponent={UpdateService}
         columns={[
           {
-            dataIndex: ["date"],
-            title: "Огноо",
-            align: "left",
-            render: (value) => (
-              <span className="text-sm text-[#475467] font-normal">
-                {value ? moment(value ? value : 0).format("YYYY-MM-DD") : "-"}
-              </span>
-            ),
-          },
-          {
             dataIndex: ["name"],
             title: "Нэр",
             align: "left",
             render: (value) => (
               <span className="text-sm text-[#475467] font-normal">
                 {value || "-"}
+              </span>
+            ),
+          },
+          {
+            dataIndex: "date",
+            title: "Огноо",
+            align: "left",
+            render: (value) => (
+              <span className="text-sm text-[#475467] font-normal">
+                {value ? moment(value ? value : 0).format("YYYY-MM-DD") : "-"}
               </span>
             ),
           },
@@ -111,7 +111,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
                           target="blank"
                           download
                         >
-                          <li> Хавсралт #{index + 1}</li>
+                          <li> {noteFile?.original_name} </li>
                         </Link>
                       );
                     }

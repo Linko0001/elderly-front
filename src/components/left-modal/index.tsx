@@ -1,4 +1,5 @@
 import LeftDetail from "components/detail-modal/left-detail";
+import moment from "moment";
 
 export const LeftItemsDetail = ({ list, rest }: any) => {
   const detailPromt = [
@@ -11,55 +12,72 @@ export const LeftItemsDetail = ({ list, rest }: any) => {
       value: list?.data?.elderly.rd,
     },
     {
+      name: "Төрсөн огноо:",
+      value: moment(list?.data?.elderly?.birth_date).format("YYYY/MM/DD"),
+    },
+    {
       name: "Нас:",
       value: list?.data?.elderly.age,
     },
     {
       name: "Хүйс:",
-      value: list?.data?.elderly.gender === 0 ? "Эрэгтэй" : "Эмэгтэй",
+      value: list?.data?.elderly?.gender === 0 ? "Эрэгтэй" : "Эмэгтэй",
     },
     {
       name: "Гэрлэлтийн байдал:",
-      value: list?.data?.elderly.marriage,
+      value: list?.data?.elderly?.marriage,
     },
     {
       name: "Ам бүл",
-      value: list?.data?.elderly.family_count,
+      value: list?.data?.elderly?.family_count,
     },
     {
       name: "Хүүхдийн тоо:",
-      value: list?.data?.elderly.children_count,
+      value: list?.data?.elderly?.children_count,
     },
     {
       name: "Асруулж байгаа шалтгаан:",
-      value: list?.data?.elderly.reason,
+      value: list?.data?.elderly?.reason,
     },
     {
       name: "Хөгжлийн бэрхшээлтэй эсэх:",
-      value: list?.data?.elderly.is_disability ? "Тийм" : "Үгүй",
+      value: list?.data?.elderly?.is_disability ? "Тийм" : "Үгүй",
     },
     {
       name: "Онош, ХЧА-ын хувь:",
-      value: list?.data?.elderly.disability_desc,
+      value: list?.data?.elderly.disability_percent + "%",
     },
+  ];
+
+  {
+    list?.data?.elderly?.is_disability &&
+      detailPromt.push({
+        name: "Хөгжлийн бэрхшээл",
+        value: list?.data?.elderly?.disability_types
+          ?.map((item: any) => item.name)
+          .join(", "),
+      });
+  }
+
+  const addressInfo = [
     {
-      name: "Аймаг / Нийслэл:",
+      name: "Аймаг / Нийслэл",
       value: list?.data?.elderly?.address?.city?.name,
     },
     {
-      name: "Сум /Дүүрэг:",
-      value: list?.data?.elderly.address?.district?.name,
+      name: "Сум /Дүүрэг",
+      value: list?.data?.elderly?.address?.district?.name,
     },
     {
-      name: "Баг / Хороо:",
+      name: "Баг / Хороо",
       value: list?.data?.elderly?.address?.khoroo?.name,
     },
     {
-      name: "Гудамж / Хороолол:",
+      name: "Гудамж / Хороолол",
       value: list?.data?.elderly?.address?.street,
     },
     {
-      name: "Хашаа / Хаалганы дугаар:",
+      name: "Хашаа / Хаалганы дугаар",
       value: list?.data?.elderly?.address?.description,
     },
   ];
@@ -70,7 +88,7 @@ export const LeftItemsDetail = ({ list, rest }: any) => {
       label: <div className="font-semibold text-base">Хувийн мэдээлэл</div>,
       children: (
         <div>
-          {detailPromt?.slice(0, 10)?.map((item, index) => {
+          {detailPromt?.map((item, index) => {
             return (
               <div
                 key={index}
@@ -91,7 +109,7 @@ export const LeftItemsDetail = ({ list, rest }: any) => {
       label: <div className="font-semibold text-base">Оршин суугаа хаяг</div>,
       children: (
         <div>
-          {detailPromt?.slice(10, 15)?.map((item, index) => {
+          {addressInfo?.map((item, index) => {
             return (
               <div
                 key={index}

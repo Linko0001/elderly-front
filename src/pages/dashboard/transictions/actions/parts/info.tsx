@@ -20,6 +20,7 @@ import Address from "service/address";
 import careInformation from "service/care-information";
 import charityOrganization from "service/charity-organization";
 import file from "service/file";
+import { MovementStatusEnum } from "service/transictions/types";
 import workers from "service/workers";
 
 interface SelectOption {
@@ -142,6 +143,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
   const filteredCareCenter = allCareCenters?.data?.filter(
     (val) => val?.id !== user.user.care_center.id
   );
+
   return (
     <>
       <div>
@@ -177,7 +179,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 size={25}
                                 src={file.fileToUrl(
                                   record?.elderly?.profile?.physical_path ||
-                                  "AS"
+                                    "AS"
                                 )}
                               />
                             ) : (
@@ -200,6 +202,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     []
                   )}
                 />
+
                 <ProFormSelect
                   name={"movement_type"}
                   shouldUpdate
@@ -208,7 +211,9 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                   label="Шийдвэрийн төрөл"
                   initialValue={TransictionsStatusArray[0].value}
                 />
-                {form.getFieldValue("movement_type") === 11 && (
+
+                {form.getFieldValue("movement_type") ===
+                  MovementStatusEnum.moving && (
                   // move_type 11 бол үйлчлүүлэгчийг бусад асрамжийн газар руу шилжүүлэх
                   <>
                     <ProFormSelect
@@ -323,10 +328,11 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name} (${record?.position === "-"
+                                )}. ${record?.first_name} (${
+                                  record?.position === "-"
                                     ? "Ажилчин"
                                     : record?.position
-                                  })`}</span>
+                                })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -378,11 +384,13 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                   icon={<UserOutlined rev={undefined} />}
                                 />
                               )}
-                              <span>{`${record?.last_name?.substring(0, 1)}. ${record?.first_name
-                                } (${record?.position === "-"
+                              <span>{`${record?.last_name?.substring(0, 1)}. ${
+                                record?.first_name
+                              } (${
+                                record?.position === "-"
                                   ? "Ажилчин"
                                   : record?.position
-                                })`}</span>
+                              })`}</span>
                             </div>
                           ),
                           value: record.id,
@@ -392,7 +400,9 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     />
                   </>
                 )}
-                {form.getFieldValue("movement_type") === 12 && (
+
+                {form.getFieldValue("movement_type") ===
+                  MovementStatusEnum.ownRequest && (
                   // move_type 12 бол үйлчлүүлэгч өөрийн хүсэлтээр гарсан гэсэн үг юм
                   <>
                     <ProFormText
@@ -486,10 +496,11 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name} (${record?.position === "-"
+                                )}. ${record?.first_name} (${
+                                  record?.position === "-"
                                     ? "Ажилчин"
                                     : record?.position
-                                  })`}</span>
+                                })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -501,7 +512,9 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     />
                   </>
                 )}
-                {form.getFieldValue("movement_type") === 13 && (
+
+                {form.getFieldValue("movement_type") ===
+                  MovementStatusEnum.force && (
                   // move_type 13 бол албадан гаргасан байдаг аа
                   <>
                     <ProFormText
@@ -519,7 +532,6 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     <ProFormSelect
                       name={"note_ids"}
                       label="Тэмдэглэл"
-                      rules={FORM_ITEM_RULE()}
                       mode="multiple"
                       className="mupltiple-selecter"
                       shouldUpdate
@@ -677,10 +689,11 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                                 <span>{`${record?.last_name?.substring(
                                   0,
                                   1
-                                )}. ${record?.first_name} (${record?.position === "-"
+                                )}. ${record?.first_name} (${
+                                  record?.position === "-"
                                     ? "Ажилчин"
                                     : record?.position
-                                  })`}</span>
+                                })`}</span>
                               </div>
                             ),
                             value: record?.id,
@@ -692,7 +705,9 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
                     />
                   </>
                 )}
-                {form.getFieldValue("movement_type") === 14 && (
+
+                {form.getFieldValue("movement_type") ===
+                  MovementStatusEnum.died && (
                   // id 14 бол үйлчлүүлэгч нас барсан гэсэн үг юм
                   <>
                     <ProFormText

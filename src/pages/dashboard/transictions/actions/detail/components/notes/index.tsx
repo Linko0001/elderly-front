@@ -11,6 +11,7 @@ import { Elderlys } from "service/requested/types";
 import { atomWorkersForm } from "utils/store";
 import { AddNotes } from "./add_notes";
 import { UpdateService } from "./update";
+import moment from "moment";
 
 type NotesType = {
   data?: Elderlys;
@@ -62,15 +63,25 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
         hidePagination
         form={form}
         setForm={setForm}
-        UpdateComponent={UpdateService}
+        // UpdateComponent={UpdateService}
         columns={[
+          {
+            dataIndex: ["name"],
+            title: "Нэр",
+            align: "left",
+            render: (value) => (
+              <span className="text-sm text-[#475467] font-normal">
+                {value || "-"}
+              </span>
+            ),
+          },
           {
             dataIndex: ["date"],
             title: "Огноо",
             align: "left",
             render: (value) => (
               <span className="text-sm text-[#475467] font-normal">
-                {value || "-"}
+                {value ? moment(value ? value : 0).format("YYYY-MM-DD") : "-"}
               </span>
             ),
           },
@@ -87,7 +98,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
           {
             dataIndex: "care_center_elderly_note_files",
             title: "Хавсралт файл",
-            align: "start",
+            align: "center",
             render: (_, record) => (
               <span className="text-sm text-[#475467] font-normal">
                 <ul>
@@ -100,7 +111,7 @@ export const Notes: React.FC<NotesType> = ({ data }) => {
                           target="blank"
                           download
                         >
-                          <li> Хавсралт #{index + 1}</li>
+                          <li> {noteFile?.original_name} </li>
                         </Link>
                       );
                     }

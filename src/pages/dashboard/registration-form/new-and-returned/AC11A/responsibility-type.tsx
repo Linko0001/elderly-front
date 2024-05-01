@@ -5,25 +5,23 @@ import ProForm, {
 } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { FORM_ITEM_RULE, PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
-import moment from "moment";
+import dayjs from "dayjs";
 
 const ResponsibilityType = () => {
   return (
     <div>
       <Card title={"Хариуцлагын хэлбэр"} className="bg-[#F5F8F8] ">
-        <ProForm submitter={false}>
-          <ProFormDatePicker
-            fieldProps={{
-              disabledDate: (current) => {
-                return current && current > moment().endOf("day");
-              },
-            }}
-            label={"Асрамжийн үйл ажиллагаа явуулж эхэлсэн он, сар, өдөр"}
-            name={"start_date"}
-            rules={FORM_ITEM_RULE()}
-            placeholder={"Огноо сонгох"}
-          />
-        </ProForm>
+        <ProFormDatePicker
+          name={"start_date"}
+          fieldProps={{
+            disabledDate: (current) => {
+              return current && current > dayjs().endOf("day");
+            },
+          }}
+          label={"Асрамжийн үйл ажиллагаа явуулж эхэлсэн он, сар, өдөр"}
+          rules={FORM_ITEM_RULE()}
+          placeholder={"Огноо сонгох"}
+        />
         <Row gutter={[24, 24]}>
           <Col span={12} className="w-full">
             <ProFormSelect
@@ -31,6 +29,7 @@ const ResponsibilityType = () => {
               name={"responsibility_type"}
               options={RESPONSIBILITY_TYPE.map((el) => ({ ...el }))}
               rules={FORM_ITEM_RULE()}
+              placeholder={"Сонгоно уу"}
               initialValue={RESPONSIBILITY_TYPE[0].value}
             />
           </Col>
@@ -40,6 +39,7 @@ const ResponsibilityType = () => {
               name={"property_type"}
               options={PROPERTY_TYPE.map((el) => ({ ...el }))}
               rules={FORM_ITEM_RULE()}
+              initialValue={PROPERTY_TYPE[0].value}
             />
           </Col>
         </Row>

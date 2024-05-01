@@ -8,6 +8,7 @@ import { useRequest } from "ahooks";
 import { notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
 import { IModalForm } from "components/modal";
+import dayjs from "dayjs";
 import moment from "moment";
 import { useEffect, useRef } from "react";
 import careInformation from "service/care-information";
@@ -112,7 +113,7 @@ export const UpdateService = ({
             await noteUpdateRequest.runAsync(
               {
                 ...values,
-                date: moment(values.date).toDate(),
+                date: dayjs(values.date).toDate(),
                 elderly_id: detail?.elderly_id,
               },
               detail?.id as number

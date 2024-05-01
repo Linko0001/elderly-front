@@ -76,7 +76,7 @@ export const Info = ({ data }: { data: ElderlyList }) => {
     allElderliesNotes.run({
       elderly_id: data?.elderly_id,
     });
-  }, []);
+  }, [data]);
 
   const debouncedSearchWorkers = debounce((value) => {
     getWorkers.run({
@@ -437,7 +437,6 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                       name={"note_ids"}
                       label="Тэмдэглэл"
                       mode="multiple"
-                      rules={FORM_ITEM_RULE()}
                       className="mupltiple-selecter"
                       shouldUpdate
                       fieldProps={{

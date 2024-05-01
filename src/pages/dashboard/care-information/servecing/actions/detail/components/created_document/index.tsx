@@ -54,20 +54,13 @@ export const CreatedDocument: React.FC<DocumentsType> = ({ data }) => {
           />
         </div>
         <div className="flex gap-2 m-0 p-0">
-          {/* <ExportButton
-            onClick={() => {
-              exportFromTable(
-                ["Үйлчлүүлэгчдийн дэлгэрэнгүй мэдээлэл"],
-                window.document.getElementById("main-table") as HTMLElement,
-                window
-              );
-            }}
-          /> */}
-          <CreateButton
-            size="large"
-            onClick={() => setVisibleModal?.(data?.id as number)}
-            addButtonName="Нэмэх"
-          />
+          {tab === FilterDevelopmentline.active && (
+            <CreateButton
+              size="large"
+              onClick={() => setVisibleModal?.(data?.id as number)}
+              addButtonName="Нэмэх"
+            />
+          )}
         </div>
       </div>
 
