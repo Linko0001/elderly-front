@@ -7,6 +7,7 @@ import finance from "service/finance";
 import { DonationExpenseInterface } from "service/finance/type";
 import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
+import dayjs from "dayjs";
 
 export const CreateService = ({
   ...rest
@@ -34,7 +35,7 @@ export const CreateService = ({
           if (
             await CreateSpend30.runAsync({
               ...values,
-              date: moment(values.date).toDate(),
+              date: dayjs(values.date).toDate(),
             })
           ) {
             return true;

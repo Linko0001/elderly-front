@@ -3,6 +3,7 @@ import { REPORT_STATUS } from "service/report/types";
 type Props = {
   status?: number;
 };
+
 export const RenderReportStatus = ({ status }: Props) => {
   let color = "";
   let text = "";

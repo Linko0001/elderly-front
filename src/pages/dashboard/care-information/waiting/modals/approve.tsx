@@ -11,6 +11,7 @@ import { useRequest } from "ahooks";
 import { Avatar, Button, Col, Row, UploadFile, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
+import dayjs from "dayjs";
 import { debounce } from "lodash";
 import moment from "moment";
 import { useEffect, useRef } from "react";
@@ -183,7 +184,7 @@ export const ApproveModal = ({
               ...values,
               three_way_contract: values.three_way_contract,
               jewelry_registry: values.jewelry_registry,
-              received_date: moment(values.received_date).toDate(),
+              received_date: dayjs(values.received_date).toDate(),
               social_worker_situational: values.social_worker_situational,
               status: 6,
             })

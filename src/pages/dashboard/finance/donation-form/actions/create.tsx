@@ -9,6 +9,7 @@ import { ActionComponentProps } from "types";
 import { Info } from "./parts/info";
 import { storeDonationForm } from "../store";
 import { useAtom } from "jotai";
+import dayjs from "dayjs";
 
 export const CreateService = ({
   ...rest
@@ -43,7 +44,7 @@ export const CreateService = ({
           if (
             await CreateDonationMoney.runAsync({
               ...values,
-              date: moment(values.date).toDate(),
+              date: dayjs(values.date).toDate(),
             })
           ) {
             return true;

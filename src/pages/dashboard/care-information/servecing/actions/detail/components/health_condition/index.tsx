@@ -43,7 +43,7 @@ export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
           addButtonName="Нэмэх"
         />
       </div>
-      <div className="ml-2">
+      <div className="ml-2 h-[900px] overflow-y-auto">
         <Timeline
           className="mt-5"
           items={
@@ -68,10 +68,10 @@ export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
                       />
                       <div className="flex flex-col m-0 p-0 ">
                         <p className="m-0 p-0 text-sm font-semibold">
-                          {item?.created_employee.first_name}
+                          {item?.created_employee?.first_name}
                         </p>
                         <p className="m-0 p-0 text-xs font-normal">
-                          {item?.created_employee.position}
+                          {item?.created_employee?.position}
                         </p>
                       </div>
                     </div>

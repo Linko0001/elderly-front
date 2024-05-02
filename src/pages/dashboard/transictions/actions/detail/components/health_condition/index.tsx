@@ -43,7 +43,7 @@ export const HealthConditionDocument: React.FC<DocumentsType> = ({ data }) => {
           disabled
         />
       </div>
-      <div className="ml-2">
+      <div className="ml-2 h-[900px] overflow-y-auto">
         <Timeline
           className="mt-5"
           items={
