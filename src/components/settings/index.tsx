@@ -84,7 +84,7 @@ export const Settings = () => {
           />
         </Tooltip>
       </div>
-      <Drawer title="Гарын авлага" onClose={onClose} open={open} width={950}>
+      <Drawer title="Гарын авлага" onClose={onClose} open={open} width={850}>
         <iframe src={found?.url} className="w-full h-full"></iframe>
       </Drawer>
     </>
