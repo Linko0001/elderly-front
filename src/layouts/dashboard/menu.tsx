@@ -122,11 +122,6 @@ export const GroupedMenu: GroupedMenuProps[] = [
     icon: null,
     path: "",
     children: [
-      // {
-      //   icon: <img src={List} />,
-      //   name: "Эрхийн тохиргоо",
-      //   path: "/asramj/dashboard/settings",
-      // },
       {
         icon: <img src={DeveloperPlan} />,
         name: "Хөгжлийн төлөвлөгөө",

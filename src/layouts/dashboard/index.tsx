@@ -1,4 +1,4 @@
-import ProLayout from "@ant-design/pro-layout";
+import ProLayout, { SettingDrawer } from "@ant-design/pro-layout";
 import { PageHeader } from "components/page_header";
 import { useAuthContext } from "context/auth";
 import { FC, useState } from "react";
@@ -12,6 +12,9 @@ import {
 import file from "service/file";
 import Header from "./header";
 import { GroupedMenu } from "./menu";
+import { Button, Drawer } from "antd";
+import { CiSettings } from "react-icons/ci";
+import { Settings } from "components/settings";
 
 type Props = {
   children?: any;
@@ -106,6 +109,7 @@ const DashboardLayout: FC<Props> = ({}) => {
         <PageHeader />
         <Outlet />
       </ProLayout>
+      <Settings />
     </div>
   );
 };

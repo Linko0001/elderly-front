@@ -100,9 +100,6 @@ export const PageHeader = ({ title, subTitle }: Props) => {
         </div>
       </div>
       <Flex align="center" gap={24}>
-        <Button type="primary" href={Handbook} target="_blank">
-          Гарын авлага татах
-        </Button>
         <INotification />
       </Flex>
     </div>
