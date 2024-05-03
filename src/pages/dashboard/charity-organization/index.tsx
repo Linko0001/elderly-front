@@ -49,7 +49,7 @@ const CharityOrganizationPage: React.FC = () => {
               list.run({ ...form, query: e });
             }}
             customHeaderTitle="Буяны байгууллагын жагсаалт"
-            searchPlaceHolder="Нэр, утасны дугаар"
+            searchPlaceHolder="Нэр"
             refresh={() => list.run({ ...form })}
             setCreate={setCreate}
             addButtonName={"Бүртгэх"}
