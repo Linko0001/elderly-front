@@ -92,7 +92,6 @@ export const UploadButton = ({
         {...rest}
         title={title}
         label={label}
-        // max={1}
         width={400}
         fieldProps={{
           beforeUpload: (_) => false,
@@ -139,6 +138,17 @@ export const UploadButton = ({
                 {
                   message: FieldRequireMessage,
                   required: required,
+                },
+                {
+                  required: true,
+                  validator: (_, value) => {
+                    if (value && value?.[0]?.size / 1024 / 1024 > 25) {
+                      return Promise.reject(
+                        "Файлын хэмжээ 25MB -с их байж болохгүй"
+                      );
+                    }
+                    return Promise.resolve(value);
+                  },
                 },
                 ...(rest.rules || []),
               ]
