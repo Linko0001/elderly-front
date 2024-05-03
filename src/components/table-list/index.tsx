@@ -1,4 +1,4 @@
-import { Card, Empty, Pagination, Spin } from "antd";
+import { ButtonProps, Card, Empty, Pagination, Spin } from "antd";
 import { RemoveModal } from "components/modal";
 import { useState } from "react";
 import { ActionComponentProps, RemoveModelConfig } from "types";
@@ -26,6 +26,7 @@ type Props<T> = {
   refresh?: (values?: any) => void;
   loading?: boolean;
   pagination?: boolean;
+  updateBtnConfig?: ButtonProps;
 };
 
 const borderClass =
@@ -45,6 +46,7 @@ export const ITableList = <T,>({
   RemoveConfig,
   loading,
   pagination: hidePagination,
+  updateBtnConfig,
 }: Props<T>) => {
   const [update, setUpdate] = useState<T>();
   const [detail, setDetail] = useState<T>();
@@ -92,6 +94,7 @@ export const ITableList = <T,>({
                         title={"Засах"}
                         onClick={() => setUpdate(el)}
                         icon={<EditOutlined rev={undefined} />}
+                        {...updateBtnConfig}
                       />
                     )}
                     {RemoveConfig && (

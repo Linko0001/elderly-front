@@ -105,11 +105,20 @@ export const ITable = <T extends {}>({
             pageSizeOptions: [20, 50, 100, 200, 500],
             showSizeChanger: true,
             onChange: (page, size) => {
-              setForm({
+              setForm?.({
                 ...form,
                 current: page,
                 pageSize: size,
               });
+
+              setPageData({ page, pageSize: size });
+
+              !form &&
+                refresh?.({
+                  ...form,
+                  current: form ? (form.current ? form.current : 0) : page,
+                  pageSize: form?.pageSize || size,
+                });
             },
             showTotal: (total, range) => {
               return (
@@ -121,9 +130,14 @@ export const ITable = <T extends {}>({
             total,
             showLessItems: true,
             onShowSizeChange: (page, pageSize) => {
-              form
-                ? setForm?.({ current: page, pageSize: pageSize })
-                : setPageData({ page, pageSize });
+              setForm?.({ current: page, pageSize: pageSize });
+              setPageData({ page, pageSize });
+              !form &&
+                refresh?.({
+                  ...form,
+                  current: form ? (form.current ? form.current : 0) : page,
+                  pageSize: form?.pageSize || pageSize,
+                });
             },
             responsive: true,
           }
@@ -205,11 +219,7 @@ export const ITable = <T extends {}>({
             setCreate?.(false);
             refresh?.({
               ...form,
-              page: form
-                ? form.current
-                  ? form.current - 1
-                  : 0
-                : pageData.page - 1,
+              current: form ? (form.current ? form.current : 0) : pageData.page,
               pageSize: form?.pageSize || pageData.pageSize,
             });
           }}
@@ -225,11 +235,7 @@ export const ITable = <T extends {}>({
             setUpdate(undefined);
             refresh?.({
               ...form,
-              page: form
-                ? form.current
-                  ? form.current - 1
-                  : 0
-                : pageData.page - 1,
+              current: form ? (form.current ? form.current : 0) : pageData.page,
               pageSize: form?.pageSize || pageData.pageSize,
             });
           }}
@@ -257,11 +263,7 @@ export const ITable = <T extends {}>({
             setRemove(undefined);
             refresh?.({
               ...form,
-              page: form
-                ? form.current
-                  ? form.current - 1
-                  : 0
-                : pageData.page - 1,
+              current: form ? (form.current ? form.current : 0) : pageData.page,
               pageSize: form?.pageSize || pageData.pageSize,
             });
           }}
@@ -275,11 +277,7 @@ export const ITable = <T extends {}>({
           onDone={() => {
             refresh?.({
               ...form,
-              page: form
-                ? form.current
-                  ? form.current - 1
-                  : 0
-                : pageData.page - 1,
+              current: form ? (form.current ? form.current : 0) : pageData.page,
               pageSize: form?.pageSize || pageData.pageSize,
             });
             setRemove(undefined);

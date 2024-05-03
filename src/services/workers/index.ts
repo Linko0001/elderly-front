@@ -14,6 +14,11 @@ namespace workers {
       hasAuth: true,
       body,
     });
+  export const listActive = (body?: any) =>
+    http.get<WorkerList[]>(`/carecenter/employee/list/active`, {
+      hasAuth: true,
+      body,
+    });
 
   export const getUser = (id: any) =>
     http.get(`/user/${id}`, {
