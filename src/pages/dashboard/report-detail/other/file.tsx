@@ -46,8 +46,6 @@ export const FileDetail = ({ detail, open, onCancel }: Props) => {
     token: "detail?.only_office_token",
   };
 
-  console.log("config", config);
-
   return (
     <Modal open={open} onCancel={onCancel} width={"100%"} footer={false}>
       <div className="h-screen">
