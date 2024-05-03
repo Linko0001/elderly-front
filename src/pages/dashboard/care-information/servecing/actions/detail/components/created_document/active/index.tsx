@@ -69,7 +69,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                             size={30}
                             src={file.fileToUrl(
                               item?.created_employee?.profile?.physical_path ||
-                                "AS"
+                              "AS"
                             )}
                             className="flex items-center"
                           />
@@ -78,7 +78,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                               Дуусах хугацаа
                             </p>
                             <p className="m-0 p-0 text-xs font-normal">
-                              {dayjs(item?.deadline).format("YYYY-MM-DD HH:mm")}
+                              {dayjs(item?.deadline).format("YYYY-MM-DD")}
                             </p>
                           </div>
                         </div>
