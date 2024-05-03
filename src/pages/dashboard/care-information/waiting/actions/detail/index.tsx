@@ -10,6 +10,7 @@ import requested from "service/requested";
 import { ActionComponentProps } from "types";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
+import { Migration } from "./components/migration";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(
@@ -27,8 +28,7 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
     {
       key: "1",
       label: "Үйл явдал",
-      children: <HealthConditionDocument data={list?.data?.elderly} />,
-      // disabled: true,
+      children: <Migration data={list?.data?.elderly} />,
     },
     {
       key: "2",

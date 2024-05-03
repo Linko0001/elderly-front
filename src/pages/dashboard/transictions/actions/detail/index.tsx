@@ -12,6 +12,7 @@ import { CreatedDocument } from "./components/created-document";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
+import { Migration } from "pages/dashboard/care-information/waiting/actions/detail/components/migration";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(
@@ -27,28 +28,27 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
 
   const rightItems = [
     {
-      key: "5",
+      key: "1",
       label: "Үйл явдал",
-      children: <HealthConditionDocument data={list?.data?.elderly} />,
-      disabled: true,
+      children: <Migration data={list?.data?.elderly} />,
     },
     {
-      key: "1",
+      key: "2",
       label: "Бичиг баримт",
       children: <Documents data={list?.data?.elderly} />,
     },
     {
-      key: "2",
+      key: "3",
       label: "Хөгжлийн төлөвлөгөө",
       children: <CreatedDocument data={list?.data?.elderly} />,
     },
     {
-      key: "3",
+      key: "4",
       label: "Эрүүл мэндийн тэмдэглэл",
       children: <HealthConditionDocument data={list?.data?.elderly} />,
     },
     {
-      key: "4",
+      key: "5",
       label: "Тэмдэглэл",
       children: <Notes data={list?.data?.elderly} />,
     },

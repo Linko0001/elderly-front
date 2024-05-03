@@ -22,6 +22,10 @@ namespace requested {
       hasAuth: true,
       body,
     });
+  export const getElderlyEvents = (id: any) =>
+    http.get<any>(`carecenter/elderly/activity/${id}`, {
+      hasAuth: true,
+    });
 }
 
 export default requested;

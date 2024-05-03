@@ -540,3 +540,20 @@ export const proMNLocale = {
     close: "хаах",
   },
 };
+
+export enum ElderlyStatus {
+  ElderlySave = 1,
+  ElderlySavee = 0,
+  ElderlyRequestSendToDistrict = 2,
+  ElderlyRequestSendSendToCareCenter = 3,
+  ElderlyWaiting = 4,
+  ElderlyAllocated = 5,
+  ElderlyTakingCare = 6,
+  ElderlyCareCenterReturned = 7,
+  ElderlyDied = 14, /// xalit 14 bolgow darhaa axaas asuuna ug n 8 bsan
+  ReturnSum = 9,
+  MovingCarecenter = 11,
+  OwnRequestCarecenter = 12,
+  WaitDistrict = 10,
+  UserForce = 13,
+}

@@ -1,48 +1,56 @@
-import { Avatar } from "antd";
-import CheckIcon from "assets/icons/check_border.svg";
-import { File } from "components/file";
-import moment from "moment";
+import { PageLoading } from "@ant-design/pro-layout";
+import { useRequest } from "ahooks";
+import { Timeline, notification } from "antd";
+import CareGiverIconStatus from "components/badge/icon_status";
+import { useEffect } from "react";
+import requested from "service/requested";
 import { Elderlys } from "service/requested/types";
+import CareGiverComponentStatus from "./detail";
 
 type MigrationType = {
   data?: Elderlys;
 };
 
 export const Migration: React.FC<MigrationType> = ({ data }) => {
+  const list = useRequest(() => requested.getElderlyEvents(data?.id), {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  const run = () => {
+    list.run();
+  };
+
+  useEffect(() => {
+    run();
+  }, [data]);
+
   return (
-    <div className="mt-5">
-      <div>
-        <div className="flex gap-3">
-          <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center">
-            <img src={CheckIcon} />
-          </div>
-          <div className="flex-col flex gap-1 items-start">
-            <div className="font-medium">Бүртгэл үүслээ</div>
-            <div>{moment(data?.created_at).format("YYYY-MM-DD HH:mm:ss")}</div>
-          </div>
-        </div>
-        <div className="ml-16 flex-col flex gap-3 mt-3">
-          <div className="flex gap-3">
-            <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center">
-              ХУ
-            </div>
-            <div className="flex-col flex gap-1 items-start">
-              <div className="font-medium">Б.Хулан</div>
-              <div>БГД 2-р хорооны нийгмийн ажилтан</div>
-            </div>
-          </div>
-          {/* <File
-            size={data?.definition_governor[0]?.file_size || 0}
-            file_name={data?.definition_governor[0]?.original_name || 0}
-            path={data?.definition_governor[0]?.physical_path || 0}
+    <>
+      {list.loading || !data ? (
+        <PageLoading />
+      ) : (
+        <div className="ml-2 h-[900px] overflow-y-auto w-full">
+          <Timeline
+            className="mt-5 ml-3"
+            items={
+              list?.data?.map((item: any) => ({
+                children: (
+                  <CareGiverComponentStatus
+                    data={item}
+                    status={item?.status_code}
+                  />
+                ),
+                position: "right",
+                dot: <CareGiverIconStatus status={item?.status_code} />,
+              })) || []
+            }
           />
-          <File
-            path={data?.definition_governor[0]?.physical_path || 0}
-            size={data?.definition_governor[0]?.file_size || 0}
-            file_name={data?.definition_governor[0]?.original_name || 0}
-          /> */}
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };
