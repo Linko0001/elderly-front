@@ -95,12 +95,7 @@ export const ReportOtherList = () => {
               },
             ]}
             dataSource={([{ ...form.plan }] as any) || []}
-            UpdateComponent={
-              form.plan?.status === REPORT_STATUS.SAVED ||
-              form.plan?.status === REPORT_STATUS.RETURNED
-                ? Update
-                : undefined
-            }
+            UpdateComponent={Update}
           />
         )}
       </PageCard>

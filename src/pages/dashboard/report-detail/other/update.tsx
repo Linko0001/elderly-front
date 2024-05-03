@@ -105,7 +105,6 @@ export const Update = ({
           rules={[
             {
               required: true,
-              message: "Файл сонгоно уу",
               validator: (_, value) => {
                 if (
                   value &&
@@ -114,7 +113,7 @@ export const Update = ({
                 ) {
                   return Promise.reject("Файл Excel файл байх ёстой");
                 }
-                return Promise.resolve();
+                return Promise.resolve(value);
               },
             },
           ]}
