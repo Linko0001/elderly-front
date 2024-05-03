@@ -1,21 +1,19 @@
-import { Avatar, Card, notification, Tag } from "antd";
+import { useDebounceFn, useRequest } from "ahooks";
+import { Avatar, notification } from "antd";
+import Badge from "components/badge";
+import { PageCard } from "components/card";
 import { ExportButton, ITable } from "components/index";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
 import moment from "moment";
 import { useEffect, useState } from "react";
+import charityOrganization from "service/charity-organization";
+import { CharityOrganizationList } from "service/charity-organization/type";
+import file from "service/file";
 import { exportFromTable } from "utils/export";
 import { atomTransictionAllForm } from "utils/store";
-import { getColor } from "../finance";
-import { TransictionsStatus } from "config";
-import { useDebounceFn, useRequest } from "ahooks";
-import charityOrganization from "service/charity-organization";
 import { CreateForm } from "./action/create";
-import { CharityOrganizationList } from "service/charity-organization/type";
 import { UpdateForm } from "./action/update";
-import file from "service/file";
-import Badge from "components/badge";
-import { PageCard } from "components/card";
 
 const CharityOrganizationPage: React.FC = () => {
   const [form, setForm] = useAtom(atomTransictionAllForm);
@@ -35,11 +33,11 @@ const CharityOrganizationPage: React.FC = () => {
       query: search,
     });
   };
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   useEffect(() => {
     run();
   }, [form]);
+
   return (
     <div className="mt-10">
       <PageCard xR>
@@ -48,7 +46,7 @@ const CharityOrganizationPage: React.FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e });
+              list.run({ ...form, query: e });
             }}
             customHeaderTitle="Буяны байгууллагын жагсаалт"
             searchPlaceHolder="Нэр, утасны дугаар"
@@ -150,9 +148,8 @@ const CharityOrganizationPage: React.FC = () => {
                   <span className="text-sm text-[#475467] font-normal">
                     {`${record?.created_employee?.last_name
                       .substring(0, 1)
-                      .toUpperCase()}.${
-                      record?.created_employee?.first_name
-                    }` || "-"}
+                      .toUpperCase()}.${record?.created_employee?.first_name
+                      }` || "-"}
                   </span>
                 </div>
               ),
