@@ -106,6 +106,7 @@ export const CreateService = ({
         loading={getWorkers.loading}
         data={data || []}
         debouncedSearch={debouncedSearch}
+        formRef={formRef}
       />
     </IModalForm>
   );

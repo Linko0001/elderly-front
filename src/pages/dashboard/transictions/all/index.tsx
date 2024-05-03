@@ -169,7 +169,7 @@ const All = () => {
               align: "center",
               render: (_, record) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {record?.elderly?.gender === 0 ? "Эр" : "Эм"}
+                  {record?.elderly?.gender === 0 ? "Эрэгтэй" : "Эмэгтэй"}
                 </span>
               ),
             },

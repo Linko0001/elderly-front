@@ -57,7 +57,7 @@ export const BAC16List = () => {
           {
             title: "Хүйс",
             dataIndex: ["elderly", "gender"],
-            renderText: (value) => (value === 0 ? "Эр" : "Эм"),
+            renderText: (value) => (value === 0 ? "Эрэгтэй" : "Эмэгтэй"),
           },
           {
             title: "Аймаг / Нийслэл",

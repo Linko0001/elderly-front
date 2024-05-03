@@ -1,25 +1,27 @@
 import {
   ProFormDatePicker,
-  ProFormDateRangePicker,
+  ProFormInstance,
   ProFormItem,
   ProFormSelect,
   ProFormSwitch,
-  ProFormTextArea,
+  ProFormTextArea
 } from "@ant-design/pro-form";
-import { Avatar, Col, Row } from "antd";
+import { Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
+import dayjs from "dayjs";
 import moment from "moment";
-import file from "service/file";
-import { WorkerList } from "service/workers/type";
 interface InfoProps {
   data: any[];
-  formRef?: any;
+  formRef?: React.MutableRefObject<ProFormInstance | undefined>;
   loading: boolean;
   debouncedSearch: any;
 }
 
-export const Info = ({ loading, debouncedSearch, data }: InfoProps) => {
+export const Info = ({ loading, debouncedSearch, data, formRef }: InfoProps) => {
+
+  console.log(dayjs(formRef?.current?.getFieldValue("start_date")))
+
   return (
     <>
       <ProFormSelect
@@ -49,7 +51,7 @@ export const Info = ({ loading, debouncedSearch, data }: InfoProps) => {
           <ProFormDatePicker
             fieldProps={{
               disabledDate: (current) => {
-                return current && current > moment().endOf("day");
+                return current && current > dayjs().endOf('day');
               },
             }}
             name={"start_date"}
@@ -61,6 +63,11 @@ export const Info = ({ loading, debouncedSearch, data }: InfoProps) => {
         </Col>
         <Col span={12}>
           <ProFormDatePicker
+            fieldProps={{
+              disabledDate: (current) => {
+                return formRef?.current?.getFieldValue("start_date") > current;
+              },
+            }}
             label="Сургалт дууссан огноо"
             name={"end_date"}
             rules={FORM_ITEM_RULE()}

@@ -1,6 +1,5 @@
-import { Card, Tag } from "antd";
+import { Tag } from "antd";
 import { RenderDonationType } from "components/donation-type";
-import { ExportButton } from "components/index";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
@@ -9,14 +8,13 @@ import { FC, useState } from "react";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import finance from "service/finance";
 import { CashDonationType } from "service/finance/type";
-import { exportFromTable } from "utils/export";
 import { moneyFormat } from "utils/index";
 // import { FormInterface } from "..";
+import { PageCard } from "components/card";
 import { PaginationResponse } from "types";
 import { ApproveDonation } from "../actions/approve";
 import { CreateService } from "../actions/create";
 import { UpdateService } from "../actions/update";
-import { PageCard } from "components/card";
 
 interface Props {
   data?: PaginationResponse<CashDonationType>;
@@ -47,7 +45,7 @@ const MoneyPage: FC<Props> = ({ data, refresh, loading }) => {
         refresh={refresh}
         UpdateComponent={UpdateService}
         customActions={(record) => {
-          return (
+          return !record.is_approved && (
             <div className={`flex items-center cursor-pointer`}>
               <IoMdCheckmarkCircleOutline
                 size={20}

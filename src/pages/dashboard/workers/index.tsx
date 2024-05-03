@@ -160,7 +160,7 @@ const WorkersPage: FC = () => {
               align: "center",
               render: (value) => (
                 <span className="text-sm text-[#475467] font-normal">
-                  {value === 0 ? "Эр" : "Эм"}
+                  {value === 0 ? "Эрэгтэй" : "Эмэгтэй"}
                 </span>
               ),
             },

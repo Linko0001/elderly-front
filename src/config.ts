@@ -140,11 +140,11 @@ export const DrawerLayout = {
 
 export const workersGenderArray = Object.freeze([
   {
-    label: "Эр",
+    label: "Эрэгтэй",
     value: GenderType.male,
   },
   {
-    label: "Эм",
+    label: "Эмэгтэй",
     value: GenderType.female,
   },
 ]);
