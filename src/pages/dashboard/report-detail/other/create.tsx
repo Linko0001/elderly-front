@@ -61,11 +61,45 @@ export const Create = ({
           name={"pdf_file"}
           wrapperClassName="w-1/2"
           label="Хавсралт файл(PDF файл заавал хавсаргана уу)"
+          max={1}
+          required
+          rules={[
+            {
+              required: true,
+              validator: (_, value) => {
+                if (
+                  value &&
+                  value?.[0]?.originFileObj?.type !== "application/pdf"
+                ) {
+                  return Promise.reject("Файл PDF файл байх ёстой");
+                }
+                return Promise.resolve(value);
+              },
+            },
+          ]}
         />
         <UploadButton
           name={"excel_file"}
           wrapperClassName="w-1/2"
           label="Хавсралт файл(Excel файл заавал хавсаргана уу)"
+          max={1}
+          required
+          rules={[
+            {
+              required: true,
+              message: "Файл сонгоно уу",
+              validator: (_, value) => {
+                if (
+                  value &&
+                  value?.[0]?.originFileObj.type !==
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                ) {
+                  return Promise.reject("Файл Excel файл байх ёстой");
+                }
+                return Promise.resolve();
+              },
+            },
+          ]}
         />
       </Flex>
     </IModalForm>

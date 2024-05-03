@@ -5,8 +5,28 @@ import { useAtom } from "jotai";
 import { reportDetailForm } from "../../store";
 import { IfCondition } from "components/condition";
 import { REPORT_PLAN_FREQUENCY } from "service/report/types";
+import { useRequest } from "ahooks";
+import reportDetail from "service/report-detail";
 export const HeaderSelection = () => {
   const [form, setForm] = useAtom(reportDetailForm);
+
+  const getReport = useRequest(
+    (values) =>
+      reportDetail.getPlan({
+        ...form,
+        report_plan_id: form.plan?.report_plan_id,
+        is_first: form.isFirst,
+        year: form.year,
+        month: form.month,
+        ...values,
+      }),
+    {
+      manual: true,
+      onSuccess: (data) => {
+        setForm({ ...form, plan: data });
+      },
+    }
+  );
   return (
     <Flex align="center" wrap="wrap" gap={16}>
       <CardSelect
@@ -16,7 +36,10 @@ export const HeaderSelection = () => {
           value: dayjs().year() - i,
         }))}
         value={form.year}
-        onChange={(value) => setForm({ ...form, year: value })}
+        onChange={(value) => {
+          setForm({ ...form, year: value });
+          getReport.run({ year: value });
+        }}
       />
 
       <IfCondition
@@ -30,9 +53,10 @@ export const HeaderSelection = () => {
               { label: "Хагас жил", value: "true" },
               { label: "Бүтэн жил", value: "false" },
             ]}
-            onChange={(value) =>
-              setForm({ ...form, isFirst: value === "true" ? true : false })
-            }
+            onChange={(value) => {
+              setForm({ ...form, isFirst: value === "true" });
+              getReport.run({ is_first: value === "true" });
+            }}
             value={form.isFirst ? "true" : "false"}
           />
         }
@@ -43,7 +67,10 @@ export const HeaderSelection = () => {
               label: `${i + 1} сар`,
               value: i + 1,
             }))}
-            onChange={(value) => setForm({ ...form, month: value })}
+            onChange={(value) => {
+              setForm({ ...form, month: value });
+              getReport.run({ month: value });
+            }}
             value={form.month}
           />
         }

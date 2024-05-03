@@ -140,6 +140,7 @@ export const UploadButton = ({
                   message: FieldRequireMessage,
                   required: required,
                 },
+                ...(rest.rules || []),
               ]
             : undefined
         }

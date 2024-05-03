@@ -5,20 +5,17 @@ import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
-import { useEffect, useState } from "react";
-import { FileInterface } from "service/file/types";
+import file from "service/file";
 import reportDetail from "service/report-detail";
 import { ReportPlanOtherInterface } from "service/report-detail/type";
-import { reportDetailForm } from "../store";
-import { ReportDetailEmpty } from "../empty";
-import { Create } from "./create";
-import { FileDetail } from "./file";
-import { Update } from "./update";
 import { REPORT_STATUS } from "service/report/types";
+import { ReportDetailEmpty } from "../empty";
+import { reportDetailForm } from "../store";
+import { Create } from "./create";
+import { Update } from "./update";
 
 export const ReportOtherList = () => {
   const [form, setForm] = useAtom(reportDetailForm);
-  const [fileDetail, setFileDetail] = useState<FileInterface>();
   const getReport = useRequest(reportDetail.getPlan, {
     manual: true,
     onSuccess: (data) => {
@@ -56,7 +53,10 @@ export const ReportOtherList = () => {
                   (
                     <Button
                       type="text"
-                      onClick={() => setFileDetail(record.report_pdf)}
+                      href={file.fileToUrl(
+                        record?.report_pdf?.physical_path || ""
+                      )}
+                      target="_blank"
                     >
                       {record.report_pdf?.original_name}
                     </Button>
@@ -70,7 +70,10 @@ export const ReportOtherList = () => {
                   (
                     <Button
                       type="text"
-                      onClick={() => setFileDetail(record.report_excel)}
+                      href={file.fileToUrl(
+                        record?.report_excel?.physical_path || ""
+                      )}
+                      target="_blank"
                     >
                       {record.report_excel?.original_name}
                     </Button>
@@ -101,13 +104,6 @@ export const ReportOtherList = () => {
           />
         )}
       </PageCard>
-      {form.plan?.report_plan?.document && (
-        <FileDetail
-          open={!!fileDetail}
-          // detail={form.plan?.report_plan}
-          onCancel={() => setFileDetail(undefined)}
-        />
-      )}
     </div>
   );
 };

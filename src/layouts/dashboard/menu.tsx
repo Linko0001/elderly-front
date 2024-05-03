@@ -11,6 +11,7 @@ import Requested from "assets/icons/requests.svg";
 import UserRight from "assets/icons/user-right-01.svg";
 import Workers from "assets/icons/users-01.svg";
 import Organization from "assets/icons/organization.svg";
+import Lock from "assets/icons/lock.svg";
 export interface GroupedMenuProps {
   icon: any;
   path: string;
@@ -18,120 +19,56 @@ export interface GroupedMenuProps {
   children: MenuDataItem[];
 }
 
-export const GroupedMenu: GroupedMenuProps[] = [
-  {
-    icon: <img src={HomeIcon} />,
-    name: "Нүүр хуудас",
-    path: "/asramj/dashboard/dashboard",
-    children: [],
-  },
-  // {
-  //   icon: <img src={Bell} />,
-  //   name: "Мэдэгдэл",
-  //   path: "/asramj/dashboard/information",
-  //   children: [],
-  // },
-  {
-    name: "Асрамжийн газар",
-    icon: null,
-    path: "",
-    children: [
-      {
-        icon: <img src={File04} />,
-        name: "Байгууллагын мэдээлэл",
-        path: "/asramj/dashboard/registration",
-      },
-      {
-        icon: <img src={File03} />,
-        name: "Тайлан мэдээ",
-        path: "/asramj/dashboard/report",
-      },
-      {
-        icon: <img src={Credentials} />,
-        name: "Магадлан итгэмжлэл",
-        path: "/asramj/dashboard/credentials",
-      },
-      // {
-      //   icon: <img src={Currency} />,
-      //   name: "Орлого",
-      //   path: "/asramj/dashboard/income",
-      // },
-      // {
-      //   icon: <img src={Currency} />,
-      //   name: "Санхүүү",
-      //   path: "/asramj/dashboard/donation",
-      // },
-      {
-        icon: <img src={Currency} />,
-        name: "Санхүү",
-        path: "/asramj/dashboard/finance",
-      },
-    ],
-  },
-  {
-    name: "Ажилчид",
-    icon: null,
-    path: "",
-    children: [
-      {
-        icon: <img src={Workers} />,
-        name: "Ажилчдын жагсаалт",
-        path: "/asramj/dashboard/workers",
-      },
-      {
-        icon: <img src={Certifcate} />,
-        name: "Сургалт хөгжил",
-        path: "/asramj/dashboard/training",
-      },
-      // {
-      //   icon: <img src={Trophy} />,
-      //   name: "Шагнал",
-      //   path: "/asramj/dashboard/reward",
-      // },
-      // {
-      //   icon: <img src={Currency} />,
-      //   name: "Цалин хөлс",
-      //   path: "/asramj/dashboard/salary",
-      // },
-    ],
-  },
-  {
-    name: "Асруулагч",
-    icon: null,
-    path: "",
-    children: [
-      {
-        icon: <img src={Requested} />,
-        name: "Хүсэлт",
-        path: "/asramj/dashboard/requested",
-      },
-      {
-        icon: <img src={List} />,
-        name: "Үйлчлүүлэгчдийн жагсаалт",
-        path: "/asramj/dashboard/care-information",
-      },
-      {
-        icon: <img src={UserRight} />,
-        name: "Шилжилт хөдөлгөөн",
-        path: "/asramj/dashboard/transictions",
-      },
-    ],
-  },
-  {
-    name: "Тохиргоо",
-    icon: null,
-    path: "",
-    children: [
-      {
-        icon: <img src={DeveloperPlan} />,
-        name: "Хөгжлийн төлөвлөгөө",
-        path: "/asramj/dashboard/developer-plan",
-      },
-      {
-        icon: <img src={Organization} />,
-        name: "Буяны байгууллага",
-        path: "/asramj/dashboard/charity-organization",
-      },
-    ],
-  },
-];
+const PickIcon = (path: string) => {
+  if (path.includes("dashboard/dashboard")) return <img src={HomeIcon} />;
+  if (path.includes("registration")) return <img src={File04} />;
+  if (path.includes("report")) return <img src={File03} />;
+  if (path.includes("credentials")) return <img src={Credentials} />;
+  if (path.includes("income")) return <img src={Currency} />;
+  if (path.includes("donation")) return <img src={Currency} />;
+  if (path.includes("finance")) return <img src={Currency} />;
+  if (path.includes("workers")) return <img src={Workers} />;
+  if (path.includes("training")) return <img src={Certifcate} />;
+  if (path.includes("reward")) return <img src={List} />;
+  if (path.includes("salary")) return <img src={Currency} />;
+  if (path.includes("requested")) return <img src={Requested} />;
+  if (path.includes("care-information")) return <img src={List} />;
+  if (path.includes("transictions")) return <img src={UserRight} />;
+  if (path.includes("developer-plan")) return <img src={DeveloperPlan} />;
+  if (path.includes("charity-organization")) return <img src={Organization} />;
+  if (path.includes("role-management")) return <img src={Lock} />;
+  return null;
+};
+
+export const AuthMenuRender = (menus: any) => {
+  let map: any = {};
+  menus?.forEach((el: any) => {
+    if (map[`${el.parent_id}`]) {
+      map[`${el.parent_id}`] = {
+        ...map[`${el.parent_id}`],
+        childs: [...map[`${el.parent_id}`]?.childs, el],
+      };
+    } else {
+      map[`${el.parent_id}`] = {
+        parent: el.parent,
+        childs: [el],
+      };
+    }
+  });
+
+  return Object.keys(map)?.map((el) => {
+    return {
+      key: map[el]?.parent?.path,
+      name: map[el]?.parent?.name,
+      icon: null,
+      children: map[el]?.childs?.map((item: any) => {
+        return {
+          key: item?.path,
+          name: item?.name,
+          path: item?.path,
+          icon: PickIcon(item?.path),
+        };
+      }),
+    };
+  });
+};

@@ -1,3 +1,4 @@
+import { RoleInterface } from "service/role-management/type";
 import { Base } from "types";
 
 export enum GenderType {
@@ -26,6 +27,8 @@ export interface WorkerList {
   care_center_id: number;
   total_worked_year: number;
   worker_year: number;
+  role_id: number;
+  role?: RoleInterface;
 }
 
 export interface Profile {

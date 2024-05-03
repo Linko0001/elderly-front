@@ -13,9 +13,7 @@ const CredentialsCreate = lazy(
 const CredentialsUpdate = lazy(
   () => import("pages/dashboard/credentials/update")
 );
-const CredentialsView = lazy(
-  () => import("pages/dashboard/credentials/view")
-);
+const CredentialsView = lazy(() => import("pages/dashboard/credentials/view"));
 const RegistrationFormPage = lazy(
   () => import("pages/dashboard/registration-form")
 );
@@ -28,6 +26,10 @@ const DashboardPage = lazy(() => import("pages/dashboard/dashboard"));
 const ReportDetailpage = lazy(() => import("pages/dashboard/report-detail"));
 const CharityOrganizationPage = lazy(
   () => import("pages/dashboard/charity-organization")
+);
+
+const RoleManagementPage = lazy(
+  () => import("pages/dashboard/role-management")
 );
 
 const dashboardRoutes: IRoute[] = [
@@ -112,6 +114,11 @@ const dashboardRoutes: IRoute[] = [
     key: "charity-organization",
     path: "charity-organization",
     component: <CharityOrganizationPage />,
+  },
+  {
+    key: "role-management",
+    path: "role-management",
+    component: <RoleManagementPage />,
   },
 ];
 

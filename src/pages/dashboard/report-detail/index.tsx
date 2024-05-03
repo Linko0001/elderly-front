@@ -1,4 +1,5 @@
 import { useRequest } from "ahooks";
+import { IAlert } from "components/alert";
 import { IfCondition } from "components/condition";
 import { useQueryParam } from "hook/useQueryParam";
 import { useAtom } from "jotai";
@@ -6,15 +7,14 @@ import { useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import reportDetail from "service/report-detail";
 import { REPORT_CODE, REPORT_STATUS } from "service/report/types";
-import { reportDetailForm } from "./store";
+import { ActivityList } from "./activity";
 import { DonationList } from "./donation";
 import { ExpenseList } from "./expense";
 import { ReportDetailHeader } from "./header";
 import { NormativeExpenseList } from "./normative-expense";
 import { ReportOtherList } from "./other/list";
+import { reportDetailForm } from "./store";
 import { UnitedList } from "./united";
-import { ActivityList } from "./activity";
-import { IAlert } from "components/alert";
 
 const ReportDetailtPage = () => {
   const [form, setForm] = useAtom(reportDetailForm);
@@ -60,6 +60,7 @@ const ReportDetailtPage = () => {
             type="error"
             title="Шалтаан"
             message={form.plan?.return_description}
+            closable={false}
           />
         }
       />
