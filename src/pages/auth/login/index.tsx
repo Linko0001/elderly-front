@@ -94,13 +94,12 @@ const Login: FC = () => {
             name="password"
             placeholder="Нууц үг"
             fieldProps={{ size: "large" }}
-            // rules={[
-            //   {
-            //     pattern: /^.{8,}$/,
-            //     message: "Хамгийн багадаа 8 тэмдэгт оруулна уу.",
-            //     required: true,
-            //   },
-            // ]}
+            rules={[
+              {
+                required: true,
+                message: "Нууц үг оруулна уу!"
+              },
+            ]}
           />
           <div className="flex items-center space-x-3 custom-ant-item-margin-remove">
             <ProFormCheckbox
