@@ -35,7 +35,7 @@ export const UpdateService = ({
         total_worked_year: detail?.total_worked_year,
         worker_year: detail?.worker_year,
         salary: detail?.salary,
-        role: detail?.role,
+        role_id: detail?.role_id,
         profile_id: [
           {
             url: file.fileToUrl(detail?.profile?.physical_path as string),

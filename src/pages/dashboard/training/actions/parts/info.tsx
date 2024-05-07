@@ -4,7 +4,7 @@ import {
   ProFormItem,
   ProFormSelect,
   ProFormSwitch,
-  ProFormTextArea
+  ProFormTextArea,
 } from "@ant-design/pro-form";
 import { Col, Row } from "antd";
 import { SectionContainer, UploadDraggerButton } from "components/index";
@@ -18,10 +18,12 @@ interface InfoProps {
   debouncedSearch: any;
 }
 
-export const Info = ({ loading, debouncedSearch, data, formRef }: InfoProps) => {
-
-  console.log(dayjs(formRef?.current?.getFieldValue("start_date")))
-
+export const Info = ({
+  loading,
+  debouncedSearch,
+  data,
+  formRef,
+}: InfoProps) => {
   return (
     <>
       <ProFormSelect
@@ -51,7 +53,7 @@ export const Info = ({ loading, debouncedSearch, data, formRef }: InfoProps) => 
           <ProFormDatePicker
             fieldProps={{
               disabledDate: (current) => {
-                return current && current > dayjs().endOf('day');
+                return current && current > dayjs().endOf("day");
               },
             }}
             name={"start_date"}
