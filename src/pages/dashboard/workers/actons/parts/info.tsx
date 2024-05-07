@@ -7,17 +7,23 @@ import {
   ProFormText,
   ProFormUploadButton,
 } from "@ant-design/pro-form";
+import { useRequest } from "ahooks";
 import type { UploadFile } from "antd";
-import { Col, Modal, Row } from "antd";
+import { Col, Modal, Row, notification } from "antd";
 import { SectionContainer } from "components/index";
 import { SectionInlineField } from "components/modal/section";
 import { FORM_ITEM_RULE, workersGenderArray } from "config";
-import dayjs from "dayjs";
 import moment from "moment";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import roleManagement from "service/role-management";
 import { moneyFormat } from "utils/index";
 
 // type FileType = Parameters<GetProp<UploadProps, "beforeUpload">>[0];
+
+interface SelectOption {
+  value: number;
+  label: React.ReactNode;
+}
 
 const getBase64 = (file: any): Promise<string> =>
   new Promise((resolve, reject) => {
@@ -32,6 +38,18 @@ export const Info = () => {
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
   const handleCancel = () => setPreviewOpen(false);
+
+  const allRoles = useRequest(roleManagement.listAll, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
+  useEffect(() => {
+    allRoles.run({});
+  }, []);
 
   const handlePreview = async (file: UploadFile) => {
     if (!file.url && !file.preview) {
@@ -199,6 +217,28 @@ export const Info = () => {
               ...FORM_ITEM_RULE(),
             ]}
             label="Утас"
+          />
+        </Col>
+        <Col span={8}>
+          <ProFormSelect
+            name={"role"}
+            rules={FORM_ITEM_RULE()}
+            label="Үүрэг"
+            placeholder={"Сонгоно уу"}
+            fieldProps={{
+              showSearch: true,
+              loading: allRoles.loading,
+              filterOption: false,
+            }}
+            options={allRoles?.data?.reduce<SelectOption[]>((acc, record) => {
+              acc.push({
+                label: (
+                  <div className="flex gap-2 items-center">{record?.name}</div>
+                ),
+                value: record?.id,
+              });
+              return acc;
+            }, [])}
           />
         </Col>
       </Row>
