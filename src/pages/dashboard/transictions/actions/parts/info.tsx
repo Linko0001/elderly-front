@@ -48,6 +48,7 @@ export const Info: React.FC<InfoProps> = ({ formRef }) => {
 
   const [choisenCareCenter, setChoisenCareCenter] = useState<number>(0);
   const [elderlyId, setElderlyId] = useState<number>(0);
+
   const allCareCenters = useRequest(Address.AllCareCenters, {
     manual: true,
     onError: (err) =>

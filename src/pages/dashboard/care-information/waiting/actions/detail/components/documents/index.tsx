@@ -1,14 +1,14 @@
 import { ProFormRadio } from "@ant-design/pro-form";
 import { IfCondition } from "components/condition";
+import { ClientDoc } from "components/user-detail-documents/client_doc";
+import { ContractDoc } from "components/user-detail-documents/contract";
+import { HealthDoc } from "components/user-detail-documents/health_doc";
 import { useState } from "react";
 import {
   FilterDocumentButton,
   FilterDocumentline,
 } from "service/care-information/types";
 import { Elderlys } from "service/requested/types";
-import { ClientDoc } from "./client-doc";
-import { HealthDoc } from "./healt_doc";
-import { ContractDoc } from "./contract";
 
 type DocumentsType = {
   data?: Elderlys;
