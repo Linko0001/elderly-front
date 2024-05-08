@@ -221,7 +221,7 @@ export const Info = () => {
         </Col>
         <Col span={8}>
           <ProFormSelect
-            name={"role"}
+            name={"role_id"}
             rules={FORM_ITEM_RULE()}
             label="Үүрэг"
             placeholder={"Сонгоно уу"}
