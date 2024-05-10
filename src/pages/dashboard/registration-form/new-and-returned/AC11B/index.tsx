@@ -65,12 +65,16 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
                 date_of_construction: dayjs(el.date_of_construction).toDate(),
                 maintenance: {
                   ...el.maintenance,
-                  date_of_major_renovation: dayjs(
-                    el.maintenance.date_of_major_renovation
-                  ).toDate(),
-                  date_of_maintenance: dayjs(
-                    el.maintenance.date_of_maintenance
-                  ).toDate(),
+                  ...(el.maintenance.date_of_major_renovation && {
+                    date_of_major_renovation: dayjs(
+                      el.maintenance.date_of_major_renovation
+                    ).toDate(),
+                  }),
+                  ...(el.maintenance.date_of_maintenance && {
+                    date_of_maintenance: dayjs(
+                      el.maintenance.date_of_maintenance
+                    ).toDate(),
+                  }),
                 },
               })),
             });
@@ -184,7 +188,7 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
                     ...building?.pit_toilet,
                   },
                   maintenance: {
-                    ...building.maintenance,
+                    ...building?.maintenance,
                   },
                 };
               }),

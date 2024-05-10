@@ -64,11 +64,7 @@ const AddressOfEnterprise = ({
                   }}
                   rules={[
                     {
-                      required: true,
-                      message: "Заавал бөглөх шаардлагатай",
-                    },
-                    {
-                      pattern: /^\d{7,}$/,
+                      pattern: /(?<!\d)\d{7}(?!\d)/,
                       message: "Байгууллагын регистрийн дугаараа оруулна уу.",
                     },
                   ]}

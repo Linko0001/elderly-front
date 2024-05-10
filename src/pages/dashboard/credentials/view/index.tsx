@@ -15,9 +15,14 @@ import React, { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import accreditation from "service/accreditation";
 import file from "service/file";
+import { useNavigate } from "react-router-dom";
 
 const AccreditationView: React.FC = () => {
+  const navigate = useNavigate();
   const { id } = useParams();
+  const goToCredentialsView = () => {
+    navigate("/asramj/dashboard/credentials/view");
+  };
   const accreditationData = useRequest(accreditation.get, {
     manual: true,
     onError: (err) =>
@@ -49,7 +54,9 @@ const AccreditationView: React.FC = () => {
         </Flex>
       ) : (
         <>
-          {/* <Button className="mt-5" onClick={() => }>Буцах</Button> */}
+          {/* <Button className="mt-5" onClick={goToCredentialsView}>
+            Буцах
+          </Button> */}
           <Card className="mt-5">
             <span className="text-[20px] font-semibold">
               Магадлан итгэмжлэх хүсэлтийн маягт
