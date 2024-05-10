@@ -46,7 +46,12 @@ export const EditForm = ({
           detail?.id || 0
         );
       }}
-      onSuccess={onFinish}
+      onSuccess={() => {
+        if (onFinish) {
+          onFinish()
+        }
+        formRef.current?.resetFields()
+      }}
     >
       <div className="pt-6">
         <ProFormTextArea

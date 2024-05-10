@@ -1,6 +1,7 @@
-import { ProFormSelect, ProFormTextArea } from "@ant-design/pro-form";
+import { ProFormInstance, ProFormSelect, ProFormTextArea } from "@ant-design/pro-form";
 import { IModalForm } from "components/modal";
 import { DevelopmentPlanOption } from "config";
+import { useRef } from "react";
 import developerPlan from "service/developer-plan";
 import { PlanList } from "service/developer-plan/type";
 import { ActionComponentProps } from "types";
@@ -8,18 +9,24 @@ import { ActionComponentProps } from "types";
 export const CreateForm: React.FC<ActionComponentProps<PlanList>> = ({
   ...rest
 }) => {
+  const formRef = useRef<ProFormInstance>();
+
   return (
     <IModalForm
       width={1064}
       onRequest={async (values) => {
         return developerPlan.create(values);
       }}
+      formRef={formRef}
       open={rest.open}
       title="Хөгжлийн төлөвлөгөө нэмэх"
       okText="Нэмэх"
       cancelText="Буцах"
       modalProps={{ maskClosable: false, onCancel: rest?.onCancel }}
-      onSuccess={rest?.onFinish}
+      onSuccess={() => {
+        if (rest?.onFinish) rest?.onFinish()
+        formRef.current?.resetFields()
+      }}
       initialValues={{
         duration: 1,
       }}
