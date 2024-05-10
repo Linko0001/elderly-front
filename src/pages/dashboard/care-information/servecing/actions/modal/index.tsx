@@ -5,16 +5,15 @@ import {
 } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
+import { UploadFile } from "antd/lib";
+import dayjs from "dayjs";
 import { useRef } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { IoMdAddCircleOutline } from "react-icons/io";
 import { ElderlyList } from "service/care-information/types";
+import file from "service/file";
 import transictions from "service/transictions";
 import { Info } from "./parts/info";
-import moment from "moment";
-import { UploadFile } from "antd/lib";
-import file from "service/file";
-import dayjs from "dayjs";
 
 type PropsCancel = ModalFormProps & {
   onCancel: () => void;
@@ -51,7 +50,6 @@ export const TransictionAction = ({
     },
   });
 
-  // const initialElderly =
   return (
     <ModalForm
       {...rest}
@@ -143,7 +141,7 @@ export const TransictionAction = ({
       }}
     >
       <div className="bg-white rounded my-3">
-        {data && <Info data={data} />}
+        {data && <Info data={data} formRef={formRef} />}
       </div>
     </ModalForm>
   );

@@ -8,11 +8,11 @@ import { TransictionsStatus } from "config";
 import transictions from "service/transictions";
 import { ActionComponentProps } from "types";
 import { getColor } from "../..";
-import { CreatedDocument } from "./components/created-document";
 import { Documents } from "./components/documents";
 import { HealthConditionDocument } from "./components/health_condition";
 import { Notes } from "./components/notes";
 import { Migration } from "pages/dashboard/care-information/waiting/actions/detail/components/migration";
+import { CreatedDocument } from "./components/created_document";
 
 export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
   const list = useRequest(

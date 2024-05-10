@@ -2,6 +2,7 @@ import { UserOutlined } from "@ant-design/icons";
 import ProForm, {
   ProFormDatePicker,
   ProFormDateTimePicker,
+  ProFormInstance,
   ProFormSelect,
   ProFormText,
   ProFormTextArea,
@@ -17,6 +18,7 @@ import moment from "moment";
 import { useEffect, useState } from "react";
 import Address from "service/address";
 import { ElderlyList } from "service/care-information/types";
+import charityOrganization from "service/charity-organization";
 import file from "service/file";
 import workers from "service/workers";
 
@@ -25,7 +27,12 @@ interface SelectOption {
   label: React.ReactNode;
 }
 
-export const Info = ({ data }: { data: ElderlyList }) => {
+type InfoProps = {
+  formRef: React.MutableRefObject<ProFormInstance<any> | undefined>;
+  data: ElderlyList;
+};
+
+export const Info: React.FC<InfoProps> = ({ formRef, data }) => {
   const city = useRequest(Address.city, {
     manual: true,
   });
@@ -70,9 +77,18 @@ export const Info = ({ data }: { data: ElderlyList }) => {
       }),
   });
 
+  const charityOrgList = useRequest(charityOrganization.list, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   useEffect(() => {
     getWorkers.run({ current: 1, pageSize: 20 });
     allCareCenters.run({});
+    charityOrgList.run({ current: 1, pageSize: 20 });
     allElderliesNotes.run({
       elderly_id: data?.elderly_id,
     });
@@ -643,11 +659,25 @@ export const Info = ({ data }: { data: ElderlyList }) => {
                     <h1 className="text-[#1D2939] text-lg ">Буяны ажил</h1>
                     <Row gutter={[24, 24]}>
                       <Col span={12}>
-                        <ProFormText
-                          name={["charity_work", "company_name"]}
+                        <ProFormSelect
+                          name={["charity_work", "charity_work_id"]}
+                          onChange={(value: number) => {
+                            formRef?.current?.setFieldValue(
+                              ["charity_work", "phone_number"],
+                              charityOrgList?.data?.items?.find(
+                                (val) => val.id === value
+                              )?.phone_numbers
+                            );
+                          }}
                           label="Буяны ажил гүйцэтгэгч байгууллага"
-                          placeholder="Байгууллагын нэр оуулна уу"
                           rules={FORM_ITEM_RULE()}
+                          options={charityOrgList?.data?.items?.map((val) => {
+                            return {
+                              label: val?.company_name,
+                              value: val.id,
+                            };
+                          })}
+                          placeholder="Байгууллагын нэр оуулна уу"
                         />
                       </Col>
                       <Col span={12}>

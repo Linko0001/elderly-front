@@ -43,7 +43,10 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
             >
               <div className="text-base font-medium">{item?.structure}</div>
               <div className="text-sm font-normal text-gray-600 mb-5">
-                {item?.duration} сарын хугацаанд
+                {
+                  DevelopmentPlanOption?.find((x) => x.value === item?.duration)
+                    ?.label
+                }
               </div>
               <div className="overflow-x-auto">
                 <div className="flex gap-2 w-full">
@@ -69,7 +72,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                             size={30}
                             src={file.fileToUrl(
                               item?.created_employee?.profile?.physical_path ||
-                              "AS"
+                                "AS"
                             )}
                             className="flex items-center"
                           />

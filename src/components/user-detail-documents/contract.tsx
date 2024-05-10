@@ -37,6 +37,18 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
       isHave: data?.definition_governor?.length ?? 0 > 0,
       files: data?.definition_governor,
     },
+    {
+      id: 3,
+      name: "Аймаг, дүүргийн засаг даргын захирамж",
+      isHave: data?.ordinances?.length ?? 0 > 0,
+      files: data?.ordinances,
+    },
+    {
+      id: 4,
+      name: "Хөдөлмөр, халамжийн үйлчилгээний газар, хэлтсийн албан тоот",
+      isHave: data?.welfare_documents?.length ?? 0 > 0,
+      files: data?.welfare_documents,
+    },
   ];
 
   return (

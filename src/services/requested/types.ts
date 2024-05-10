@@ -101,6 +101,8 @@ export interface Elderlys {
   disability_desc: string;
   education: string;
   reason: string;
+  ordinances: any;
+  welfare_documents: any;
   marriage: string;
   family_count: number;
   children_count: number;

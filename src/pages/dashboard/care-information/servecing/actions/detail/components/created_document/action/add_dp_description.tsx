@@ -196,7 +196,7 @@ export const AddDPDescriptionModal = ({
                           icon={<FaArrowLeft size={12} />}
                           onClick={() => onCancel && onCancel()}
                         >
-                          Болих
+                          Буцах
                         </Button>
                         <Button
                           size="middle"

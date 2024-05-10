@@ -38,7 +38,7 @@ export const UpdateForm: React.FC<
       open={open}
       title="Буяны байгууллага засах"
       okText="Засах"
-      cancelText="Болих"
+      cancelText="Буцах"
       modalProps={{ maskClosable: false, onCancel: onCancel }}
       onSuccess={onFinish}
       initialValues={{

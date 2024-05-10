@@ -102,16 +102,6 @@ export const DetailService = ({ ...rest }: ActionComponentProps<any>) => {
           return (
             <div className="flex items-center justify-end w-full px-5 border-t border-solid border-b-0 border-l-0 border-r-0 border-gray-300 pt-3">
               <div className="flex items-center gap-1">
-                {/* <Button
-                  size="large"
-                  className="w-1/2 text-sm flex items-center justify-center"
-                  onClick={() => {
-                    rest.setWaitModal(rest?.detail);
-                  }}
-                >
-                  <IoMdCheckmark color="#fff" size={13} className="mx-2" />
-                  Мэдээлэл засах
-                </Button> */}
                 <Button
                   size="large"
                   className="text-sm flex items-center justify-center"

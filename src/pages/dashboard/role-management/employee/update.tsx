@@ -47,7 +47,7 @@ export const Update = ({
       }}
       title="Нэмэх"
       okText="Нэмэх"
-      cancelText="Болих"
+      cancelText="Буцах"
     >
       <ProFormSelect
         name={"employee_id"}
