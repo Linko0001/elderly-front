@@ -537,11 +537,6 @@ const BuildingsFacilities = () => {
                           return current && current > moment().endOf("day");
                         },
                       }}
-                      initialValue={
-                        {
-                          date: dayjs().format("YYYY-MM-DD"),
-                        } as any
-                      }
                       label={"Урсгал засвар хийсэн огноо"}
                       name={["maintenance", "date_of_maintenance"]}
                       // rules={FORM_ITEM_RULE()}
