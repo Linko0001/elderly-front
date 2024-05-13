@@ -193,3 +193,13 @@ export enum GenderType {
   male = "male",
   female = "female",
 }
+
+export enum FilterRequestedline {
+  requested = 4,
+  returned = 6,
+}
+
+export interface FilterRequestedButton {
+  value: FilterRequestedline;
+  label: string;
+}

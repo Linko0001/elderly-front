@@ -259,25 +259,70 @@ export const ApproveModal = ({
                 <Row gutter={[24, 24]}>
                   <Col span={12}>
                     <UploadButton
-                      rules={FORM_ITEM_RULE()}
                       name={"three_way_contract"}
                       label="3 талт гэрээ"
+                      required
+                      rules={[
+                        {
+                          required: true,
+                          validator: (_, value) => {
+                            if (
+                              value &&
+                              value?.[0]?.originFileObj?.type !==
+                                "application/pdf"
+                            ) {
+                              return Promise.reject("Файл PDF файл байх ёстой");
+                            }
+                            return Promise.resolve(value);
+                          },
+                        },
+                      ]}
                     />
                   </Col>
                   <Col span={12}>
                     <UploadButton
-                      rules={FORM_ITEM_RULE()}
                       name={"jewelry_registry"}
                       label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл"
+                      required
+                      rules={[
+                        {
+                          required: true,
+                          validator: (_, value) => {
+                            if (
+                              value &&
+                              value?.[0]?.originFileObj?.type !==
+                                "application/pdf"
+                            ) {
+                              return Promise.reject("Файл PDF файл байх ёстой");
+                            }
+                            return Promise.resolve(value);
+                          },
+                        },
+                      ]}
                     />
                   </Col>
                 </Row>
                 <Row gutter={[24, 24]}>
                   <Col span={24}>
                     <UploadButton
-                      rules={FORM_ITEM_RULE()}
                       name={"social_worker_situational"}
                       label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
+                      required
+                      rules={[
+                        {
+                          required: true,
+                          validator: (_, value) => {
+                            if (
+                              value &&
+                              value?.[0]?.originFileObj?.type !==
+                                "application/pdf"
+                            ) {
+                              return Promise.reject("Файл PDF файл байх ёстой");
+                            }
+                            return Promise.resolve(value);
+                          },
+                        },
+                      ]}
                     />
                   </Col>
                 </Row>

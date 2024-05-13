@@ -5,6 +5,7 @@ export interface CareListProps {
   name: string;
   brand: string;
 }
+
 export enum FilterServecingline {
   Waiting = 4,
   Serving = 6,
