@@ -42,6 +42,8 @@ const CamePage: React.FC = () => {
         return "#FFFAEB";
       case 4:
         return "#50A1FF";
+      case 7:
+        return "#ff0000";
       default:
         return "#FFFAEB";
     }
@@ -189,7 +191,7 @@ const CamePage: React.FC = () => {
                   <span className="text-xs text-[#B54708] font-normal">
                     {
                       (ElderlyWaitStatus as { [key: string]: string })[
-                        record?.status ? record?.status : 1
+                      record?.status ? record?.status : 1
                       ]
                     }
                   </span>

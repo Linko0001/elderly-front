@@ -4,7 +4,7 @@ import { PageCard } from "components/card";
 import { FilterForm } from "components/index";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
-import { ElderlyWaitStatus } from "config";
+import { ElderlyStatus } from "config";
 import dayjs from "dayjs";
 import { useAtom } from "jotai";
 import React, { useEffect, useState } from "react";
@@ -12,11 +12,12 @@ import file from "service/file";
 import requested from "service/requested";
 import { RequestItem } from "service/requested/types";
 import { atomRequestedForm } from "utils/store";
+import { DetailService } from "../came/actions/detail";
 
 const ReturnedPage: React.FC = () => {
   const [form, setForm] = useAtom(atomRequestedForm);
-  const [closeAction, setCloseAction] = useState<RequestItem>();
-  const [waitAction, setWaitAction] = useState<RequestItem>();
+  // const [closeAction, setCloseAction] = useState<RequestItem>();
+  // const [waitAction, setWaitAction] = useState<RequestItem>();
   const [search, setSearch] = useState<string>("");
 
   const list = useRequest(requested.getRequested, {
@@ -37,6 +38,8 @@ const ReturnedPage: React.FC = () => {
         return "#FFFAEB";
       case 4:
         return "#50A1FF";
+      case 7:
+        return "#B54708";
       default:
         return "#FFFAEB";
     }
@@ -46,6 +49,7 @@ const ReturnedPage: React.FC = () => {
     list.run({
       ...form,
       query: search,
+      status: ElderlyStatus.ElderlyCareCenterReturned
     });
   };
 
@@ -69,11 +73,11 @@ const ReturnedPage: React.FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e });
+              searchRun.run({ ...form, query: e, status: ElderlyStatus.ElderlyCareCenterReturned });
             }}
             customHeaderTitle="Цуцалсан хүсэлтийн жагсаалт"
             hideCreate
-            refresh={() => list.run({ ...form, query: search })}
+            refresh={() => list.run({ ...form, query: search, status: ElderlyStatus.ElderlyCareCenterReturned })}
             hideFormFilter={true}
           />
         </div>
@@ -179,23 +183,17 @@ const ReturnedPage: React.FC = () => {
             {
               dataIndex: "status",
               title: "Төлөв",
-              render: (_, record) => (
-                <Tag color={getColor(record.status)}>
-                  <span className="text-xs text-[#B54708] font-normal">
-                    {
-                      (ElderlyWaitStatus as { [key: string]: string })[
-                        record?.status ? record?.status : 1
-                      ]
-                    }
-                  </span>
+              render: () => (
+                <Tag color="red">
+                  Буцаагдсан
                 </Tag>
               ),
             },
           ]}
-          // DetailComponent={DetailService}
+        // DetailComponent={DetailService}
         />
       </PageCard>
-    </div>
+    </div >
   );
 };
 
