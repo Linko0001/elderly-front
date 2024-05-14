@@ -50,7 +50,7 @@ const AccreditationCreate: React.FC<any> = () => {
       });
       setTimeout(() => {
         window.location.href = "/asramj/dashboard/credentials";
-      }, 2000);
+      }, 500);
     },
     onError: (err) =>
       notification.error({
@@ -76,7 +76,7 @@ const AccreditationCreate: React.FC<any> = () => {
           </span>
         </div>
       </Card>
-      {uploadMulti.loading ? (
+      {uploadMulti.loading && create.loading ? (
         <PageLoading />
       ) : (
         <ProForm<{
@@ -91,7 +91,7 @@ const AccreditationCreate: React.FC<any> = () => {
           activity_report: any;
           year_end_report: any;
         }>
-          loading={uploadMulti.loading}
+          loading={uploadMulti.loading && create.loading}
           onFinish={async (values) => {
             if (
               values.letter_of_request &&
@@ -214,10 +214,10 @@ const AccreditationCreate: React.FC<any> = () => {
                 })
                 .then((el: any) => el.map((el: any) => el.id));
             }
+
             create.run(values);
           }}
           formRef={formRef}
-          params={{ id: "100" }}
           formKey="base-form-use-demo"
           title="Магадлан итгэмжлэх хүсэлтийн маягт"
           autoFocusFirstInput
@@ -229,6 +229,7 @@ const AccreditationCreate: React.FC<any> = () => {
                     <Button
                       size="large"
                       type="primary"
+                      loading={uploadMulti.loading || create.loading}
                       onClick={() => formRef.current?.submit()}
                     >
                       Түр хадгалах

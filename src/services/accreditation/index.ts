@@ -1,19 +1,19 @@
-import { PaginationResponse } from "types";
-import http from "..";
-import { Accreditation, AccreditationInput } from "./types";
+import { PaginationResponse } from 'types';
+import http from '..';
+import { Accreditation, AccreditationInput } from './types';
 
 export const keys = {
-  terms: "terms",
-  faq: "faq",
-  language: "language",
-  commission: "commission",
-  subscription: "subscription",
+  terms: 'terms',
+  faq: 'faq',
+  language: 'language',
+  commission: 'commission',
+  subscription: 'subscription',
 };
 
 namespace accreditation {
-  export const list = (body: AccreditationInput) =>
+  export const list = (body?: AccreditationInput) =>
     http.post<Accreditation[]>(`carecenter/accreditation/list`, {
-      body,
+      body: body ? body : {},
       hasAuth: true,
     });
   export const create = (body: any) =>

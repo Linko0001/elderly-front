@@ -2,7 +2,7 @@ import { PlusCircleOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
 import { Button, notification } from "antd";
 import { ITableList } from "components/table-list";
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import accreditation from "service/accreditation";
 import { Accreditation } from "service/accreditation/types";
@@ -11,12 +11,17 @@ import { ActionRender } from "./components/action-render";
 import { Info } from "./components/info";
 
 const Accreditations: React.FC = () => {
-  const { data, loading } = useRequest(accreditation.list, {
+  const listData = useRequest(accreditation.list, {
+    manual: true,
     onError: (err) =>
       notification.error({
         message: err.message,
       }),
   });
+
+  useEffect(() => {
+    listData.run()
+  }, []);
 
   return (
     <div>
@@ -26,7 +31,7 @@ const Accreditations: React.FC = () => {
             key="3"
             size="large"
             type="primary"
-            disabled={(data?.[0]?.end_year || 0) > new Date().getFullYear()}
+            disabled={(listData.data?.[0]?.end_year || 0) > new Date().getFullYear()}
             icon={<PlusCircleOutlined rev={undefined} />}
           >
             Итгэмжлэл үүсгэх
@@ -34,8 +39,8 @@ const Accreditations: React.FC = () => {
         </Link>
       </div>
       <ITableList<Accreditation>
-        dataSource={data}
-        loading={loading}
+        dataSource={listData.data}
+        loading={listData.loading}
         pagination
         seperate
         gap={4}
@@ -65,7 +70,7 @@ const Accreditations: React.FC = () => {
           },
           {
             render: (_, record) => {
-              return <ActionRender data={record} />;
+              return <ActionRender data={record} refresh={listData.refresh} />;
             },
           },
         ]}

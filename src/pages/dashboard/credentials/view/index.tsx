@@ -1,30 +1,83 @@
-import { LinkOutlined } from "@ant-design/icons";
+import { CloudDownloadOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
 import {
-  Button,
   Card,
-  Col,
-  Descriptions,
   Flex,
-  Row,
   Spin,
-  notification,
+  Table,
+  TableColumnsType,
+  notification
 } from "antd";
-import { UploadButton } from "components/index";
-import React, { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import Check from "assets/icons/report/check.svg";
+import React, { useEffect, useState } from "react";
+import { AiOutlineEye } from "react-icons/ai";
+import { useParams } from "react-router-dom";
 import accreditation from "service/accreditation";
 import file from "service/file";
-import { useNavigate } from "react-router-dom";
+import { formatKB } from "utils/index";
 
 const AccreditationView: React.FC = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
-  const goToCredentialsView = () => {
-    navigate("/asramj/dashboard/credentials/view");
-  };
+  const [docs, setDocs] = useState<any[]>([])
+
   const accreditationData = useRequest(accreditation.get, {
     manual: true,
+    onSuccess: res => {
+      const tmpDocs: any = [
+        {
+          title: "Тайлан",
+          list: [
+            {
+              name: "Үйл ажиллагааны тайлан",
+              chidrens: res?.activity_report,
+            },
+            {
+              name: "Санхүүгийн баталгаажсан тайлан",
+              chidrens: res?.financial_statement,
+            },
+            {
+              name: "Стандартын шаардлагын хэрэгжилт",
+              chidrens: res?.standardized_report,
+            },
+            {
+              name: "Тайлан",
+              chidrens: res?.year_end_report,
+            },
+          ],
+        },
+        {
+          title: "Магадлан итгэмжлэх хүсэлтийн маягт",
+          list: [
+            {
+              name: "Магадлан итгэмжлэлд орохыг хүссэн албан бичиг",
+              chidrens: res?.letter_of_request,
+            },
+            {
+              name: "Ажилтан, албан хаагчдын дэлгэрэнгүй анкет",
+              chidrens: res?.resumes_of_employees,
+            },
+            {
+              name: "Байгууллагын танилцуулга",
+              chidrens: res?.company_profile,
+            },
+            {
+              name: "Байгууллагын гэрчилгээний хуулбар",
+              chidrens: res?.company_certificate,
+            },
+            {
+              name: "Үйл ажиллагааны төлөвлөгөө",
+              chidrens: res?.further_improvement_plan,
+            },
+            {
+              name: "Улсын байцаагчийн дүгнэлт",
+              chidrens: res?.conclusion_of_security,
+            },
+          ],
+        },
+      ];
+
+      setDocs(tmpDocs)
+    },
     onError: (err) =>
       notification.error({
         message: err.message,
@@ -37,135 +90,97 @@ const AccreditationView: React.FC = () => {
     }
   }, [id]);
 
-  const getLink = (filePath: string) => {
-    return (
-      <Link target="_blank" to={file.fileToUrl(filePath || "")}>
-        <LinkOutlined rev={undefined} className="mr-1" />
-        Холбоос
-      </Link>
-    );
-  };
-
+  const columns: TableColumnsType<any> = [
+    {
+      title: '№', dataIndex: 'id', key: 'index', render(value, record, index) {
+        return index + 1
+      },
+    },
+    { title: 'Файлууд', dataIndex: 'name', key: 'name' },
+    {
+      title: 'Байгаа эсэх', dataIndex: 'is_have', key: 'is_have', align: "center", width: 100, render(value, record, index) {
+        return record.chidrens?.length > 0 ? <Flex justify="center" align="center"> <img src={Check} alt="none" /></Flex> : null
+      },
+    },
+    { title: 'Татах', align: "center", dataIndex: 'download', width: 100, key: 'download' },
+  ];
+  console.log(docs)
   return (
     <div>
-      {accreditationData.loading ? (
+      {accreditationData.loading && docs.length > 0 ? (
         <Flex align="center" justify="center">
           <Spin />
         </Flex>
       ) : (
         <>
-          {/* <Button className="mt-5" onClick={goToCredentialsView}>
-            Буцах
-          </Button> */}
           <Card className="mt-5">
             <span className="text-[20px] font-semibold">
               Магадлан итгэмжлэх хүсэлтийн маягт
             </span>
 
-            <Descriptions bordered column={2} size="small">
-              <Descriptions.Item>
-                Магадлан итгэмжлэлд орохыг хүссэн албан бичиг
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.letter_of_request[0].physical_path ||
-                    ""
-                )}
-              </Descriptions.Item>
+            {docs.map(doc => {
+              return <Table
+                key={doc?.title}
+                title={() => <div className="font-semibold text-base">{doc?.title}</div>}
+                columns={columns}
+                rowKey={"name"}
+                pagination={false}
+                expandable={{
+                  expandedRowRender: (record) => <p style={{ marginTop: 0 }}>{
+                    <Table
+                      className="child-table"
+                      pagination={false}
+                      size="small"
+                      showHeader={false}
+                      columns={
+                        [
+                          { title: '', dataIndex: '', key: 'x' },
+                          {
+                            title: 'Нэр', dataIndex: 'name', key: 'name', render(value, record, index) {
+                              return <div className="flex flex-col">
+                                <span className="font-semibold">{record.original_name || 'Файл'}</span>
+                                <span>Хэмжээ: <span className="font-semibold">{formatKB(record?.file_size, 2)}</span></span>
+                              </div>
+                            },
+                          },
+                          {
+                            title: '', dataIndex: 'download', key: 'download', width: 70, fixed: "right", render(value, record, index) {
+                              return <Flex justify="center" gap={5} align="center" >
+                                <a
+                                  href={`${file.fileToUrl(record.physical_path)}`}
+                                  className="cursor-pointer text-gray-600"
+                                  target="_blank"
+                                >
+                                  <AiOutlineEye
+                                    size={20}
+                                    className={" text-gray-700"}
+                                  // onClick={() => setFileOpen(record)}
+                                  />
+                                </a>
+                                <a
+                                  href={`${file.fileToUrl(record.physical_path)}`}
+                                  className="cursor-pointer text-gray-600"
+                                  target="_blank"
+                                  download
+                                >
+                                  <CloudDownloadOutlined
+                                    style={{
+                                      fontSize: 20,
+                                    }}
+                                    rev={undefined}
+                                  />
+                                </a>
+                              </Flex>
+                            },
+                          },
+                        ]
+                      } dataSource={record.chidrens} />}</p>,
+                  rowExpandable: (record) => record.name !== 'Not Expandable',
+                }}
+                dataSource={doc?.list || []}
+              />
+            })}
 
-              <Descriptions.Item>
-                Ажилтан, албан хаагчдын дэлгэрэнгүй анкет
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.resumes_of_employees[0]
-                    .physical_path || ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>Байгууллагын танилцуулга</Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.company_profile[0].physical_path ||
-                    ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>
-                Байгууллагын гэрчилгээний хуулбар
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.company_certificate[0]
-                    .physical_path || ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>
-                Цаашид үйл ажиллагаа сайжруулах чиглэсэн төлөвлөгөө
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.further_improvement_plan[0]
-                    .physical_path || ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>
-                Нийгмийн хамгааллын хяналтын улсын байцаагчийн дүгнэлт
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.conclusion_of_security[0]
-                    .physical_path || ""
-                )}
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-
-          <Card className="mt-5">
-            <span className="text-[20px] font-semibold">Тайлан</span>
-
-            <Descriptions bordered column={2} size="small">
-              <Descriptions.Item>
-                Асрамжийн газарт мөрдөгдөж буй стандартын шаардлагын
-                хэрэгжилтийн тайлан
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.standardized_report[0]
-                    .physical_path || ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>
-                Санхүүгийн баталгаажсан тайлан
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.financial_statement[0]
-                    .physical_path || ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>
-                Магадлан итгэмжлэл хүчинтэй хугацааны үйл ажиллагааны тайлан
-              </Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.activity_report[0].physical_path ||
-                    ""
-                )}
-              </Descriptions.Item>
-
-              <Descriptions.Item>Жилийн эцсийн тайлан</Descriptions.Item>
-              <Descriptions.Item>
-                {getLink(
-                  accreditationData?.data?.year_end_report[0].physical_path ||
-                    ""
-                )}
-              </Descriptions.Item>
-            </Descriptions>
           </Card>
         </>
       )}
