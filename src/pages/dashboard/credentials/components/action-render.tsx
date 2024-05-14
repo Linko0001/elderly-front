@@ -11,9 +11,10 @@ import { Detail } from "../detail";
 
 type Props = {
   data?: Accreditation;
+  refresh: () => void;
 };
 
-export const ActionRender = ({ data }: Props) => {
+export const ActionRender = ({ data, refresh }: Props) => {
   const [detail, setDetail] = useState<Accreditation>();
 
   const fetchDetail = useRequest(accreditation.get, {
@@ -33,7 +34,8 @@ export const ActionRender = ({ data }: Props) => {
       notification.success({
         message: "Амжилттай хүсэлт илгээлээ",
       });
-      fetch({} as any);
+      // fetch({} as any);
+      refresh()
     },
     onError: (err) =>
       notification.error({
@@ -45,7 +47,7 @@ export const ActionRender = ({ data }: Props) => {
     <>
       <Flex align="center" gap={24}>
         {/* Buttons */}
-        {data?.status === AccreditationStatus.Temprary ? <Link to={`/dashboard/credentials/${data?.id}`}>
+        {data?.status === AccreditationStatus.Temprary || data?.status === AccreditationStatus.Rejected ? <Link to={`/dashboard/credentials/${data?.id}`}>
           <Button
             type="default"
             size="large"
@@ -71,7 +73,9 @@ export const ActionRender = ({ data }: Props) => {
             <Button
               type="primary"
               size="large"
+              disabled={data?.status !== AccreditationStatus.Rejected && data?.status !== AccreditationStatus.Temprary}
               onClick={() => sendRequest.run(data?.id || 0)}
+              loading={sendRequest.loading}
             >
               {data?.status === AccreditationStatus.Rejected
                 ? "Дахин илгээх"

@@ -67,7 +67,7 @@ const AccreditationUpdate: React.FC<any> = () => {
       });
       setTimeout(() => {
         window.location.href = "/asramj/dashboard/credentials";
-      }, 2000);
+      }, 500);
     },
     onError: (err) =>
       notification.error({
@@ -214,7 +214,7 @@ const AccreditationUpdate: React.FC<any> = () => {
               {/* <div className="">{accreditationData?.data?.}</div> */}
             </Card>
           )}
-          {uploadMulti.loading ? (
+          {uploadMulti.loading && update.loading ? (
             <PageLoading />
           ) : (
             <ProForm<{
@@ -449,6 +449,7 @@ const AccreditationUpdate: React.FC<any> = () => {
                         <Button
                           size="large"
                           type="primary"
+                          loading={uploadMulti.loading || update.loading}
                           onClick={() => formRef.current?.submit()}
                         >
                           Түр хадгалах
