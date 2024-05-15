@@ -34,21 +34,14 @@ export const Info = ({ data }: Props) => {
 
       <IfCondition
         condition={
-          data?.status !== AccreditationStatus.Temprary &&
-          data?.status !== AccreditationStatus.SentRequest
+          data?.status === AccreditationStatus.Approved
         }
         whenTrue={
           <div className="text-sm  text-scale-700  whitespace-nowrap">
             Итгэмжлэсэн огноо:{" "}
-            {data?.status === AccreditationStatus.Approved ? (
-              <span className="font-semibold">
-                {dateFormat(data?.approved_date)}
-              </span>
-            ) : (
-              <span className="font-semibold">
-                {dateFormat(data?.updated_at)}
-              </span>
-            )}
+            <span className="font-semibold">
+              {dateFormat(data?.approved_date)}
+            </span>
           </div>
         }
       />
