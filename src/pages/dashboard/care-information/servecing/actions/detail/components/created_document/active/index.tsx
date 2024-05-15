@@ -50,7 +50,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
               </div>
               <div className="overflow-x-auto">
                 <div className="flex gap-2 w-full">
-                  {item?.elderly_dps?.reverse()?.map((item, index) => (
+                  {item?.elderly_dps?.map((item, index) => (
                     <div
                       className="bg-[#ffffff] px-6 py-1 pb-5 rounded-2xl min-w-[250px]"
                       key={`dp-${index}`}
@@ -72,7 +72,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                             size={30}
                             src={file.fileToUrl(
                               item?.created_employee?.profile?.physical_path ||
-                                "AS"
+                              "AS"
                             )}
                             className="flex items-center"
                           />
@@ -91,7 +91,7 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
                           className="flex justify-center items-center gap-2 py-4"
                           onClick={() => setViewModal(item?.id)}
                         >
-                          <img src={PlusMessage} alt="plus" />
+                          {item.dtls?.length || 0} <img src={PlusMessage} alt="plus" />
                         </Button>
                       </div>
                     </div>
@@ -105,9 +105,13 @@ const ActiveDevPlan: React.FC<DocumentsType> = ({ data, reRender }) => {
       {viewModal && (
         <AddDPDescriptionModal
           data={viewModal}
-          onCancel={() => setViewModal(undefined)}
+          onCancel={() => {
+            setViewModal(undefined)
+            list.refresh()
+          }}
           onFinish={async () => {
             setViewModal(undefined);
+            list.refresh()
           }}
         />
       )}

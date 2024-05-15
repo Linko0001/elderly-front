@@ -1,12 +1,11 @@
 import { useRequest } from "ahooks";
-import { notification } from "antd";
+import { List, Tooltip, notification } from "antd";
 import GroupedPerson from "assets/icons/grouped-person.svg";
 import { PageCard } from "components/card";
 import { Profile } from "components/profile";
 import { ITable } from "components/table";
 import InitTableHeader from "components/table-header";
 import { useAtom } from "jotai";
-import moment from "moment";
 import { useEffect } from "react";
 import finance from "service/finance";
 import { FinanceStatusToSpend30Array, Spent30 } from "service/finance/type";
@@ -56,15 +55,24 @@ const Spend30 = () => {
               dataIndex: "elderlies",
               title: "Үйлчлүүлэгч",
               align: "left",
-              render: (value) => (
-                <div className="flex gap-2">
-                  <div className="bg-gray-100 rounded-2xl flex px-3 py-2 gap-1">
-                    <img src={GroupedPerson} alt="GrpupedPerson" />
-                    <span className="text-sm text-[#475467] font-normal">
-                      {Array.isArray(value) ? value.length : "-"}
-                    </span>
+              render: (value, record) => (
+                <Tooltip title={
+                  <List>
+                    {record.elderlies.map((i) => {
+                      return <List.Item className="text-white p-0" key={i.elderly_id}>{i?.elderly?.last_name?.substring(0, 1)}.{i?.elderly?.first_name}</List.Item>
+                    })}
+
+                  </List>
+                }>
+                  <div className="flex gap-2">
+                    <div className="bg-gray-100 rounded-2xl flex px-3 py-2 gap-1">
+                      <img src={GroupedPerson} alt="GrpupedPerson" />
+                      <span className="text-sm text-[#475467] font-normal">
+                        {Array.isArray(value) ? value.length : "-"}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </Tooltip>
               ),
             },
             {

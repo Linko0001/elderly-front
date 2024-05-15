@@ -1,22 +1,22 @@
-import { useDebounceFn, useRequest } from "ahooks";
-import { Avatar, Card, Tag, notification } from "antd";
-import { ExportButton, FilterForm, ITable } from "components/index";
-import { useAtom } from "jotai";
-import { FC, useEffect, useState } from "react";
-import { exportFromTable } from "utils/export";
-import { UpdateService } from "./actions/update";
-import { CreateService } from "./actions/create";
-import InitTableHeader from "components/table-header";
-import { atomWorkersForm } from "utils/store";
-import training from "service/training";
-import dayjs from "dayjs";
-import { PageCard } from "components/card";
-import { TrainingList } from "service/training/type";
-import moment from "moment";
-import file from "service/file";
 import { UserOutlined } from "@ant-design/icons";
-import { Link } from "react-router-dom";
+import { useDebounceFn, useRequest } from "ahooks";
+import { Avatar, Tag, notification } from "antd";
 import files from "assets/icons/certicate_file.svg";
+import { PageCard } from "components/card";
+import { ExportButton, FilterForm, ITable } from "components/index";
+import InitTableHeader from "components/table-header";
+import dayjs from "dayjs";
+import { useAtom } from "jotai";
+import moment from "moment";
+import { FC, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import file from "service/file";
+import training from "service/training";
+import { TrainingList } from "service/training/type";
+import { exportFromTable } from "utils/export";
+import { atomWorkersForm } from "utils/store";
+import { CreateService } from "./actions/create";
+import { UpdateService } from "./actions/update";
 
 const TrainingPage: FC = () => {
   const [form, setForm] = useAtom(atomWorkersForm);
@@ -198,6 +198,7 @@ const TrainingPage: FC = () => {
               title: "Хавсралт файл",
               align: "start",
               render: (_, record) => (
+                record?.certificate &&
                 <span className="text-sm text-[#475467] font-normal">
                   <Link
                     to={file.fileToUrl(

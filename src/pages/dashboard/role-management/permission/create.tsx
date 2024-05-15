@@ -30,6 +30,8 @@ export const CreatePermission = ({
       onSuccess={() => {
         onFinish?.();
       }}
+      cancelText="Буцах"
+      okText="Нэмэх"
       form={form}
       onRequest={(values) => {
         values.menu_permissions = Object.values(

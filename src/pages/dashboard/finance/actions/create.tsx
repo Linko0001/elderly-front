@@ -10,6 +10,7 @@ import UploadButton from "@ant-design/pro-form/es/components/UploadButton";
 import { useRequest } from "ahooks";
 import { Avatar, notification } from "antd";
 import { UploadFile } from "antd/lib";
+import { UploadDraggerButton } from "components/index";
 import { IModalForm } from "components/modal";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
@@ -141,9 +142,8 @@ export const CreateService = ({
                         icon={<UserOutlined rev={undefined} />}
                       />
                     )}
-                    <span>{`${record?.elderly?.last_name?.substring(0, 1)}. ${
-                      record?.elderly?.first_name
-                    }`}</span>
+                    <span>{`${record?.elderly?.last_name?.substring(0, 1)}. ${record?.elderly?.first_name
+                      }`}</span>
                   </div>
                 ),
                 value: record?.id,
@@ -185,10 +185,12 @@ export const CreateService = ({
           {(form) => {
             return (
               form.getFieldValue("delivered_type") === 2 && (
-                <UploadButton
-                  required={false}
+                <UploadDraggerButton
+                  max={1}
+                  label={"Файл хавсаргах"}
                   name={"credentials"}
-                  label="Файл хавсаргах"
+                  required={false}
+                  accept="image/*,.pdf"
                 />
               )
             );

@@ -61,8 +61,8 @@ export interface SocialWorkerElderly {
   city: City;
   district_id: number;
   khoroo_id: number;
-  ordinances: null;
-  welfare_documents: null;
+  ordinances: DefinitionGovernor[];
+  welfare_documents: DefinitionGovernor[];
 }
 
 export interface City {
@@ -82,6 +82,7 @@ export interface UserDetailListType {
   elderly: Elderlys;
   care_center_id: number;
   social_worker_elderly_id: number;
+  social_worker_elderly?: SocialWorkerElderly
   status: number;
 }
 
@@ -101,7 +102,6 @@ export interface Elderlys {
   disability_desc: string;
   education: string;
   reason: string;
-  ordinances: any;
   welfare_documents: any;
   marriage: string;
   family_count: number;
@@ -112,6 +112,7 @@ export interface Elderlys {
   situational: DefinitionGovernor[];
   definition_governor: DefinitionGovernor[];
   created_user_id: number;
+  social_worker_elderly: SocialWorkerElderly;
 }
 
 export interface Address {

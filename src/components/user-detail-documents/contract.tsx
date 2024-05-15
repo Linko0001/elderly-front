@@ -1,12 +1,14 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
-import { Button, Flex, Modal } from "antd";
+import { useRequest } from "ahooks";
+import { Button, Flex, Modal, notification } from "antd";
 import None from "assets/government/icons/none.svg";
 import { ITable } from "components/table";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaArrowLeft, FaCheck } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import file from "service/file";
+import requested from "service/requested";
 import { Elderlys } from "service/requested/types";
 import { formatKB } from "utils/index";
 
@@ -24,30 +26,45 @@ interface DocumentList {
 export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
   const [isFileOpen, setFileOpen] = useState<any | undefined>(undefined);
 
+  const elderlyData = useRequest(requested.getUserDetail,
+    {
+      onError: (err) =>
+        notification.error({
+          message: err.message,
+        }),
+    }
+  );
+
+  useEffect(() => {
+    if (data) {
+      elderlyData.run(data.id)
+    }
+  }, [data]);
+
   const documentList = [
     {
       name: "Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас",
       id: 1,
-      isHave: data?.situational?.length ?? 0 > 0,
-      files: data?.situational,
+      isHave: elderlyData.data?.elderly?.situational?.length ?? 0 > 0,
+      files: elderlyData.data?.elderly?.situational,
     },
     {
       id: 2,
       name: "Сум, хорооны Засаг даргын тодорхойлолт",
-      isHave: data?.definition_governor?.length ?? 0 > 0,
-      files: data?.definition_governor,
+      isHave: elderlyData.data?.elderly?.definition_governor?.length ?? 0 > 0,
+      files: elderlyData.data?.elderly?.definition_governor,
     },
     {
       id: 3,
       name: "Аймаг, дүүргийн засаг даргын захирамж",
-      isHave: data?.ordinances?.length ?? 0 > 0,
-      files: data?.ordinances,
+      isHave: elderlyData?.data?.social_worker_elderly?.ordinances?.length ?? 0 > 0,
+      files: elderlyData?.data?.social_worker_elderly?.ordinances,
     },
     {
       id: 4,
       name: "Хөдөлмөр, халамжийн үйлчилгээний газар, хэлтсийн албан тоот",
-      isHave: data?.welfare_documents?.length ?? 0 > 0,
-      files: data?.welfare_documents,
+      isHave: elderlyData?.data?.social_worker_elderly?.welfare_documents?.length ?? 0 > 0,
+      files: elderlyData?.data?.social_worker_elderly?.welfare_documents,
     },
   ];
 
@@ -56,6 +73,7 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
       <div className="mt-5">
         <ITable<DocumentList>
           scroll={false}
+          loading={elderlyData.loading}
           dataSource={documentList ?? []}
           total={documentList.length}
           actionWidth={10}
@@ -68,9 +86,8 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
               render: (value, record) => (
                 <div className="flex flex-col justify-center">
                   <span
-                    className={`text-base font-bold flex text-center ${
-                      record.isHave ? "text-[#344054]" : "text-[#DD695C]"
-                    }`}
+                    className={`text-base font-bold flex text-center ${record.isHave ? "text-[#344054]" : "text-[#DD695C]"
+                      }`}
                   >
                     {value || "-"}
                   </span>
@@ -132,7 +149,7 @@ export const ContractDoc: React.FC<DocumentsType> = ({ data }) => {
                             <AiOutlineEye
                               size={20}
                               className={" text-gray-700"}
-                              // onClick={() => setFileOpen(record)}
+                            // onClick={() => setFileOpen(record)}
                             />
                           </Link>
                         </div>

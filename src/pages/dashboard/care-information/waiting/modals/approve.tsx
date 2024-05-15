@@ -5,11 +5,12 @@ import {
   ProFormDatePicker,
   ProFormInstance,
   ProFormSelect,
+  ProFormSwitch,
   ProFormText,
 } from "@ant-design/pro-form";
 import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
-import { Avatar, Button, Col, Row, UploadFile, notification } from "antd";
+import { Avatar, Button, Col, Row, UploadFile, message, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
 import dayjs from "dayjs";
@@ -88,6 +89,9 @@ export const ApproveModal = ({
 
   useEffect(() => {
     getWorkers.run({ current: 1, pageSize: 20 });
+    if (data && data?.social_worker_elderly?.city_id) {
+      district.run(data?.social_worker_elderly?.city_id)
+    }
   }, []);
 
   const debouncedSearch = debounce((value) => {
@@ -204,6 +208,9 @@ export const ApproveModal = ({
               }
               return false;
             }}
+          // initialValues={{
+          //   delivered_person.city_id: 
+          // }}
           >
             <div className="bg-white rounded my-3">
               <SectionContainer label="Хүлээж авсан">
@@ -233,9 +240,8 @@ export const ApproveModal = ({
                                 record.profile?.physical_path || "AS"
                               )}
                             />
-                            <span>{`${record?.last_name?.substring(0, 1)}. ${
-                              record?.first_name
-                            }`}</span>
+                            <span>{`${record?.last_name?.substring(0, 1)}. ${record?.first_name
+                              }`}</span>
                           </div>
                         ),
                         value: record?.id,
@@ -269,7 +275,7 @@ export const ApproveModal = ({
                             if (
                               value &&
                               value?.[0]?.originFileObj?.type !==
-                                "application/pdf"
+                              "application/pdf"
                             ) {
                               return Promise.reject("Файл PDF файл байх ёстой");
                             }
@@ -291,7 +297,7 @@ export const ApproveModal = ({
                             if (
                               value &&
                               value?.[0]?.originFileObj?.type !==
-                                "application/pdf"
+                              "application/pdf"
                             ) {
                               return Promise.reject("Файл PDF файл байх ёстой");
                             }
@@ -315,7 +321,7 @@ export const ApproveModal = ({
                             if (
                               value &&
                               value?.[0]?.originFileObj?.type !==
-                                "application/pdf"
+                              "application/pdf"
                             ) {
                               return Promise.reject("Файл PDF файл байх ёстой");
                             }
@@ -326,19 +332,27 @@ export const ApproveModal = ({
                     />
                   </Col>
                 </Row>
-                <ProFormCheckbox
+
+                <ProFormSwitch
                   className="mb-3"
+                  label="Дотоод дүрэм журамтай танилцсан эсэх"
                   name="is_see_internal_regulations"
-                  rules={FORM_ITEM_RULE()}
-                >
-                  Дотоод дүрэм журамтай танилцсан эсэх
-                </ProFormCheckbox>
+                  required
+                  rules={[
+                    {
+                      validator: (_, value) =>
+                        value ? Promise.resolve() : Promise.reject(new Error('Журамтай танилцсан байх ёстой')),
+                    },
+                  ]}
+
+                />
+
                 <ProFormText
                   name={"received_document_items"}
                   rules={FORM_ITEM_RULE()}
                   label="Биетээр хүлээлгэж өгсөн бичиг баримт"
                   placeholder="Сонгох"
-                  // className="custom-antd-selecter"
+                // className="custom-antd-selecter"
                 />
               </SectionContainer>
               <SectionContainer label="Хүлээлгэж өгсөн">
@@ -347,6 +361,7 @@ export const ApproveModal = ({
                     <ProFormSelect
                       placeholder="Сонгох"
                       name={["delivered_person", "city_id"]}
+                      initialValue={data?.social_worker_elderly?.city_id}
                       rules={FORM_ITEM_RULE()}
                       label="Аймаг / Нийслэл"
                       onChange={(val) => {
@@ -376,6 +391,7 @@ export const ApproveModal = ({
                       placeholder="Сонгох"
                       name={["delivered_person", "district_id"]}
                       rules={FORM_ITEM_RULE()}
+                      initialValue={data?.social_worker_elderly?.district_id}
                       label="Сум / Дүүрэг"
                       onChange={(value) => {
                         formRef.current?.setFieldValue(
@@ -396,6 +412,7 @@ export const ApproveModal = ({
                     <ProFormSelect
                       placeholder="Сонгох"
                       name={["delivered_person", "khoroo_id"]}
+                      // initialValue={data?.social_worker_elderly?.khoroo_id}
                       // rules={FORM_ITEM_RULE()}
                       label="Баг / Хороо"
                       options={khoroo?.data?.map((item: any) => {
@@ -441,7 +458,7 @@ export const ApproveModal = ({
                 </Row>
               </SectionContainer>
             </div>
-          </ModalForm>
+          </ModalForm >
         ))}
     </>
   );
