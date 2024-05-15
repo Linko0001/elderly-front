@@ -1,6 +1,7 @@
 import { CloudDownloadOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
 import {
+  Button,
   Card,
   Flex,
   Spin,
@@ -11,7 +12,8 @@ import {
 import Check from "assets/icons/report/check.svg";
 import React, { useEffect, useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
-import { useParams } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa6";
+import { Link, useParams } from "react-router-dom";
 import accreditation from "service/accreditation";
 import file from "service/file";
 import { formatKB } from "utils/index";
@@ -104,7 +106,6 @@ const AccreditationView: React.FC = () => {
     },
     { title: 'Татах', align: "center", dataIndex: 'download', width: 100, key: 'download' },
   ];
-  console.log(docs)
   return (
     <div>
       {accreditationData.loading && docs.length > 0 ? (
@@ -113,10 +114,19 @@ const AccreditationView: React.FC = () => {
         </Flex>
       ) : (
         <>
-          <Card className="mt-5">
-            <span className="text-[20px] font-semibold">
+          <Card className="mt-5 flex flex-col">
+            <Link to="/dashboard/credentials">
+              <Button
+                className="text-sm items-center"
+                icon={<FaArrowLeft size={12} />}
+              // onClick={() => onCancel && onCancel()}
+              >
+                Буцах
+              </Button>
+            </Link>
+            <div className="text-[20px] font-semibold mt-2">
               Магадлан итгэмжлэх хүсэлтийн маягт
-            </span>
+            </div>
 
             {docs.map(doc => {
               return <Table
