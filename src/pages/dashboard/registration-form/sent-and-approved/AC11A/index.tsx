@@ -54,6 +54,10 @@ const SentAC11A: React.FC = () => {
                       children={getAC11A.data?.khoroo?.name}
                     />
                     <CustomCard
+                      title="Гудамж / Хороолол"
+                      children={getAC11A.data?.street}
+                    />
+                    <CustomCard
                       title="Байшин / Байр"
                       children={getAC11A.data?.building}
                     />

@@ -1,16 +1,15 @@
 import {
   ModalForm,
   ModalFormProps,
-  ProFormCheckbox,
   ProFormDatePicker,
   ProFormInstance,
   ProFormSelect,
   ProFormSwitch,
-  ProFormText,
+  ProFormText
 } from "@ant-design/pro-form";
 import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
-import { Avatar, Button, Col, Row, UploadFile, message, notification } from "antd";
+import { Avatar, Button, Col, Row, UploadFile, notification } from "antd";
 import { SectionContainer, UploadButton } from "components/index";
 import { FORM_ITEM_RULE } from "config";
 import dayjs from "dayjs";
@@ -92,7 +91,7 @@ export const ApproveModal = ({
     if (data && data?.social_worker_elderly?.city_id) {
       district.run(data?.social_worker_elderly?.city_id)
     }
-  }, []);
+  }, [data]);
 
   const debouncedSearch = debounce((value) => {
     getWorkers.run({
@@ -268,6 +267,7 @@ export const ApproveModal = ({
                       name={"three_way_contract"}
                       label="3 талт гэрээ"
                       required
+                      accept="image/*,.pdf"
                       rules={[
                         {
                           required: true,
@@ -289,6 +289,7 @@ export const ApproveModal = ({
                     <UploadButton
                       name={"jewelry_registry"}
                       label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл"
+                      accept="image/*,.pdf"
                       required
                       rules={[
                         {
@@ -313,6 +314,7 @@ export const ApproveModal = ({
                     <UploadButton
                       name={"social_worker_situational"}
                       label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
+                      accept="image/*,.pdf"
                       required
                       rules={[
                         {

@@ -252,6 +252,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"letter_of_request"}
                   label="Магадлан итгэмжлэлд орохыг хүссэн албан бичиг"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
               <Col span={12}>
@@ -260,6 +261,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"resumes_of_employees"}
                   label="Ажилтан, албан хаагчдын дэлгэрэнгүй анкет"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
               <Col span={12}>
@@ -268,6 +270,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"company_profile"}
                   label="Байгууллагын танилцуулга"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
               <Col span={12}>
@@ -276,6 +279,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"company_certificate"}
                   label="Байгууллагын гэрчилгээний хуулбар"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
 
@@ -285,6 +289,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"further_improvement_plan"}
                   label="Цаашид үйл ажиллагаа сайжруулах чиглэсэн төлөвлөгөө"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
               <Col span={12}>
@@ -293,6 +298,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"conclusion_of_security"}
                   label="Нийгмийн хамгааллын хяналтын улсын байцаагчийн дүгнэлт"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
             </Row>
@@ -308,6 +314,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"standardized_report"}
                   label="Асрамжийн газарт мөрдөгдөж буй стандартын шаардлагын хэрэгжилтийн тайлан"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
               <Col span={12}>
@@ -316,6 +323,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"financial_statement"}
                   label="Санхүүгийн баталгаажсан тайлан"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
               <Col span={12}>
@@ -324,6 +332,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"activity_report"}
                   label="Магадлан итгэмжлэл хүчинтэй хугацааны үйл ажиллагааны тайлан"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
 
@@ -333,6 +342,7 @@ const AccreditationCreate: React.FC<any> = () => {
                   name={"year_end_report"}
                   label="Жилийн эцсийн тайлан"
                   extra="PNG, JPG, PDF (хэмжээ: 800x400px)"
+                  accept="image/*,.pdf"
                 />
               </Col>
             </Row>

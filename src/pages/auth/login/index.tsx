@@ -83,8 +83,8 @@ const Login: FC = () => {
             fieldProps={{ size: "large" }}
             rules={[
               {
-                pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
                 message: "Энэ талбар и-мэйл хаяг байх ёстой",
+                type: "email",
                 required: true,
               },
             ]}

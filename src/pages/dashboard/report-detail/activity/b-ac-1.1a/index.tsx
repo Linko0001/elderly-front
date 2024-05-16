@@ -1,11 +1,11 @@
-import { PageCard } from "components/card";
-import { StaticCard } from "../component/card";
 import { useRequest } from "ahooks";
+import { PageCard } from "components/card";
+import { PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 import register_form from "service/registration-form";
-import { PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
 import { reportDetailForm } from "../../store";
+import { StaticCard } from "../component/card";
 
 export const BAC11AList = () => {
   const [store] = useAtom(reportDetailForm);
@@ -41,6 +41,10 @@ export const BAC11AList = () => {
             {
               label: "Баг / Хороо",
               value: ["khoroo", "name"],
+            },
+            {
+              label: "Гудамж / Хороолол",
+              value: "street",
             },
             {
               label: "Байшин / Байр",
