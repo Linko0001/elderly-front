@@ -1,22 +1,20 @@
 import {
-  CheckCircleOutlined,
-  SaveOutlined,
-  SendOutlined,
+  SaveOutlined
 } from "@ant-design/icons";
+import { ProFormInstance } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Alert, Button, Flex, notification } from "antd";
+import { Button, Flex, notification } from "antd";
+import { IAlert } from "components/alert";
 import { PageCard } from "components/card";
+import { IfCondition } from "components/condition";
 import { ITable } from "components/table";
 import { useAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import reportDetail from "service/report-detail";
 import { ReportUniteNumberInterface } from "service/report-detail/type";
-import { reportDetailForm } from "../store";
-import { moneyFormat } from "utils/index";
-import { IAlert } from "components/alert";
 import { REPORT_STATUS } from "service/report/types";
-import { IfCondition } from "components/condition";
-import { ProFormInstance } from "@ant-design/pro-form";
+import { moneyFormat } from "utils/index";
+import { reportDetailForm } from "../store";
 
 const moneyField = () => {
   return () => ({
@@ -60,6 +58,10 @@ export const UnitedList = () => {
     },
   });
 
+  // const getReport = useRequest(reportDetail.getPlan, {
+  //   manual: true,
+  // });
+
   const update = useRequest(
     async (values) => {
       const res = await reportDetail.updateUniteReportDetail(values);
@@ -78,6 +80,15 @@ export const UnitedList = () => {
       is_first: form.isFirst,
       report_plan_id: form.plan?.report_plan_id,
     });
+
+    // getReport.run({
+    //   ...form,
+    //   report_plan_id: form.plan?.report_plan_id,
+    //   is_first: form.isFirst,
+    //   year: form.year,
+    //   month: form.month,
+    // })
+
   }, [form]);
 
   const setRecord = (record: ReportUniteNumberInterface) => {
@@ -123,13 +134,13 @@ export const UnitedList = () => {
 
   return (
     <PageCard
-      yR={form.plan?.status !== REPORT_STATUS.SENT}
+      yR={form.plan?.status !== REPORT_STATUS.SENT && form.plan?.status !== REPORT_STATUS.CONFIRMED}
       className="mt-6"
       bodyClassName="space-y-4"
       title={form.plan?.report_plan?.name}
       extra={
         <IfCondition
-          condition={form.plan?.status !== REPORT_STATUS.SENT}
+          condition={form.plan?.status !== REPORT_STATUS.SENT && form.plan?.status !== REPORT_STATUS.CONFIRMED}
           whenTrue={
             <Flex align="center" gap={12} className="my-[20px]">
               <Button
@@ -216,8 +227,9 @@ export const UnitedList = () => {
         onRow={(record) => {
           return {
             onDoubleClick: () => {
-              // form.plan?.status !== REPORT_STATUS.SENT &&
-              setEditableRowKeys(record.id);
+              if (form.plan?.status !== REPORT_STATUS.CONFIRMED && form.plan?.status !== REPORT_STATUS.SENT) {
+                setEditableRowKeys(record.id);
+              }
             },
             className: "cursor-pointer",
           };
@@ -269,9 +281,9 @@ export const UnitedList = () => {
                   record.category_name === "Бүгд мөр(1)=мөр(2÷22)"
                     ? "-"
                     : moneyFormat(
-                        record.service.amount,
-                        record.md === "Б" ? "" : "mnt"
-                      ),
+                      record.service.amount,
+                      record.md === "Б" ? "" : "mnt"
+                    ),
               },
               {
                 title: <div className="h-[20px]" />,
@@ -286,9 +298,9 @@ export const UnitedList = () => {
                       record.category_name === "Бүгд мөр(1)=мөр(2÷22)"
                         ? "-"
                         : moneyFormat(
-                            record.service.amount_female,
-                            record.md === "Б" ? "" : "mnt"
-                          ),
+                          record.service.amount_female,
+                          record.md === "Б" ? "" : "mnt"
+                        ),
                   },
                 ],
               },
@@ -326,9 +338,9 @@ export const UnitedList = () => {
                   record.category_name === "Бүгд мөр(1)=мөр(2÷22)"
                     ? "-"
                     : moneyFormat(
-                        record.elderly.amount,
-                        record.md === "Б" ? "" : "mnt"
-                      ),
+                      record.elderly.amount,
+                      record.md === "Б" ? "" : "mnt"
+                    ),
                 ...formItemProps,
               },
               {
@@ -344,9 +356,9 @@ export const UnitedList = () => {
                       record.category_name === "Бүгд мөр(1)=мөр(2÷22)"
                         ? "-"
                         : moneyFormat(
-                            record.elderly.amount_female,
-                            record.md === "Б" ? "" : "mnt"
-                          ),
+                          record.elderly.amount_female,
+                          record.md === "Б" ? "" : "mnt"
+                        ),
                     ...formItemProps,
                   },
                 ],
@@ -386,9 +398,9 @@ export const UnitedList = () => {
                   record.category_name === "Бүгд мөр(1)=мөр(2÷22)"
                     ? "-"
                     : moneyFormat(
-                        record.disability.amount,
-                        record.md === "Б" ? "" : "mnt"
-                      ),
+                      record.disability.amount,
+                      record.md === "Б" ? "" : "mnt"
+                    ),
                 ...formItemProps,
               },
               {
@@ -403,9 +415,9 @@ export const UnitedList = () => {
                       record.category_name === "Бүгд мөр(1)=мөр(2÷22)"
                         ? "-"
                         : moneyFormat(
-                            record.disability.amount_female,
-                            record.md === "Б" ? "" : "mnt"
-                          ),
+                          record.disability.amount_female,
+                          record.md === "Б" ? "" : "mnt"
+                        ),
                     ...formItemProps,
                   },
                 ],
