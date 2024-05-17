@@ -1,5 +1,5 @@
 import { LinkOutlined } from "@ant-design/icons";
-import { Button, Divider } from "antd";
+import { Divider } from "antd";
 import { IfCondition } from "components/condition";
 import dayjs from "dayjs";
 import { Link } from "react-router-dom";
@@ -8,9 +8,10 @@ import { NotificationItem } from "service/notification/type";
 
 type Props = {
   items?: NotificationItem[];
+  setNotifications: any
 };
 
-export const INotificationList = ({ items }: Props) => {
+export const INotificationList = ({ items, setNotifications }: Props) => {
   return (
     <div className="w-full">
       {items?.map((el, key) => {
@@ -18,6 +19,7 @@ export const INotificationList = ({ items }: Props) => {
           <div
             className="flex items-start gap-3  border-t  border-solid border-b-0 border-r-0 border-l-0 border-gray-200 hover:bg-primary-100 cursor-pointer p-4"
             key={key}
+            onClick={() => setNotifications([el.notification])}
           >
             <div className="space-y-2 w-full">
               <div className="flex items-center justify-between">

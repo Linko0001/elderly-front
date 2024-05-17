@@ -1,14 +1,14 @@
 import { useRequest } from "ahooks";
-import { Badge, Button, Carousel, Flex, Modal, Popover, Skeleton, Image, notification } from "antd";
+import { Badge, Button, Carousel, Flex, Image, Modal, Popover, Skeleton, notification } from "antd";
 import CheckIcon from "assets/government/icons/check-square-broken.svg";
 import BellIcon from "assets/icons/Bell.svg";
 import { IfCondition } from "components/condition";
 import { useEffect, useState } from "react";
+import file from "service/file";
 import notificationService from "service/notification";
+import { MainNotification } from "service/notification/type";
 import { INotificationList } from "./list";
 import { INotificationTitle } from "./title";
-import { MainNotification } from "service/notification/type";
-import file from "service/file";
 
 const INotification = () => {
   const [open, setOpen] = useState(false);
@@ -92,7 +92,7 @@ const INotification = () => {
                   </div>
                 </div>
               ))}
-              whenFalse={<INotificationList items={list.data?.items || []} />}
+              whenFalse={<INotificationList items={list.data?.items || []} setNotifications={setNotifications} />}
             />
           </div>
         }
