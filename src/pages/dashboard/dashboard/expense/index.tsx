@@ -58,6 +58,7 @@ export const ExpenseGraphic = ({}) => {
             onChange: (value) => {
               setStore({ ...store, year: dayjs(value).year() });
             },
+            disabledDate: current => current && current > dayjs().endOf('day')
           }}
         />
       }

@@ -22,7 +22,6 @@ export const Customer = () => {
   return (
     <CustomDashboardCard
       title="Нийт үйлчлүүлэгч"
-      subTitle="Сүүлийн 1 жил"
       rightTop={
         <div className="flex gap-2 items-end">
           <div className=" text-2xl leading-none text-gray-900 font-medium">
@@ -33,7 +32,7 @@ export const Customer = () => {
         </div>
       }
       className="bg-white flex flex-col justify-between relative w-full"
-      bodyClassName="flex  flex-col justify-end"
+      bodyClassName="flex flex-col justify-end"
     >
       <IfCondition
         condition={fetch.loading}
