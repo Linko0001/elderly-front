@@ -112,6 +112,15 @@ const ContactPerson = () => {
               rules={FORM_ITEM_RULE()}
             />
           </Col>
+
+          <Col span={12} className="w-full">
+            <ProFormText
+              label="Хандив, тусламжийн эд материал хүлээн авах байршил, дэлгэрэнгүй хаяг"
+              name={["payment", "address_detail"]}
+              placeholder={"Дэлгэрэнгүй хаяг"}
+              rules={FORM_ITEM_RULE()}
+            />
+          </Col>
         </Row>
       </Card>
     </div>

@@ -2,20 +2,19 @@ import { ArrowRightOutlined, CloudDownloadOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
 import { Button, Card, Collapse, Tag, notification } from "antd";
 import { CollapseProps } from "antd/lib";
+import updateIcon from "assets/icons/updateIcon.svg";
+import { IfCondition } from "components/condition";
+import { RegisterFormStatus, RegisterFormStatusEnum } from "config";
 import React, { useEffect } from "react";
 import register_form from "service/registration-form";
+import { dateFormat } from "utils/index";
+import { getRegisterColor } from "utils/utils_func";
 import AC11A from "./new-and-returned/AC11A";
 import AC11B from "./new-and-returned/AC11B";
 import AC12 from "./new-and-returned/AC12";
-import { IfCondition } from "components/condition";
-import { RegisterFormStatus, RegisterFormStatusEnum } from "config";
-import dayjs from "dayjs";
 import SentAC11A from "./sent-and-approved/AC11A";
 import SentAC11B from "./sent-and-approved/AC11B";
 import SentAC12 from "./sent-and-approved/AC12";
-import updateIcon from "assets/icons/updateIcon.svg";
-import { getRegisterColor } from "utils/utils_func";
-import { dateFormat } from "utils/index";
 
 const RegistrationForm: React.FC = () => {
   const [current, setCurrent] = React.useState("1");
@@ -212,22 +211,22 @@ const RegistrationForm: React.FC = () => {
             </Button>
           )}
 
-          {status?.data?.status === RegisterFormStatusEnum.rejected && (
-            <Button
-              size="large"
-              type="primary"
-              className={`flex items-center gap-2 ${
-                changeForm === "new" ? "hidden" : ""
-              }`}
-              // className="flex items-center gap-2"
-              onClick={() => {
-                setChangeForm("new");
-              }}
-            >
-              <img src={updateIcon} alt="update" />
-              Шинэчлэх
-            </Button>
-          )}
+          {status?.data?.status === RegisterFormStatusEnum.rejected ||
+            (status?.data?.status === RegisterFormStatusEnum.approved && (
+              <Button
+                size="large"
+                type="primary"
+                className={`flex items-center gap-2 ${
+                  changeForm === "new" ? "hidden" : ""
+                }`}
+                onClick={() => {
+                  setChangeForm("new");
+                }}
+              >
+                <img src={updateIcon} alt="update" />
+                Шинэчлэх
+              </Button>
+            ))}
         </div>
       </Card>
 
