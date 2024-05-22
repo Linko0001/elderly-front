@@ -5,7 +5,7 @@ import {
   ProFormInstance,
   ProFormSelect,
   ProFormSwitch,
-  ProFormText
+  ProFormText,
 } from "@ant-design/pro-form";
 import { PageLoading } from "@ant-design/pro-layout";
 import { useRequest } from "ahooks";
@@ -89,7 +89,7 @@ export const ApproveModal = ({
   useEffect(() => {
     getWorkers.run({ current: 1, pageSize: 20 });
     if (data && data?.social_worker_elderly?.city_id) {
-      district.run(data?.social_worker_elderly?.city_id)
+      district.run(data?.social_worker_elderly?.city_id);
     }
   }, [data]);
 
@@ -207,9 +207,9 @@ export const ApproveModal = ({
               }
               return false;
             }}
-          // initialValues={{
-          //   delivered_person.city_id: 
-          // }}
+            // initialValues={{
+            //   delivered_person.city_id:
+            // }}
           >
             <div className="bg-white rounded my-3">
               <SectionContainer label="Хүлээж авсан">
@@ -239,8 +239,9 @@ export const ApproveModal = ({
                                 record.profile?.physical_path || "AS"
                               )}
                             />
-                            <span>{`${record?.last_name?.substring(0, 1)}. ${record?.first_name
-                              }`}</span>
+                            <span>{`${record?.last_name?.substring(0, 1)}. ${
+                              record?.first_name
+                            }`}</span>
                           </div>
                         ),
                         value: record?.id,
@@ -267,7 +268,7 @@ export const ApproveModal = ({
                       name={"three_way_contract"}
                       label="3 талт гэрээ"
                       required
-                      accept="image/*,.pdf"
+                      accept=".pdf"
                       rules={[
                         {
                           required: true,
@@ -275,7 +276,7 @@ export const ApproveModal = ({
                             if (
                               value &&
                               value?.[0]?.originFileObj?.type !==
-                              "application/pdf"
+                                "application/pdf"
                             ) {
                               return Promise.reject("Файл PDF файл байх ёстой");
                             }
@@ -289,7 +290,7 @@ export const ApproveModal = ({
                     <UploadButton
                       name={"jewelry_registry"}
                       label="Үйлчлүүлэгчийн үнэт эдлэлийн бүртгэл"
-                      accept="image/*,.pdf"
+                      accept=".pdf"
                       required
                       rules={[
                         {
@@ -298,7 +299,7 @@ export const ApproveModal = ({
                             if (
                               value &&
                               value?.[0]?.originFileObj?.type !==
-                              "application/pdf"
+                                "application/pdf"
                             ) {
                               return Promise.reject("Файл PDF файл байх ёстой");
                             }
@@ -314,7 +315,7 @@ export const ApproveModal = ({
                     <UploadButton
                       name={"social_worker_situational"}
                       label="Нийгмийн ажилтны нөхцөл байдлын үнэлгээний хуудас"
-                      accept="image/*,.pdf"
+                      accept=".pdf"
                       required
                       rules={[
                         {
@@ -323,7 +324,7 @@ export const ApproveModal = ({
                             if (
                               value &&
                               value?.[0]?.originFileObj?.type !==
-                              "application/pdf"
+                                "application/pdf"
                             ) {
                               return Promise.reject("Файл PDF файл байх ёстой");
                             }
@@ -343,10 +344,13 @@ export const ApproveModal = ({
                   rules={[
                     {
                       validator: (_, value) =>
-                        value ? Promise.resolve() : Promise.reject(new Error('Журамтай танилцсан байх ёстой')),
+                        value
+                          ? Promise.resolve()
+                          : Promise.reject(
+                              new Error("Журамтай танилцсан байх ёстой")
+                            ),
                     },
                   ]}
-
                 />
 
                 <ProFormText
@@ -354,7 +358,7 @@ export const ApproveModal = ({
                   rules={FORM_ITEM_RULE()}
                   label="Биетээр хүлээлгэж өгсөн бичиг баримт"
                   placeholder="Сонгох"
-                // className="custom-antd-selecter"
+                  // className="custom-antd-selecter"
                 />
               </SectionContainer>
               <SectionContainer label="Хүлээлгэж өгсөн">
@@ -460,7 +464,7 @@ export const ApproveModal = ({
                 </Row>
               </SectionContainer>
             </div>
-          </ModalForm >
+          </ModalForm>
         ))}
     </>
   );

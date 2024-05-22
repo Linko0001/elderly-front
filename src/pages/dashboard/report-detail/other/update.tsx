@@ -80,6 +80,7 @@ export const Update = ({
           wrapperClassName="w-1/2"
           label="Хавсралт файл(PDF файл заавал хавсаргана уу)"
           max={1}
+          accept=".pdf"
           required
           rules={[
             {

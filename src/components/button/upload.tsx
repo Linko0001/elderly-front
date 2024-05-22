@@ -102,8 +102,10 @@ export const UploadButton = ({
                 <div className="flex gap-3 items-center justify-center">
                   <img src={FilesImage} alt="file image" />
                   <div className="flex flex-col">
-                    <p className="text-sm font-medium m-0 p-0">
-                      {fileOne.name}
+                    <p className="text-sm font-medium m-0 p-0 text-wrap">
+                      {fileOne?.name?.length > 15
+                        ? `${fileOne?.name?.substring(0, 15)}...`
+                        : fileOne?.name}
                     </p>
                     <p className="text-[#475467] font-normal text-sm p-0 m-0">
                       {formatKB(fileOne.size!, 1)}
