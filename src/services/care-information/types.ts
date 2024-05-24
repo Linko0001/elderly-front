@@ -101,6 +101,11 @@ export interface ElderlyList {
   created_employee_id: number;
 }
 
+export interface StatusCount {
+  status: number
+  count: number
+}
+
 export interface Profile {
   id: number;
   created_at: string;

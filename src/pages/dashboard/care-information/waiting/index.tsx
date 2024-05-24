@@ -33,6 +33,7 @@ const Waiting: FC = () => {
     list.run({
       ...form,
       query: search,
+      sortDate: null,
       status: 4, // Хүлээгдэж байгаа үед status 6 гэж хүсэлт дуудаж байгаа
     });
   };
@@ -41,16 +42,16 @@ const Waiting: FC = () => {
     run();
   }, [form]);
 
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
+  // const searchRun = useDebounceFn(list.run, { wait: 500 });
 
   return (
     <div className="flex flex-col gap-4">
-      <FilterForm
+      {/* <FilterForm
         initialValues={{
           ...form,
         }}
         setselecteddate={setForm}
-      />
+      /> */}
       <PageCard xR>
         <div className="px-2 py-0">
           <InitTableHeader
@@ -60,7 +61,12 @@ const Waiting: FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, status: 4 });
+              list.run({
+                ...form,
+                query: e,
+                sortDate: null,
+                status: 4, // Хүлээгдэж байгаа үед status 6 гэж хүсэлт дуудаж байгаа
+              });
             }}
             toolbarItems={
               <div className="flex">

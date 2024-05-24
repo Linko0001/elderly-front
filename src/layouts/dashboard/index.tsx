@@ -37,13 +37,11 @@ const DashboardLayout: FC<Props> = ({}) => {
           <img
             src={imgSrc}
             alt="logo"
-            className="hidden md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
+            className="md:flex rounded-lg shrink-0 w-8 h-8 min-[1000px]:w-10 min-[1000px]:h-10"
             onClick={() => navigate("/dashboard/dashboard")}
           />
           {!collapsed && (
-            <div
-              className={`hidden lg:block text-sm text-[#FFF] font-medium ml-2 `}
-            >
+            <div className={`text-base text-[#FFF] font-medium ml-2 `}>
               {user?.care_center?.organization_name || ""}
             </div>
           )}
@@ -76,6 +74,19 @@ const DashboardLayout: FC<Props> = ({}) => {
             </Link>
           );
         }}
+        menuHeaderRender={(logo, title) => (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "10px 20px",
+            }}
+          >
+            {logo}
+            {title}
+          </div>
+        )}
         disableMobile={false}
         onMenuHeaderClick={() => navigate("/dashboard/dashboard")}
         menu={{
@@ -96,6 +107,20 @@ const DashboardLayout: FC<Props> = ({}) => {
         layout="side"
         colorWeak={false}
         logo={<Logo user={user} />}
+        // logo={
+        //   <div className={`flex items-center gap-2`}>
+        //     <img
+        //       src={Logo}
+        //       alt="logo"
+        //       onClick={() => navigate("/dashboard/government/requests")}
+        //     />
+        //     {!collapsed && (
+        //       <div className="text-white text-sm">
+        //         Хөдөлмөр, халамжийн үйлчилгээний ерөнхий газар
+        //       </div>
+        //     )}
+        //   </div>
+        // }
         logoStyle={{
           marginTop: "3vh",
           display: "flex",

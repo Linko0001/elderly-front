@@ -1,9 +1,9 @@
-import { Tooltip } from "antd";
+import { Col, Flex, Row, Tooltip } from "antd";
 import { useAtom } from "jotai";
 import {
   DashboardCustomerInterface,
   DashboardCustomerYearInterface,
-} from "service/gov-dashboard/type";
+} from "service/dashboard/types";
 import { dashboardStore } from "../../store";
 
 type Props = {
@@ -126,33 +126,64 @@ export const BarChart = ({ data }: Props) => {
         </div>
       </div>
 
-      {/* Legends of the Chart */}
-      <div className=" flex flex-col justify-center items-center gap-2">
-        <div className="flex gap-2 items-center">
-          {/* Current Years */}
+      <Row justify="center" align="middle">
+        <Col lg={6} md={6} sm={12} xs={12}>
           <div className=" text-scale-600 text-base font-light">
             {store.year}
           </div>
-          {Object.keys(colors).map((el, key) => {
-            return (
-              <div key={key} className="flex items-center gap-2">
+        </Col>
+        {Object.keys(colors).map((el, key) => {
+          return (
+            // <div key={key} className="flex flex-wrap items-center gap-2">
+            <Col lg={6} md={6} sm={24} xs={24}>
+              <Flex gap={10} align="center">
                 <div
                   className="h-[8px] w-[8px] rounded-full"
                   style={{ backgroundColor: getColor(el, "current") }}
                 />
                 <div className="text-scale-600 text-xs">{el}</div>
-              </div>
-            );
-          })}
+              </Flex>
+            </Col>
+          );
+        })}
+      </Row>
+
+      <Row>
+        <Col lg={6} md={6} sm={12} xs={12}>
+          <div className=" text-scale-600 text-base font-light">
+            {store.year - 1}
+          </div>
+        </Col>
+        {Object.keys(colors2).map((el, key) => {
+          return (
+            // <div key={key} className="flex flex-wrap items-center gap-2">
+            <Col lg={6} md={6} sm={24} xs={24}>
+              <Flex gap={10} align="center">
+                <div
+                  className="h-[8px] w-[8px] rounded-full"
+                  style={{ backgroundColor: getColor(el, "previous") }}
+                />
+                <div className="text-scale-600 text-xs">{el}</div>
+              </Flex>
+            </Col>
+          );
+        })}
+      </Row>
+
+      {/* Legends of the Chart */}
+      {/* <div className="flex flex-wrap flex-col justify-center items-center gap-2">
+        <div className="flex gap-2 items-center">
+          <div className=" text-scale-600 text-base font-light">
+            {store.year}
+          </div>
         </div>
         <div className="flex gap-2">
-          {/* Current Years */}
           <div className=" text-scale-600 text-base font-light">
             {store.year - 1}
           </div>
           {Object.keys(colors2).map((el, key) => {
             return (
-              <div key={key} className="flex items-center gap-2">
+              <div key={key} className="flex flex-wrap items-center gap-2">
                 <div
                   className="h-[8px] w-[8px] rounded-full"
                   style={{ backgroundColor: getColor(el, "previous") }}
@@ -162,7 +193,7 @@ export const BarChart = ({ data }: Props) => {
             );
           })}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

@@ -1,10 +1,10 @@
-import { PaginationResponse, SuccessResponse } from 'types';
-import http from '..';
-import { Notification } from './type';
+import { PaginationResponse, SuccessResponse } from "types";
+import http from "..";
+import { Notification } from "./type";
 
 namespace notificationService {
   export const list = (body?: any) =>
-    http.post<Notification>('/carecenter/notification/list', {
+    http.post<Notification>("/carecenter/notification/list", {
       hasAuth: true,
       body,
     });
@@ -16,6 +16,11 @@ namespace notificationService {
 
   export const seenAll = () =>
     http.put<SuccessResponse>(`/carecenter/notification/seen_all`, {
+      hasAuth: true,
+    });
+
+  export const seenEachNotif = (id: number) =>
+    http.put<SuccessResponse>(`/carecenter/notification/seen/${id}`, {
       hasAuth: true,
     });
 }

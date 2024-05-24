@@ -1,6 +1,11 @@
 import { PaginationResponse, SuccessResponse } from "types";
 import http from "..";
-import { ElderlyDPlist, ElderlyList, HealthConditionType } from "./types";
+import {
+  ElderlyDPlist,
+  ElderlyList,
+  HealthConditionType,
+  StatusCount,
+} from "./types";
 
 namespace careInformation {
   export const create = (body: any) =>
@@ -13,6 +18,10 @@ namespace careInformation {
     http.post<PaginationResponse<ElderlyList>>("/carecenter/elderly/list", {
       hasAuth: true,
       body,
+    });
+  export const getStatusCounts = () =>
+    http.get<StatusCount[]>("/carecenter/elderly/counts", {
+      hasAuth: true,
     });
   export const getUser = (id: any) =>
     http.get(`/user/${id}`, {

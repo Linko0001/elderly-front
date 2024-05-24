@@ -1,6 +1,8 @@
 import { ProFormRadio } from "@ant-design/pro-form";
+import { useRequest } from "ahooks";
 import { IfCondition } from "components/index";
 import { FC, useState } from "react";
+import careInformation from "service/care-information";
 import {
   FilterServecingline,
   FilterServicingButton,
@@ -11,14 +13,22 @@ import Waiting from "./waiting";
 const CareInformation: FC = () => {
   const [tab, setTab] = useState<any>(FilterServecingline.Serving);
 
+  const statusCounts = useRequest(careInformation.getStatusCounts);
+
   const servicingButtons: FilterServicingButton[] = [
     {
       value: FilterServecingline.Serving,
-      label: "Үйлчлүүлж байгаа",
+      label: `Үйлчлүүлж байгаа (${
+        statusCounts.data?.find((x) => x.status === FilterServecingline.Serving)
+          ?.count
+      })`,
     },
     {
       value: FilterServecingline.Waiting,
-      label: "Хүлээлэгт байгаа",
+      label: `Хүлээлэгт байгаа (${
+        statusCounts.data?.find((x) => x.status === FilterServecingline.Waiting)
+          ?.count
+      })`,
     },
   ];
 

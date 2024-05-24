@@ -41,7 +41,7 @@ const Servecing: FC = () => {
     run();
   }, [form]);
 
-  const searchRun = useDebounceFn(list.run, { wait: 1000 });
+  // const searchRun = useDebounceFn(list.run, { wait: 1000 });
 
   return (
     <div className="flex flex-col gap-4">
@@ -57,7 +57,12 @@ const Servecing: FC = () => {
             search={search}
             setSearch={(e) => {
               setSearch(e);
-              searchRun.run({ ...form, query: e, status: 6 });
+              // searchRun.run({ ...form, query: e, status: 6 });
+              list.run({
+                ...form,
+                status: 6, // Үйлчлүүлж байгаа үед status 6 р хүсэлт явуулна
+                query: e,
+              });
             }}
             customHeaderTitle="Үйлчлүүлэгчдийн жагсаалт"
             refresh={() => list.run({ ...form, status: 6, query: search })}

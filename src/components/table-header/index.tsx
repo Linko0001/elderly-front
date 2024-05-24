@@ -79,7 +79,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
           {customHeaderTitle}
         </div>
         <div className="flex gap-2 flex-wrap ant-form-item-margin-remove">
-          <Button
+          {/* <Button
             size="large"
             className={hideFormFilter ? "hidden" : ""}
             hidden={hideFormFilter}
@@ -88,7 +88,7 @@ const InitTableHeader: React.FC<TableHeaderProps> = ({
             {checkIfChanged() && (
               <div className="absolute -top-1 -right-1 w-2 z-[10] h-2 bg-red-500 rounded-full"></div>
             )}
-          </Button>
+          </Button> */}
           <ProFormText
             name={"text"}
             placeholder={searchPlaceHolder || "Хайх"}

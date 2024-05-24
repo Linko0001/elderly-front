@@ -1,3 +1,4 @@
+import { Col, Row } from "antd";
 import { CustomDashboardCard } from "components/card";
 import { BsArrowDown, BsArrowUp } from "react-icons/bs";
 import { CareCenterDetail } from "service/dashboard/types";
@@ -57,10 +58,11 @@ const Movement = ({ data, loading }: MovementProps) => {
       className="bg-white"
       loading={loading}
     >
-      <div className=" space-y-4">
-        <div className="grid grid-cols-4 gap-4">
+      <div className="space-y-4">
+        <Row>
           {data?.map((item) => (
-            <div key={item.status} className="flex flex-col justify-start">
+            // <div key={item.status} className="flex flex-col justify-start">
+            <Col lg={6} md={6} sm={12} xs={24} key={item.name}>
               <h3 className="text-sm font-medium text-gray-500">
                 {getTitle(item.status)}
               </h3>
@@ -84,9 +86,11 @@ const Movement = ({ data, loading }: MovementProps) => {
                   {`${item.percent}%`}
                 </span>
               </div>
-            </div>
+            </Col>
           ))}
-        </div>
+        </Row>
+
+        <div className="grid grid-cols-4 gap-4"></div>
         <div className="w-full flex rounded-md overflow-hidden">
           {data?.map((item, index) => {
             const length = calculateWidth(item.count, total);

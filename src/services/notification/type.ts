@@ -1,5 +1,5 @@
-import { FileInterface } from 'service/file/types';
-import { Base } from 'types';
+import { FileInterface } from "service/file/types";
+import { Base } from "types";
 
 export interface Notification extends Base {
   un_seen_count: number;
@@ -22,6 +22,7 @@ export interface MainNotification {
   updated_at: string;
   created_user_id: number;
   title: string;
+  description: string;
   thumbnail_id: number;
   thumbnail?: FileInterface;
   attachment_id: number;
