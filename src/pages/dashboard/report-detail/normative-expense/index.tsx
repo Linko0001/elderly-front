@@ -31,11 +31,11 @@ export const NormativeExpenseList = () => {
     <Card className="custom-ant-card-padding-remove mt-6">
       <div className="p-4 pb-0">
         <InitTableHeader
-          customHeaderTitle="Норматив зардалын дэлгэрэнгүй"
+          customHeaderTitle="Норматив зардлын дэлгэрэнгүй"
           searchPlaceHolder="Хайх"
           refresh={() => list.run({ ...form })}
           hideCreate
-          fileName="Норматив зардалын дэлгэрэнгүй"
+          fileName="Норматив зардлын дэлгэрэнгүй"
           search={""}
         />
       </div>

@@ -58,7 +58,7 @@ const ReportDetailtPage = () => {
         whenTrue={
           <IAlert
             type="error"
-            title="Шалтаан"
+            title="Шалтгаан"
             message={form.plan?.return_description}
             closable={false}
           />

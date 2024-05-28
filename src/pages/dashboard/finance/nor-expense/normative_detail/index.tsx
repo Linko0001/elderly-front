@@ -54,10 +54,10 @@ const NormativeExpenseDetail = () => {
       <InitTableHeader
         store={storeNorExpenseDetail}
         addButtonName="Зардал нэмэх"
-        customHeaderTitle="Норматив зардалын дэлгэрэнгүй"
+        customHeaderTitle="Норматив зардлын дэлгэрэнгүй"
         searchPlaceHolder="Хайх"
         refresh={list.refresh}
-        fileName="Норматив зардалын дэлгэрэнгүй"
+        fileName="Норматив зардлын дэлгэрэнгүй"
         CreateComponent={CreateService}
       />
       <ITable<NormativeDetailList>
