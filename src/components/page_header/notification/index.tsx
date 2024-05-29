@@ -3,6 +3,7 @@ import {
   Badge,
   Button,
   Carousel,
+  Empty,
   Flex,
   Image,
   Modal,
@@ -16,7 +17,7 @@ import { IfCondition } from "components/condition";
 import { useEffect, useState } from "react";
 import file from "service/file";
 import notificationService from "service/notification";
-import { MainNotification, Notification } from "service/notification/type";
+import { MainNotification } from "service/notification/type";
 import { INotificationList } from "./list";
 import { INotificationTitle } from "./title";
 
@@ -82,17 +83,28 @@ const INotification = () => {
           <div className="max-w-[540px] min-w-[540px]">
             {/* <div className="flex items-center justify-between">
             <div className="flex items-center  gap-2  "> */}
-            <Button
-              type="text"
-              className="mb-2"
-              loading={seenAll.loading}
-              onClick={() => seenAll.run()}
-            >
-              <Flex justify="center" align="center">
-                <img src={CheckIcon} />
-                <span className="ml-2">Бүгдийг уншсан болгох</span>
-              </Flex>
-            </Button>
+            {list?.data && list.data?.items?.length > 0 ? (
+              <Button
+                type="text"
+                className="mb-2"
+                loading={seenAll.loading}
+                onClick={() => seenAll.run()}
+              >
+                <Flex justify="center" align="center">
+                  <img src={CheckIcon} />
+                  <span className="ml-2">Бүгдийг уншсан болгох</span>
+                </Flex>
+              </Button>
+            ) : (
+              <Empty
+                description={
+                  <div className=" text-gray-900 font-semibold text-sm">
+                    Мэдэгдэл байхгүй байна
+                  </div>
+                }
+              />
+            )}
+
             <IfCondition
               condition={list.loading}
               whenTrue={new Array(2).fill(0).map((_, index) => (

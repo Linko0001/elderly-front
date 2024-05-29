@@ -15,6 +15,7 @@ import AC12 from "./new-and-returned/AC12";
 import SentAC11A from "./sent-and-approved/AC11A";
 import SentAC11B from "./sent-and-approved/AC11B";
 import SentAC12 from "./sent-and-approved/AC12";
+import { Process } from "components/process";
 
 const RegistrationForm: React.FC = () => {
   const [current, setCurrent] = React.useState("1");
@@ -38,9 +39,12 @@ const RegistrationForm: React.FC = () => {
     {
       key: "1",
       label: (
-        <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Б-АС-1.1А - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
-          байгууллагын мэдээ
+        <div className="text-lg font-semibold text-gray-7000 ml-4 flex gap-2 items-center">
+          {/* <Process /> */}
+          <span className="flex items-center">
+            Б-АС-1.1А - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+            байгууллагын мэдээ
+          </span>
         </div>
       ),
       children: <AC11A setCurrentAdd={setCurrent} />,
@@ -75,7 +79,6 @@ const RegistrationForm: React.FC = () => {
           байгууллагын мэдээ
         </div>
       ),
-      // children: <AC11B setCurrentAdd={setCurrent} />,
       children: <SentAC11A />,
     },
     {
@@ -199,7 +202,7 @@ const RegistrationForm: React.FC = () => {
             </Button>
           )}
 
-          {status?.data?.status === RegisterFormStatusEnum.sent && (
+          {/* {status?.data?.status === RegisterFormStatusEnum.sent && (
             <Button
               size="large"
               type="primary"
@@ -209,7 +212,7 @@ const RegistrationForm: React.FC = () => {
               <CloudDownloadOutlined rev={undefined} size={20} />
               Татах
             </Button>
-          )}
+          )} */}
 
           {status?.data?.status === RegisterFormStatusEnum.rejected ||
             (status?.data?.status === RegisterFormStatusEnum.approved && (

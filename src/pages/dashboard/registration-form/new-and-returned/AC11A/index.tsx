@@ -16,6 +16,7 @@ import ResponsibilityType from "./responsibility-type";
 import { useAuthContext } from "context/auth";
 import { PROPERTY_TYPE, RESPONSIBILITY_TYPE } from "config";
 import moment from "moment";
+import file from "service/file";
 
 const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
   const formRef = useRef<ProFormInstance>();
@@ -49,7 +50,14 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
     getAC11A.runAsync();
   }, [current]);
 
-  const [user] = useAuthContext();
+  const upload = useRequest(file.upload, {
+    manual: true,
+    onError: (err) =>
+      notification.error({
+        message: err.message,
+      }),
+  });
+
   return (
     <div className="custom-antd-step-form w-full">
       {getAC11A.loading ? (
@@ -63,11 +71,19 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
           }}
           formRef={formRef}
           onFinish={async (value: AC11ATYPE) => {
+            if (value.logo_id && value.logo_id.length > 0) {
+              value.logo_id = await upload
+                .runAsync({
+                  file: value.logo_id[0].originFileObj,
+                })
+                .then((el: any) => el.map((el: any) => el.id));
+            }
             createAC11A.runAsync({
               ...value,
               start_date: dayjs(value.start_date).toDate(),
               latitude: value?.location[0].toString(),
               longitude: value?.location[1].toString(),
+              logo_id: value.logo_id[0],
             });
           }}
           stepsProps={{
@@ -199,6 +215,18 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
               email: getAC11A?.data?.email,
               website: getAC11A?.data?.website,
               facebook: getAC11A?.data?.facebook,
+              logo_id: [
+                {
+                  url: file.fileToUrl(
+                    getAC11A?.data?.logo?.physical_path as string
+                  ),
+                  id: getAC11A?.data?.logo?.id as any,
+                  name: getAC11A?.data?.logo?.original_name,
+                  size: getAC11A?.data?.logo?.file_size,
+                  uid: `${getAC11A?.data?.logo?.id}`,
+                  type: getAC11A?.data?.logo?.extention,
+                },
+              ],
             }}
             stepProps={{
               description: (
@@ -249,6 +277,7 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
                 account_number: getAC11A?.data?.payment?.account_number,
                 bank_name: getAC11A?.data?.payment?.bank_name,
                 receiver_name: getAC11A?.data?.payment?.receiver_name,
+                address_detail: getAC11A?.data?.payment?.address_detail,
               },
             }}
             stepProps={{

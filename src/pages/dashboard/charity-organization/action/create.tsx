@@ -5,7 +5,7 @@ import {
   ProFormTextArea,
 } from "@ant-design/pro-form";
 import { IModalForm } from "components/modal";
-import { DevelopmentPlanOption } from "config";
+import { DevelopmentPlanOption, FORM_ITEM_RULE } from "config";
 import { useRef } from "react";
 import charityOrganization from "service/charity-organization";
 import { CharityOrganizationList } from "service/charity-organization/type";
@@ -49,18 +49,32 @@ export const CreateForm: React.FC<
       />
       <ProFormSelect
         name="phone_numbers"
+        className="mupltiple-selecter"
         fieldProps={{
           mode: "tags",
         }}
+        rules={[
+          {
+            validator: (_, value) => {
+              if (!value || value.length === 0) {
+                return Promise.reject(
+                  new Error("Энэ талбар утасны дугаар байх ёстой")
+                );
+              }
+              for (let phoneNumber of value) {
+                if (!/^[1-9]{1}[0-9]{7}$/.test(phoneNumber)) {
+                  return Promise.reject(
+                    new Error("Энэ талбар утасны дугаар байх ёстой")
+                  );
+                }
+              }
+              return Promise.resolve();
+            },
+          },
+        ]}
         placeholder={"Дугаар нэмэх"}
         label="Утасны дугаар"
         extra="Утасны дугаараа оруулаад “Enter” дарна уу"
-        rules={[
-          {
-            required: true,
-            message: "Энэ талбарийг оруулах шаардлагатай!",
-          },
-        ]}
       />
       <ProFormTextArea
         name="Address"

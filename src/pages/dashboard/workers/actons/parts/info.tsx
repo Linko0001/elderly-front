@@ -12,7 +12,7 @@ import type { UploadFile } from "antd";
 import { Col, Modal, Row, notification } from "antd";
 import { SectionContainer } from "components/index";
 import { SectionInlineField } from "components/modal/section";
-import { FORM_ITEM_RULE, workersGenderArray } from "config";
+import { FORM_ITEM_RULE, getBase64, workersGenderArray } from "config";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import roleManagement from "service/role-management";
@@ -25,13 +25,12 @@ interface SelectOption {
   label: React.ReactNode;
 }
 
-const getBase64 = (file: any): Promise<string> =>
-  new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = (error) => reject(error);
-  });
+export const uploadButton = (
+  <button style={{ border: 0, background: "none" }} type="button">
+    <PlusOutlined rev={undefined} />
+    <div style={{ marginTop: 8 }}>Зураг оруулах</div>
+  </button>
+);
 
 export const Info = () => {
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -62,13 +61,6 @@ export const Info = () => {
       file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1)
     );
   };
-
-  const uploadButton = (
-    <button style={{ border: 0, background: "none" }} type="button">
-      <PlusOutlined rev={undefined} />
-      <div style={{ marginTop: 8 }}>Зураг оруулах</div>
-    </button>
-  );
 
   return (
     <SectionContainer>

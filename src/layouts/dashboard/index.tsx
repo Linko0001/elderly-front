@@ -31,6 +31,7 @@ const DashboardLayout: FC<Props> = ({}) => {
     const imgSrc = user?.care_center
       ? file.fileToUrl(user?.care_center?.logo?.physical_path)
       : "/images/logo.jpg";
+
     return (
       <div className="w-full">
         <div className="flex justify-center">

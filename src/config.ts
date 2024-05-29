@@ -22,6 +22,14 @@ export const FORM_ITEM_RULE: (value?: any) => Rule[] = (value?: any) => [
   { message: FieldRequireMessage, required: true, ...value },
 ];
 
+export const getBase64 = (file: any): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = (error) => reject(error);
+  });
+
 export const BankList = Object.freeze([
   {
     image: KhanBank,

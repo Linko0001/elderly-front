@@ -1,3 +1,5 @@
+import { Profile } from "service/care-information/types";
+
 export interface FilterRegistrationButton {
   value: FilterRegistrationline;
   label: string;
@@ -153,7 +155,9 @@ export interface AC11ATYPE {
   building: string;
   chair_count: number;
   city_id: number;
+
   location: any;
+  logo_id: any;
   company_name: string;
   company_rd: string;
   contact_email: string;
@@ -185,6 +189,7 @@ export interface GETAC11A {
   city: any;
   district: any;
   payment: any;
+  logo: Profile;
   khoroo: any;
   city_id: number;
   district_id: number;

@@ -35,9 +35,11 @@ const Header: FC<Props> = ({ collapsed }) => {
             {avatar.toUpperCase()}
           </Avatar>
           <div className="flex flex-col justify-start ">
-            <p className="m-0 text-sm">{user.user?.first_name}</p>
+            <p className="m-0 text-sm">
+              {user.user?.care_center?.contact?.first_name}
+            </p>
             <p className="m-0 text-[#A0B6BA] text-[10px]">
-              {user.user?.position}
+              {user.user?.care_center?.contact?.position}
             </p>
           </div>
         </div>

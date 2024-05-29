@@ -2,15 +2,18 @@ import {
   ProFormInstance,
   ProFormSelect,
   ProFormText,
+  ProFormUploadButton,
 } from "@ant-design/pro-form";
-import { Card, Col, Row } from "antd";
+import { Card, Col, Modal, Row } from "antd";
 import React, { useEffect, useState } from "react";
 
 import { useRequest } from "ahooks";
 import { SectionContainer } from "components/index";
 import LeafletMap from "components/map";
-import { FORM_ITEM_RULE } from "config";
+import { FORM_ITEM_RULE, getBase64 } from "config";
 import Address from "service/address";
+import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { UploadFile } from "antd/lib";
 
 const AddressOfEnterprise = ({
   formRef,
@@ -19,6 +22,11 @@ const AddressOfEnterprise = ({
   formRef: React.MutableRefObject<ProFormInstance | undefined>;
   detail: any;
 }) => {
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewImage, setPreviewImage] = useState("");
+  const [previewTitle, setPreviewTitle] = useState("");
+  const handleCancel = () => setPreviewOpen(false);
+
   const city = useRequest(Address.city, {
     manual: true,
   });
@@ -48,9 +56,77 @@ const AddressOfEnterprise = ({
     }
   }, [cityId]);
 
+  const handlePreview = async (file: UploadFile) => {
+    if (!file.url && !file.preview) {
+      file.preview = await getBase64(file.originFileObj as any);
+    }
+    setPreviewImage(file.url || (file.preview as string));
+    setPreviewOpen(true);
+    setPreviewTitle(
+      file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1)
+    );
+  };
+
+  const uploadButton = (
+    <button style={{ border: 0, background: "none" }} type="button">
+      <PlusOutlined rev={undefined} />
+      <div style={{ marginTop: 8 }}>Зураг оруулах</div>
+    </button>
+  );
+
   return (
     <div className="h-full">
       <Card title={"Аж ахуйн нэгж, байгууллагын хаяг"} className="bg-[#F5F8F8]">
+        <div>
+          <ProFormUploadButton
+            max={1}
+            fieldProps={{
+              beforeUpload: (file) => false,
+              listType: "picture-card",
+              multiple: true,
+              onPreview: handlePreview,
+            }}
+            className="flex"
+            icon={
+              <UploadOutlined rev={undefined} className="flex justify-center" />
+            }
+            title="Файл оруулах"
+            name="logo_id"
+            label="Байгууллагын лого (3x4 хэмжээтэй)"
+            rules={[
+              {
+                validator: (_, file) => {
+                  if (file && file.length > 0) {
+                    if (
+                      file[0].type === "image/jpeg" ||
+                      file[0].type === "image/png" ||
+                      file[0].type === "png" ||
+                      file[0].type === "jpg"
+                    ) {
+                      return Promise.resolve();
+                    }
+                    return Promise.reject(
+                      "Зөвхөн JPG, PNG файлыг оруулах боломжтой"
+                    );
+                  } else {
+                    return Promise.resolve();
+                  }
+                },
+              },
+              ...FORM_ITEM_RULE(),
+            ]}
+          >
+            {uploadButton}
+          </ProFormUploadButton>
+        </div>
+        <Modal
+          open={previewOpen}
+          title={previewTitle}
+          footer={null}
+          onCancel={handleCancel}
+        >
+          <img alt="example" style={{ width: "100%" }} src={previewImage} />
+        </Modal>
         <div className="grid grid-cols-2 gap-5">
           <div className="w-full col-span-1">
             <Row gutter={[24, 24]}>

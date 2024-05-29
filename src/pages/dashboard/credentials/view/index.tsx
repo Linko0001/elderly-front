@@ -7,9 +7,10 @@ import {
   Spin,
   Table,
   TableColumnsType,
-  notification
+  notification,
 } from "antd";
 import Check from "assets/icons/report/check.svg";
+import { ITable } from "components/table";
 import React, { useEffect, useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { FaArrowLeft } from "react-icons/fa6";
@@ -20,11 +21,11 @@ import { formatKB } from "utils/index";
 
 const AccreditationView: React.FC = () => {
   const { id } = useParams();
-  const [docs, setDocs] = useState<any[]>([])
+  const [docs, setDocs] = useState<any[]>([]);
 
   const accreditationData = useRequest(accreditation.get, {
     manual: true,
-    onSuccess: res => {
+    onSuccess: (res) => {
       const tmpDocs: any = [
         {
           title: "Тайлан",
@@ -78,7 +79,7 @@ const AccreditationView: React.FC = () => {
         },
       ];
 
-      setDocs(tmpDocs)
+      setDocs(tmpDocs);
     },
     onError: (err) =>
       notification.error({
@@ -94,17 +95,29 @@ const AccreditationView: React.FC = () => {
 
   const columns: TableColumnsType<any> = [
     {
-      title: '№', dataIndex: 'id', key: 'index', render(value, record, index) {
-        return index + 1
+      title: "№",
+      dataIndex: "id",
+      key: "index",
+      render(value, record, index) {
+        return index + 1;
       },
     },
-    { title: 'Файлууд', dataIndex: 'name', key: 'name' },
+    { title: "Файлууд", dataIndex: "name", key: "name" },
     {
-      title: 'Байгаа эсэх', dataIndex: 'is_have', key: 'is_have', align: "center", width: 100, render(value, record, index) {
-        return record.chidrens?.length > 0 ? <Flex justify="center" align="center"> <img src={Check} alt="none" /></Flex> : null
+      title: "Байгаа эсэх",
+      dataIndex: "is_have",
+      key: "is_have",
+      align: "center",
+      width: 100,
+      render(value, record, index) {
+        return record.chidrens?.length > 0 ? (
+          <Flex justify="center" align="center">
+            {" "}
+            <img src={Check} alt="none" />
+          </Flex>
+        ) : null;
       },
     },
-    { title: 'Татах', align: "center", dataIndex: 'download', width: 100, key: 'download' },
   ];
   return (
     <div>
@@ -119,7 +132,7 @@ const AccreditationView: React.FC = () => {
               <Button
                 className="text-sm items-center"
                 icon={<FaArrowLeft size={12} />}
-              // onClick={() => onCancel && onCancel()}
+                // onClick={() => onCancel && onCancel()}
               >
                 Буцах
               </Button>
@@ -128,69 +141,96 @@ const AccreditationView: React.FC = () => {
               Магадлан итгэмжлэх хүсэлтийн маягт
             </div>
 
-            {docs.map(doc => {
-              return <Table
-                key={doc?.title}
-                title={() => <div className="font-semibold text-base">{doc?.title}</div>}
-                columns={columns}
-                rowKey={"name"}
-                pagination={false}
-                expandable={{
-                  expandedRowRender: (record) => <p style={{ marginTop: 0 }}>{
-                    <Table
-                      className="child-table"
-                      pagination={false}
-                      size="small"
-                      showHeader={false}
-                      columns={
-                        [
-                          { title: '', dataIndex: '', key: 'x' },
-                          {
-                            title: 'Нэр', dataIndex: 'name', key: 'name', render(value, record, index) {
-                              return <div className="flex flex-col">
-                                <span className="font-semibold">{record.original_name || 'Файл'}</span>
-                                <span>Хэмжээ: <span className="font-semibold">{formatKB(record?.file_size, 2)}</span></span>
-                              </div>
-                            },
-                          },
-                          {
-                            title: '', dataIndex: 'download', key: 'download', width: 70, fixed: "right", render(value, record, index) {
-                              return <Flex justify="center" gap={5} align="center" >
-                                <a
-                                  href={`${file.fileToUrl(record.physical_path)}`}
-                                  className="cursor-pointer text-gray-600"
-                                  target="_blank"
-                                >
-                                  <AiOutlineEye
-                                    size={20}
-                                    className={" text-gray-700"}
-                                  // onClick={() => setFileOpen(record)}
-                                  />
-                                </a>
-                                <a
-                                  href={`${file.fileToUrl(record.physical_path)}`}
-                                  className="cursor-pointer text-gray-600"
-                                  target="_blank"
-                                  download
-                                >
-                                  <CloudDownloadOutlined
-                                    style={{
-                                      fontSize: 20,
-                                    }}
-                                    rev={undefined}
-                                  />
-                                </a>
-                              </Flex>
-                            },
-                          },
-                        ]
-                      } dataSource={record.chidrens} />}</p>,
-                  rowExpandable: (record) => record.name !== 'Not Expandable',
-                }}
-                dataSource={doc?.list || []}
-              />
+            {docs.map((doc) => {
+              return (
+                <Table
+                  key={doc?.title}
+                  title={() => (
+                    <div className="font-semibold text-base">{doc?.title}</div>
+                  )}
+                  columns={columns}
+                  rowKey={"name"}
+                  pagination={false}
+                  expandable={{
+                    rowExpandable: (record) => record.name !== "Not Expandable",
+                    expandedRowRender: (record) => (
+                      <p style={{ marginTop: 0 }}>
+                        {
+                          <ITable
+                            className="p-0 m-0 remove-padding-table custom-ant-card-padding-border-remove"
+                            id="main-table"
+                            hidePagination
+                            size="small"
+                            showHeader={false}
+                            dataSource={record.chidrens}
+                            columns={[
+                              { title: "", dataIndex: "", key: "x" },
+                              {
+                                title: "Нэр",
+                                dataIndex: "name",
+                                key: "name",
+                                render(value, record, index) {
+                                  return (
+                                    <div className="flex flex-col">
+                                      <span className="font-semibold">
+                                        {record?.original_name || "Файл"}
+                                      </span>
+                                      <span>
+                                        Хэмжээ:{" "}
+                                        <span className="font-semibold">
+                                          {formatKB(record?.file_size, 2)}
+                                        </span>
+                                      </span>
+                                    </div>
+                                  );
+                                },
+                              },
+                            ]}
+                            customActions={(record: any) => {
+                              return (
+                                <div className="flex gap-2 items-center">
+                                  <div className="p-4 cursor-pointer">
+                                    <Link
+                                      to={file.fileToUrl(
+                                        record?.physical_path as string
+                                      )}
+                                      className="p-4 cursor-pointer  text-gray-700"
+                                      target="blank"
+                                      download
+                                    >
+                                      <AiOutlineEye
+                                        size={20}
+                                        className={" text-gray-700"}
+                                      />
+                                    </Link>
+                                  </div>
+                                  <Link
+                                    to={file.fileToUrl(
+                                      record?.physical_path as string
+                                    )}
+                                    className="p-4 cursor-pointer  text-gray-700"
+                                    target="blank"
+                                    download
+                                  >
+                                    <CloudDownloadOutlined
+                                      style={{
+                                        fontSize: 20,
+                                      }}
+                                      rev={undefined}
+                                    />
+                                  </Link>
+                                </div>
+                              );
+                            }}
+                          />
+                        }
+                      </p>
+                    ),
+                  }}
+                  dataSource={doc?.list || []}
+                />
+              );
             })}
-
           </Card>
         </>
       )}
