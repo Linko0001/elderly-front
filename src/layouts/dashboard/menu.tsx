@@ -12,6 +12,7 @@ import UserRight from "assets/icons/user-right-01.svg";
 import Workers from "assets/icons/users-01.svg";
 import Organization from "assets/icons/organization.svg";
 import Lock from "assets/icons/lock.svg";
+import Settings from "assets/icons/settings.svg";
 export interface GroupedMenuProps {
   icon: any;
   path: string;
@@ -37,7 +38,7 @@ const PickIcon = (path: string) => {
   if (path.includes("developer-plan")) return <img src={DeveloperPlan} />;
   if (path.includes("charity-organization")) return <img src={Organization} />;
   if (path.includes("role-management")) return <img src={Lock} />;
-  if (path.includes("settings")) return <img src={Lock} />;
+  if (path.includes("settings")) return <img src={Settings} />;
   return null;
 };
 
