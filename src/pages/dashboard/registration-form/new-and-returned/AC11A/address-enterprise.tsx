@@ -7,13 +7,14 @@ import {
 import { Card, Col, Modal, Row } from "antd";
 import React, { useEffect, useState } from "react";
 
+import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
 import { useRequest } from "ahooks";
+import { UploadFile } from "antd/lib";
 import { SectionContainer } from "components/index";
 import LeafletMap from "components/map";
 import { FORM_ITEM_RULE, getBase64 } from "config";
 import Address from "service/address";
-import { PlusOutlined, UploadOutlined } from "@ant-design/icons";
-import { UploadFile } from "antd/lib";
+import { GETAC11A } from "service/registration-form/types";
 
 const AddressOfEnterprise = ({
   formRef,
@@ -42,8 +43,8 @@ const AddressOfEnterprise = ({
   );
 
   useEffect(() => {
-    if (detail?.location) {
-      setLocation([detail?.location[0], detail?.location[1]]);
+    if (detail?.latitude) {
+      setLocation([detail?.latitude, detail?.longitude]);
     }
   }, [detail]);
 
@@ -227,7 +228,6 @@ const AddressOfEnterprise = ({
                 />
               </div>
               <ProFormText hidden name="location" />
-              {/* <ProFormText name={"address"} rules={FORM_ITEM_RULE()} /> */}
             </SectionContainer>
           </div>
         </div>
@@ -235,7 +235,6 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"street"}
-              // rules={FORM_ITEM_RULE()}
               label="Гудамж / Хороолол"
               placeholder="Гудамж / Хороолол"
             />
@@ -243,7 +242,6 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"building"}
-              // rules={FORM_ITEM_RULE()}
               label="Байшин / Байр"
               placeholder="Байшин / Байр"
             />
@@ -253,7 +251,6 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"door_number"}
-              // rules={FORM_ITEM_RULE()}
               label="Хашаа / Хаалганы  дугаар"
               placeholder="Хашаа / Хаалганы  дугаар"
             />
@@ -300,7 +297,6 @@ const AddressOfEnterprise = ({
           <Col span={12} className="w-full">
             <ProFormText
               name={"website"}
-              // rules={FORM_ITEM_RULE()}
               label="Цахим хуудас"
               placeholder="www.example.com"
               fieldProps={{

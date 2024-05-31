@@ -1,6 +1,6 @@
 import http from "..";
 import {
-  AC11A,
+  AC11ATYPE,
   AC12TYPE,
   CareCenterStatusType,
   GETAC11A,
@@ -14,7 +14,7 @@ namespace register_form {
       hasAuth: true,
     });
   export const documentAC11A = (body: any) =>
-    http.post<AC11A>("/carecenter/document/ac_11_a", {
+    http.post<AC11ATYPE>("/carecenter/document/ac_11_a", {
       hasAuth: true,
       body,
     });

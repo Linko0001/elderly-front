@@ -1,9 +1,32 @@
-import { ProFormText, ProFormSelect } from "@ant-design/pro-form";
+import {
+  ProFormText,
+  ProFormSelect,
+  ProFormInstance,
+} from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
-
+import { SectionContainer } from "components/index";
+import LeafletMap from "components/map";
 import { BankList, FORM_ITEM_RULE } from "config";
+import { useEffect, useState } from "react";
+import { GETAC11A } from "service/registration-form/types";
 
-const ContactPerson = () => {
+const ContactPerson = ({
+  formRef,
+  detail,
+}: {
+  formRef: React.MutableRefObject<ProFormInstance | undefined>;
+  detail: any;
+}) => {
+  const [pay_location, setPayLocation] = useState<[number, number]>(
+    formRef.current?.getFieldValue("pay_location") || [0, 0]
+  );
+
+  useEffect(() => {
+    if (detail?.payment) {
+      setPayLocation([detail?.payment?.latitude, detail?.payment?.longitude]);
+    }
+  }, [detail]);
+
   return (
     <div className="flex flex-col gap-2">
       <Card
@@ -122,6 +145,28 @@ const ContactPerson = () => {
             />
           </Col>
         </Row>
+        <SectionContainer>
+          <div
+            style={{
+              height: "300px",
+              width: "100%",
+              marginBottom: "20px",
+              position: "relative",
+            }}
+          >
+            <p className="mb-2 ml-1">
+              Хандив, тусламжийн эд материал хүлээн авах байршил, дэлгэрэнгүй
+              хаяг
+            </p>
+            <LeafletMap
+              position={{ val: pay_location, set: setPayLocation }}
+              onPositionChange={(lat: number, long: number) => {
+                formRef.current?.setFieldValue(["pay_location"], [lat, long]);
+              }}
+            />
+          </div>
+          <ProFormText hidden name="pay_location" />
+        </SectionContainer>
       </Card>
     </div>
   );

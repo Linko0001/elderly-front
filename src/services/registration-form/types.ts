@@ -155,7 +155,7 @@ export interface AC11ATYPE {
   building: string;
   chair_count: number;
   city_id: number;
-
+  pay_location: any;
   location: any;
   logo_id: any;
   company_name: string;
@@ -178,6 +178,7 @@ export interface AC11ATYPE {
   street: string;
   table_count: number;
   website: string;
+  payment: any;
 }
 
 export interface GETAC11A {
@@ -197,8 +198,8 @@ export interface GETAC11A {
   street: string;
   building: string;
   door_number: string;
-  longitude: string;
-  latitude: string;
+  longitude: any;
+  latitude: any;
   phone_number: string;
   email: string;
   website: string;

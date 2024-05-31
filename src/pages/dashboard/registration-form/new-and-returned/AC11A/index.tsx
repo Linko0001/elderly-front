@@ -71,19 +71,43 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
           }}
           formRef={formRef}
           onFinish={async (value: AC11ATYPE) => {
-            if (value.logo_id && value.logo_id.length > 0) {
-              value.logo_id = await upload
-                .runAsync({
-                  file: value.logo_id[0].originFileObj,
+            console.log(value, "loccc");
+            if (value?.logo_id[0]?.uid.includes("rc-upload")) {
+              if (value.logo_id && value.logo_id.length > 0) {
+                value.logo_id = await upload
+                  .runAsync({
+                    file: value.logo_id[0].originFileObj,
+                  })
+                  .then((el: any) => el.map((el: any) => el.id));
+              }
+              if (
+                await createAC11A.runAsync({
+                  ...value,
+                  start_date: dayjs(value.start_date).toDate(),
+                  latitude: value?.location?.[0].toString(),
+                  longitude: value?.location?.[1].toString(),
+                  logo_id: value?.logo_id?.[0],
+                  payment: {
+                    ...value.payment,
+                    latitude: value?.pay_location?.[0].toString(),
+                    longitude: value?.pay_location?.[1].toString(),
+                  },
                 })
-                .then((el: any) => el.map((el: any) => el.id));
+              ) {
+                return true;
+              }
             }
             createAC11A.runAsync({
               ...value,
               start_date: dayjs(value.start_date).toDate(),
-              latitude: value?.location[0].toString(),
-              longitude: value?.location[1].toString(),
-              logo_id: value.logo_id[0],
+              latitude: value?.location?.[0].toString(),
+              longitude: value?.location?.[1].toString(),
+              logo_id: value?.logo_id?.[0].id,
+              payment: {
+                ...value.payment,
+                latitude: value?.pay_location?.[0].toString(),
+                longitude: value?.pay_location?.[1].toString(),
+              },
             });
           }}
           stepsProps={{
@@ -204,7 +228,6 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
             initialValues={{
               ...getAC11A,
               company_rd: getAC11A?.data?.company_rd,
-              location: [47.92123, 106.918556],
               city_id: getAC11A?.data?.city_id,
               district_id: getAC11A?.data?.district_id,
               khoroo_id: getAC11A?.data?.khoroo_id,
@@ -236,7 +259,7 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
               ),
             }}
           >
-            <AddressOfEnterprise formRef={formRef} detail={undefined} />
+            <AddressOfEnterprise formRef={formRef} detail={getAC11A?.data} />
           </StepsForm.StepForm>
           <StepsForm.StepForm
             initialValues={{
@@ -267,7 +290,6 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
           </StepsForm.StepForm>
           <StepsForm.StepForm
             initialValues={{
-              // ...getAC11A,
               contact_last_name: getAC11A?.data?.contact_last_name,
               contact_first_name: getAC11A?.data?.contact_first_name,
               contact_position: getAC11A?.data?.contact_position,
@@ -288,7 +310,7 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
               ),
             }}
           >
-            <ContactPerson />
+            <ContactPerson formRef={formRef} detail={getAC11A?.data} />
           </StepsForm.StepForm>
         </StepsForm>
       )}
