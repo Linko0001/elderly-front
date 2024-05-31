@@ -71,7 +71,6 @@ const AC11A = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
           }}
           formRef={formRef}
           onFinish={async (value: AC11ATYPE) => {
-            console.log(value, "loccc");
             if (value?.logo_id[0]?.uid.includes("rc-upload")) {
               if (value.logo_id && value.logo_id.length > 0) {
                 value.logo_id = await upload

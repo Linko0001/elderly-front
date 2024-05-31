@@ -25,7 +25,6 @@ interface certifactesListType {
 export const Detail: React.FC<dataType> = ({ data, onCancel }) => {
   const [isFileOpen, setFileOpen] = useState<any | undefined>(undefined);
 
-  console.log(isFileOpen?.name.split(".").pop(), "fileee");
   const certifactesList = data?.certificates?.map((value) => {
     return {
       name: value?.original_name,
