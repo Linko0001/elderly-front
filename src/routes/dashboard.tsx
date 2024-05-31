@@ -32,6 +32,8 @@ const RoleManagementPage = lazy(
   () => import("pages/dashboard/role-management")
 );
 
+const SettingsPage = lazy(() => import("pages/dashboard/settings"));
+
 const dashboardRoutes: IRoute[] = [
   {
     key: "dashboard",
@@ -119,6 +121,11 @@ const dashboardRoutes: IRoute[] = [
     key: "role-management",
     path: "role-management",
     component: <RoleManagementPage />,
+  },
+  {
+    key: "settings",
+    path: "settings",
+    component: <SettingsPage />,
   },
 ];
 

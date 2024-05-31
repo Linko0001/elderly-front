@@ -37,6 +37,7 @@ const PickIcon = (path: string) => {
   if (path.includes("developer-plan")) return <img src={DeveloperPlan} />;
   if (path.includes("charity-organization")) return <img src={Organization} />;
   if (path.includes("role-management")) return <img src={Lock} />;
+  if (path.includes("settings")) return <img src={Lock} />;
   return null;
 };
 
