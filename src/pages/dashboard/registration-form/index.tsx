@@ -18,11 +18,13 @@ import SentAC12 from "./sent-and-approved/AC12";
 import { Process } from "components/process";
 
 const RegistrationForm: React.FC = () => {
-  const [current, setCurrent] = React.useState("1");
+  const [current, setCurrent] = React.useState(["1"]);
   const [onSendRequest, setOnSendRequest] = React.useState(false);
   const [render, setRender] = React.useState(false);
   const [changeForm, setChangeForm] = React.useState("");
-
+  const [processAC11A, setProcessAC11A] = React.useState(0);
+  const [processAC11B, setProcessAC11B] = React.useState(0);
+  const [processAC12, setProcessAC12] = React.useState(0);
   const status = useRequest(register_form.getStatus, {
     manual: true,
     onError: (err) =>
@@ -35,38 +37,51 @@ const RegistrationForm: React.FC = () => {
     status.run();
   };
 
+  console.log(current, "current");
   const newAndReturnedItems: CollapseProps["items"] = [
     {
       key: "1",
       label: (
-        <div className="text-lg font-semibold text-gray-7000 ml-4 flex gap-2 items-center">
-          {/* <Process /> */}
+        <div className="text-lg font-semibold text-gray-7000 ml-4 gap-2 items-center ">
           <span className="flex items-center">
             Б-АС-1.1А - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
             байгууллагын мэдээ
           </span>
+          {current.includes("1") && <Process process={processAC11A} />}
         </div>
       ),
-      children: <AC11A setCurrentAdd={setCurrent} />,
+      children: (
+        <AC11A setCurrentAdd={setCurrent} setProcess={setProcessAC11A} />
+      ),
     },
     {
       key: "2",
       label: (
-        <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Б-АС-1.1Б - Барилга байгууламжийн мэдээлэл
+        <div className="text-lg font-semibold text-gray-7000 ml-4 gap-2 items-center ">
+          <div className="flex items-center">
+            Б-АС-1.1Б - Барилга байгууламжийн мэдээлэл
+          </div>
+          {current.includes("2") && <Process process={processAC11B} />}
         </div>
       ),
-      children: <AC11B setCurrentAdd={setCurrent} />,
+      children: (
+        <AC11B setCurrentAdd={setCurrent} setProcess={setProcessAC11B} />
+      ),
     },
     {
       key: "3",
       label: (
-        <div className="text-lg font-semibold text-gray-7000 ml-4">
-          Б-АС-1.2 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
-          байгууллагын орлого, зарлага, хөрөнгийн мэдээ
+        <div className="text-lg font-semibold text-gray-7000 ml-4 gap-2 items-center ">
+          <div className="flex items-center">
+            Б-АС-1.2 - Төрөлжсөн асрамжийн үйл ажиллагаа эрхэлдэг аж ауйн нэгж,
+            байгууллагын орлого, зарлага, хөрөнгийн мэдээ
+          </div>
+          {current.includes("3") && <Process process={processAC12} />}
         </div>
       ),
-      children: <AC12 setOnSendRequest={setOnSendRequest} />,
+      children: (
+        <AC12 setOnSendRequest={setOnSendRequest} setProcess={setProcessAC12} />
+      ),
     },
   ];
 
@@ -214,22 +229,22 @@ const RegistrationForm: React.FC = () => {
             </Button>
           )} */}
 
-          {status?.data?.status === RegisterFormStatusEnum.rejected ||
-            (status?.data?.status === RegisterFormStatusEnum.approved && (
-              <Button
-                size="large"
-                type="primary"
-                className={`flex items-center gap-2 ${
-                  changeForm === "new" ? "hidden" : ""
-                }`}
-                onClick={() => {
-                  setChangeForm("new");
-                }}
-              >
-                <img src={updateIcon} alt="update" />
-                Шинэчлэх
-              </Button>
-            ))}
+          {(status?.data?.status === RegisterFormStatusEnum.rejected ||
+            status?.data?.status === RegisterFormStatusEnum.approved) && (
+            <Button
+              size="large"
+              type="primary"
+              className={`flex items-center gap-2 ${
+                changeForm === "new" ? "hidden" : ""
+              }`}
+              onClick={() => {
+                setChangeForm("new");
+              }}
+            >
+              <img src={updateIcon} alt="update" />
+              Шинэчлэх
+            </Button>
+          )}
         </div>
       </Card>
 
@@ -244,7 +259,7 @@ const RegistrationForm: React.FC = () => {
             items={newAndReturnedItems}
             activeKey={current}
             onChange={(key) => {
-              setCurrent(key as string);
+              setCurrent(key as any);
             }}
             expandIconPosition="end"
             style={{ background: "red !important" }}
@@ -264,7 +279,7 @@ const RegistrationForm: React.FC = () => {
               items={sentAndApprovedItems}
               activeKey={current}
               onChange={(key) => {
-                setCurrent(key as string);
+                setCurrent(key as any);
               }}
               expandIconPosition="end"
               style={{ background: "red !important" }}

@@ -1,6 +1,6 @@
 import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Spin, notification } from "antd";
+import { Button, Form, Spin, notification } from "antd";
 import checkSvg from "assets/icons/check1.svg";
 import finishCircle from "assets/icons/finish-circle.svg";
 import waitCircle from "assets/icons/wait-circle.svg";
@@ -9,14 +9,38 @@ import { useEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
 import register_form from "service/registration-form";
-import { AC11BTYPE } from "service/registration-form/types";
+import {
+  AC11BTYPE,
+  Building,
+  GETAC11TYPE,
+} from "service/registration-form/types";
 import BuildingsFacilities from "./buildings-facilities";
 import Maintenance from "./is-maintenance";
 
-const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
+const AC11B = ({
+  setCurrentAdd,
+  setProcess,
+}: {
+  setCurrentAdd: Function;
+  setProcess: Function;
+}) => {
   const formRef = useRef<ProFormInstance>();
+  const [form] = Form.useForm();
+  const values: GETAC11TYPE = Form.useWatch([], form);
   const [current, setCurrent] = useState(0);
+  const buildingArray: Building = values?.buildings?.[0];
 
+  const filledValues = Object.values({
+    ...values,
+    ...buildingArray,
+    ...buildingArray?.maintenance,
+    ...buildingArray?.pit_toilet,
+    ...buildingArray?.area,
+    ...buildingArray?.toilet,
+    ...values?.equipment,
+  }).reduce((pre: number, curr) => (!!curr ? pre + 1 : pre), 0);
+
+  setProcess((filledValues * 100) / 50);
   const createAC11B = useRequest(register_form.documentAC11B, {
     manual: true,
     onSuccess() {
@@ -43,7 +67,65 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
 
   useEffect(() => {
     getAC11B.runAsync();
-  }, [current]);
+  }, []);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      ...getAC11B,
+      buildings: getAC11B?.data?.buildings?.map((building) => {
+        return {
+          ...building,
+          full_address: building?.full_address,
+          date_of_construction: building?.date_of_construction,
+          area: {
+            ...building?.area,
+          },
+          toilet: {
+            ...building?.toilet,
+          },
+          pit_toilet: {
+            ...building?.pit_toilet,
+          },
+          maintenance: {
+            ...building?.maintenance,
+          },
+        };
+      }),
+      equipment: {
+        bus_count: getAC11B?.data?.equipment?.bus_count,
+        car_count: getAC11B?.data?.equipment?.car_count,
+        company_owned_count: getAC11B?.data?.equipment?.company_owned_count,
+        is_have_vehicles: getAC11B?.data?.equipment?.is_have_vehicles,
+        motorcycle_count: getAC11B?.data?.equipment?.motorcycle_count,
+        other_owned_count: getAC11B?.data?.equipment?.other_owned_count,
+        special_purpose_count: getAC11B?.data?.equipment?.special_purpose_count,
+        truck_count: getAC11B?.data?.equipment?.truck_count,
+      },
+      bed_count: getAC11B?.data?.bed_count,
+      table_count: getAC11B?.data?.table_count,
+      chair_count: getAC11B?.data?.chair_count,
+      computer_count: getAC11B?.data?.computer_count,
+      animal_count: getAC11B?.data?.animal_count,
+    });
+  }, [getAC11B?.data]);
+
+  const handleClickNext = () => {
+    form
+      .validateFields()
+      .then(() => {
+        setCurrent(current + 1);
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const handleClickPrev = () => {
+    form
+      .validateFields()
+      .then(() => {
+        setCurrent(current - 1);
+      })
+      .catch((err) => console.log(err));
+  };
 
   return (
     <div className="custom-antd-step-form w-full">
@@ -55,7 +137,9 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
             validateMessages: {
               required: "Заавал бөглөх хэрэгтэй",
             },
+            form,
           }}
+          current={current}
           formRef={formRef}
           onFinish={async (value: AC11BTYPE) => {
             createAC11B.runAsync({
@@ -126,11 +210,7 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
                     <div className="flex justify-end">
                       <Button
                         type="primary"
-                        onClick={() => {
-                          if (onSubmit) {
-                            onSubmit();
-                          }
-                        }}
+                        onClick={handleClickNext}
                         className="flex justify-center items-center gap-2"
                       >
                         Үргэжлүүлэх
@@ -143,9 +223,7 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
                     <div className="flex justify-end gap-2">
                       <Button
                         type="default"
-                        onClick={() => {
-                          onPre();
-                        }}
+                        onClick={handleClickPrev}
                         className="flex justify-center items-center gap-2"
                       >
                         <FaArrowLeft />
@@ -171,28 +249,6 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
           }}
         >
           <StepsForm.StepForm
-            initialValues={{
-              ...getAC11B,
-              buildings: getAC11B?.data?.buildings?.map((building) => {
-                return {
-                  ...building,
-                  full_address: building?.full_address,
-                  date_of_construction: building?.date_of_construction,
-                  area: {
-                    ...building?.area,
-                  },
-                  toilet: {
-                    ...building?.toilet,
-                  },
-                  pit_toilet: {
-                    ...building?.pit_toilet,
-                  },
-                  maintenance: {
-                    ...building?.maintenance,
-                  },
-                };
-              }),
-            }}
             stepProps={{
               description: (
                 <div className="mt-2 text-base font-semibold">
@@ -207,25 +263,6 @@ const AC11B = ({ setCurrentAdd }: { setCurrentAdd: any }) => {
             <BuildingsFacilities />
           </StepsForm.StepForm>
           <StepsForm.StepForm
-            initialValues={{
-              equipment: {
-                bus_count: getAC11B?.data?.equipment?.bus_count,
-                car_count: getAC11B?.data?.equipment?.car_count,
-                company_owned_count:
-                  getAC11B?.data?.equipment?.company_owned_count,
-                is_have_vehicles: getAC11B?.data?.equipment?.is_have_vehicles,
-                motorcycle_count: getAC11B?.data?.equipment?.motorcycle_count,
-                other_owned_count: getAC11B?.data?.equipment?.other_owned_count,
-                special_purpose_count:
-                  getAC11B?.data?.equipment?.special_purpose_count,
-                truck_count: getAC11B?.data?.equipment?.truck_count,
-              },
-              bed_count: getAC11B?.data?.bed_count,
-              table_count: getAC11B?.data?.table_count,
-              chair_count: getAC11B?.data?.chair_count,
-              computer_count: getAC11B?.data?.computer_count,
-              animal_count: getAC11B?.data?.animal_count,
-            }}
             stepProps={{
               description: (
                 <div className="mt-2 text-base font-semibold">

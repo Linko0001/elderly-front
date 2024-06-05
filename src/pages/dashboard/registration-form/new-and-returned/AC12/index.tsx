@@ -1,6 +1,6 @@
 import { ProFormInstance, StepsForm } from "@ant-design/pro-form";
 import { useRequest } from "ahooks";
-import { Button, Spin, notification } from "antd";
+import { Button, Form, Spin, notification } from "antd";
 import React, { useEffect, useRef, useState } from "react";
 import register_form from "service/registration-form";
 import Expense from "./expense";
@@ -12,10 +12,24 @@ import finishCircle from "assets/icons/finish-circle.svg";
 import waitCircle from "assets/icons/wait-circle.svg";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
+import { GETAC12TYPE } from "service/registration-form/types";
 
-const AC12: React.FC<any> = ({ setOnSendRequest }) => {
+const AC12: React.FC<any> = ({ setOnSendRequest, setProcess }) => {
   const formRef = useRef<ProFormInstance>();
+  const [form] = Form.useForm();
+  const values: GETAC12TYPE = Form.useWatch([], form);
   const [current, setCurrent] = useState(0);
+
+  const filledValues = Object.values({
+    ...values,
+    ...values?.expenses,
+    ...values?.income,
+    ...values?.movable_assets,
+    ...values?.real_estate,
+  }).reduce((pre: number, curr) => (!!curr ? pre + 1 : pre), 0);
+
+  setProcess((filledValues * 100) / 22);
+
   const createAC12 = useRequest(register_form.documentAC12, {
     manual: true,
     onSuccess() {
@@ -30,6 +44,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
       });
     },
   });
+
   const getAC12 = useRequest(register_form.getdocumentAC12, {
     manual: true,
     onError(err) {
@@ -38,6 +53,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
       });
     },
   });
+
   const sum =
     (getAC12?.data?.real_estate?.equipment ?? 0) +
     (getAC12?.data?.real_estate?.furniture ?? 0) +
@@ -47,7 +63,64 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
 
   useEffect(() => {
     getAC12.runAsync();
-  }, [current]);
+  }, []);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      ...getAC12,
+      income: {
+        sales_revenue: getAC12?.data?.income?.sales_revenue,
+        subsidy_from_government: getAC12?.data?.income?.subsidy_from_government,
+        non_core: getAC12?.data?.income?.non_core,
+        other: getAC12?.data?.income?.other,
+        total: getAC12?.data?.income?.total,
+      },
+      expenses: {
+        raw_materials: getAC12?.data?.expenses?.raw_materials,
+        goods_purchased_for_sale:
+          getAC12?.data?.expenses?.goods_purchased_for_sale,
+        service: getAC12?.data?.expenses?.service,
+        salary: getAC12?.data?.expenses?.salary,
+        other: getAC12?.data?.expenses?.other,
+        taxes_and_fees: getAC12?.data?.expenses?.taxes_and_fees,
+        total: getAC12?.data?.expenses?.total,
+        profit_and_loss: getAC12?.data?.expenses?.profit_and_loss,
+      },
+      real_estate: {
+        residential: getAC12?.data?.real_estate?.residential ?? 0,
+        non_residential: getAC12?.data?.real_estate?.non_residential,
+        land: getAC12?.data?.real_estate?.land,
+        equipment: getAC12?.data?.real_estate?.equipment,
+        furniture: getAC12?.data?.real_estate?.furniture,
+      },
+      movable_assets: {
+        vehicles_equipment: getAC12?.data?.movable_assets?.vehicles_equipment,
+        supply_materials: getAC12?.data?.movable_assets?.supply_materials,
+        bed: getAC12?.data?.movable_assets?.bed,
+        table: getAC12?.data?.movable_assets?.table,
+        chair: getAC12?.data?.movable_assets?.chair,
+        animal: getAC12?.data?.movable_assets?.animal,
+      },
+    });
+  }, [getAC12?.data]);
+
+  const handleClickNext = () => {
+    form
+      .validateFields()
+      .then(() => {
+        setCurrent(current + 1);
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const handleClickPrev = () => {
+    form
+      .validateFields()
+      .then(() => {
+        setCurrent(current - 1);
+      })
+      .catch((err) => console.log(err));
+  };
 
   return (
     <div className="custom-antd-step-form w-full">
@@ -63,10 +136,12 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
               ...values,
             });
           }}
+          current={current}
           formProps={{
             validateMessages: {
               required: "Заавал бөглөх хэрэгтэй",
             },
+            form,
           }}
           submitter={{
             submitButtonProps: {
@@ -79,11 +154,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
                     <div className="flex justify-end">
                       <Button
                         type="primary"
-                        onClick={() => {
-                          if (onSubmit) {
-                            onSubmit();
-                          }
-                        }}
+                        onClick={handleClickNext}
                         className="flex justify-center items-center gap-2"
                       >
                         Үргэжлүүлэх
@@ -95,9 +166,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
                     <div className="flex justify-end gap-2">
                       <Button
                         type="default"
-                        onClick={() => {
-                          onPre();
-                        }}
+                        onClick={handleClickPrev}
                         className="flex justify-center items-center gap-2"
                       >
                         <FaArrowLeft />
@@ -105,11 +174,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
                       </Button>
                       <Button
                         type="primary"
-                        onClick={() => {
-                          if (onSubmit) {
-                            onSubmit();
-                          }
-                        }}
+                        onClick={handleClickNext}
                         className="flex justify-center items-center gap-2"
                       >
                         Үргэжлүүлэх
@@ -121,9 +186,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
                     <div className="flex justify-end gap-2">
                       <Button
                         type="default"
-                        onClick={() => {
-                          onPre();
-                        }}
+                        onClick={handleClickPrev}
                         className="flex justify-center items-center gap-2"
                       >
                         <FaArrowLeft />
@@ -131,11 +194,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
                       </Button>
                       <Button
                         type="primary"
-                        onClick={() => {
-                          if (onSubmit) {
-                            onSubmit();
-                          }
-                        }}
+                        onClick={handleClickNext}
                         className="flex justify-center items-center gap-2"
                       >
                         Үргэжлүүлэх
@@ -147,9 +206,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
                     <div className="flex justify-end gap-2">
                       <Button
                         type="default"
-                        onClick={() => {
-                          onPre();
-                        }}
+                        onClick={handleClickPrev}
                         className="flex justify-center items-center gap-2"
                       >
                         <FaArrowLeft />
@@ -211,17 +268,6 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
           }}
         >
           <StepsForm.StepForm
-            initialValues={{
-              ...getAC12,
-              income: {
-                sales_revenue: getAC12?.data?.income?.sales_revenue,
-                subsidy_from_government:
-                  getAC12?.data?.income?.subsidy_from_government,
-                non_core: getAC12?.data?.income?.non_core,
-                other: getAC12?.data?.income?.other,
-                total: getAC12?.data?.income?.total,
-              },
-            }}
             name="income"
             stepProps={{
               description: (
@@ -235,20 +281,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
             <Income />
           </StepsForm.StepForm>
           <StepsForm.StepForm
-            initialValues={{
-              ...getAC12,
-              expenses: {
-                raw_materials: getAC12?.data?.expenses?.raw_materials,
-                goods_purchased_for_sale:
-                  getAC12?.data?.expenses?.goods_purchased_for_sale,
-                service: getAC12?.data?.expenses?.service,
-                salary: getAC12?.data?.expenses?.salary,
-                other: getAC12?.data?.expenses?.other,
-                taxes_and_fees: getAC12?.data?.expenses?.taxes_and_fees,
-                total: getAC12?.data?.expenses?.total,
-                profit_and_loss: getAC12?.data?.expenses?.profit_and_loss,
-              },
-            }}
+            initialValues={{}}
             name="expenses"
             stepProps={{
               description: (
@@ -262,16 +295,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
             <Expense />
           </StepsForm.StepForm>
           <StepsForm.StepForm
-            initialValues={{
-              ...getAC12,
-              real_estate: {
-                residential: getAC12?.data?.real_estate?.residential ?? 0,
-                non_residential: getAC12?.data?.real_estate?.non_residential,
-                land: getAC12?.data?.real_estate?.land,
-                equipment: getAC12?.data?.real_estate?.equipment,
-                furniture: getAC12?.data?.real_estate?.furniture,
-              },
-            }}
+            initialValues={{}}
             name="real_estate"
             stepProps={{
               description: (
@@ -287,19 +311,7 @@ const AC12: React.FC<any> = ({ setOnSendRequest }) => {
             <RealState />
           </StepsForm.StepForm>
           <StepsForm.StepForm
-            initialValues={{
-              ...getAC12,
-              movable_assets: {
-                vehicles_equipment:
-                  getAC12?.data?.movable_assets?.vehicles_equipment,
-                supply_materials:
-                  getAC12?.data?.movable_assets?.supply_materials,
-                bed: getAC12?.data?.movable_assets?.bed,
-                table: getAC12?.data?.movable_assets?.table,
-                chair: getAC12?.data?.movable_assets?.chair,
-                animal: getAC12?.data?.movable_assets?.animal,
-              },
-            }}
+            initialValues={{}}
             name="movable_assets"
             stepProps={{
               description: (

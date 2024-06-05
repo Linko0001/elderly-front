@@ -1,14 +1,13 @@
 import {
-  ProFormText,
-  ProFormSelect,
   ProFormInstance,
+  ProFormSelect,
+  ProFormText,
 } from "@ant-design/pro-form";
 import { Card, Col, Row } from "antd";
 import { SectionContainer } from "components/index";
 import LeafletMap from "components/map";
 import { BankList, FORM_ITEM_RULE } from "config";
 import { useEffect, useState } from "react";
-import { GETAC11A } from "service/registration-form/types";
 
 const ContactPerson = ({
   formRef,
