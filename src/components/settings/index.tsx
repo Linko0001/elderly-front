@@ -119,17 +119,16 @@ export const Settings = () => {
         </Tooltip>
       </div>
       <Drawer title="Гарын авлага" onClose={onClose} open={open} width={850}>
-        <div className="m-2 text-lg">
-          Видео заавар :
+      <Button className="m-2 text-lg flex items-center" type="primary">
           <a
             href={found?.video_url}
             className="text-bold"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span className="ml-1">{found?.name}</span>
+            Видео заавар :<span className="ml-1">{found?.name}</span>
           </a>
-        </div>
+        </Button>
         {found?.url === "/asramj/settings/care-information.pdf" && (
           <div className="m-2 text-lg">
             Видео заавар:
